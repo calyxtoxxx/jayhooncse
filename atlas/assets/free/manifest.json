@@ -1,0 +1,44 @@
+﻿[
+    {
+        "asset":  "Lantern_01",
+        "gltf":  "Lantern_01/Lantern_01_1k.gltf",
+        "bytes":  1420416,
+        "license":  "CC0",
+        "source":  "https://polyhaven.com/a/Lantern_01"
+    },
+    {
+        "asset":  "ladder_sectioned_01",
+        "gltf":  "ladder_sectioned_01/ladder_sectioned_01_1k.gltf",
+        "bytes":  2572183,
+        "license":  "CC0",
+        "source":  "https://polyhaven.com/a/ladder_sectioned_01"
+    },
+    {
+        "asset":  "Barrel_01",
+        "gltf":  "Barrel_01/Barrel_01_1k.gltf",
+        "bytes":  692947,
+        "license":  "CC0",
+        "source":  "https://polyhaven.com/a/Barrel_01"
+    },
+    {
+        "asset":  "dead_tree_trunk",
+        "gltf":  "dead_tree_trunk/dead_tree_trunk_1k.gltf",
+        "bytes":  4787539,
+        "license":  "CC0",
+        "source":  "https://polyhaven.com/a/dead_tree_trunk"
+    },
+    {
+        "asset":  "modular_wooden_pier",
+        "gltf":  "modular_wooden_pier/modular_wooden_pier_1k.gltf",
+        "bytes":  7841928,
+        "license":  "CC0",
+        "source":  "https://polyhaven.com/a/modular_wooden_pier"
+    },
+    {
+        "asset":  "flower_gazania",
+        "gltf":  "flower_gazania/flower_gazania_1k.gltf",
+        "bytes":  2848844,
+        "license":  "CC0",
+        "source":  "https://polyhaven.com/a/flower_gazania"
+    }
+]

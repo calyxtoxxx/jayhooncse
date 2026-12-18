@@ -1,0 +1,23 @@
+# Local toolchains and third-party clones
+tools/
+
+# Build outputs and dependencies
+**/target/
+**/node_modules/
+**/__pycache__/
+*.pyc
+.venv/
+
+# Generated render/preview output
+atlas/renders/
+atlas/screenshots/
+atlas/web/assets/
+
+# Large binary assets (kept local; GitHub blocks files >100 MB)
+atlas/assets/models/
+adventure-time-3d/models/
+adventure-time-3d/deliverables/
+adventure-time-3d/film/
+adventure-time-3d/renders/
+adventure-time-3d/flow-shots/
+adventure-time-3d/archive/

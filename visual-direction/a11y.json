@@ -1,0 +1,55 @@
+{
+  "tool": "axe-core",
+  "axeVersion": "4.14.1",
+  "url": "http://127.0.0.1:8140/?v=3",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ],
+  "generatedAt": "2026-12-16T01:29:38.870Z",
+  "viewports": [
+    {
+      "viewport": "1280x720",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodeCount": 6
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 8
+        }
+      ],
+      "passCount": 33,
+      "violationCount": 0,
+      "countsByImpact": {}
+    },
+    {
+      "viewport": "390x844",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodeCount": 6
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 8
+        }
+      ],
+      "passCount": 33,
+      "violationCount": 0,
+      "countsByImpact": {}
+    }
+  ],
+  "limitations": "axe-core detects roughly 30-50% of WCAG issues. It cannot judge reading order, focus-order quality, alt-text meaningfulness, keyboard completeness of custom widgets, or screen-reader usability. A zero-violation result is not a claim of accessibility."
+}

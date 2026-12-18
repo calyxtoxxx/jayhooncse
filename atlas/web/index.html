@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Hill Above — Three.js remake</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1020; }
+  canvas { display: block; }
+  #hud {
+    position: fixed; left: 18px; bottom: 16px; z-index: 10;
+    font: 500 13px/1.5 "Segoe UI", system-ui, sans-serif;
+    color: #f4efe6; text-shadow: 0 1px 3px rgba(0,0,0,.6);
+    pointer-events: none;
+  }
+  #hud .name { font: 600 20px/1.2 Georgia, serif; letter-spacing: .3px; }
+  #hud .keys { margin-top: 6px; opacity: .85; }
+  kbd {
+    background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.25);
+    border-radius: 4px; padding: 0 5px; font: inherit;
+  }
+  #places {
+    position: fixed; right: 18px; bottom: 16px; z-index: 10; display: flex; gap: 8px;
+  }
+  #places button {
+    font: 500 12px/1 "Segoe UI", system-ui, sans-serif; color: #f4efe6;
+    background: rgba(20,12,26,.55); border: 1px solid rgba(255,255,255,.22);
+    padding: 9px 12px; border-radius: 999px; cursor: pointer; backdrop-filter: blur(6px);
+  }
+  #places button:hover { background: rgba(60,30,70,.7); }
+  #loading {
+    position: fixed; inset: 0; display: grid; place-items: center; z-index: 20;
+    background: #1a1020; color: #f4efe6; font: 500 14px/1.4 "Segoe UI", system-ui, sans-serif;
+    transition: opacity .5s ease; letter-spacing: .4px;
+  }
+  #loading.gone { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="loading">building the hill…</div>
+<div id="hud">
+  <div class="name">The Hill Above � a world, not a diorama</div>
+  <div class="keys">
+    drag to orbit · scroll to zoom · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> places
+  </div>
+</div>
+<div id="places">
+  <button data-place="world">World</button>
+  <button data-place="hill">The Hill</button>
+  <button data-place="candy">Candy Kingdom</button>
+  <button data-place="ice">Ice Kingdom</button>
+</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./node_modules/three/build/three.module.js",
+    "three/addons/": "./node_modules/three/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

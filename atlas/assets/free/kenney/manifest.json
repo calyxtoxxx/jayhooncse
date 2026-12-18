@@ -1,0 +1,394 @@
+﻿[
+    {
+        "asset":  "flag",
+        "glb":  "kenney/castle-kit/flag.glb",
+        "pack":  "castle-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/castle-kit"
+    },
+    {
+        "asset":  "flag-pennant",
+        "glb":  "kenney/castle-kit/flag-pennant.glb",
+        "pack":  "castle-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/castle-kit"
+    },
+    {
+        "asset":  "rocks-large",
+        "glb":  "kenney/castle-kit/rocks-large.glb",
+        "pack":  "castle-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/castle-kit"
+    },
+    {
+        "asset":  "rocks-small",
+        "glb":  "kenney/castle-kit/rocks-small.glb",
+        "pack":  "castle-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/castle-kit"
+    },
+    {
+        "asset":  "banner-green",
+        "glb":  "kenney/fantasy-town-kit/banner-green.glb",
+        "pack":  "fantasy-town-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/fantasy-town-kit"
+    },
+    {
+        "asset":  "banner-red",
+        "glb":  "kenney/fantasy-town-kit/banner-red.glb",
+        "pack":  "fantasy-town-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/fantasy-town-kit"
+    },
+    {
+        "asset":  "cart",
+        "glb":  "kenney/fantasy-town-kit/cart.glb",
+        "pack":  "fantasy-town-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/fantasy-town-kit"
+    },
+    {
+        "asset":  "cart-high",
+        "glb":  "kenney/fantasy-town-kit/cart-high.glb",
+        "pack":  "fantasy-town-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/fantasy-town-kit"
+    },
+    {
+        "asset":  "fountain-center",
+        "glb":  "kenney/fantasy-town-kit/fountain-center.glb",
+        "pack":  "fantasy-town-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/fantasy-town-kit"
+    },
+    {
+        "asset":  "fountain-round",
+        "glb":  "kenney/fantasy-town-kit/fountain-round.glb",
+        "pack":  "fantasy-town-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/fantasy-town-kit"
+    },
+    {
+        "asset":  "lantern",
+        "glb":  "kenney/fantasy-town-kit/lantern.glb",
+        "pack":  "fantasy-town-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/fantasy-town-kit"
+    },
+    {
+        "asset":  "rock-large",
+        "glb":  "kenney/fantasy-town-kit/rock-large.glb",
+        "pack":  "fantasy-town-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/fantasy-town-kit"
+    },
+    {
+        "asset":  "rock-small",
+        "glb":  "kenney/fantasy-town-kit/rock-small.glb",
+        "pack":  "fantasy-town-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/fantasy-town-kit"
+    },
+    {
+        "asset":  "stall",
+        "glb":  "kenney/fantasy-town-kit/stall.glb",
+        "pack":  "fantasy-town-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/fantasy-town-kit"
+    },
+    {
+        "asset":  "stall-green",
+        "glb":  "kenney/fantasy-town-kit/stall-green.glb",
+        "pack":  "fantasy-town-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/fantasy-town-kit"
+    },
+    {
+        "asset":  "stall-red",
+        "glb":  "kenney/fantasy-town-kit/stall-red.glb",
+        "pack":  "fantasy-town-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/fantasy-town-kit"
+    },
+    {
+        "asset":  "apple",
+        "glb":  "kenney/food-kit/apple.glb",
+        "pack":  "food-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/food-kit"
+    },
+    {
+        "asset":  "banana",
+        "glb":  "kenney/food-kit/banana.glb",
+        "pack":  "food-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/food-kit"
+    },
+    {
+        "asset":  "barrel",
+        "glb":  "kenney/food-kit/barrel.glb",
+        "pack":  "food-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/food-kit"
+    },
+    {
+        "asset":  "bread",
+        "glb":  "kenney/food-kit/bread.glb",
+        "pack":  "food-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/food-kit"
+    },
+    {
+        "asset":  "burger",
+        "glb":  "kenney/food-kit/burger.glb",
+        "pack":  "food-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/food-kit"
+    },
+    {
+        "asset":  "cake",
+        "glb":  "kenney/food-kit/cake.glb",
+        "pack":  "food-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/food-kit"
+    },
+    {
+        "asset":  "candy-bar",
+        "glb":  "kenney/food-kit/candy-bar.glb",
+        "pack":  "food-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/food-kit"
+    },
+    {
+        "asset":  "cheese",
+        "glb":  "kenney/food-kit/cheese.glb",
+        "pack":  "food-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/food-kit"
+    },
+    {
+        "asset":  "cookie",
+        "glb":  "kenney/food-kit/cookie.glb",
+        "pack":  "food-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/food-kit"
+    },
+    {
+        "asset":  "cupcake",
+        "glb":  "kenney/food-kit/cupcake.glb",
+        "pack":  "food-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/food-kit"
+    },
+    {
+        "asset":  "ice-cream",
+        "glb":  "kenney/food-kit/ice-cream.glb",
+        "pack":  "food-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/food-kit"
+    },
+    {
+        "asset":  "mug",
+        "glb":  "kenney/food-kit/mug.glb",
+        "pack":  "food-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/food-kit"
+    },
+    {
+        "asset":  "pancakes",
+        "glb":  "kenney/food-kit/pancakes.glb",
+        "pack":  "food-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/food-kit"
+    },
+    {
+        "asset":  "pie",
+        "glb":  "kenney/food-kit/pie.glb",
+        "pack":  "food-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/food-kit"
+    },
+    {
+        "asset":  "pizza",
+        "glb":  "kenney/food-kit/pizza.glb",
+        "pack":  "food-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/food-kit"
+    },
+    {
+        "asset":  "plate-dinner",
+        "glb":  "kenney/food-kit/plate-dinner.glb",
+        "pack":  "food-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/food-kit"
+    },
+    {
+        "asset":  "pumpkin",
+        "glb":  "kenney/food-kit/pumpkin.glb",
+        "pack":  "food-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/food-kit"
+    },
+    {
+        "asset":  "bench",
+        "glb":  "kenney/holiday-kit/bench.glb",
+        "pack":  "holiday-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/holiday-kit"
+    },
+    {
+        "asset":  "bench-short",
+        "glb":  "kenney/holiday-kit/bench-short.glb",
+        "pack":  "holiday-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/holiday-kit"
+    },
+    {
+        "asset":  "candy-cane-green",
+        "glb":  "kenney/holiday-kit/candy-cane-green.glb",
+        "pack":  "holiday-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/holiday-kit"
+    },
+    {
+        "asset":  "candy-cane-red",
+        "glb":  "kenney/holiday-kit/candy-cane-red.glb",
+        "pack":  "holiday-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/holiday-kit"
+    },
+    {
+        "asset":  "gingerbread-man",
+        "glb":  "kenney/holiday-kit/gingerbread-man.glb",
+        "pack":  "holiday-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/holiday-kit"
+    },
+    {
+        "asset":  "gingerbread-woman",
+        "glb":  "kenney/holiday-kit/gingerbread-woman.glb",
+        "pack":  "holiday-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/holiday-kit"
+    },
+    {
+        "asset":  "lantern-hanging",
+        "glb":  "kenney/holiday-kit/lantern-hanging.glb",
+        "pack":  "holiday-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/holiday-kit"
+    },
+    {
+        "asset":  "snowman",
+        "glb":  "kenney/holiday-kit/snowman.glb",
+        "pack":  "holiday-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/holiday-kit"
+    },
+    {
+        "asset":  "snow-pile",
+        "glb":  "kenney/holiday-kit/snow-pile.glb",
+        "pack":  "holiday-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/holiday-kit"
+    },
+    {
+        "asset":  "tree-snow-a",
+        "glb":  "kenney/holiday-kit/tree-snow-a.glb",
+        "pack":  "holiday-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/holiday-kit"
+    },
+    {
+        "asset":  "tree-snow-b",
+        "glb":  "kenney/holiday-kit/tree-snow-b.glb",
+        "pack":  "holiday-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/holiday-kit"
+    },
+    {
+        "asset":  "wreath",
+        "glb":  "kenney/holiday-kit/wreath.glb",
+        "pack":  "holiday-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/holiday-kit"
+    },
+    {
+        "asset":  "campfire_logs",
+        "glb":  "kenney/nature-kit/campfire_logs.glb",
+        "pack":  "nature-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/nature-kit"
+    },
+    {
+        "asset":  "canoe",
+        "glb":  "kenney/nature-kit/canoe.glb",
+        "pack":  "nature-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/nature-kit"
+    },
+    {
+        "asset":  "canoe_paddle",
+        "glb":  "kenney/nature-kit/canoe_paddle.glb",
+        "pack":  "nature-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/nature-kit"
+    },
+    {
+        "asset":  "crop_pumpkin",
+        "glb":  "kenney/nature-kit/crop_pumpkin.glb",
+        "pack":  "nature-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/nature-kit"
+    },
+    {
+        "asset":  "flower_purpleA",
+        "glb":  "kenney/nature-kit/flower_purpleA.glb",
+        "pack":  "nature-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/nature-kit"
+    },
+    {
+        "asset":  "flower_redA",
+        "glb":  "kenney/nature-kit/flower_redA.glb",
+        "pack":  "nature-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/nature-kit"
+    },
+    {
+        "asset":  "flower_yellowA",
+        "glb":  "kenney/nature-kit/flower_yellowA.glb",
+        "pack":  "nature-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/nature-kit"
+    },
+    {
+        "asset":  "log_large",
+        "glb":  "kenney/nature-kit/log_large.glb",
+        "pack":  "nature-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/nature-kit"
+    },
+    {
+        "asset":  "log_stack",
+        "glb":  "kenney/nature-kit/log_stack.glb",
+        "pack":  "nature-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/nature-kit"
+    },
+    {
+        "asset":  "mushroom_redGroup",
+        "glb":  "kenney/nature-kit/mushroom_redGroup.glb",
+        "pack":  "nature-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/nature-kit"
+    },
+    {
+        "asset":  "mushroom_tanGroup",
+        "glb":  "kenney/nature-kit/mushroom_tanGroup.glb",
+        "pack":  "nature-kit",
+        "license":  "CC0",
+        "source":  "https://kenney.nl/assets/nature-kit"
+    }
+]
