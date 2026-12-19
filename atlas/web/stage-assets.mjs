@@ -1,0 +1,91 @@
+#!/usr/bin/env node
+// Stage the web world's gitignored asset folder from the repo's tracked assets.
+//
+// Usage (from anywhere):
+//   node atlas/web/stage-assets.mjs
+//   node atlas/web/stage-assets.mjs --check   # report only, change nothing
+//
+// The four hero models in atlas/assets/models/ are NOT in this clone. They are
+// reported as missing and must be restored separately.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const webDir = path.dirname(fileURLToPath(import.meta.url));
+const atlasDir = path.dirname(webDir);
+const assetsDir = path.join(atlasDir, 'assets');
+const destDir = path.join(webDir, 'assets');
+const checkOnly = process.argv.includes('--check');
+
+const textures = [
+  'grass_ground/diffuse.jpg',
+  'grass_ground/normal.jpg',
+  'grass_ground/arm.jpg',
+  'leafy_grass/diffuse.jpg',
+];
+
+// Four tree GLBs were never staged into assets/free/kenney, but they are in the
+// full Kenney packs. Put them where the web MANIFEST expects them.
+const treeExtras = [
+  ['free/packs/kenney/fantasy-town-kit/Models/GLB format/tree.glb', 'kenney/fantasy-town-kit/tree.glb'],
+  ['free/packs/kenney/fantasy-town-kit/Models/GLB format/tree-high.glb', 'kenney/fantasy-town-kit/tree-high.glb'],
+  ['free/packs/kenney/fantasy-town-kit/Models/GLB format/tree-crooked.glb', 'kenney/fantasy-town-kit/tree-crooked.glb'],
+  ['free/packs/kenney/fantasy-town-kit/Models/GLB format/tree-high-round.glb', 'kenney/fantasy-town-kit/tree-high-round.glb'],
+  ['free/packs/kenney/nature-kit/Models/GLTF format/tree_default.glb', 'kenney/nature-kit/tree_default.glb'],
+];
+
+// If the hero models are restored later, stage them too. They live outside git
+// (atlas/assets/models/ is ignored) and are currently absent from this clone.
+const heroModels = ['treehouse.glb', 'gnarled_tree.glb', 'jay.glb', 'sunghoon.glb'];
+
+function removeEntry(p) {
+  let st;
+  try { st = fs.lstatSync(p); } catch (e) { if (e.code === 'ENOENT') return; throw e; }
+  if (st.isSymbolicLink()) fs.unlinkSync(p);        // includes Windows junctions
+  else if (st.isDirectory()) fs.rmSync(p, { recursive: true, force: true });
+  else fs.unlinkSync(p);
+}
+
+function verify() {
+  const appSrc = fs.readFileSync(path.join(webDir, 'app.js'), 'utf8');
+  const wanted = [...new Set([...appSrc.matchAll(/'(assets\/(?:models|kenney)\/[^']+)'/g)].map((m) => m[1]))];
+  const missing = wanted.filter((rel) => !fs.existsSync(path.join(webDir, rel)));
+  const hero = missing.filter((rel) => rel.startsWith('assets/models/'));
+  const other = missing.filter((rel) => !rel.startsWith('assets/models/'));
+  const texturesMissing = textures.filter((rel) => !fs.existsSync(path.join(destDir, 'textures', rel)));
+  console.log(`MANIFEST: ${wanted.length - missing.length}/${wanted.length} files present`);
+  if (other.length) console.log('MISSING (recoverable):\n  ' + other.join('\n  '));
+  if (texturesMissing.length) console.log('MISSING TEXTURES:\n  ' + texturesMissing.join('\n  '));
+  if (hero.length) console.log('MISSING HERO MODELS (not in this clone):\n  ' + hero.join('\n  '));
+  if (!other.length && !texturesMissing.length) console.log('All recoverable web assets are staged.');
+  return other.length + texturesMissing.length;
+}
+
+if (!checkOnly) {
+  fs.mkdirSync(destDir, { recursive: true });
+
+  // Replace any old links/copies with a fresh plain copy, then overlay the packs.
+  removeEntry(path.join(destDir, 'kenney'));
+  removeEntry(path.join(destDir, 'textures'));
+  fs.cpSync(path.join(assetsDir, 'free', 'kenney'), path.join(destDir, 'kenney'), { recursive: true });
+  for (const [from, to] of treeExtras) {
+    fs.mkdirSync(path.dirname(path.join(destDir, to)), { recursive: true });
+    fs.copyFileSync(path.join(assetsDir, from), path.join(destDir, to));
+  }
+  for (const rel of textures) {
+    const dst = path.join(destDir, 'textures', rel);
+    fs.mkdirSync(path.dirname(dst), { recursive: true });
+    fs.copyFileSync(path.join(assetsDir, 'textures', 'adventure', rel), dst);
+  }
+  for (const name of heroModels) {
+    const src = path.join(assetsDir, 'models', name);
+    if (!fs.existsSync(src)) continue;
+    const dst = path.join(destDir, 'models', name);
+    fs.mkdirSync(path.dirname(dst), { recursive: true });
+    fs.copyFileSync(src, dst);
+  }
+  console.log('Staged recoverable assets into ' + destDir);
+}
+
+process.exitCode = verify() ? 1 : 0;

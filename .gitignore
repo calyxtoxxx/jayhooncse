@@ -12,9 +12,15 @@ tools/
 atlas/renders/
 atlas/screenshots/
 atlas/web/assets/
+atlas/remake/out/
 
-# Large binary assets (kept local; GitHub blocks files >100 MB)
-atlas/assets/models/
+# Large binary assets (kept local; GitHub blocks files >100 MB).
+# The four remade hero GLBs are small and are tracked so they are not lost again.
+atlas/assets/models/*
+!atlas/assets/models/treehouse.glb
+!atlas/assets/models/gnarled_tree.glb
+!atlas/assets/models/jay.glb
+!atlas/assets/models/sunghoon.glb
 adventure-time-3d/models/
 adventure-time-3d/deliverables/
 adventure-time-3d/film/

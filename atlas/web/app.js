@@ -172,13 +172,12 @@ const gradient = (() => {
 
 const cache = new Map();
 function toon(color, opts) {
-  // Realistic pass: flat toon shading is replaced by a physical material.
-  const key = `s${color}${opts ? JSON.stringify(opts) : ''}`;
+  // Cel pass: flat bands from the 4-step gradient, no physical sheen.
+  const key = `t${color}${opts ? JSON.stringify(opts) : ''}`;
   if (cache.has(key)) return cache.get(key);
-  const m = new THREE.MeshStandardMaterial({
+  const m = new THREE.MeshToonMaterial({
     color,
-    roughness: opts && opts.transparent ? 0.15 : 0.82,
-    metalness: 0.0,
+    gradientMap: gradient,
     ...(opts || {}),
   });
   cache.set(key, m);
@@ -198,8 +197,16 @@ function glowMat(color, emissive, intensity = 1.8) {
 }
 
 const inkMat = new THREE.MeshBasicMaterial({ color: C.ink, side: THREE.BackSide, fog: true });
-function ink(mesh) {
-  // Ink outlines belonged to the cel pass; the realistic pass has none.
+function ink(mesh, amount = 0.04) {
+  // Inverted hull: a back-face copy of the primitive, slightly inflated.
+  if (!mesh || !mesh.geometry || mesh.isInstancedMesh) return mesh;
+  if (mesh.children.some((c) => c.userData.isInkHull)) return mesh;
+  const hull = new THREE.Mesh(mesh.geometry, inkMat);
+  hull.userData.isInkHull = true;
+  hull.castShadow = false;
+  hull.receiveShadow = false;
+  hull.scale.setScalar(1 + amount);
+  mesh.add(hull);
   return mesh;
 }
 
@@ -319,14 +326,10 @@ function buildTerrain() {
   const gt = groundTextures();
   const mesh = new THREE.Mesh(
     geo,
-    new THREE.MeshStandardMaterial({
+    new THREE.MeshToonMaterial({
       vertexColors: true,
       map: gt.map,
-      normalMap: gt.normalMap,
-      normalScale: new THREE.Vector2(0.9, 0.9),
-      roughnessMap: gt.roughnessMap,
-      roughness: 0.95,
-      metalness: 0.0,
+      gradientMap: gradient,
     })
   );
   mesh.receiveShadow = true;
@@ -342,11 +345,10 @@ function scatterGrass() {
   bladeTex.wrapS = bladeTex.wrapT = THREE.RepeatWrapping;
   bladeTex.colorSpace = THREE.SRGBColorSpace;
   const mats = [0x9dbf63, 0x86b04d, 0xb0cf72].map((c) =>
-    new THREE.MeshStandardMaterial({
+    new THREE.MeshToonMaterial({
       color: c,
       map: bladeTex,
-      roughness: 0.9,
-      metalness: 0,
+      gradientMap: gradient,
       side: THREE.DoubleSide,
     })
   );
@@ -1283,11 +1285,33 @@ const NATURE_FALLBACK = [
   'tree_pine.glb', 'tree_pineRoundA.glb', 'tree.glb', 'tree-high.glb',
 ];
 
+const missingAssets = [];
+
+function showAssetWarning() {
+  if (!missingAssets.length) return;
+  const names = [...new Set(missingAssets)].map((p) => p.split('/').pop());
+  window.__assetFailures = names;
+  const box = document.createElement('div');
+  box.id = 'asset-warning';
+  box.textContent = `Missing world assets (${names.length}): ${names.join(', ')} â€” this scene is incomplete.`;
+  box.style.cssText = [
+    'position:fixed', 'left:50%', 'top:12px', 'transform:translateX(-50%)', 'z-index:50',
+    'max-width:min(900px,calc(100vw - 24px))', 'padding:10px 16px', 'border-radius:8px',
+    'background:#3b1d1d', 'color:#ffd7c2', 'border:1px solid #9a4b3c',
+    'font:600 13px/1.4 "Segoe UI",system-ui,sans-serif', 'text-align:center',
+    'box-shadow:0 4px 18px rgba(0,0,0,.35)',
+  ].join(';');
+  document.body.appendChild(box);
+}
+
 async function loadModels() {
   const jobs = MANIFEST.map(async ([key, path]) => {
     try {
       const gltf = await loader.loadAsync(path);
       MODELS[key] = gltf.scene;
+      // GLTFLoader keeps clips on the result, not on scene. buildCharacters()
+      // reads them from MODELS[key], so carry them across here.
+      gltf.scene.animations = gltf.animations;
     } catch (e) {
       // fall back to the fantasy kit tree if a nature-kit file is named differently
       if (key === 'pine' || key === 'pine1') {
@@ -1295,14 +1319,17 @@ async function loadModels() {
           try {
             const g = await loader.loadAsync(alt);
             MODELS[key] = g.scene;
+            g.scene.animations = g.animations;
             return;
           } catch (_) {}
         }
       }
-      console.warn('missing model', path);
+      console.error('MISSING WORLD ASSET', path);
+      missingAssets.push(path);
     }
   });
   await Promise.all(jobs);
+  showAssetWarning();
 }
 
 // Convert a loaded model to the same cel language (toon bands, ink on big pieces)
@@ -1313,15 +1340,12 @@ function celify(obj) {
     o.receiveShadow = true;
     const src = Array.isArray(o.material) ? o.material[0] : o.material;
     if (!src) return;
-    const toonMat = new THREE.MeshStandardMaterial({
+    const toonMat = new THREE.MeshToonMaterial({
       map: src.map || null,
-      normalMap: src.normalMap || null,
-      roughnessMap: src.roughnessMap || null,
-      metalnessMap: src.metalnessMap || null,
-      aoMap: src.aoMap || null,
       color: src.color ? src.color.clone() : new THREE.Color(0xffffff),
-      roughness: src.roughness ?? 0.85,
-      metalness: src.metalness ?? 0.0,
+      gradientMap: gradient,
+      vertexColors: src.vertexColors === true,
+      alphaTest: src.alphaTest || 0,
       transparent: src.transparent === true,
       opacity: src.opacity ?? 1,
       side: src.side ?? THREE.FrontSide,
@@ -1732,8 +1756,8 @@ function updateHud() {
   const el = document.querySelector('#hud .keys');
   if (!el) return;
   el.innerHTML = walk.on
-    ? 'WALK - <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump · click to look · <kbd>V</kbd> orbit · <kbd>Esc</kbd>'
-    : 'drag to orbit · scroll to zoom · <kbd>V</kbd> walk the world · <kbd>1</kbd> world <kbd>2</kbd> candy <kbd>3</kbd> ice <kbd>4</kbd> hill';
+    ? 'WALK - <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move Â· <kbd>Shift</kbd> run Â· <kbd>Space</kbd> jump Â· click to look Â· <kbd>V</kbd> orbit Â· <kbd>Esc</kbd>'
+    : 'drag to orbit Â· scroll to zoom Â· <kbd>V</kbd> walk the world Â· <kbd>1</kbd> world <kbd>2</kbd> candy <kbd>3</kbd> ice <kbd>4</kbd> hill';
 }
 // ---------------------------------------------------------------------------
 // Camera presets
@@ -1858,14 +1882,17 @@ addEventListener('resize', () => {
   renderer.setSize(innerWidth, innerHeight);
 });
 
-// The rigged GLBs still render with black shells at the wrong scale in three.js
-// (skinning/bind-pose issue under investigation). They are opt-in until fixed so
-// the world is not shipped visually broken: append ?chars=1 to the URL.
-if (new URLSearchParams(location.search).get('chars') === '1') buildCharacters();
+// The 2026 remake uses rigid bone-parented meshes (no skin weights), so the old
+// black-shell issue does not apply. Characters are on by default; ?chars=0
+// hides them for screenshots or debugging.
+if (new URLSearchParams(location.search).get('chars') !== '0') buildCharacters();
 setupWalk();
 updateHud();
 
 goTo('hill', true);
+
+// Small handle for local inspection / regression checks in the console.
+window.__atlasDebug = { scene, camera, renderer, controls, actors, walk, VIEWS, MODELS, terrainHeight, goTo };
 
 // ?cam=x,y,z,tx,ty,tz overrides the view, for inspection shots
 {
