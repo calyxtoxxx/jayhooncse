@@ -1,0 +1,80 @@
+{
+  "asset": "Phase4_HorizonRangeB",
+  "blender": "5.3.1",
+  "objects": 1,
+  "vertices": 21621,
+  "triangles": 43238,
+  "top_quads": 21297,
+  "vertical_skirt_quads": 0,
+  "closed_underside_fan_triangles": 644,
+  "footprint_shape": "organic multi-harmonic lobe curve (squircle domain with radius modulation); no straight edges, no box corners",
+  "bury_band_radial_fraction": [
+    0.84,
+    1.0
+  ],
+  "rim_vertices_below_datum": 644,
+  "rim_min_z_m": -30.0,
+  "rim_max_z_m": -30.0,
+  "materials": [
+    "HorizonGranite_Rock",
+    "HorizonAlpine_SnowIce"
+  ],
+  "material_slot_triangles": {
+    "HorizonGranite_Rock": 40934,
+    "HorizonAlpine_SnowIce": 2304
+  },
+  "snow_material_face_fraction": 0.0541,
+  "snow_influenced_vertex_fraction": 0.1795,
+  "assertion_snow_not_cap_objects": "no separate snow or cap mesh objects exist",
+  "bounds_blender_min": [
+    -617.306,
+    -258.771,
+    -30.0
+  ],
+  "bounds_blender_max": [
+    630.0,
+    260.0,
+    232.0
+  ],
+  "native_size_xyz_incl_buried_rim": [
+    1247.306,
+    518.771,
+    262.0
+  ],
+  "native_footprint_xy_blender": [
+    1247.31,
+    518.77
+  ],
+  "design_extent_xy_m": [
+    1260.0,
+    520.0
+  ],
+  "min_top_quad_normal_z": 0.1419,
+  "max_top_quad_normal_z": 1.0,
+  "summit_height_m": 232.0,
+  "summit_above_datum_m": 232.0,
+  "buried_rim_depth_m": 30.0,
+  "grid": [
+    230,
+    94
+  ],
+  "logical_cell_size_m": [
+    5.502,
+    5.591
+  ],
+  "connected_components": 1,
+  "non_manifold_or_boundary_edges": 0,
+  "closed_solid_volume_m3": 33089712.0,
+  "uv_tile_m": 46.0,
+  "textures": [
+    "Phase4_Horizon_rock_albedo.png",
+    "Phase4_Horizon_rock_normal.png"
+  ],
+  "snow_method": "integrated per-face material slot + per-corner vertex colour on the same connected mesh (no cap objects)",
+  "build_seconds": 0.87,
+  "glb_bytes": 3678796,
+  "glb_mb": 3.508,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase4_HorizonRangeB.glb",
+  "blend_bytes": 1461944,
+  "blend": "F:\\jayhooncse\\atlas\\benchmark\\phase4\\sources\\Phase4_HorizonRangeB.blend"
+}

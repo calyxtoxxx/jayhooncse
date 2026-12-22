@@ -1,0 +1,165 @@
+[
+  {
+    "file": "Phase4_CandyLollipopTreeA.glb",
+    "bytes_before": 1650140,
+    "bytes_after": 1433808,
+    "image_bytes_before": 232069,
+    "image_bytes_after": 15744,
+    "images_rewritten": 1,
+    "cap": 512,
+    "quality": 86,
+    "web_copy_updated": true
+  },
+  {
+    "file": "Phase4_CandyLollipopTreeB.glb",
+    "bytes_before": 1800644,
+    "bytes_after": 1508232,
+    "image_bytes_before": 340060,
+    "image_bytes_after": 47663,
+    "images_rewritten": 1,
+    "cap": 512,
+    "quality": 86,
+    "web_copy_updated": true
+  },
+  {
+    "file": "Phase4_CandyLollipopTreeC.glb",
+    "bytes_before": 1814428,
+    "bytes_after": 1578696,
+    "image_bytes_before": 257375,
+    "image_bytes_after": 21650,
+    "images_rewritten": 1,
+    "cap": 512,
+    "quality": 86,
+    "web_copy_updated": true
+  },
+  {
+    "file": "Phase4_CandyRockCandyA.glb",
+    "bytes_before": 1725360,
+    "bytes_after": 1699182,
+    "image_bytes_before": 389530,
+    "image_bytes_after": 363358,
+    "images_rewritten": 9,
+    "cap": 768,
+    "quality": 86,
+    "web_copy_updated": true
+  },
+  {
+    "file": "Phase4_CandyRockCandyB.glb",
+    "bytes_before": 1738036,
+    "bytes_after": 1713764,
+    "image_bytes_before": 347842,
+    "image_bytes_after": 323578,
+    "images_rewritten": 8,
+    "cap": 768,
+    "quality": 86
+  },
+  {
+    "file": "Phase4_CandyRockCandyC.glb",
+    "bytes_before": 1669668,
+    "bytes_after": 1642928,
+    "image_bytes_before": 392008,
+    "image_bytes_after": 365273,
+    "images_rewritten": 9,
+    "cap": 768,
+    "quality": 86
+  },
+  {
+    "file": "Phase4_HorizonRangeA.glb",
+    "bytes_before": 3601756,
+    "bytes_after": 1752640,
+    "image_bytes_before": 2156107,
+    "image_bytes_after": 306990,
+    "images_rewritten": 2,
+    "cap": 768,
+    "quality": 86,
+    "web_copy_updated": true
+  },
+  {
+    "file": "Phase4_HorizonRangeB.glb",
+    "bytes_before": 3678796,
+    "bytes_after": 1829680,
+    "image_bytes_before": 2156107,
+    "image_bytes_after": 306990,
+    "images_rewritten": 2,
+    "cap": 768,
+    "quality": 86,
+    "web_copy_updated": true
+  },
+  {
+    "file": "Phase4_HorizonRangeC.glb",
+    "bytes_before": 3504860,
+    "bytes_after": 1655748,
+    "image_bytes_before": 2156107,
+    "image_bytes_after": 306990,
+    "images_rewritten": 2,
+    "cap": 768,
+    "quality": 86,
+    "web_copy_updated": true
+  },
+  {
+    "file": "Phase4_IceDeadTree.glb",
+    "bytes_before": 615240,
+    "bytes_after": 615240,
+    "image_bytes_before": 0,
+    "image_bytes_after": 0,
+    "images_rewritten": 0,
+    "cap": 512,
+    "quality": 86,
+    "web_copy_updated": true
+  },
+  {
+    "file": "Phase4_IceMarshReedA.glb",
+    "bytes_before": 303520,
+    "bytes_after": 303520,
+    "image_bytes_before": 0,
+    "image_bytes_after": 0,
+    "images_rewritten": 0,
+    "cap": 512,
+    "quality": 86,
+    "web_copy_updated": true
+  },
+  {
+    "file": "Phase4_IceMarshReedB.glb",
+    "bytes_before": 261116,
+    "bytes_after": 261116,
+    "image_bytes_before": 0,
+    "image_bytes_after": 0,
+    "images_rewritten": 0,
+    "cap": 512,
+    "quality": 86,
+    "web_copy_updated": true
+  },
+  {
+    "file": "Phase4_IcePoolIceSheet.glb",
+    "bytes_before": 7259544,
+    "bytes_after": 3643004,
+    "image_bytes_before": 4215806,
+    "image_bytes_after": 599266,
+    "images_rewritten": 3,
+    "cap": 768,
+    "quality": 86,
+    "web_copy_updated": true
+  },
+  {
+    "file": "Phase4_IcePoolShoreA.glb",
+    "bytes_before": 537852,
+    "bytes_after": 537852,
+    "image_bytes_before": 0,
+    "image_bytes_after": 0,
+    "images_rewritten": 0,
+    "cap": 512,
+    "quality": 86,
+    "web_copy_updated": true
+  },
+  {
+    "file": "Phase4_IcePoolShoreB.glb",
+    "bytes_before": 544236,
+    "bytes_after": 544236,
+    "image_bytes_before": 0,
+    "image_bytes_after": 0,
+    "images_rewritten": 0,
+    "cap": 512,
+    "quality": 86,
+    "web_copy_updated": true
+  }
+]

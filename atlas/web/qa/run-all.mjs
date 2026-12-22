@@ -12,6 +12,7 @@ const steps = [
   ['traversal-audit', 'run-traversal-audit.mjs'],
   ['phase2-audit', 'run-phase2-audit.mjs'],
   ['phase3-audit', 'run-phase3-audit.mjs'],
+  ['phase4-audit', 'run-phase4-audit.mjs'],
 ];
 if (!process.argv.includes('--no-shots')) steps.push(['inspection-capture', 'capture-inspection.mjs']);
 let failed = false;

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-22T05:42:39.992Z",
-  "url": "http://127.0.0.1:60098/index.html?chars=0",
+  "generatedAt": "2026-12-22T07:32:01.223Z",
+  "url": "http://127.0.0.1:58303/index.html?chars=0",
   "passed": 14,
   "total": 14,
-  "bootMs": 9017,
+  "bootMs": 7946,
   "frames": {
     "avgMs": 16.67,
     "p50Ms": 16.7,
@@ -15,7 +15,7 @@
   "groups": {
     "req": 47,
     "missingAssets": [],
-    "manifest": 134,
+    "manifest": 149,
     "missing": [],
     "assetFailures": [],
     "records": 919,
@@ -98,15 +98,15 @@
     },
     "otherPh3": [],
     "scene": {
-      "triangles": 19135131,
-      "drawCalls": 5402,
-      "meshes": 5402,
-      "instancedMeshes": 102,
+      "triangles": 22037077,
+      "drawCalls": 6042,
+      "meshes": 6042,
+      "instancedMeshes": 114,
       "visibleLights": 5,
-      "geometries": 470,
-      "textures": 245,
+      "geometries": 600,
+      "textures": 257,
       "records": 919,
-      "manifest": 134
+      "manifest": 149
     }
   },
   "results": [
@@ -118,7 +118,7 @@
     {
       "name": "manifest has no missing/failed assets",
       "ok": true,
-      "detail": "manifest=134; missing=0; failed=0"
+      "detail": "manifest=149; missing=0; failed=0"
     },
     {
       "name": "Candy castle, six leaning towers, gate and wall are authored replacements",
@@ -168,7 +168,7 @@
     {
       "name": "world remains interactive under real frame pacing",
       "ok": true,
-      "detail": "avg=16.67ms (60 fps), p50=16.7, p95=16.8, boot-to-ready≈9017ms"
+      "detail": "avg=16.67ms (60 fps), p50=16.7, p95=16.8, boot-to-ready≈7946ms"
     },
     {
       "name": "no page exceptions",

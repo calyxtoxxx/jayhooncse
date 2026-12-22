@@ -1,0 +1,450 @@
+{
+  "Phase4_IcePoolIceSheet": {
+    "exists": true,
+    "ok": true,
+    "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase4_IcePoolIceSheet.glb",
+    "glb_bytes": 7259544,
+    "mb": 6.923,
+    "triangles": 63921,
+    "vertices_glb": 60179,
+    "primitives": 9,
+    "nodes": 10,
+    "meshes": 9,
+    "materials": [
+      "P4_Ice_Bubble",
+      "P4_Ice_Frost",
+      "P4_Ice_Glass",
+      "P4_Ice_Shelf",
+      "P4_Ice_Slush",
+      "P4_Ice_Snow",
+      "P4_Ice_Top",
+      "P4_Ice_Water",
+      "P4_Ice_WaterBed"
+    ],
+    "materials_used": 9,
+    "textured_materials": [
+      "P4_Ice_Top"
+    ],
+    "images": [
+      {
+        "mime": "image/png",
+        "bytes": 2626794
+      },
+      {
+        "mime": "image/jpeg",
+        "bytes": 332367
+      },
+      {
+        "mime": "image/png",
+        "bytes": 1256645
+      }
+    ],
+    "extensions_used": [
+      "KHR_materials_clearcoat",
+      "KHR_materials_specular"
+    ],
+    "attributes_all_primitives": [
+      "COLOR_0",
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+    ],
+    "every_primitive_has_NORMAL": true,
+    "every_primitive_has_TEXCOORD_0": true,
+    "every_primitive_has_COLOR_0": true,
+    "bounds_gltf_yup_min": [
+      -62.746,
+      -1.825,
+      -50.304
+    ],
+    "bounds_gltf_yup_max": [
+      62.273,
+      0.357,
+      50.54
+    ],
+    "bounds_blender_min": [
+      -62.746,
+      -50.54,
+      -1.825
+    ],
+    "bounds_blender_max": [
+      62.273,
+      50.304,
+      0.357
+    ],
+    "size_xyz_blender": [
+      125.019,
+      100.844,
+      2.182
+    ],
+    "stats_json_triangles": 63921,
+    "checks": {
+      "tri_budget": true,
+      "size_budget": true,
+      "material_budget": true,
+      "stats_match": true
+    }
+  },
+  "Phase4_IcePoolShoreA": {
+    "exists": true,
+    "ok": true,
+    "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase4_IcePoolShoreA.glb",
+    "glb_bytes": 537852,
+    "mb": 0.513,
+    "triangles": 12054,
+    "vertices_glb": 10434,
+    "primitives": 5,
+    "nodes": 6,
+    "meshes": 5,
+    "materials": [
+      "P4_Shore_Ice",
+      "P4_Shore_Rock",
+      "P4_Shore_Sedge",
+      "P4_Shore_Snow",
+      "P4_Shore_Wood"
+    ],
+    "materials_used": 5,
+    "textured_materials": [],
+    "images": [],
+    "extensions_used": [
+      "KHR_materials_clearcoat",
+      "KHR_materials_specular"
+    ],
+    "attributes_all_primitives": [
+      "COLOR_0",
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+    ],
+    "every_primitive_has_NORMAL": true,
+    "every_primitive_has_TEXCOORD_0": true,
+    "every_primitive_has_COLOR_0": true,
+    "bounds_gltf_yup_min": [
+      -4.627,
+      -0.104,
+      -2.595
+    ],
+    "bounds_gltf_yup_max": [
+      4.333,
+      1.257,
+      2.365
+    ],
+    "bounds_blender_min": [
+      -4.627,
+      -2.365,
+      -0.104
+    ],
+    "bounds_blender_max": [
+      4.333,
+      2.595,
+      1.257
+    ],
+    "size_xyz_blender": [
+      8.96,
+      4.96,
+      1.361
+    ],
+    "stats_json_triangles": 12054,
+    "checks": {
+      "tri_budget": true,
+      "size_budget": true,
+      "material_budget": true,
+      "stats_match": true
+    }
+  },
+  "Phase4_IcePoolShoreB": {
+    "exists": true,
+    "ok": true,
+    "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase4_IcePoolShoreB.glb",
+    "glb_bytes": 544236,
+    "mb": 0.519,
+    "triangles": 12068,
+    "vertices_glb": 10577,
+    "primitives": 5,
+    "nodes": 6,
+    "meshes": 5,
+    "materials": [
+      "P4_Shore_Ice",
+      "P4_Shore_Rock",
+      "P4_Shore_Sedge",
+      "P4_Shore_Snow",
+      "P4_Shore_Wood"
+    ],
+    "materials_used": 5,
+    "textured_materials": [],
+    "images": [],
+    "extensions_used": [
+      "KHR_materials_clearcoat",
+      "KHR_materials_specular"
+    ],
+    "attributes_all_primitives": [
+      "COLOR_0",
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+    ],
+    "every_primitive_has_NORMAL": true,
+    "every_primitive_has_TEXCOORD_0": true,
+    "every_primitive_has_COLOR_0": true,
+    "bounds_gltf_yup_min": [
+      -4.536,
+      -0.104,
+      -2.61
+    ],
+    "bounds_gltf_yup_max": [
+      4.424,
+      1.785,
+      2.35
+    ],
+    "bounds_blender_min": [
+      -4.536,
+      -2.35,
+      -0.104
+    ],
+    "bounds_blender_max": [
+      4.424,
+      2.61,
+      1.785
+    ],
+    "size_xyz_blender": [
+      8.96,
+      4.96,
+      1.889
+    ],
+    "stats_json_triangles": 12068,
+    "checks": {
+      "tri_budget": true,
+      "size_budget": true,
+      "material_budget": true,
+      "stats_match": true
+    }
+  },
+  "Phase4_IceMarshReedA": {
+    "exists": true,
+    "ok": true,
+    "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase4_IceMarshReedA.glb",
+    "glb_bytes": 303520,
+    "mb": 0.289,
+    "triangles": 8891,
+    "vertices_glb": 5540,
+    "primitives": 5,
+    "nodes": 6,
+    "meshes": 5,
+    "materials": [
+      "P4_Reed_Frost",
+      "P4_Reed_Head",
+      "P4_Reed_Ice",
+      "P4_Reed_Sedge",
+      "P4_Reed_Stem"
+    ],
+    "materials_used": 5,
+    "textured_materials": [],
+    "images": [],
+    "extensions_used": [
+      "KHR_materials_clearcoat",
+      "KHR_materials_specular"
+    ],
+    "attributes_all_primitives": [
+      "COLOR_0",
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+    ],
+    "every_primitive_has_NORMAL": true,
+    "every_primitive_has_TEXCOORD_0": true,
+    "every_primitive_has_COLOR_0": true,
+    "bounds_gltf_yup_min": [
+      -0.87,
+      -0.073,
+      -0.738
+    ],
+    "bounds_gltf_yup_max": [
+      0.705,
+      2.001,
+      0.698
+    ],
+    "bounds_blender_min": [
+      -0.87,
+      -0.698,
+      -0.073
+    ],
+    "bounds_blender_max": [
+      0.705,
+      0.738,
+      2.001
+    ],
+    "size_xyz_blender": [
+      1.575,
+      1.436,
+      2.074
+    ],
+    "stats_json_triangles": 8891,
+    "checks": {
+      "tri_budget": true,
+      "size_budget": true,
+      "material_budget": true,
+      "stats_match": true
+    }
+  },
+  "Phase4_IceMarshReedB": {
+    "exists": true,
+    "ok": true,
+    "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase4_IceMarshReedB.glb",
+    "glb_bytes": 261116,
+    "mb": 0.249,
+    "triangles": 7120,
+    "vertices_glb": 4818,
+    "primitives": 5,
+    "nodes": 6,
+    "meshes": 5,
+    "materials": [
+      "P4_Reed_Frost",
+      "P4_Reed_Head",
+      "P4_Reed_Ice",
+      "P4_Reed_Sedge",
+      "P4_Reed_Stem"
+    ],
+    "materials_used": 5,
+    "textured_materials": [],
+    "images": [],
+    "extensions_used": [
+      "KHR_materials_clearcoat",
+      "KHR_materials_specular"
+    ],
+    "attributes_all_primitives": [
+      "COLOR_0",
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+    ],
+    "every_primitive_has_NORMAL": true,
+    "every_primitive_has_TEXCOORD_0": true,
+    "every_primitive_has_COLOR_0": true,
+    "bounds_gltf_yup_min": [
+      -0.735,
+      -0.074,
+      -0.666
+    ],
+    "bounds_gltf_yup_max": [
+      0.751,
+      1.606,
+      0.554
+    ],
+    "bounds_blender_min": [
+      -0.735,
+      -0.554,
+      -0.074
+    ],
+    "bounds_blender_max": [
+      0.751,
+      0.666,
+      1.606
+    ],
+    "size_xyz_blender": [
+      1.486,
+      1.22,
+      1.68
+    ],
+    "stats_json_triangles": 7120,
+    "checks": {
+      "tri_budget": true,
+      "size_budget": true,
+      "material_budget": true,
+      "stats_match": true
+    }
+  },
+  "Phase4_IceDeadTree": {
+    "exists": true,
+    "ok": true,
+    "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase4_IceDeadTree.glb",
+    "glb_bytes": 615240,
+    "mb": 0.587,
+    "triangles": 21047,
+    "vertices_glb": 11021,
+    "primitives": 3,
+    "nodes": 4,
+    "meshes": 3,
+    "materials": [
+      "P4_Dead_Bark",
+      "P4_Dead_Ice",
+      "P4_Dead_Rime"
+    ],
+    "materials_used": 3,
+    "textured_materials": [],
+    "images": [],
+    "extensions_used": [
+      "KHR_materials_clearcoat",
+      "KHR_materials_specular"
+    ],
+    "attributes_all_primitives": [
+      "COLOR_0",
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+    ],
+    "every_primitive_has_NORMAL": true,
+    "every_primitive_has_TEXCOORD_0": true,
+    "every_primitive_has_COLOR_0": true,
+    "bounds_gltf_yup_min": [
+      -1.981,
+      -0.237,
+      -3.472
+    ],
+    "bounds_gltf_yup_max": [
+      5.085,
+      9.259,
+      3.208
+    ],
+    "bounds_blender_min": [
+      -1.981,
+      -3.208,
+      -0.237
+    ],
+    "bounds_blender_max": [
+      5.085,
+      3.472,
+      9.259
+    ],
+    "size_xyz_blender": [
+      7.066,
+      6.68,
+      9.496
+    ],
+    "stats_json_triangles": 21047,
+    "checks": {
+      "tri_budget": true,
+      "size_budget": true,
+      "material_budget": true,
+      "stats_match": true
+    }
+  },
+  "_summary": {
+    "all_ok": true,
+    "renders": [
+      "Phase4_IceDeadTree_detail_fork.png",
+      "Phase4_IceDeadTree_detail_rime.png",
+      "Phase4_IceDeadTree_hero.png",
+      "Phase4_IceMarshReedA_detail.png",
+      "Phase4_IceMarshReedA_hero.png",
+      "Phase4_IceMarshReedB_detail.png",
+      "Phase4_IceMarshReedB_hero.png",
+      "Phase4_IcePoolIceSheet_detail_closeup.png",
+      "Phase4_IcePoolIceSheet_detail_lead.png",
+      "Phase4_IcePoolIceSheet_hero_threequarter.png",
+      "Phase4_IcePoolIceSheet_top_down.png",
+      "Phase4_IcePoolShoreA_detail.png",
+      "Phase4_IcePoolShoreA_hero.png",
+      "Phase4_IcePoolShoreB_detail.png",
+      "Phase4_IcePoolShoreB_hero.png"
+    ],
+    "blend_sources": [
+      "Phase4_IceDeadTree.blend",
+      "Phase4_IceMarshReedA.blend",
+      "Phase4_IceMarshReedB.blend",
+      "Phase4_IcePoolIceSheet.blend",
+      "Phase4_IcePoolShoreA.blend",
+      "Phase4_IcePoolShoreB.blend"
+    ],
+    "render_count": 15
+  }
+}

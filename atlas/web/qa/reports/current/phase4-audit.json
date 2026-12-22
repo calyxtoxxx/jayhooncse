@@ -1,0 +1,134 @@
+{
+  "generatedAt": "2026-12-22T07:32:14.891Z",
+  "url": "http://127.0.0.1:61660/index.html?chars=0",
+  "passed": 11,
+  "total": 11,
+  "bootMs": 11131,
+  "frames": {
+    "avgMs": 16.67,
+    "p50Ms": 16.7,
+    "p95Ms": 16.8,
+    "minMs": 16.5,
+    "maxMs": 16.8,
+    "fps": 60
+  },
+  "groups": {
+    "reqCount": 15,
+    "missingAssets": [],
+    "manifest": 149,
+    "missing": [],
+    "assetFailures": [],
+    "horizon": {
+      "present": true,
+      "rangeCount": 32,
+      "nearRing": 18,
+      "farRing": 14,
+      "keys": [
+        "Phase4_HorizonRangeA",
+        "Phase4_HorizonRangeB",
+        "Phase4_HorizonRangeC"
+      ]
+    },
+    "lolli": {
+      "total": 11,
+      "authored": 11,
+      "keys": [
+        "Phase4_CandyLollipopTreeA",
+        "Phase4_CandyLollipopTreeB",
+        "Phase4_CandyLollipopTreeC"
+      ],
+      "bad": 0
+    },
+    "ridge": {
+      "total": 12,
+      "authored": 12,
+      "keys": [
+        "Phase4_CandyRockCandyA",
+        "Phase4_CandyRockCandyB",
+        "Phase4_CandyRockCandyC"
+      ],
+      "bad": 0
+    },
+    "lake": {
+      "key": "Phase4_IcePoolIceSheet",
+      "minY": 19.31,
+      "maxY": 21.5,
+      "spanY": 2.18,
+      "baseY": 21,
+      "centerTerrain": 19.5,
+      "westBed": 20.681888580322266,
+      "waterBasicMeshes": 1,
+      "dressingChildren": 72,
+      "phase4": true
+    },
+    "scene": {
+      "triangles": 22037077,
+      "drawCalls": 6042,
+      "meshes": 6042,
+      "instancedMeshes": 114,
+      "records": 919,
+      "manifest": 149,
+      "geometries": 600,
+      "textures": 257
+    }
+  },
+  "results": [
+    {
+      "name": "all 15 Phase 4 repair assets are loaded",
+      "ok": true,
+      "detail": "missing=none"
+    },
+    {
+      "name": "manifest has no missing/failed assets",
+      "ok": true,
+      "detail": "manifest=149; missing=0; failed=0"
+    },
+    {
+      "name": "horizon uses 32 authored grounded mountain-range instances (18 near +14 far), old cones not referenced",
+      "ok": true,
+      "detail": "{\"present\":true,\"rangeCount\":32,\"nearRing\":18,\"farRing\":14,\"keys\":[\"Phase4_HorizonRangeA\",\"Phase4_HorizonRangeB\",\"Phase4_HorizonRangeC\"]}"
+    },
+    {
+      "name": "all Candy avenue lollipop trees use authored A/B/C designs (no primitive pole trees)",
+      "ok": true,
+      "detail": "{\"total\":11,\"authored\":11,\"keys\":[\"Phase4_CandyLollipopTreeA\",\"Phase4_CandyLollipopTreeB\",\"Phase4_CandyLollipopTreeC\"],\"bad\":0}"
+    },
+    {
+      "name": "all 12 Rock Candy ridge formations use authored multi-peak crystal mountains",
+      "ok": true,
+      "detail": "{\"total\":12,\"authored\":12,\"keys\":[\"Phase4_CandyRockCandyA\",\"Phase4_CandyRockCandyB\",\"Phase4_CandyRockCandyC\"],\"bad\":0}"
+    },
+    {
+      "name": "Ice pool is the authored frozen-marsh sheet, not the flat cylinder lake",
+      "ok": true,
+      "detail": "key=Phase4_IcePoolIceSheet spanY=2.18 minY=19.31 maxY=21.5"
+    },
+    {
+      "name": "Ice pool has a carved basin under the sheet and graded unlit water leads",
+      "ok": true,
+      "detail": "centerTerrain=19.50 (shelf 21.00), waterBasicMeshes=1"
+    },
+    {
+      "name": "Ice marsh dressing present (shore banks, frozen reeds, dead-tree snags)",
+      "ok": true,
+      "detail": "dressingChildren=72"
+    },
+    {
+      "name": "world remains interactive under real frame pacing",
+      "ok": true,
+      "detail": "avg=16.67ms (60 fps), p50=16.7, p95=16.8, boot-to-ready≈11131ms"
+    },
+    {
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no console errors",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "pageExceptions": [],
+  "consoleErrors": []
+}

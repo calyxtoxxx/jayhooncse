@@ -1,0 +1,69 @@
+{
+  "asset": "Phase4_CandyLollipopTreeA",
+  "objects": 9,
+  "vertices": 18593,
+  "triangles": 35990,
+  "materials": [
+    "p4a_cane",
+    "p4a_cream",
+    "p4a_gold",
+    "p4a_leaf",
+    "p4a_mint",
+    "p4a_pink",
+    "p4a_red",
+    "p4a_rose",
+    "p4a_sugar"
+  ],
+  "bounds_blender_min": [
+    -5.271,
+    -2.534,
+    -0.016
+  ],
+  "bounds_blender_max": [
+    5.381,
+    3.458,
+    14.571
+  ],
+  "size_xyz": [
+    10.653,
+    5.993,
+    14.587
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 1650140,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase4_CandyLollipopTreeA.glb",
+  "export_meshes": 9,
+  "source_stats": {
+    "asset": "Phase4_CandyLollipopTreeA",
+    "objects": 9,
+    "vertices": 18593,
+    "triangles": 35990,
+    "materials": [
+      "p4a_cane",
+      "p4a_cream",
+      "p4a_gold",
+      "p4a_leaf",
+      "p4a_mint",
+      "p4a_pink",
+      "p4a_red",
+      "p4a_rose",
+      "p4a_sugar"
+    ],
+    "bounds_blender_min": [
+      -5.271,
+      -2.534,
+      -0.016
+    ],
+    "bounds_blender_max": [
+      5.381,
+      3.458,
+      14.571
+    ],
+    "size_xyz": [
+      10.653,
+      5.993,
+      14.587
+    ],
+    "blender": "5.3.1"
+  }
+}

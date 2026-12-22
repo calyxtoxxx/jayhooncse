@@ -99,7 +99,8 @@ def main():
     report = {"assets": {}, "web_copies_in_sync": {}}
     phase2 = sorted(p.stem for p in ASSETS.glob("Phase2_*.glb"))
     phase3 = sorted(p.stem for p in ASSETS.glob("Phase3_*.glb"))
-    for name in EXPECTED + phase2 + phase3:
+    phase4 = sorted(p.stem for p in ASSETS.glob("Phase4_*.glb"))
+    for name in EXPECTED + phase2 + phase3 + phase4:
         src = ASSETS / name / f"{name}.glb" if (ASSETS / name).exists() else ASSETS / f"{name}.glb"
         # exports live as flat files; support a nested path for future versioned packs
         if not src.exists():

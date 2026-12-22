@@ -1,0 +1,66 @@
+{
+  "asset": "Phase4_IcePoolIceSheet",
+  "objects": 9,
+  "vertices": 41245,
+  "triangles": 63921,
+  "materials": [
+    "P4_Ice_Bubble",
+    "P4_Ice_Frost",
+    "P4_Ice_Glass",
+    "P4_Ice_Shelf",
+    "P4_Ice_Slush",
+    "P4_Ice_Snow",
+    "P4_Ice_Top",
+    "P4_Ice_Water",
+    "P4_Ice_WaterBed"
+  ],
+  "bounds_blender_min": [
+    -62.746,
+    -50.54,
+    -1.825
+  ],
+  "bounds_blender_max": [
+    62.273,
+    50.304,
+    0.357
+  ],
+  "size_xyz": [
+    125.02,
+    100.844,
+    2.182
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 7259544,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase4_IcePoolIceSheet.glb",
+  "export_meshes": 9,
+  "glb_label": "Phase4_IcePoolIceSheet",
+  "datum": {
+    "top_ice_z": 0.0,
+    "relief_min_z": -0.1,
+    "relief_max_z": 0.35,
+    "shelf_bottom_z": -1.82,
+    "extent_x": [
+      -61.7,
+      61.7
+    ],
+    "extent_y": [
+      -49.7,
+      49.7
+    ],
+    "origin": "centre (0,0,0)"
+  },
+  "counts": {
+    "batches": 11,
+    "open_leads": 5,
+    "small_melt_spots": 8,
+    "polynyas_total": 13,
+    "pressure_ridges": 7,
+    "crack_lines": 35,
+    "crack_segments": 809,
+    "bubble_clusters": 38,
+    "bubbles": 357,
+    "pancake_discs": 21,
+    "ridge_slabs": 307
+  },
+  "notes": "Single continuous ice sheet with closed underside; polynyas are overlay basin islands with glossy water discs and dark water beds, no holes in the main ice mesh."
+}

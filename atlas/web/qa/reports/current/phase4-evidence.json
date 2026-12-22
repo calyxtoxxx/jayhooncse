@@ -1,0 +1,427 @@
+{
+  "generatedAt": "2026-12-22T07:33:56.289Z",
+  "url": "http://127.0.0.1:49892/index.html?chars=0",
+  "viewport": "1600x900",
+  "shots": [
+    {
+      "name": "h01-horizon-ranges-midview",
+      "pos": [
+        250,
+        116,
+        380
+      ],
+      "target": [
+        230,
+        48,
+        -300
+      ],
+      "fov": 58,
+      "file": "phase4-evidence/h01-horizon-ranges-midview.jpg"
+    },
+    {
+      "name": "h02-horizon-ranges-ice-side",
+      "pos": [
+        -125,
+        48,
+        262
+      ],
+      "target": [
+        -430,
+        40,
+        -45
+      ],
+      "fov": 56,
+      "file": "phase4-evidence/h02-horizon-ranges-ice-side.jpg"
+    },
+    {
+      "name": "r01-candy-rockcandy-ridge-wide",
+      "pos": [
+        399.53,
+        60,
+        -498.68
+      ],
+      "target": [
+        365.53,
+        57,
+        -605.13
+      ],
+      "fov": 57,
+      "file": "phase4-evidence/r01-candy-rockcandy-ridge-wide.jpg"
+    },
+    {
+      "name": "r02-rose-quartz-massif",
+      "pos": [
+        27.06,
+        20.45,
+        -514.87
+      ],
+      "target": [
+        88.23,
+        18.3,
+        -468.17
+      ],
+      "fov": 49,
+      "file": "phase4-evidence/r02-rose-quartz-massif.jpg"
+    },
+    {
+      "name": "r03-mint-geode-crags",
+      "pos": [
+        144.55,
+        27.63,
+        -597.77
+      ],
+      "target": [
+        184.24,
+        26.48,
+        -529.18
+      ],
+      "fov": 49,
+      "file": "phase4-evidence/r03-mint-geode-crags.jpg"
+    },
+    {
+      "name": "r04-berry-sherbet-spires",
+      "pos": [
+        228.98,
+        30.37,
+        -674.38
+      ],
+      "target": [
+        241.14,
+        30.31,
+        -594.42
+      ],
+      "fov": 49,
+      "file": "phase4-evidence/r04-berry-sherbet-spires.jpg"
+    },
+    {
+      "name": "l01-peppermint-pinwheel-tree",
+      "pos": [
+        256.1,
+        36.8,
+        -252.67
+      ],
+      "target": [
+        273.11,
+        37.6,
+        -254.44
+      ],
+      "fov": 46,
+      "file": "phase4-evidence/l01-peppermint-pinwheel-tree.jpg"
+    },
+    {
+      "name": "l02-caramel-toffee-triple",
+      "pos": [
+        270.59,
+        36.8,
+        -272.49
+      ],
+      "target": [
+        287.68,
+        37.6,
+        -273.09
+      ],
+      "fov": 46,
+      "file": "phase4-evidence/l02-caramel-toffee-triple.jpg"
+    },
+    {
+      "name": "l03-sugar-rose-lollipop-bower",
+      "pos": [
+        282.89,
+        36.8,
+        -292.5
+      ],
+      "target": [
+        299.97,
+        37.6,
+        -291.57
+      ],
+      "fov": 46,
+      "file": "phase4-evidence/l03-sugar-rose-lollipop-bower.jpg"
+    },
+    {
+      "name": "l04-candy-avenue-lollipop-grove",
+      "pos": [
+        268.47,
+        41.5,
+        -264.57
+      ],
+      "target": [
+        308.42,
+        38,
+        -277.51
+      ],
+      "fov": 54,
+      "file": "phase4-evidence/l04-candy-avenue-lollipop-grove.jpg"
+    },
+    {
+      "name": "p01-ice-marsh-overview",
+      "pos": [
+        -259,
+        32.5,
+        158
+      ],
+      "target": [
+        -322,
+        23,
+        94
+      ],
+      "fov": 52,
+      "file": "phase4-evidence/p01-ice-marsh-overview.jpg"
+    },
+    {
+      "name": "p02-ice-polynya-brash-detail",
+      "pos": [
+        -253,
+        25.2,
+        128
+      ],
+      "target": [
+        -269,
+        21.2,
+        114
+      ],
+      "fov": 46,
+      "file": "phase4-evidence/p02-ice-polynya-brash-detail.jpg"
+    },
+    {
+      "name": "p03-ice-shore-boulders",
+      "pos": [
+        -382.52,
+        23.7,
+        123.37
+      ],
+      "target": [
+        -369.75,
+        21.3,
+        117.64
+      ],
+      "fov": 46,
+      "file": "phase4-evidence/p03-ice-shore-boulders.jpg"
+    },
+    {
+      "name": "p04-ice-dead-tree-snag",
+      "pos": [
+        -290.29,
+        23.4,
+        159.54
+      ],
+      "target": [
+        -289.86,
+        25.2,
+        147.47
+      ],
+      "fov": 47,
+      "file": "phase4-evidence/p04-ice-dead-tree-snag.jpg"
+    },
+    {
+      "name": "p05-ice-frozen-reeds",
+      "pos": [
+        -375.37,
+        22.8,
+        72.45
+      ],
+      "target": [
+        -367.38,
+        21.5,
+        76.36
+      ],
+      "fov": 43,
+      "file": "phase4-evidence/p05-ice-frozen-reeds.jpg"
+    },
+    {
+      "name": "p06-ice-shelf-strata-detail",
+      "pos": [
+        -339,
+        22.6,
+        147
+      ],
+      "target": [
+        -325,
+        21.15,
+        132
+      ],
+      "fov": 45,
+      "file": "phase4-evidence/p06-ice-shelf-strata-detail.jpg"
+    }
+  ],
+  "layout": {
+    "lolli": [
+      {
+        "kind": "candy-lollipop",
+        "key": "Phase4_CandyLollipopTreeA",
+        "x": 273.11046842984035,
+        "z": -254.43865946227857,
+        "r": 2.9
+      },
+      {
+        "kind": "candy-lollipop",
+        "key": "Phase4_CandyLollipopTreeB",
+        "x": 287.6780117255331,
+        "z": -273.08618035915464,
+        "r": 2.9
+      },
+      {
+        "kind": "candy-lollipop",
+        "key": "Phase4_CandyLollipopTreeC",
+        "x": 299.9707559981652,
+        "z": -291.5745750184443,
+        "r": 2.9
+      },
+      {
+        "kind": "candy-lollipop",
+        "key": "Phase4_CandyLollipopTreeA",
+        "x": 314.4927544143419,
+        "z": -308.3687365286399,
+        "r": 2.9
+      },
+      {
+        "kind": "candy-lollipop",
+        "key": "Phase4_CandyLollipopTreeB",
+        "x": 334.1912801084762,
+        "z": -325.279401424551,
+        "r": 2.9
+      },
+      {
+        "kind": "candy-lollipop",
+        "key": "Phase4_CandyLollipopTreeC",
+        "x": 282.58794186849013,
+        "z": -223.33255401576426,
+        "r": 2.9
+      },
+      {
+        "kind": "candy-lollipop",
+        "key": "Phase4_CandyLollipopTreeA",
+        "x": 294.91199646675875,
+        "z": -241.80009248435488,
+        "r": 2.9
+      },
+      {
+        "kind": "candy-lollipop",
+        "key": "Phase4_CandyLollipopTreeB",
+        "x": 305.51204487389066,
+        "z": -259.53231516640295,
+        "r": 2.9
+      },
+      {
+        "kind": "candy-lollipop",
+        "key": "Phase4_CandyLollipopTreeC",
+        "x": 320.03404329006736,
+        "z": -276.32647667659865,
+        "r": 2.9
+      },
+      {
+        "kind": "candy-lollipop",
+        "key": "Phase4_CandyLollipopTreeA",
+        "x": 332.32678756269945,
+        "z": -294.8148713358882,
+        "r": 2.9
+      },
+      {
+        "kind": "candy-lollipop",
+        "key": "Phase4_CandyLollipopTreeB",
+        "x": 347.8528772279929,
+        "z": -304.10392588930006,
+        "r": 2.9
+      }
+    ],
+    "ridge": [
+      {
+        "kind": "rock-candy",
+        "key": "Phase4_CandyRockCandyA",
+        "x": 88.22940559739368,
+        "z": -468.1670076843303,
+        "r": 17.95275007911654
+      },
+      {
+        "kind": "rock-candy",
+        "key": "Phase4_CandyRockCandyB",
+        "x": 184.24242550561758,
+        "z": -529.1811395003141,
+        "r": 17.24241575593582
+      },
+      {
+        "kind": "rock-candy",
+        "key": "Phase4_CandyRockCandyC",
+        "x": 241.13944395284958,
+        "z": -594.4165238125948,
+        "r": 15.92638138293618
+      },
+      {
+        "kind": "rock-candy",
+        "key": "Phase4_CandyRockCandyA",
+        "x": 317.18817165896974,
+        "z": -605.8109248052269,
+        "r": 16.6246466748217
+      },
+      {
+        "kind": "rock-candy",
+        "key": "Phase4_CandyRockCandyB",
+        "x": 399.0278957560269,
+        "z": -675.1597527039261,
+        "r": 17.33789755071942
+      },
+      {
+        "kind": "rock-candy",
+        "key": "Phase4_CandyRockCandyC",
+        "x": 492.57293847015694,
+        "z": -660.2904344401938,
+        "r": 12.189325703444682
+      },
+      {
+        "kind": "rock-candy",
+        "key": "Phase4_CandyRockCandyA",
+        "x": 558.0990998109615,
+        "z": -658.3201327170634,
+        "r": 17.91056572009497
+      },
+      {
+        "kind": "rock-candy",
+        "key": "Phase4_CandyRockCandyB",
+        "x": 646.6833195508134,
+        "z": -651.2966630543222,
+        "r": 17.00595210392901
+      },
+      {
+        "kind": "rock-candy",
+        "key": "Phase4_CandyRockCandyC",
+        "x": 138.5506681309206,
+        "z": -489.5132888961349,
+        "r": 16.29673919228768
+      },
+      {
+        "kind": "rock-candy",
+        "key": "Phase4_CandyRockCandyA",
+        "x": 277.3700186476245,
+        "z": -628.4340161616525,
+        "r": 19.321990429088245
+      },
+      {
+        "kind": "rock-candy",
+        "key": "Phase4_CandyRockCandyB",
+        "x": 439.9635163012205,
+        "z": -633.0045936013381,
+        "r": 15.89722346490591
+      },
+      {
+        "kind": "rock-candy",
+        "key": "Phase4_CandyRockCandyC",
+        "x": 603.2950992820956,
+        "z": -667.9344559588689,
+        "r": 13.810412547167848
+      }
+    ],
+    "horizon": true,
+    "lake": [
+      {
+        "x": -315,
+        "z": 98,
+        "key": "Phase4_IcePoolIceSheet",
+        "minY": 19.31470920085907,
+        "maxY": 21.496552302837372
+      }
+    ],
+    "dressing": 72
+  },
+  "pageExceptions": [],
+  "consoleErrors": []
+}

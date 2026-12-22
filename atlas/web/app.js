@@ -716,6 +716,15 @@ function terrainHeight(x, z) {
     const blend = smooth(Math.min(1, Math.max(0, (iceDist - 245) / 70)));
     h = 21 * (1 - blend) + h * blend;
   }
+  // Phase 4: carve a shallow basin under the frozen marsh/pool. The original
+  // flat terrain sheet used to poke through the authored sheet's polynyas as
+  // brown triangles. Lowering it inside the pool lets the deep-water fill and
+  // the ice shelf's strata sit naturally below the walk datum (baseY + 0.14).
+  {
+    const pdx = (x - WORLD.ice.x - 155) / 64, pdz = (z - WORLD.ice.z + 92) / 51;
+    const pd = Math.hypot(pdx, pdz);
+    if (pd < 1) h -= 1.50 * smooth(1 - pd);
+  }
   // Firepit terrace: flat within flatR, smoothly blended back into the hill.
   {
     const fd = Math.hypot(x - FIRE_SITE.x, z - FIRE_SITE.z);
@@ -728,8 +737,12 @@ function terrainHeight(x, z) {
 }
 
 async function buildTerrain() {
-  const size = 2400;
-  const seg = 380;
+  // Extend the ground to ±2400 m so every authored horizon range module
+  // (centres at 1320/1545 m, widths up to ~1850 m tangentially) stands on
+  // terrain instead of beyond its edge. The old 2400 m plane ended at ±1200
+  // while legacy cone "peaks" sat at 1380-2050 m with nothing below them.
+  const size = 4800;
+  const seg = 500;
   const geo = new THREE.PlaneGeometry(size, size, seg, seg);
   geo.rotateX(-Math.PI / 2);
 
@@ -2560,7 +2573,7 @@ const pine = (x, z, s) => {
 // ---------------------------------------------------------------------------
 // Distant horizon: mountain rings + cloud banks so the map has an edge
 // ---------------------------------------------------------------------------
-function buildHorizon() {
+function buildLegacyHorizon() {
   // A layered, hazy skyline: low weathered peaks behind rounded rolling hills.
   // Far colours lean sage / lavender (cooler around the Ice Kingdom) and the
   // fog dissolves them into the peach horizon instead of leaving hard pink
@@ -2623,6 +2636,37 @@ function buildHorizon() {
     }
   }
 
+}
+
+function buildHorizon() {
+  // Phase 4: authored contiguous mountain ranges. Native modules are 850-1300 m
+  // wide, 180-300 m tall, with connected snowfields and deep base skirts. They
+  // are instanced in two overlapping rings on the enlarged terrain, so there
+  // are no isolated cone peaks or free-standing snow caps left in the skyline.
+  const keys = ['Phase4_HorizonRangeA', 'Phase4_HorizonRangeB', 'Phase4_HorizonRangeC'].filter((k) => MODELS[k]);
+  if (keys.length < 3) { buildLegacyHorizon(); return; }
+  const group = new THREE.Group(); group.name = 'phase4_authored_horizon_ranges'; scene.add(group);
+  const rngH = mulberry32(0x40A170);
+  const rH = (a, b) => a + (b - a) * rngH();
+  const buildRing = (radius, count, startAngle, scaleLo, scaleHi, baseSink) => {
+    const buckets = keys.map(() => []);
+    for (let i = 0; i < count; i++) {
+      const a = startAngle + (i / count) * Math.PI * 2 + rH(-0.045, 0.045);
+      const rr0 = radius + rH(-75, 75);
+      const x = Math.cos(a) * rr0, z = Math.sin(a) * rr0;
+      const s = rH(scaleLo, scaleHi);
+      buckets[i % keys.length].push({
+        x, y: terrainHeight(x, z) - baseSink * s, z,
+        rot: a + Math.PI / 2 + rH(-0.16, 0.16), s, // native ridge runs along X; keep tangent to the ring
+      });
+    }
+    keys.forEach((key, ki) => addInstancedAuthored(group, key, buckets[ki], { castShadow: false }));
+  };
+  // Near ring: 18 substantial massifs forming a continuous skyline; far ring:
+  // 14 larger/hazier ranges peeking through the saddles for real depth.
+  buildRing(1320, 18, 0.13, 0.92, 1.18, 24);
+  buildRing(1545, 14, 0.37, 1.10, 1.42, 26);
+  group.userData = { rangeCount: 32, nearRing: 18, farRing: 14, keys, nativeRangeTris: keys.map((k) => getAssetStats(k).tris) };
 }
 
 // ---------------------------------------------------------------------------
@@ -2846,6 +2890,23 @@ const MANIFEST = [
   ['Phase3_SwampReeds', 'assets/models/benchmarks/Phase3_SwampReeds.glb'],
   ['Phase3_SwampWillow', 'assets/models/benchmarks/Phase3_SwampWillow.glb'],
   // PHASE3_MANIFEST_END
+  // PHASE4_MANIFEST_BEGIN
+  ['Phase4_CandyLollipopTreeA', 'assets/models/benchmarks/Phase4_CandyLollipopTreeA.glb'],
+  ['Phase4_CandyLollipopTreeB', 'assets/models/benchmarks/Phase4_CandyLollipopTreeB.glb'],
+  ['Phase4_CandyLollipopTreeC', 'assets/models/benchmarks/Phase4_CandyLollipopTreeC.glb'],
+  ['Phase4_CandyRockCandyA', 'assets/models/benchmarks/Phase4_CandyRockCandyA.glb'],
+  ['Phase4_CandyRockCandyB', 'assets/models/benchmarks/Phase4_CandyRockCandyB.glb'],
+  ['Phase4_CandyRockCandyC', 'assets/models/benchmarks/Phase4_CandyRockCandyC.glb'],
+  ['Phase4_HorizonRangeA', 'assets/models/benchmarks/Phase4_HorizonRangeA.glb'],
+  ['Phase4_HorizonRangeB', 'assets/models/benchmarks/Phase4_HorizonRangeB.glb'],
+  ['Phase4_HorizonRangeC', 'assets/models/benchmarks/Phase4_HorizonRangeC.glb'],
+  ['Phase4_IceDeadTree', 'assets/models/benchmarks/Phase4_IceDeadTree.glb'],
+  ['Phase4_IceMarshReedA', 'assets/models/benchmarks/Phase4_IceMarshReedA.glb'],
+  ['Phase4_IceMarshReedB', 'assets/models/benchmarks/Phase4_IceMarshReedB.glb'],
+  ['Phase4_IcePoolIceSheet', 'assets/models/benchmarks/Phase4_IcePoolIceSheet.glb'],
+  ['Phase4_IcePoolShoreA', 'assets/models/benchmarks/Phase4_IcePoolShoreA.glb'],
+  ['Phase4_IcePoolShoreB', 'assets/models/benchmarks/Phase4_IcePoolShoreB.glb'],
+  // PHASE4_MANIFEST_END
   // fantasy town
   ['cart', 'assets/kenney/fantasy-town-kit/cart.glb'],
   ['cartHigh', 'assets/kenney/fantasy-town-kit/cart-high.glb'],
@@ -5423,12 +5484,23 @@ function buildCandy() {
       if (!clearPlacement(fp, { margin: 0.8, path: false, full: true }).ok) continue;
       const h = 11 + R(0, 8);
       const lg = new THREE.Group();
-      lg.position.set(lx, -0.18, lz);
       g.add(lg);
-      add(lg, G.cyl, icing, 0, h * 0.5, 0, 0.45, h, 0.45);
-      add(lg, G.cyl, k % 2 ? pink : mint, 0, h, 0, 3.0, 0.65, 3.0, 0, Math.PI / 2);
-      add(lg, G.sphere, icing, 0, h, 0, 1.25, 1.25, 0.32);
-      const col = addCircleCollider(wx, wz, 0.55, baseY - .3, baseY + h + 1, 'candy lollipop');
+      const lolliKeys = ['Phase4_CandyLollipopTreeA', 'Phase4_CandyLollipopTreeB', 'Phase4_CandyLollipopTreeC'].filter((kk) => MODELS[kk]);
+      let lolliKey = null, lolliScale = 1;
+      if (lolliKeys.length) {
+        lolliKey = lolliKeys[lollipopRecords.length % lolliKeys.length];
+        const lInfo = getAssetInfo(lolliKey);
+        lolliScale = Math.max(0.78, Math.min(1.18, h / 15.0));
+        const lm = phase2TemplateClone(lolliKey).clone(true);
+        lm.scale.setScalar(lolliScale); lm.position.y = -lInfo.min.y * lolliScale - 0.035; lm.rotation.y = R(0, Math.PI * 2);
+        lg.position.set(lx, 0, lz); lg.add(lm); lg.userData.assetKey = lolliKey;
+      } else {
+        lg.position.set(lx, -0.18, lz);
+        add(lg, G.cyl, icing, 0, h * 0.5, 0, 0.45, h, 0.45);
+        add(lg, G.cyl, k % 2 ? pink : mint, 0, h, 0, 3.0, 0.65, 3.0, 0, Math.PI / 2);
+        add(lg, G.sphere, icing, 0, h, 0, 1.25, 1.25, 0.32);
+      }
+      const col = addCircleCollider(wx, wz, Math.max(0.55, 0.58 * lolliScale), baseY - .3, baseY + h + 1, 'candy lollipop');
       const rec = registerDistrictGroup(lg, 'candy-lollipop', {
         footprint: fp, colliderIds: [col.id],
         support: { type: 'terrain', mode: 'pole', supportY: baseY, embed: .18 },
@@ -5436,6 +5508,11 @@ function buildCandy() {
       });
       col.envId = rec.id;
       rec.qa.ground = { contactKind: 'pole', contactPlaneY: baseY - .18, gapMax: 0, penetrationMax: .18, relief: 0, sampleCount: 1, allowedGap: .05, allowedPenetration: 1.0 };
+      if (lolliKey) {
+        col.yMin = rec.bounds.min.y - 0.25; col.yMax = rec.bounds.max.y + 0.2;
+        rec.qa.ground = { contactKind: 'root', contactPlaneY: rec.bounds.min.y, gapMax: 0, penetrationMax: 0.08, relief: 0, sampleCount: 1, allowedGap: .08, allowedPenetration: .35 };
+        rec.assetKey = lolliKey; rec.phase4 = { key: lolliKey, tag: 'authored avenue lollipop tree replacement', authored: true, triangles: getAssetStats(lolliKey) };
+      }
       lollipopRecords.push(rec);
     }
   }
@@ -5586,23 +5663,39 @@ function buildCandy() {
   // --- Rock Candy ridge behind the city -------------------------------------
   const rockRecords = [];
   const rockCols = [berry, pink, mint, rose];
+  const ridgeKeys = ['Phase4_CandyRockCandyA', 'Phase4_CandyRockCandyB', 'Phase4_CandyRockCandyC'].filter((k) => MODELS[k]);
   const rockAngles = [3.52, 3.78, 4.03, 4.29, 4.54, 4.80, 5.04, 5.25, 3.65, 4.16, 4.66, 5.12];
   for (let i = 0; i < rockAngles.length; i++) {
     const a = rockAngles[i] + R(-0.035, 0.035), rad = R(305, 395);
     const lx = Math.cos(a) * rad, lz = Math.sin(a) * rad;
     const wx = c.x + lx, wz = c.z + lz;
-    const rx = R(13, 22), h = R(28, 58);
+    const ridgeKey = ridgeKeys.length ? ridgeKeys[i % ridgeKeys.length] : null;
+    const ridgeInfo = ridgeKey ? getAssetInfo(ridgeKey) : null;
+    const ridgeScale = ridgeKey ? R(0.86, 1.22) : 1;
+    const rx = ridgeKey ? Math.max(ridgeInfo.hx, ridgeInfo.hz) * ridgeScale : R(13, 22);
+    const h = ridgeKey ? (ridgeInfo.max.y - ridgeInfo.min.y) * ridgeScale : R(28, 58);
     const fp = { shape: 'circle', x: wx, z: wz, r: rx * 0.8 };
     if (!clearPlacement(fp, { margin: 2.0, path: true, full: true }).ok) continue;
     const rInfo = { min: { x: -rx, z: -rx }, max: { x: rx, z: rx }, cx: 0, cz: 0, hx: rx, hz: rx };
     const ts = sampleTerrainFootprint(wx, wz, 0, rInfo, 'circle', 1);
     const baseBottom = ts.min - h * 0.08;
     const mg = new THREE.Group();
-    mg.position.set(wx, baseBottom + h * 0.5, wz);
-    scene.add(mg);
-    const cg = cragGeometry(3.2 + i * 1.7, 24, 6, 0.19);
-    add(mg, cg, rockCols[i % 4], 0, 0, 0, rx, h, rx * R(.84, 1.1), R(0, 6.3), 0);
-    add(mg, cg, cream, 0, h * 0.28, 0, rx * 0.42, h * 0.22, rx * 0.39, R(0, 6.3));
+    if (ridgeKey) {
+      // Phase 4: authored multi-peak rock-candy mountains replace the stacked
+      // crag cones at the same ridge positions. The GLB carries a broad buried
+      // talus apron, so its root is seated by the terrain minimum and its
+      // skirts disappear into the hillside rather than floating.
+      mg.position.set(wx, ts.min + 0.06 - ridgeInfo.min.y * ridgeScale, wz);
+      scene.add(mg);
+      const rm = phase2TemplateClone(ridgeKey).clone(true);
+      rm.scale.setScalar(ridgeScale); rm.rotation.y = R(0, Math.PI * 2); mg.add(rm); mg.userData.assetKey = ridgeKey;
+    } else {
+      mg.position.set(wx, baseBottom + h * 0.5, wz);
+      scene.add(mg);
+      const cg = cragGeometry(3.2 + i * 1.7, 24, 6, 0.19);
+      add(mg, cg, rockCols[i % 4], 0, 0, 0, rx, h, rx * R(.84, 1.1), R(0, 6.3), 0);
+      add(mg, cg, cream, 0, h * 0.28, 0, rx * 0.42, h * 0.22, rx * 0.39, R(0, 6.3));
+    }
     const col = addCircleCollider(wx, wz, rx * 0.68, baseBottom, baseBottom + h, 'rock candy');
     const rec = envRegister({
       root: mg, zone: 'candy', kind: 'rock-candy', physics: 'static-solid',
@@ -5611,7 +5704,21 @@ function buildCandy() {
       placement: { localX: lx, localZ: lz, radius: rx, height: h },
     });
     col.envId = rec.id;
-    rec.qa.ground = { contactKind: 'crag', contactPlaneY: baseBottom, gapMax: 0, penetrationMax: ts.max - baseBottom, relief: ts.relief, sampleCount: ts.count, allowedGap: .02, allowedPenetration: h * .55 };
+    if (ridgeKey) {
+      // Authored mountains are seated on their ground origin (apron buried);
+      // retire the old baseBottom datum so support/collider audits compare
+      // against the real terrain-seated root height.
+      rec.support.supportY = ts.min + 0.06;
+      rec.support.mode = 'grounded-crystal-massif';
+      rec.placement.originY = mg.position.y;
+      rec.placement.asset = ridgeKey;
+      col.yMin = Math.min(ts.min - 0.4, rec.bounds.min.y - 0.2);
+      col.yMax = Math.max(col.yMax, rec.bounds.max.y + 0.2);
+      rec.qa.ground = { contactKind: 'crag', contactPlaneY: ts.min + 0.06, gapMax: 0, penetrationMax: Math.max(0, ts.max - (ts.min + 0.06)), relief: ts.relief, sampleCount: ts.count, allowedGap: .02, allowedPenetration: Math.max(0.5, ts.relief + 0.6) };
+      rec.assetKey = ridgeKey; rec.phase4 = { key: ridgeKey, tag: 'authored rock-candy mountain replacement', authored: true, triangles: getAssetStats(ridgeKey) };
+    } else {
+      rec.qa.ground = { contactKind: 'crag', contactPlaneY: baseBottom, gapMax: 0, penetrationMax: ts.max - baseBottom, relief: ts.relief, sampleCount: ts.count, allowedGap: .02, allowedPenetration: h * .55 };
+    }
     rockRecords.push(rec);
   }
   window.__candySummary = {
@@ -5667,8 +5774,38 @@ function buildIce() {
   });
   const lakeGroup = new THREE.Group();
   g.add(lakeGroup);
-  add(lakeGroup, G.cyl, deep, lakeX, -0.9, lakeZ, 66, 2.0, 54);
-  add(lakeGroup, G.cyl, lakeMat, lakeX, -0.02, lakeZ, 60, 0.32, 48);
+  const poolKey = MODELS.Phase4_IcePoolIceSheet ? 'Phase4_IcePoolIceSheet' : null;
+  if (poolKey) {
+    // Phase 4: the flat blue cylinder lake is gone. The authored frozen-marsh
+    // sheet brings irregular coves/lobes, layered ice-shelf rims, snow drifts,
+    // pressure ridges, cracks and dark brash-ice polynyas at the same datum
+    // (top ≈ local y 0.14). A deep teal bed under the sheet guarantees every
+    // opening reads as deep water rather than a hole through the world.
+    const pInfo = getAssetInfo(poolKey);
+    const pm = phase2TemplateClone(poolKey).clone(true);
+    pm.position.set(lakeX, 0.14 - pInfo.min.y * 0.0, lakeZ); pm.rotation.y = 0;
+    // The authored polynya water is a glossy transparent surface over a deep
+    // bed. Its bed material exported near-brown, which read as soil poking
+    // through the ice; grade it to the deep cold teal/navy of the pool water.
+    // (Done on the cloned material only; the editable asset is untouched.)
+    pm.traverse((o) => {
+      if (!o.isMesh || !o.material) return;
+      const m = o.material;
+      if (m.name === 'P4_Ice_WaterBed') {
+        m.color.setHex(0x0b3247); m.vertexColors = false; m.roughness = 0.36; m.metalness = 0.04; m.envMapIntensity = 0.45; m.needsUpdate = true;
+      } else if (m.name === 'P4_Ice_Water') {
+        // The illuminated exported water layer turns warm taupe in this scene's
+        // orange sun + bloom regardless of base colour. Use an unlit deep-teal
+        // water tone for the open leads (the glossy sheet/slush layer still
+        // supplies highlights); it stays cold blue under every light.
+        o.material = new THREE.MeshBasicMaterial({ color: 0x0a2c3e, fog: true, toneMapped: true });
+      }
+    });
+    lakeGroup.add(pm); lakeGroup.userData.assetKey = poolKey;
+  } else {
+    add(lakeGroup, G.cyl, deep, lakeX, -0.9, lakeZ, 66, 2.0, 54);
+    add(lakeGroup, G.cyl, lakeMat, lakeX, -0.02, lakeZ, 60, 0.32, 48);
+  }
   const lakeRec = reg(lakeGroup, 'ice-lake', {
     physics: 'walkable-surface', footprint: { shape: 'circle', x: p.x + lakeX, z: p.z + lakeZ, r: 60 },
     support: { type: 'ice-sheet', mode: 'flat', supportY: baseY + 0.14, datum: baseY + 0.14 },
@@ -5678,6 +5815,46 @@ function buildIce() {
     type: 'walkable-surface', id: 'ice:lake', family: 'ice-lake', ownerId: lakeRec.id,
     ellipse: { cx: p.x + lakeX, cz: p.z + lakeZ, rx: 60, rz: 48, localY: 0.14, baseY }, kind: 'frozen-ellipse',
   });
+  if (poolKey) {
+    lakeRec.assetKey = poolKey;
+    lakeRec.phase4 = { key: poolKey, tag: 'authored frozen marsh/pool surface replacing flat cylinder lake', authored: true };
+    // Authored bank/reeds/snag dressing around the irregular rim, kept off the
+    // jetty approach (west, local angle π) and away from the moored canoe.
+    const shoreKeys = ['Phase4_IcePoolShoreA', 'Phase4_IcePoolShoreB'].filter((k) => MODELS[k]);
+    const reedKeys = ['Phase4_IceMarshReedA', 'Phase4_IceMarshReedB'].filter((k) => MODELS[k]);
+    const swampDress = new THREE.Group(); swampDress.name = 'phase4_ice_pool_marsh_dressing'; g.add(swampDress);
+    const pR = mulberry32(0x1CEF0041), pr = (a, b) => a + (b - a) * pR();
+    const atJetty = (a) => Math.abs(Math.atan2(Math.sin(a - Math.PI), Math.cos(a - Math.PI))) < 0.17;
+    for (let k = 0; k < 24 && shoreKeys.length; k++) {
+      const a = (k / 24) * Math.PI * 2 + pr(-0.045, 0.045);
+      if (atJetty(a)) continue;
+      const f = 1.035 + pr(0, 0.055);
+      const lx = lakeX + Math.cos(a) * 61.5 * f, lz = lakeZ + Math.sin(a) * 49.5 * f;
+      const sk = shoreKeys[k % shoreKeys.length], si = getAssetInfo(sk), sc = pr(1.0, 1.75);
+      const sm = phase2TemplateClone(sk).clone(true);
+      // Asset pool-facing ledges are local -Z; turn that toward the pool centre.
+      sm.scale.setScalar(sc); sm.rotation.y = Math.PI / 2 - a + pr(-0.14, 0.14); sm.position.set(lx, -si.min.y * sc - 0.16, lz); swampDress.add(sm);
+    }
+    for (let k = 0; k < 48 && reedKeys.length; k++) {
+      const a = (k / 48) * Math.PI * 2 + pr(-0.045, 0.045);
+      if (atJetty(a)) continue;
+      const inner = k % 3 === 0;
+      const f = inner ? 0.90 + pr(0, 0.05) : 1.025 + pr(0, 0.085);
+      const lx = lakeX + Math.cos(a) * 61.5 * f, lz = lakeZ + Math.sin(a) * 49.5 * f;
+      if (Math.hypot(lx - 179, lz + 84) < 11) continue; // clear of the moored canoe
+      const rk = reedKeys[(k + (inner ? 1 : 0)) % reedKeys.length], ri = getAssetInfo(rk), sc = pr(0.85, 1.6);
+      const rm = phase2TemplateClone(rk).clone(true);
+      rm.scale.setScalar(sc); rm.rotation.y = pr(0, Math.PI * 2); rm.position.set(lx, inner ? 0.115 : -ri.min.y * sc - 0.06, lz); swampDress.add(rm);
+    }
+    if (MODELS.Phase4_IceDeadTree) {
+      for (const [a0, sc0] of [[1.18, 1.03], [2.56, 0.88], [4.42, 1.1]]) {
+        const lx = lakeX + Math.cos(a0) * 66.0, lz = lakeZ + Math.sin(a0) * 53.5;
+        const di = getAssetInfo('Phase4_IceDeadTree');
+        const dm = phase2TemplateClone('Phase4_IceDeadTree').clone(true);
+        dm.scale.setScalar(sc0); dm.rotation.y = a0 + 0.8; dm.position.set(lx, -di.min.y * sc0 - 0.08, lz); swampDress.add(dm);
+      }
+    }
+  }
   // Canoe on open ice, well clear of the jetty.
   const canoeLocal = { x: 179, z: -84, rot: 1.35 };
   const canoeRec = placeGLB('canoe', p.x + canoeLocal.x, p.z + canoeLocal.z, 4.2, canoeLocal.rot, {
@@ -6099,8 +6276,11 @@ function buildIce() {
       const fp = { shape: 'circle', x: wx, z: wz, r: 0.55 };
       if (!clearPlacement(fp, { margin: 0.5, path: false, full: true }).ok) continue;
       const h = 6.2 + R(-.6, .8);
+      // Seat trail lanterns on the actual local ground. Most stand on the flat
+      // shelf (baseY), but the Phase 4 pool basin lowers a few edge positions.
+      const lanternGroundY = terrainHeight(wx, wz);
       const lg = new THREE.Group();
-      lg.position.set(lx, -0.10, lz);
+      lg.position.set(lx, lanternGroundY - baseY - 0.10, lz);
       g.add(lg);
       const lanternKey = MODELS.Phase2_IceLantern ? 'Phase2_IceLantern' : null;
       let lanternScale = 1, colR = 0.42, topAdd = 2.4;
@@ -6120,9 +6300,9 @@ function buildIce() {
         add(lg, G.sphere, eyeMat, 0, h + .58, 0, 1.05, 1.32, 1.05);
         add(lg, G.cone, ice, 0, h + 1.95, 0, 0.72, 0.42, 0.72, 0, Math.PI, 0);
       }
-      const col = addCircleCollider(wx, wz, colR, baseY - .3, baseY + h + topAdd, 'ice lantern');
+      const col = addCircleCollider(wx, wz, colR, lanternGroundY - .3, lanternGroundY + h + topAdd, 'ice lantern');
       const rec = reg(lg, 'ice-lantern', {
-        footprint: fp, colliderIds: [col.id], support: { type: 'ice-shelf', mode: 'pole', supportY: baseY, datum: baseY },
+        footprint: fp, colliderIds: [col.id], support: { type: 'ice-shelf', mode: 'pole', supportY: lanternGroundY, datum: lanternGroundY },
         placement: { localX: lx, localZ: lz, height: h, phase2: !!lanternKey, asset: lanternKey || 'procedural-lantern', scale: lanternScale },
       });
       col.envId = rec.id;
@@ -6130,7 +6310,7 @@ function buildIce() {
         col.yMin = rec.bounds.min.y - 0.3;
         col.yMax = rec.bounds.max.y + 0.25;
       }
-      rec.qa.ground = { contactKind: 'pole', contactPlaneY: baseY - .12, gapMax: 0, penetrationMax: .12, relief: 0, sampleCount: 9, allowedGap: .04, allowedPenetration: .4 };
+      rec.qa.ground = { contactKind: 'pole', contactPlaneY: lanternGroundY - .12, gapMax: 0, penetrationMax: .12, relief: 0, sampleCount: 9, allowedGap: .04, allowedPenetration: .4 };
       if (lanternKey) { rec.assetKey = lanternKey; rec.phase2 = { key: lanternKey, tag: 'authored approach lantern replacement', authored: true, triangles: getAssetStats(lanternKey) }; }
       lanternRecords.push(rec);
     }

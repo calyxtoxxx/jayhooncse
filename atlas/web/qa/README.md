@@ -111,3 +111,27 @@ Drives actual `KeyboardEvent` inputs after pressing `V`, measuring real walk sta
   `atlas/benchmark/phase3/`.
 
 Evidence is in [`reports/current/`](reports/current/): `world-audit.json/.md`, `traversal-audit.json/.md`, `inspection-shots.json`, `inspection-contact-sheet.jpg`, `shots/`, `phase3-audit.md`, `phase3-*-before-after.jpg`, `phase3-repairs-contact.jpg`, `phase3-evidence/`.
+
+## Phase 4 follow-up — horizon, Rock Candy ridge, lollipop trees, Ice marsh (22 Dec 2026)
+
+- `run-phase4-audit.mjs` verifies: all 15 Phase 4 GLBs loaded; manifest 149/149;
+  32 authored horizon range instances (18 near + 14 far); 11/11 avenue lollipop
+  trees authored A/B/C; 12/12 authored Rock Candy formations; Ice lake is the
+  authored `Phase4_IcePoolIceSheet` (not flat cylinders), with carved basin and
+  graded unlit water leads; 72 authored marsh dressing objects; real rAF pacing
+  and scene cost. Final: **11/11**, 22,037,077 triangles / 6,042 draw units /
+  6,042 meshes at 1600×900 in the audit overview, avg 16.67 ms (60 fps),
+  p95 16.8 ms, boot-to-ready ≈11.1 s on this host.
+- `capture-phase4-evidence.mjs` writes **16 live-world close-ups** into
+  `reports/current/phase4-evidence/` (horizon ranges, Rock Candy formations,
+  lollipop trees, Ice marsh overview/polynya/shore/snag/reeds/shelf).
+  `make-phase4-evidence.py` pairs the pre-Phase-4 original 21 views
+  (`phase4-before/`) with the post-Phase-4 `shots/` at the identical untouched
+  cameras into `phase4-01…04-*-before-after.jpg` and an evidence index
+  `phase4-repairs-contact.jpg`.
+- Final suite: world **921 records / 0 failure groups**, traversal **23/23**,
+  Phase 2 **12/12**, Phase 3 **14/14**, Phase 4 **11/11**, **53** inspection
+  plates + **16** Phase 4 evidence plates, zero page/console errors.
+- Sources, scripts, renders, texture-budget optimizer, QA metrics and limitations:
+  `atlas/benchmark/phase4/README.md`.
+

@@ -1,15 +1,15 @@
 # World geometry, placement, collision & navigation audit
 
-Generated: 2026-12-22T05:41:12.872Z
-URL: `http://127.0.0.1:55029/index.html?chars=1` at 1600x900 · headless Microsoft Edge via CDP
+Generated: 2026-12-22T07:30:38.785Z
+URL: `http://127.0.0.1:62687/index.html?chars=1` at 1600x900 · headless Microsoft Edge via CDP
 
 ## Result
 
 - **Environment records inspected:** 921
-- **Asset manifest:** 134/134 loaded; missing: none
+- **Asset manifest:** 149/149 loaded; missing: none
 - **Runtime:** page exceptions 0, console errors 0
 - **Colliders:** 733 player colliders + 2 curtain rings
-- **Scene:** 5479 meshes, 19,159,647 triangles
+- **Scene:** 6119 meshes, 22,061,593 triangles
 - **Failure groups:** none
 
 Physical classes: static-solid 724 · interactive 1 · decorative-non-solid 190 · walkable-surface 4 · dynamic 2
@@ -110,6 +110,21 @@ Physical classes: static-solid 724 · interactive 1 · decorative-non-solid 190 
 | Phase3_SwampLog | -0.025 | 1.172 | 3.684 × 1.197 × 1.46 | -0.218 / 0.574 / -0.058 | 17 | 13780 | at base |
 | Phase3_SwampReeds | 0 | 1.803 | 1.65 × 1.803 × 1.601 | -0.12 / 0.902 / -0.03 | 12 | 3714 | at base |
 | Phase3_SwampWillow | -0.195 | 10.345 | 13.836 × 10.54 × 13.019 | 0.598 / 5.075 / 0.078 | 3 | 34058 | above base (hanging/pivot) |
+| Phase4_CandyLollipopTreeA | -0.016 | 14.571 | 10.653 × 14.587 × 5.993 | 0.055 / 7.278 / -0.462 | 9 | 35990 | at base |
+| Phase4_CandyLollipopTreeB | -0.023 | 13.562 | 8.94 × 13.585 × 6.603 | 0.614 / 6.769 / -1.032 | 12 | 35988 | at base |
+| Phase4_CandyLollipopTreeC | -0.028 | 16.26 | 11.088 × 16.288 × 4.386 | -0.059 / 8.116 / 0.038 | 8 | 36992 | at base |
+| Phase4_CandyRockCandyA | -8.6 | 44.831 | 47.472 × 53.431 × 35.613 | -0.232 / 18.116 / -0.353 | 21 | 18330 | above base (hanging/pivot) |
+| Phase4_CandyRockCandyB | -8.6 | 52.998 | 45.729 × 61.598 × 33.535 | -0.578 / 22.199 / 0.915 | 24 | 19068 | above base (hanging/pivot) |
+| Phase4_CandyRockCandyC | -8.2 | 59.252 | 37.491 × 67.452 × 28.031 | 0.023 / 25.526 / -0.707 | 28 | 17404 | above base (hanging/pivot) |
+| Phase4_HorizonRangeA | -30 | 286 | 937.686 × 316 × 501.67 | 11.157 / 128 / -14.165 | 2 | 41038 | above base (hanging/pivot) |
+| Phase4_HorizonRangeB | -30 | 232 | 1247.306 × 262 × 518.771 | 6.347 / 101 / -0.615 | 2 | 43238 | above base (hanging/pivot) |
+| Phase4_HorizonRangeC | -30 | 262 | 857.969 × 292 × 526.314 | 11.015 / 116 / -1.843 | 2 | 39422 | above base (hanging/pivot) |
+| Phase4_IceDeadTree | -0.237 | 9.259 | 7.066 × 9.497 × 6.68 | 1.552 / 4.511 / -0.132 | 3 | 21047 | above base (hanging/pivot) |
+| Phase4_IceMarshReedA | -0.073 | 2.001 | 1.575 × 2.074 × 1.436 | -0.083 / 0.964 / -0.02 | 5 | 8891 | above base (hanging/pivot) |
+| Phase4_IceMarshReedB | -0.074 | 1.606 | 1.487 × 1.68 × 1.22 | 0.008 / 0.766 / -0.056 | 5 | 7120 | above base (hanging/pivot) |
+| Phase4_IcePoolIceSheet | -1.825 | 0.357 | 125.02 × 2.182 × 100.844 | -0.236 / -0.734 / 0.118 | 9 | 63921 | above base (hanging/pivot) |
+| Phase4_IcePoolShoreA | -0.104 | 1.257 | 8.96 × 1.361 × 4.96 | -0.147 / 0.577 / -0.115 | 5 | 12054 | above base (hanging/pivot) |
+| Phase4_IcePoolShoreB | -0.104 | 1.785 | 8.96 × 1.889 × 4.96 | -0.056 / 0.841 / -0.13 | 5 | 12068 | above base (hanging/pivot) |
 | cart | 0 | 0.536 | 0.893 × 0.536 × 1.34 | 0 / 0.268 / 0.025 | 3 | 608 | at base |
 | cartHigh | 0 | 0.861 | 0.893 × 0.861 × 1.39 | 0 / 0.43 / 0.05 | 3 | 1028 | at base |
 | stall | 0 | 0.366 | 0.65 × 0.366 × 1 | 0 / 0.183 / 0 | 1 | 106 | at base |
@@ -153,7 +168,7 @@ Physical classes: static-solid 724 · interactive 1 · decorative-non-solid 190 
 | flag | 0 | 0.866 | 0.106 × 0.866 × 0.432 | 0 / 0.433 / -0.163 | 1 | 144 | at base |
 | rocksBig | 0 | 0.5 | 1.201 × 0.5 × 1.348 | 0 / 0.25 / 0 | 1 | 150 | at base |
 
-Legacy manifest models not instantiated in this build: Phase2_CandyPlanter, Phase3_CandyBanner, Phase3_CandyWallSegment, Phase3_GrassRockA, Phase3_GrassRockB, Phase3_IceFloeA, Phase3_IceFloeB, Phase3_IceWallSegment, Phase3_SwampLilies, Phase3_SwampLog, Phase3_SwampReeds, bench, rockLarge, rockSmall, snowTreeA, snowTreeB, pine, pine1, pine2, pine3, flag.
+Legacy manifest models not instantiated in this build: Phase2_CandyPlanter, Phase3_CandyBanner, Phase3_CandyWallSegment, Phase3_GrassRockA, Phase3_GrassRockB, Phase3_IceFloeA, Phase3_IceFloeB, Phase3_IceWallSegment, Phase3_SwampLilies, Phase3_SwampLog, Phase3_SwampReeds, Phase4_HorizonRangeA, Phase4_HorizonRangeB, Phase4_HorizonRangeC, Phase4_IceDeadTree, Phase4_IceMarshReedA, Phase4_IceMarshReedB, Phase4_IcePoolShoreA, Phase4_IcePoolShoreB, bench, rockLarge, rockSmall, snowTreeA, snowTreeB, pine, pine1, pine2, pine3, flag.
 
 ## 2. Grounding and support
 
@@ -231,7 +246,7 @@ Legacy manifest models not instantiated in this build: Phase2_CandyPlanter, Phas
 | candy-floor | 1 | 6,588 | [357,30,-421] | [551,30.3,-229] |
 | ice-mountain | 1 | 228,012 | [-532.7,20.8,137.7] | [-440.7,135.7,227.3] |
 | ice-stair | 1 | 27,300 | [-458,19.8,179] | [-373.8,62.6,189] |
-| ice-lake | 1 | 192 | [-381,19.1,44] | [-249,21.1,152] |
+| ice-lake | 1 | 63,921 | [-377.7,19.3,47.7] | [-252.7,21.5,148.5] |
 | ice-jetty | 1 | 96,102 | [-377.5,17.3,127] | [-313.5,24.9,133] |
 | ice-wall | 1 | 2,383,220 | [-583.6,20.2,76.4] | [-361.9,53.9,303.6] |
 | candy-gate | 1 | 170,358 | [339.9,30.2,-349] | [358.5,75.5,-301] |

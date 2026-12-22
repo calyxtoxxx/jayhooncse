@@ -1,0 +1,34 @@
+{
+  "asset": "Phase4_IcePoolShoreB",
+  "objects": 5,
+  "vertices": 7422,
+  "triangles": 12068,
+  "materials": [
+    "P4_Shore_Ice",
+    "P4_Shore_Rock",
+    "P4_Shore_Sedge",
+    "P4_Shore_Snow",
+    "P4_Shore_Wood"
+  ],
+  "bounds_blender_min": [
+    -4.536,
+    -2.35,
+    -0.104
+  ],
+  "bounds_blender_max": [
+    4.424,
+    2.61,
+    1.785
+  ],
+  "size_xyz": [
+    8.96,
+    4.96,
+    1.889
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 544236,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase4_IcePoolShoreB.glb",
+  "export_meshes": 5,
+  "notes": "Ground origin at bank base centre. Pool-facing side is +Y (layered ice-shelf ledges); boulders and snow drift sit toward -Y. Rotate about Z when scattering round the rim.",
+  "glb_label": "Phase4_IcePoolShoreB"
+}

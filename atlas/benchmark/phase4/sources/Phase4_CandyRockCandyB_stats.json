@@ -1,0 +1,84 @@
+{
+  "asset": "Phase4_CandyRockCandyB",
+  "objects": 5,
+  "vertices": 9895,
+  "triangles": 19068,
+  "materials": [
+    "cqB_berry_seam_glow",
+    "cqB_berry_sugar_seams",
+    "cqB_frosting_cream",
+    "cqB_frosting_mint",
+    "cqB_frosting_rose",
+    "cqB_geode_interior_lining",
+    "cqB_mint_sugar_strata",
+    "cqB_opal_tips_translucent_look",
+    "cqB_pristine_white_sugar",
+    "cqB_rose_quartz_strata"
+  ],
+  "bounds_blender_min": [
+    -23.443,
+    -17.683,
+    -8.6
+  ],
+  "bounds_blender_max": [
+    22.286,
+    15.852,
+    52.998
+  ],
+  "size_xyz": [
+    45.729,
+    33.535,
+    61.598
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 1738036,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase4_CandyRockCandyB.glb",
+  "export_meshes": 5,
+  "source_stats": {
+    "asset": "Phase4_CandyRockCandyB",
+    "objects": 30,
+    "vertices": 9895,
+    "triangles": 19068,
+    "materials": [
+      "cqB_berry_seam_glow",
+      "cqB_berry_sugar_seams",
+      "cqB_frosting_cream",
+      "cqB_frosting_mint",
+      "cqB_frosting_rose",
+      "cqB_geode_interior_lining",
+      "cqB_mint_sugar_strata",
+      "cqB_opal_tips_translucent_look",
+      "cqB_pristine_white_sugar",
+      "cqB_rose_quartz_strata"
+    ],
+    "bounds_blender_min": [
+      -23.443,
+      -17.683,
+      -8.6
+    ],
+    "bounds_blender_max": [
+      22.286,
+      15.852,
+      52.998
+    ],
+    "size_xyz": [
+      45.729,
+      33.535,
+      61.598
+    ],
+    "blender": "5.3.1"
+  },
+  "native_dimensions_m": {
+    "width_x": 45.729,
+    "depth_y": 33.535,
+    "total_height_z": 61.598,
+    "height_above_ground": 52.998,
+    "buried_apron_depth": 8.6,
+    "glb_width_x": 45.729,
+    "glb_height_up": 61.598,
+    "glb_depth": 33.535
+  },
+  "tri_budget_ok": true,
+  "mat_budget_ok": true,
+  "glb_budget_ok": true
+}

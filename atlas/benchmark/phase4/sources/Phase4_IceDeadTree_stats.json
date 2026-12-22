@@ -1,0 +1,32 @@
+{
+  "asset": "Phase4_IceDeadTree",
+  "objects": 3,
+  "vertices": 11021,
+  "triangles": 21047,
+  "materials": [
+    "P4_Dead_Bark",
+    "P4_Dead_Ice",
+    "P4_Dead_Rime"
+  ],
+  "bounds_blender_min": [
+    -1.981,
+    -3.208,
+    -0.237
+  ],
+  "bounds_blender_max": [
+    5.085,
+    3.472,
+    9.259
+  ],
+  "size_xyz": [
+    7.066,
+    6.68,
+    9.497
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 615240,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase4_IceDeadTree.glb",
+  "export_meshes": 3,
+  "glb_label": "Phase4_IceDeadTree",
+  "notes": "Ground origin; root knees bury at z~-0.2. Trunk leans toward +X and rises to the leader fork; pale iced bark with rime/snow on upward faces, snow knuckles and icicles."
+}

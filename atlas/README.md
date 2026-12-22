@@ -4,6 +4,42 @@ A small, walkable 3D prebuild of the Adventure Time world in Rust/Bevy, now on i
 
 The old `jayhoon-atlas` Ashidori/Woodsboro research scenes remain as a second binary. This README covers the Hill build.
 
+## Phase 4 — horizon, Rock Candy ridge, avenue trees and Ice marsh/pool (22 Dec 2026)
+
+Follow-up repair after Phase 3 review; see
+[`benchmark/phase4/README.md`](benchmark/phase4/README.md).
+
+- **Floating mountains/clouds fixed:** the old 50 cone peaks with detached snow
+  caps (placed beyond the terrain edge) are replaced by three authored closed,
+  grounded snow-capped mountain ranges (**Phase4_HorizonRangeA/B/C**, 39k–43k
+  tris, 232–286 m summits) instanced as **32 ranges** on two rings. The terrain
+  was extended to ±2400 m so every module stands on real ground; bases taper
+  organically into buried aprons with no rectangular plinths or skirt walls.
+- **Rock Candy mini-mountains fixed:** all **12** old two-cone crags behind
+  Candy were replaced by three authored multi-peak crystal-mountain designs:
+  Rose Quartz Sugar Massif, Mint Geode Crags and Berry Sherbet Spires.
+- **Candy avenue trees fixed:** all **11** primitive pole-lollipop trees were
+  replaced by three authored designs — Peppermint Pinwheel Tree, Caramel Toffee
+  Triple and Sugar-Rose Lollipop Bower (~36k tris each; real twisted trunks,
+  branches, spiral lollipops and ornaments).
+- **Ice pool/swamp actually rebuilt:** the two flat blue cylinders are gone.
+  **Phase4_IcePoolIceSheet** (124×100 m, 63,921 tris) is an authored frozen
+  marsh solid with scalloped coves/spits, stratified ice shelves extending to
+  −1.825 m, snow drifts, pressure ridges, frost cracks, trapped bubbles,
+  refrozen pancakes, brash/slush and **13 dark open-water polynyas**. A 1.5 m
+  basin is carved under it. 24 authored snow-boulder/ice-ledge bank clusters,
+  45 frozen reed/cattail tussocks and 3 rime-sheathed dead-tree snags dress the
+  rim. Existing jetty, walk support, canoe and floes are preserved.
+
+Phase 4 adds **15 authored GLBs / 412,571 tris**, optimized **30.71 → 20.72 MB
+(−32.5%)**. Final QA: **103/103 GLBs valid**, manifest **149/149**, world audit
+**921 records, 0 failures**, traversal **23/23**, Phase 2 **12/12**, Phase 3
+**14/14**, Phase 4 **11/11**; 53 inspection plates + 16 Phase 4 close-ups.
+Scene measures **22.04 M triangles / 6,042 draw units** in the Phase 4 audit
+at 60 fps/16.67 ms average rAF on this host. Evidence:
+`web/qa/reports/current/phase4-*-before-after.jpg`, `phase4-repairs-contact.jpg`
+and `phase4-evidence/`.
+
 ## Phase 3 — legacy world repair (22 Dec 2026)
 
 Phase 3 freezes showcase production and replaces the surviving primitive world
