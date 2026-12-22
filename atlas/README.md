@@ -279,20 +279,20 @@ The point is to see the world at kingdom scale, not to replace the game. The
 20 Dec remake also restored the original cel pass (toon bands and inverted-hull
 ink outlines); the earlier `web/_realistic.ps1` experiment is retired.
 
-Known gaps in the web version: walk collision covers only three large circles
-on a heightfield (no building, stair or prop collision), no NPCs, no interiors,
-grass is billboard cards that read coarse at close range, and the candy towers
-are still stacked cylinders rather than sculpted cake.
+Known gaps in the web version: no NPCs, no interiors, the candy towers are still
+stacked cylinders rather than sculpted cake, and the walk colliders are circles
+and oriented boxes around buildings, trees, props and curtain walls rather than
+the exact triangle meshes.
 
 #### Web build: treehouse fix, characters, walk mode
 
-- **Treehouse seated by measurement.** It was scaled with a guessed offset and
-  hovered above the hill. It now computes its own `Box3`, drops so the lowest
-  root vertex sits just under the grass, and gains a grass mound, ten buttress
-  rocks and a stepped approach ramp. Captures: `renders/web/hill5.png`.
+- **Treehouse seated by measurement.** It computes its own `Box3` and now drops
+  far enough that the foot of its modelled switchback stair meets the slope
+  (the earlier extra primitive mound/ramp/stones were removed once the real
+  stair was made walkable).
 - **Walk mode.** Press `V`: pointer-lock first person with WASD, Shift to run,
-  Space to jump, gravity, terrain following and collision against the big solids
-  (treehouse trunk, both castles). Press `V` or `Esc` to return to orbit.
+  Space to jump, gravity and terrain following. Press `V` or `Esc` to return to
+  orbit; `R` resets to the hill path.
 - **`?cam=x,y,z,tx,ty,tz`** positions the camera for inspection shots.
 - **Characters: remade and enabled (20 Dec 2026).** `jay.glb` and
   `sunghoon.glb` are the clean stylised replacements built by
@@ -300,6 +300,308 @@ are still stacked cylinders rather than sculpted cake.
   `Guitar` / `Idle` clips). `buildCharacters()` now runs by default;
   `?chars=0` hides them. The old `?-lod0.glb` / `?chars=1` gating notes above
   describe the lost pre-remake files and are kept only as history.
+
+#### Web appearance pass (22 Dec 2026)
+
+- **Golden-hour sky and light.** Replaced the washed-out physical sky with a
+  painted shader: dusty-rose zenith, apricot mid-band, butter-gold horizon, a
+  large pale sun with halo, and sparse fbm cloud streaks. Fog now matches the
+  horizon, the key light follows the same sunward direction, and the renderer
+  uses neutral tone mapping so the warmth does not turn grey.
+- **Meadow instead of mud.** The imported 2K ground photo was re-graded in a
+  canvas to a light neutral detail map so the terrain vertex colours (grass,
+  trail, snow, candy plateau) read as their own colours. Grass is now 60k
+  alpha-cut tuft cards (previously opaque square texture cards that looked
+  like brown sticks) concentrated around the hill; wildflowers are smaller
+  flat five-petal meshes instead of spherical confetti.
+- **Cleaner horizon.** The hard pink pyramid ring was replaced with 50 lower,
+  irregular, heavily haze-blended peaks in regional palettes (cool behind the
+  Ice Kingdom, rosy behind Candy, sage elsewhere). The snowfield around the
+  Ice Kingdom was widened to cover the snow-pine belt.
+- **Hill and hamlet.** The default Hill camera is lower and closer, with the
+  foreground kept clear of large trees and near-view cottages. Extra primitive
+  mound/ramp/stepping-stone meshes were removed from the real treehouse model.
+  Cottages gained stone footings, timber framing, chimneys, multiple lit
+  windows, doors with knobs and flower boxes, plus wall/roof colour variation.
+- **World overview.** The World preset is a wider, closer postcard showing the
+  snowy Ice Kingdom, the tiny hill/treehouse hub and Candy together.
+- Evidence: `screenshots/remake/web-appearance-final/contact-sheet.jpg` and the
+  individual `world`, `hill`, `hill-close`, `hill-front`, `candy`, `ice` shots.
+
+#### Web physics pass (22 Dec 2026)
+
+- **Real collision world.** Replaced the three placeholder collision circles
+  with **503 collider shapes + 2 curtain-wall rings**: oriented boxes around
+  every cottage, the treehouse house volume and the city buildings; circles
+  around trees, rocks, carts, stalls, barrels, snowmen, logs, the fountain, the
+  Ice spires and the central mountains. Candy and Ice walls now block entry
+  everywhere except their actual gate openings. Collision resolution is
+  iterative and slides along surfaces instead of sticking or teleporting.
+- **Walkable treehouse.** The measured local coordinates from
+  `remake/build_treehouse.py` drive a floor system for the three switchback
+  stair flights, both landings, the top landing, balcony, sagging rope bridge
+  and lookout deck. The GLB is also seated about 2 m lower so the foot of the
+  real stair meets the slope, and the trunk/house have their own colliders.
+  A human-like route walks from the grass up Stair A → landing → Stair B →
+  landing → Stair C → balcony → rope bridge → lookout (verified in the browser).
+- **Jump and momentum.** Space is now edge-triggered with a 0.15 s jump buffer:
+  holding Space performs exactly one hop instead of auto-bunny-hopping. Running
+  jumps preserve horizontal velocity in the air; releasing W mid-air retains
+  reduced momentum, and ground friction settles the player on landing.
+- **Other fixes.** Escaping walk mode now hands the camera back to orbit aimed
+  along the current look direction; pointer-lock rejections are handled; `R`
+  resets to the hill path; steep terrain walls block instead of being climbed;
+  the HUD documents the new keys.
+- Verified via headless CDP probes: wall non-gate approaches stop and slide at
+  both kingdoms; both gate openings are passable; cottage and pine approaches
+  stop at `radius + 0.48 m`; holding Space gives one `1.56 m` hop then stays
+  grounded; the stair/bridge/lookout route reaches `y = 37.61 m` on the lookout.
+  Evidence logs: `screenshots/remake/web-physics/`.
+
+**Gravity re-check (22 Dec 2026).** `GRAVITY = 22 m/s²`, `JUMP_SPEED = 8.4 m/s`
+are now named constants exposed through `__atlasDebug`, and `updateWalk()`
+records `walk.lastDt` for frame-accurate checks. Re-run results:
+
+- Free-fall over 61 airborne frames: median `Δvy/dt = 22.000 m/s²` (energy fit
+  21.65); lands at `y = 21.000`, exactly the terrain.
+- Jump: measured apex `1.569 m` vs theory `v²/2g = 1.604 m`; measured airtime
+  `0.750 s` vs `2v/g = 0.764 s`; holding Space gives exactly one hop; lands at
+  `dy = 0.000`.
+- Falling onto raised surfaces lands exactly: treehouse balcony `36.550 m`
+  (terrain `29.001 m`), Ice cave landing `61.000 m` (terrain `21.000 m`).
+- Walking off the balcony falls and lands on lower ground at `28.22 m`.
+- **11/11 gravity checks passed**, zero page exceptions or console errors.
+  Log: `screenshots/remake/web-physics/gravity-check.txt`.
+
+#### Ice Kingdom hill rebuild (22 Dec 2026)
+
+The Ice Kingdom was visually and physically broken on close inspection:
+
+- The old frozen stair was built at `x = 18 + i*5, y = 2 + i*4`, so it rose
+  *away* from the mountain and floated out over the courtyard, leading nowhere;
+  the eyes were also placed several metres off the cone surface.
+- Random snow golems, igloos, spires and a `snowTreeA` were landing in the
+  gate corridor and across the stair line; the massive spires made the front
+  of the hill a jumble of invisible walls and giant cones in first person.
+- The ice wall's collision opening was wider than the visible gap and the
+  gatehouse pillars had no colliders.
+
+Fixes:
+
+- **Rebuilt frozen stair**: 68 shallow ice treads on a solid blue ice ramp,
+  running from the courtyard (`local x=96, y=0.15`) up the east face to a landing
+  at the cave mouth (`local x=12..28, y=40`), with corner posts and a dark cave
+  threshold. The eyes now sit on the snow-cone surface, icicles hang from the
+  top of the mouth, and the landing is aligned with it.
+- **Walkable**: `iceSurfaceAt()` carries the visitor smoothly up the whole
+  65 m stair to `y = 61 m` on the cave landing; walking further stops at the
+  cave threshold instead of falling through the dark mouth.
+- **Decluttered courtyard**: the front 110° spire sector and the stair corridor
+  are kept clear; snow golems and igloos are filtered out of the stair/gate
+  corridor; front-facing spires no longer bury the hill.
+- **Colliders**: the ice wall gate now matches the actual gatehouse opening;
+  gatehouse pillars, igloos, snow golems and the 150 snow pines have colliders
+  (total ~663 colliders + 2 rings). The mountain foot blocks only the ground
+  level so the stair can pass over it.
+- Verified in browser: gate passage works; walking from the courtyard climbs
+  `y = 21.00 → 30.07 → 41.51 → 61.00 m` and stops at `x = -457.02` at the cave
+  threshold. Re-run: `18/18` main physics checks still pass.
+- Evidence: `screenshots/remake/web-ice-rebuild/` (orbit view, stair-foot,
+  mid-stair, top-landing and look-back captures) and
+  `screenshots/remake/web-physics/ice-rebuild-verification.txt`.
+
+#### Grounding fix — the floating kingdoms (22 Dec 2026)
+
+The actual reason "everything was still floating" was not the stair mesh: the
+rolling terrain noise was added **after** the plateau formula. Around the Ice
+Kingdom that made the snow vary by **-4.5 m to +5.9 m** relative to the Ice
+group's single `baseY` (and -6 to -27 m further out), so the wall, spires,
+igloos, golems, lake, stair, custom snow pines and lanterns were suspended or
+buried. Candy had the same bug: its city disc and wall hovered up to ~6 m above
+the ground at r=96, and the cotton-candy grove, outlying hamlets and Rock Candy
+peaks used the single group `baseY` out to r=400.
+
+- **Real flat shelves in `terrainHeight()`**:
+  - Candy: flat at `y = 30` inside r=220, smoothly blending to natural terrain
+    by r=300.
+  - Ice: flat at `y = 21` inside r=245 (covering the wall, lake and pine belt),
+    blending to natural terrain by r=315.
+- **Every `mk()` piece is seated on the terrain beneath it**: inside a shelf
+  the offset is zero; outside (outer pines/lanterns, cotton-candy grove,
+  lollipop avenue, hamlets, Rock Candy peaks) each piece is lowered/raised by
+  `terrainHeight(worldX, worldZ) - baseY`. No more floating decor.
+- **Frozen lake fixed**: it used to be a 3 m-thick disc centred at local
+  `(118, -70)` that covered the gate and stair foot (walking the gate put the
+  camera inside it). It is now a flush pond outside the east wall at local
+  `(155, -92)` with a walkable ice surface, and pines/snow piles are kept off
+  it. The canoe moved to its west shore.
+- The rebuilt stair bottom sits at `baseY + 0.15` so the flat shelf meets the
+  first tread without a step.
+- Verified: Candy/Ice orbit views now show walls, trees, pines and peaks
+  meeting the ground; stair climb still reaches `y = 61 m`; the 18-check
+  physics suite still passes with no console exceptions.
+- Evidence: `screenshots/remake/web-grounding/` (`ice.png`, `candy.png`,
+  `world.png`) and the refreshed `web-ice-rebuild` stair captures.
+
+#### Slope seating and floating decor fix (22 Dec 2026)
+
+A ground-level walk-through found the remaining floating elements:
+
+- **Cottages on the hill slopes** were anchored at `terrainHeight(centre)`.
+  Their 1.3 m stone footing touched the centre but the downhill side hovered
+  above the slope, reading as a giant floating slab under the walls. Cottages
+  now seat on the **lowest terrain under their footprint** (`groundUnder()`)
+  with a 4.5 m deep stone footing that reaches below the downhill slope.
+- **Placed props on slopes** (trees, rocks, logs, snow piles, stalls, etc.) now
+  also use `groundUnder()` for their non-lifted base, instead of the centre
+  height. All 628 placed props and 7 cottages were audited for bottom
+  clearance: none float.
+- **Lifted decor was actually floating in mid-air**: gingerbread figures and
+  market food were `lift: 2.2`, hanging lanterns `lift: 8.5`, pancakes/mug
+  `lift: 0.35`, and the canoe `lift: 1.5`. Those lifts were removed so they sit
+  on the ground (the canoe now rests on the pond ice at the new lake shore).
+  Remaining lifts are only items deliberately resting on real supports.
+- Ice/Candy outer `mk()` pieces also use a footprint-minimum `groundUnder()`
+  so outer cotton trees, hamlets and Rock Candy peaks don't hover on slopes.
+- Ground-level evidence: `screenshots/remake/web-grounding/hill-ground-cottage.png`
+  (foundation meets slope), `hill-ground-treehouse.png`, `hill-walk-start.png`,
+  `candy-east-ground.png` (gingerbread figures on the ground),
+  `candy-grove-ground.png`, `candy-gate-outside-ground.png`.
+
+#### Candy castle central tower fix (22 Dec 2026)
+
+Close inspection of the Candy castle showed the central tower was the weakest
+model on the skyline:
+
+- It was 20 stacked plain cream/vanilla drums, reading as a grey stack instead
+  of a candy-striped tower, with sawtooth seams and a mismatched crown.
+- Its 16 glowing windows were placed at a fixed radius of 9.4 while the shaft
+  tapered from radius 11 to 7.4 — the upper row floated several metres off the
+  tower in mid-air.
+
+Fix:
+
+- Rebuilt it as one **smooth tapered shaft** (radius 11 → 7.4, 24 sides) with a
+  baked **16-band candy stripe** canvas texture (pink/rose/cream/vanilla bands,
+  white icing seams and sugar speckles).
+- Added a rose base collar, cream corbelled crown with 24 icing drips, and a
+  properly seated rose cone roof + orb.
+- Recalculated every window's radius from its height so it sits on the shaft;
+  windows are now warm oval portholes half-embedded in the surface (no floating
+  ovals, no dark frame holes).
+- **Six leaning towers were also floating.** Their shafts began at local `y=22`
+  at radius 36–40 — outside every cake tier (max radius 30) — so all six hung
+  about 22 m above the plaza. They now run the full height from the ground
+  (`y=0` to the same tops), with tapering/fading candy bands, icing rings,
+  a cream/rose ground plinth and an icing collar. Town houses, market stalls
+  and carts are filtered out of their footprints so the new bases do not
+  intersect them. Their existing colliders now match the grounded geometry.
+- Evidence: `screenshots/remake/candy-tower-fix/` — `before-tower-crop.png`,
+  `candy-tower-crop.png`, `tower-south.png`, `tower-east.png`,
+  `candy-high-south.png`, `candy-high-se.png`, `candy-high-east.png`,
+  `candy.png`. The high-angle captures show all six leaning towers continuing
+  down to rose/cream plinths on the plaza.
+- `index.html` version-tags `app.js` (`?v=20261222-pbr-render`; previously
+  `?v=20261222-candy-ground`) so an open tab cannot keep showing an old build
+  after refresh.
+
+#### Realistic golden-hour render pass (22 Dec 2026)
+
+The cel pass is retired. The same web world is now lit, surfaced and graded as
+a dusk scene, and a fresh ten-plate 1920 × 1080 gallery was captured from the
+live build. The old renders and earlier captures remain in `screenshots/`
+as history.
+
+**Renderer and light**
+
+- **PBR surfaces.** `MeshToonMaterial` and every ink hull are gone. Primitive
+  world materials are `MeshStandardMaterial`, fed by 11 tiling procedural
+  albedo/bump pairs: bark, timber, plaster, stone, overlapping roof shingles,
+  ice, snow, sugar-streaked candy, leaf, woven fabric and brushed metal.
+- **Loaded GLBs keep their authored response.** Treehouse and character
+  materials preserve roughness/metalness and gain matching detail maps by
+  material name (`Bark`, `Plaster`, `RoofGreen`, `Timber`, `Leaf*`, etc.).
+  Bark, timber and leaves are lifted out of near-black shadow values.
+- **Sky and atmosphere.** The painted sky shader has a cooler blue-violet
+  zenith, rose mid-band and gold horizon, with two independently drifting
+  fbm cloud decks lit from the sunward side. Distant peaks are eroded,
+  multi-shouldered ridges; fog density was eased from `0.00052` to `0.00036`
+  so the aerial haze separates rather than erases them.
+- **IBL + lights.** A painted sunset equirectangular feeds a PMREM environment
+  for ice, glass, brass and wet-looking edges. Key sun is `4.05`, hemisphere
+  fill `1.18`, cool rim `0.90`, low warm bounce `0.28`; the sun shadow map is
+  now 4096² with normal bias.
+- **Post stack.** An MSAA ×4 HDR `EffectComposer` adds `UnrealBloomPass`,
+  a monotonic linear grade (saturation, warm highlights, gentle contrast,
+  vignette, fine grain) and `OutputPass` with ACES filmic tone mapping.
+  A previous non-monotonic S-curve folded HDR highlights into rainbow fringes;
+  the final grade keeps highlights monotonic, so sun, orb and ice reflections
+  stay clean.
+
+**Elements rebuilt or detailed**
+
+- **Meadow.** 81,239 grass cards (three material tints, allocated from 96k)
+  now carry a 33-blade fanned tuft texture with dark culms, sunlit edges and
+  occasional oat-like seed heads. 4,608 wildflowers are crossed alpha cards with stem, leaves,
+  five petals and warm centres, tinted per instance. Both are seated on the
+  terrain and kept off the baked trails, snowfield and settlement floors.
+- **Woodland.** The Kenney cone trees in the hill belt and snow forest were
+  replaced by an organic instanced fir system: six overlapping eroded crag
+  tiers per tree, vertex-coloured dark-to-light, plus irregular wind-packed
+  snow caps on the snowy variant. Three green and three snow variants use
+  15 draw calls in total. The old cone colliders were replaced by equivalent
+  fir footprints (`660 colliders + 2 rings` in total).
+- **Candy Kingdom.** All six leaning towers are now continuous parabolic
+  tapered shafts (46 rings × 28 radial segments) instead of 24 stacked drums.
+  They share the baked candy-band texture, receive torus icing belts at three
+  heights, and carry warm portholes seated on each local taper radius.
+  Cotton-candy canopies use a lobed fluff geometry rather than smooth spheres;
+  the castle's candy-striped materials are now bump-mapped PBR.
+- **Ice Kingdom.** Eroded `cragGeometry` formations replace the perfect cones
+  for the mountain, spires, wall crowns and gatehouse; snow caps are separate
+  irregular layers. The frozen lake is a frosted blue PBR sheet with vein
+  texture and scattered low ice floes instead of blown-out white shards.
+  Penguins gained eye whites/pupils, flippers and webbed feet.
+- **Treehouse and hamlet.** The Baku treehouse and its rope bridge carry
+  bark/timber/plaster/shingle/leaf detail. Cottages gained side-wall posts,
+  sills, tie beams and braces plus four-light mullions in every window.
+  The two primitive placeholder figures at the firepit were deleted; the
+  actual rigged Jay and Sunghoon models remain there.
+- **Fire and life.** The single orange flame cone is replaced by ten additive
+  teardrop cards that stretch, sway, rotate and pulse independently over the
+  log fire. Motes use a soft radial sprite instead of square points.
+
+**Gallery**
+
+Ten UI-free 1920 × 1080 plates are in
+[`renders/realistic-world/`](renders/realistic-world/):
+
+| Plate | Subject |
+|---|---|
+| `01-world.png` | World overview: Ice, hill, Candy under one dusk |
+| `02-hill-hero.png` | The hill and treehouse from the meadow |
+| `03-treehouse.png` | Treehouse portrait with gables, lanterns and bridge |
+| `04-campfire.png` | Jay and Sunghoon at the fire, Candy on the horizon |
+| `05-candy-kingdom.png` | Candy castle, striped leaning towers and fluff groves |
+| `06-ice-kingdom.png` | The frozen hold and its snow forest |
+| `07-ice-gate.png` | Gatehouse, frozen stair and cave face |
+| `08-frozen-lake.png` | Frosted lake, floes, snow firs and jetty |
+| `09-meadow-detail.png` | Fanned grass, blooms and timber detail |
+| `10-treehouse-fireside.png` | The pair and campfire, Ice Kingdom beyond |
+
+Contact sheet: [`renders/realistic-world/contact-sheet.jpg`](renders/realistic-world/contact-sheet.jpg).
+Capture logs: [`renders/realistic-world/verification.txt`](renders/realistic-world/verification.txt).
+
+**Verified**
+
+- Rendered in headless Edge/WebGL at 1920 × 1080 with characters enabled
+  (`?chars=1`) from the live local server; zero page exceptions, zero console
+  errors, zero missing assets across all ten plates.
+- The existing physics suite was re-run after the forest rewrite and renderer
+  changes: **18/18 checks pass** — single jump, jump momentum, fir/cottage and
+  kingdom wall collisions, both gates, all three stair flights, balcony,
+  bridge, lookout and `V` orbit return. Log in `verification.txt`.
+- `app.js` version tag bumped to `?v=20261222-pbr-render`.
 
 ### Kingdom rebuild (Candy + Ice)
 
