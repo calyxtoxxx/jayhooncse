@@ -1,0 +1,186 @@
+{
+  "generatedAt": "2026-12-22T05:42:39.992Z",
+  "url": "http://127.0.0.1:60098/index.html?chars=0",
+  "passed": 14,
+  "total": 14,
+  "bootMs": 9017,
+  "frames": {
+    "avgMs": 16.67,
+    "p50Ms": 16.7,
+    "p95Ms": 16.8,
+    "minMs": 16.5,
+    "maxMs": 16.8,
+    "fps": 60
+  },
+  "groups": {
+    "req": 47,
+    "missingAssets": [],
+    "manifest": 134,
+    "missing": [],
+    "assetFailures": [],
+    "records": 919,
+    "phase3Records": 484,
+    "loadedCount": 47,
+    "candy": {
+      "castle": "Phase3_CandyCastle",
+      "towers": [
+        "Phase3_CandyTowerA",
+        "Phase3_CandyTowerB",
+        "Phase3_CandyTowerC",
+        "Phase3_CandyTowerD",
+        "Phase3_CandyTowerE",
+        "Phase3_CandyTowerF"
+      ],
+      "wall": "Phase3_CandyWallTower",
+      "gate": "Phase3_CandyGate",
+      "wallTowers": 0,
+      "housesTotal": 44,
+      "variants": 0,
+      "phase2Variants": 22,
+      "phase3Townhouses": 20,
+      "genericCandy": 0,
+      "hero": "heroCandyShop",
+      "clock": "Phase2_CandyClocktower",
+      "hamlets": 24,
+      "hamletsAuth": 24,
+      "hamletEvery": true,
+      "cotton": 28,
+      "cottonAuth": 28,
+      "cottonEvery": true
+    },
+    "ice": {
+      "mountain": "Phase3_IceMountain",
+      "wall": "Phase3_IceWallTower",
+      "jetty": "Phase3_IceJetty",
+      "floes": "Phase3",
+      "penguins": 24,
+      "penguinsAuth": 24,
+      "penguinEvery": true,
+      "golems": 8,
+      "golemsAuth": 8,
+      "golemEvery": true,
+      "igloos": 10,
+      "igloosAuth": 10,
+      "iglooEvery": true,
+      "flags": 12,
+      "flagsAuth": 12,
+      "flagEvery": true,
+      "banners": 8,
+      "bannerEvery": true,
+      "snowFirs": 148,
+      "snowFirsAuth": 148
+    },
+    "grass": {
+      "well": "Phase3_GrassWell",
+      "firs": 184,
+      "firsAuth": 184,
+      "snowFirs": 148,
+      "snowFirsAuth": 148,
+      "banners": 2,
+      "bannerEvery": true,
+      "swamp": {
+        "x": 48.43,
+        "z": -59.52,
+        "assets": [
+          "Phase3_SwampDock",
+          "Phase3_SwampReeds",
+          "Phase3_SwampLilies",
+          "Phase3_GrassRockA",
+          "Phase3_GrassRockB",
+          "Phase3_SwampLog",
+          "Phase3_SwampWillow"
+        ],
+        "dock": true,
+        "willow": true,
+        "poolMesh": true,
+        "lobeMesh": true
+      }
+    },
+    "otherPh3": [],
+    "scene": {
+      "triangles": 19135131,
+      "drawCalls": 5402,
+      "meshes": 5402,
+      "instancedMeshes": 102,
+      "visibleLights": 5,
+      "geometries": 470,
+      "textures": 245,
+      "records": 919,
+      "manifest": 134
+    }
+  },
+  "results": [
+    {
+      "name": "all required repair assets are loaded",
+      "ok": true,
+      "detail": "47/47 loaded; missing=none"
+    },
+    {
+      "name": "manifest has no missing/failed assets",
+      "ok": true,
+      "detail": "manifest=134; missing=0; failed=0"
+    },
+    {
+      "name": "Candy castle, six leaning towers, gate and wall are authored replacements",
+      "ok": true,
+      "detail": "{\"castle\":\"Phase3_CandyCastle\",\"towers\":[\"Phase3_CandyTowerA\",\"Phase3_CandyTowerB\",\"Phase3_CandyTowerC\",\"Phase3_CandyTowerD\",\"Phase3_CandyTowerE\",\"Phase3_CandyTowerF\"],\"wall\":\"Phase3_CandyWallTower\",\"gate\":\"Phase3_CandyGate\"}"
+    },
+    {
+      "name": "no generic primitive Candy houses remain; all 42 non-hero/clock lots use authored townhouses",
+      "ok": true,
+      "detail": "{\"total\":44,\"variants\":0,\"phase2A_D\":22,\"phase3E_H\":20,\"generic\":0,\"hero\":\"heroCandyShop\",\"clock\":\"Phase2_CandyClocktower\"}"
+    },
+    {
+      "name": "all 24 Candy hamlet gumdrop houses replaced",
+      "ok": true,
+      "detail": "total=24 authored=24"
+    },
+    {
+      "name": "all 28 cotton-candy trees replaced with authored vegetation",
+      "ok": true,
+      "detail": "total=28 authored=28"
+    },
+    {
+      "name": "Ice mountain-castle, curtain wall, frozen pool jetty and floes are authored",
+      "ok": true,
+      "detail": "{\"mountain\":\"Phase3_IceMountain\",\"wall\":\"Phase3_IceWallTower\",\"jetty\":\"Phase3_IceJetty\",\"floes\":\"Phase3\"}"
+    },
+    {
+      "name": "all Ice igloos, penguins and snow golems are authored models",
+      "ok": true,
+      "detail": "{\"igloos\":\"10/10\",\"penguins\":\"24/24\",\"golems\":\"8/8\"}"
+    },
+    {
+      "name": "Ice flags and wall banners replaced with authored cloth",
+      "ok": true,
+      "detail": "{\"flags\":\"12/12\",\"banners\":8}"
+    },
+    {
+      "name": "Grass village well/banners are authored and every conifer uses authored firs (near master / far decimated LOD)",
+      "ok": true,
+      "detail": "{\"well\":\"Phase3_GrassWell\",\"banners\":2,\"hillFirsAuthored\":\"184/184\",\"iceFirsAuthored\":\"148/148\"}"
+    },
+    {
+      "name": "Grass swamp pool, dock/punt, reeds, lilies, log, boulders and willow are in-world",
+      "ok": true,
+      "detail": "{\"x\":48.43,\"z\":-59.52,\"assets\":[\"Phase3_SwampDock\",\"Phase3_SwampReeds\",\"Phase3_SwampLilies\",\"Phase3_GrassRockA\",\"Phase3_GrassRockB\",\"Phase3_SwampLog\",\"Phase3_SwampWillow\"],\"dock\":true,\"willow\":true,\"poolMesh\":true,\"lobeMesh\":true}"
+    },
+    {
+      "name": "world remains interactive under real frame pacing",
+      "ok": true,
+      "detail": "avg=16.67ms (60 fps), p50=16.7, p95=16.8, boot-to-ready≈9017ms"
+    },
+    {
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no console errors",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "pageExceptions": [],
+  "consoleErrors": []
+}

@@ -1,0 +1,76 @@
+{
+  "asset": "Phase3_SwampDock",
+  "objects": 11,
+  "vertices": 40342,
+  "triangles": 32136,
+  "materials": [
+    "bench_swampdock_cattail_head",
+    "bench_swampdock_forged_iron",
+    "bench_swampdock_lantern_glow",
+    "bench_swampdock_moss",
+    "bench_swampdock_oak",
+    "bench_swampdock_piling",
+    "bench_swampdock_planks",
+    "bench_swampdock_reed_green",
+    "bench_swampdock_reed_light",
+    "bench_swampdock_reed_stem",
+    "bench_swampdock_rope"
+  ],
+  "bounds_blender_min": [
+    -3.125,
+    -1.0,
+    -0.422
+  ],
+  "bounds_blender_max": [
+    3.125,
+    2.577,
+    1.549
+  ],
+  "size_xyz": [
+    6.25,
+    3.577,
+    1.971
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 3612856,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_SwampDock.glb",
+  "export_meshes": 11,
+  "source_stats": {
+    "asset": "Phase3_SwampDock",
+    "objects": 180,
+    "vertices": 40342,
+    "triangles": 32136,
+    "materials": [
+      "bench_swampdock_cattail_head",
+      "bench_swampdock_forged_iron",
+      "bench_swampdock_lantern_glow",
+      "bench_swampdock_moss",
+      "bench_swampdock_oak",
+      "bench_swampdock_piling",
+      "bench_swampdock_planks",
+      "bench_swampdock_reed_green",
+      "bench_swampdock_reed_light",
+      "bench_swampdock_reed_stem",
+      "bench_swampdock_rope"
+    ],
+    "bounds_blender_min": [
+      -3.125,
+      -1.0,
+      -0.422
+    ],
+    "bounds_blender_max": [
+      3.125,
+      2.577,
+      1.549
+    ],
+    "size_xyz": [
+      6.25,
+      3.577,
+      1.971
+    ],
+    "blender": "5.3.1"
+  },
+  "notes": {
+    "description": "Weathered timber jetty 6.2m with uneven planks, pilings, sagging rope rails, moored punt, lantern and bucket."
+  }
+}

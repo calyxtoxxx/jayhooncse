@@ -1,0 +1,100 @@
+{
+  "asset": "Phase3_IceWallSegment",
+  "objects": 13,
+  "vertices": 18689,
+  "triangles": 34970,
+  "materials": [
+    "ice_legacy_ashlar",
+    "ice_legacy_blue_crystal",
+    "ice_legacy_bronze",
+    "ice_legacy_dark_iron",
+    "ice_legacy_deep_ice",
+    "ice_legacy_froststone",
+    "ice_legacy_glacial",
+    "ice_legacy_glow_pale",
+    "ice_legacy_heart_crystal",
+    "ice_legacy_lantern_amber",
+    "ice_legacy_rime_snow",
+    "ice_legacy_rune_glow",
+    "ice_legacy_window_dark"
+  ],
+  "bounds_blender_min": [
+    -5.819,
+    -4.136,
+    -0.797
+  ],
+  "bounds_blender_max": [
+    5.816,
+    4.1,
+    22.7
+  ],
+  "size_xyz": [
+    11.635,
+    8.236,
+    23.497
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 5634048,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_IceWallSegment.glb",
+  "export_meshes": 13,
+  "source_stats": {
+    "asset": "Phase3_IceWallSegment",
+    "objects": 590,
+    "vertices": 18689,
+    "triangles": 34970,
+    "materials": [
+      "ice_legacy_ashlar",
+      "ice_legacy_blue_crystal",
+      "ice_legacy_bronze",
+      "ice_legacy_dark_iron",
+      "ice_legacy_deep_ice",
+      "ice_legacy_froststone",
+      "ice_legacy_glacial",
+      "ice_legacy_glow_pale",
+      "ice_legacy_heart_crystal",
+      "ice_legacy_lantern_amber",
+      "ice_legacy_rime_snow",
+      "ice_legacy_rune_glow",
+      "ice_legacy_window_dark"
+    ],
+    "bounds_blender_min": [
+      -5.819,
+      -4.136,
+      -0.797
+    ],
+    "bounds_blender_max": [
+      5.816,
+      4.1,
+      22.7
+    ],
+    "size_xyz": [
+      11.635,
+      8.236,
+      23.497
+    ],
+    "blender": "5.3.1"
+  },
+  "integration": {
+    "role": "curtain_wall_segment",
+    "bank_radius_m": 104.0,
+    "bank_segment_count": 60,
+    "nominal_arc_width_m": 10.891,
+    "chord_pitch_at_r104_m": 10.886,
+    "local_tangent_width_m": 11.04,
+    "front_axis": "+Y",
+    "lantern_sconce_mounts_local": [
+      [
+        -1.72,
+        3.74,
+        15.08
+      ],
+      [
+        1.72,
+        3.74,
+        15.08
+      ]
+    ],
+    "lantern_sconce_emissive": "amber sealed lanterns included; mounts are the lantern hang centres",
+    "joint_note": "full-thickness end quoin caps reach X=+-5.52 (11.04 m wide), overlapping the 10.887 m chord pitch of a 60-segment R=104 m ring by ~0.15 m; modules stay flat/tangent (6 degree turn per joint)"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "asset": "Phase3_GrassFirB",
+  "objects": 4,
+  "vertices": 43335,
+  "triangles": 34097,
+  "materials": [
+    "fp_fir_bark",
+    "fp_fir_lichen",
+    "fp_fir_needles",
+    "fp_snow_dust"
+  ],
+  "bounds_blender_min": [
+    -3.953,
+    -3.746,
+    -0.14
+  ],
+  "bounds_blender_max": [
+    4.059,
+    3.245,
+    11.822
+  ],
+  "size_xyz": [
+    8.013,
+    6.99,
+    11.962
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 3744172,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_GrassFirB.glb",
+  "export_meshes": 4,
+  "source_stats": {
+    "triangles": 34097,
+    "vertices": 43335,
+    "bounds_blender_min": [
+      -3.953,
+      -3.746,
+      -0.14
+    ],
+    "bounds_blender_max": [
+      4.059,
+      3.245,
+      11.822
+    ],
+    "size_xyz": [
+      8.013,
+      6.99,
+      11.962
+    ]
+  },
+  "design": "Authored organic conifer; folded needle blade sprays, swept boughs, root flares."
+}

@@ -1,0 +1,72 @@
+{
+  "asset": "Phase3_GrassRockB",
+  "objects": 9,
+  "vertices": 6211,
+  "triangles": 5232,
+  "materials": [
+    "bench_grassrockb_fern",
+    "bench_grassrockb_grass_a",
+    "bench_grassrockb_grass_b",
+    "bench_grassrockb_grass_straw",
+    "bench_grassrockb_lichen",
+    "bench_grassrockb_moss_dark",
+    "bench_grassrockb_moss_light",
+    "bench_grassrockb_moss_mid",
+    "bench_grassrockb_wet_fieldstone"
+  ],
+  "bounds_blender_min": [
+    -1.359,
+    -1.11,
+    -0.176
+  ],
+  "bounds_blender_max": [
+    1.455,
+    1.097,
+    2.281
+  ],
+  "size_xyz": [
+    2.814,
+    2.208,
+    2.458
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 777936,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_GrassRockB.glb",
+  "export_meshes": 9,
+  "source_stats": {
+    "asset": "Phase3_GrassRockB",
+    "objects": 23,
+    "vertices": 6211,
+    "triangles": 5232,
+    "materials": [
+      "bench_grassrockb_fern",
+      "bench_grassrockb_grass_a",
+      "bench_grassrockb_grass_b",
+      "bench_grassrockb_grass_straw",
+      "bench_grassrockb_lichen",
+      "bench_grassrockb_moss_dark",
+      "bench_grassrockb_moss_light",
+      "bench_grassrockb_moss_mid",
+      "bench_grassrockb_wet_fieldstone"
+    ],
+    "bounds_blender_min": [
+      -1.359,
+      -1.11,
+      -0.176
+    ],
+    "bounds_blender_max": [
+      1.455,
+      1.097,
+      2.281
+    ],
+    "size_xyz": [
+      2.814,
+      2.208,
+      2.458
+    ],
+    "blender": "5.3.1"
+  },
+  "notes": {
+    "description": "Tall leaning mossy outcrop with chipped boulder slabs, lichen, grass tufts and ferns."
+  }
+}

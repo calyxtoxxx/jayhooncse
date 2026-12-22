@@ -1,0 +1,88 @@
+{
+  "asset": "Phase3_SwampLog",
+  "objects": 17,
+  "vertices": 18393,
+  "triangles": 13780,
+  "materials": [
+    "bench_swamplog_bark",
+    "bench_swamplog_cattail",
+    "bench_swamplog_fern",
+    "bench_swamplog_frog_belly",
+    "bench_swamplog_frog_dark",
+    "bench_swamplog_frog_eye",
+    "bench_swamplog_frog_green",
+    "bench_swamplog_frog_pupil",
+    "bench_swamplog_fungus_amber",
+    "bench_swamplog_fungus_cinnamon",
+    "bench_swamplog_fungus_rim",
+    "bench_swamplog_hollow",
+    "bench_swamplog_moss_dark",
+    "bench_swamplog_moss_light",
+    "bench_swamplog_moss_mid",
+    "bench_swamplog_reed_green",
+    "bench_swamplog_reed_light"
+  ],
+  "bounds_blender_min": [
+    -2.06,
+    -0.672,
+    -0.025
+  ],
+  "bounds_blender_max": [
+    1.624,
+    0.788,
+    1.172
+  ],
+  "size_xyz": [
+    3.684,
+    1.46,
+    1.197
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 994788,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_SwampLog.glb",
+  "export_meshes": 17,
+  "source_stats": {
+    "asset": "Phase3_SwampLog",
+    "objects": 72,
+    "vertices": 18393,
+    "triangles": 13780,
+    "materials": [
+      "bench_swamplog_bark",
+      "bench_swamplog_cattail",
+      "bench_swamplog_fern",
+      "bench_swamplog_frog_belly",
+      "bench_swamplog_frog_dark",
+      "bench_swamplog_frog_eye",
+      "bench_swamplog_frog_green",
+      "bench_swamplog_frog_pupil",
+      "bench_swamplog_fungus_amber",
+      "bench_swamplog_fungus_cinnamon",
+      "bench_swamplog_fungus_rim",
+      "bench_swamplog_hollow",
+      "bench_swamplog_moss_dark",
+      "bench_swamplog_moss_light",
+      "bench_swamplog_moss_mid",
+      "bench_swamplog_reed_green",
+      "bench_swamplog_reed_light"
+    ],
+    "bounds_blender_min": [
+      -2.06,
+      -0.672,
+      -0.025
+    ],
+    "bounds_blender_max": [
+      1.624,
+      0.788,
+      1.172
+    ],
+    "size_xyz": [
+      3.684,
+      1.46,
+      1.197
+    ],
+    "blender": "5.3.1"
+  },
+  "notes": {
+    "description": "Mossy fallen log and root snag with bracket fungi, marsh reeds, fern fronds and a frog."
+  }
+}

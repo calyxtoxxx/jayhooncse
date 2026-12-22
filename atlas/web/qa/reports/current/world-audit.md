@@ -1,18 +1,18 @@
 # World geometry, placement, collision & navigation audit
 
-Generated: 2026-12-22T04:21:46.217Z
-URL: `http://127.0.0.1:61151/index.html?chars=1` at 1600x900 · headless Microsoft Edge via CDP
+Generated: 2026-12-22T05:41:12.872Z
+URL: `http://127.0.0.1:55029/index.html?chars=1` at 1600x900 · headless Microsoft Edge via CDP
 
 ## Result
 
-- **Environment records inspected:** 905
-- **Asset manifest:** 85/85 loaded; missing: none
+- **Environment records inspected:** 921
+- **Asset manifest:** 134/134 loaded; missing: none
 - **Runtime:** page exceptions 0, console errors 0
-- **Colliders:** 725 player colliders + 2 curtain rings
-- **Scene:** 3980 meshes, 7,355,209 triangles
+- **Colliders:** 733 player colliders + 2 curtain rings
+- **Scene:** 5479 meshes, 19,159,647 triangles
 - **Failure groups:** none
 
-Physical classes: static-solid 716 · interactive 1 · decorative-non-solid 182 · walkable-surface 4 · dynamic 2
+Physical classes: static-solid 724 · interactive 1 · decorative-non-solid 190 · walkable-surface 4 · dynamic 2
 
 ## 1. Asset bounds, pivots and missing assets
 
@@ -61,6 +61,55 @@ Physical classes: static-solid 716 · interactive 1 · decorative-non-solid 182 
 | Phase2_IceCrystalSpireA | -0.124 | 10.897 | 8.325 × 11.021 × 6.006 | 0.209 / 5.386 / 0.501 | 7 | 7812 | above base (hanging/pivot) |
 | Phase2_IceCrystalSpireB | -0.075 | 6.257 | 11.629 × 6.332 × 3.847 | -0.081 / 3.091 / 0.069 | 6 | 5519 | above base (hanging/pivot) |
 | Phase2_IceGeode | -0.156 | 3.505 | 4.535 × 3.661 × 3.786 | 0 / 1.675 / -0.163 | 6 | 12400 | above base (hanging/pivot) |
+| Phase3_CandyBanner | 0.061 | 3.263 | 2.492 × 3.202 × 0.344 | 0 / 1.662 / -0.001 | 13 | 13986 | offset |
+| Phase3_CandyCastle | 0 | 81.28 | 33.155 × 81.28 × 29.58 | 0.583 / 40.64 / -2.14 | 22 | 279826 | at base |
+| Phase3_CandyCottonTreeA | 0.004 | 10.198 | 8.166 × 10.194 × 6.422 | -0.048 / 5.101 / -0.201 | 15 | 34188 | at base |
+| Phase3_CandyCottonTreeB | 0.006 | 9.84 | 8.159 × 9.835 × 7.557 | -0.006 / 4.923 / 0.001 | 16 | 28978 | at base |
+| Phase3_CandyCottonTreeC | 0 | 11.17 | 8.402 × 11.17 × 8.307 | -0.013 / 5.585 / 0.008 | 15 | 34484 | at base |
+| Phase3_CandyGate | 0 | 45.349 | 18.59 × 45.349 × 48.019 | -5.776 / 22.674 / 0 | 18 | 170358 | at base |
+| Phase3_CandyHamletA | 0 | 7.578 | 6.24 × 7.578 × 6.394 | 0 / 3.789 / -0.299 | 14 | 29986 | at base |
+| Phase3_CandyHamletB | 0 | 7.722 | 6.042 × 7.722 × 6.7 | 0 / 3.861 / -0.417 | 14 | 29986 | at base |
+| Phase3_CandyHouseE | 0 | 12.31 | 6.675 × 12.31 × 6.818 | 0 / 6.155 / -0.662 | 14 | 61984 | at base |
+| Phase3_CandyHouseF | 0 | 12.922 | 6.38 × 12.922 × 6.543 | 0 / 6.461 / -0.36 | 13 | 61986 | at base |
+| Phase3_CandyHouseG | 0 | 11.585 | 7.751 × 11.585 × 6.428 | 0 / 5.792 / -0.312 | 16 | 62983 | at base |
+| Phase3_CandyHouseH | 0 | 12.36 | 7.545 × 12.36 × 6.466 | 0.177 / 6.18 / -0.278 | 21 | 62976 | at base |
+| Phase3_CandyTowerA | 0 | 70.93 | 16.519 × 70.93 × 16.922 | 0 / 35.465 / -0.209 | 13 | 93326 | at base |
+| Phase3_CandyTowerB | 0 | 73.39 | 17.878 × 73.39 × 17.878 | 0 / 36.695 / 0 | 16 | 93016 | at base |
+| Phase3_CandyTowerC | 0 | 69.36 | 17.907 × 69.36 × 17.907 | 0 / 34.68 / 0 | 17 | 75684 | at base |
+| Phase3_CandyTowerD | 0 | 58.15 | 17.993 × 58.15 × 17.993 | 0 / 29.075 / 0 | 12 | 93844 | at base |
+| Phase3_CandyTowerE | 0 | 71.72 | 16.529 × 71.72 × 16.96 | 0 / 35.86 / -0.215 | 12 | 91762 | at base |
+| Phase3_CandyTowerF | 0 | 56.741 | 17.958 × 56.741 × 17.958 | 0 / 28.37 / 0 | 18 | 85560 | at base |
+| Phase3_CandyWallSegment | 0 | 17.963 | 9.76 × 17.963 × 4.709 | 0 / 8.981 / -0.215 | 17 | 34920 | at base |
+| Phase3_CandyWallTower | 0 | 32.547 | 10.484 × 32.547 × 10.484 | 0 / 16.273 / 0 | 15 | 60924 | at base |
+| Phase3_GrassBanner | -0.03 | 3.705 | 1.917 × 3.735 × 0.4 | 0.843 / 1.837 / 0.008 | 9 | 14202 | at base |
+| Phase3_GrassFirA | -0.14 | 14.69 | 5.819 × 14.83 × 5.942 | 0.061 / 7.275 / -0.172 | 3 | 28554 | above base (hanging/pivot) |
+| Phase3_GrassFirA_LOD | -0.102 | 14.69 | 5.614 × 14.792 × 5.764 | 0.092 / 7.294 / -0.083 | 3 | 3841 | above base (hanging/pivot) |
+| Phase3_GrassFirB | -0.14 | 11.822 | 8.013 × 11.962 × 6.99 | 0.053 / 5.841 / 0.25 | 4 | 34097 | above base (hanging/pivot) |
+| Phase3_GrassFirB_LOD | -0.104 | 11.802 | 7.497 × 11.906 × 6.64 | 0.063 / 5.849 / 0.253 | 4 | 6939 | above base (hanging/pivot) |
+| Phase3_GrassRockA | -0.221 | 1.519 | 3.208 × 1.74 × 2.289 | -0.029 / 0.649 / -0.088 | 9 | 5768 | above base (hanging/pivot) |
+| Phase3_GrassRockB | -0.176 | 2.281 | 2.814 × 2.458 × 2.208 | 0.048 / 1.052 / 0.007 | 9 | 5232 | above base (hanging/pivot) |
+| Phase3_GrassWell | -0.034 | 6.479 | 6.18 × 6.513 × 5.857 | 0 / 3.223 / -0.086 | 24 | 48250 | at base |
+| Phase3_IceBanner | 0.812 | 4.755 | 3.137 × 3.943 × 0.892 | 0 / 2.784 / -0.325 | 14 | 9976 | offset |
+| Phase3_IceFlag | -0.05 | 5.38 | 2.878 × 5.43 × 1.204 | 0.821 / 2.665 / 0.043 | 17 | 9024 | at base |
+| Phase3_IceFloeA | -0.075 | 0.572 | 5.368 × 0.647 × 5.03 | 0.104 / 0.249 / 0.069 | 2 | 5226 | above base (hanging/pivot) |
+| Phase3_IceFloeB | -0.166 | 0.881 | 6.892 × 1.047 × 5.858 | 0.074 / 0.357 / -0.072 | 2 | 6951 | above base (hanging/pivot) |
+| Phase3_IceGolem | 0 | 3.504 | 3.986 × 3.504 × 2.18 | 0.034 / 1.752 / -0.033 | 15 | 11864 | at base |
+| Phase3_IceGolemB | 0 | 3.45 | 3.877 × 3.45 × 2.291 | -0.099 / 1.725 / -0.016 | 18 | 11352 | at base |
+| Phase3_IceIglooA | -0.07 | 4.713 | 6.659 × 4.783 × 7.75 | -0.027 / 2.321 / -0.464 | 15 | 15040 | above base (hanging/pivot) |
+| Phase3_IceIglooB | -0.07 | 4.968 | 9.804 × 5.038 × 9.046 | -0.431 / 2.449 / -0.483 | 31 | 26962 | above base (hanging/pivot) |
+| Phase3_IceIglooC | -0.102 | 5.34 | 6.758 × 5.442 × 7.738 | -0.001 / 2.619 / -0.454 | 14 | 17054 | above base (hanging/pivot) |
+| Phase3_IceJetty | -3.744 | 3.94 | 63.998 × 7.684 × 6.007 | 0 / 0.098 / 0.007 | 6 | 96102 | above base (hanging/pivot) |
+| Phase3_IceMountain | -0.185 | 114.704 | 92.027 × 114.889 × 89.627 | -2.709 / 57.26 / -1.529 | 18 | 228012 | above base (hanging/pivot) |
+| Phase3_IcePenguinA | 0 | 1.316 | 0.91 × 1.316 × 0.925 | 0.012 / 0.658 / -0.001 | 20 | 7840 | at base |
+| Phase3_IcePenguinB | 0.004 | 1.262 | 1.184 × 1.258 × 0.916 | 0.084 / 0.633 / -0.002 | 17 | 7064 | at base |
+| Phase3_IcePenguinC | 0 | 2 | 1.091 × 2 × 1.21 | 0.048 / 1 / -0.148 | 28 | 7824 | at base |
+| Phase3_IceWallSegment | -0.797 | 22.7 | 11.635 × 23.497 × 8.236 | -0.002 / 10.951 / 0.018 | 13 | 34970 | above base (hanging/pivot) |
+| Phase3_IceWallTower | -0.028 | 32.838 | 15.36 × 32.866 × 16.416 | 0.113 / 16.405 / -1.376 | 16 | 64060 | at base |
+| Phase3_SwampDock | -0.422 | 1.549 | 6.25 × 1.971 × 3.577 | 0 / 0.564 / -0.789 | 11 | 32136 | above base (hanging/pivot) |
+| Phase3_SwampLilies | -0.019 | 0.321 | 2.819 × 0.34 × 2.606 | -0.043 / 0.151 / -0.023 | 18 | 8358 | at base |
+| Phase3_SwampLog | -0.025 | 1.172 | 3.684 × 1.197 × 1.46 | -0.218 / 0.574 / -0.058 | 17 | 13780 | at base |
+| Phase3_SwampReeds | 0 | 1.803 | 1.65 × 1.803 × 1.601 | -0.12 / 0.902 / -0.03 | 12 | 3714 | at base |
+| Phase3_SwampWillow | -0.195 | 10.345 | 13.836 × 10.54 × 13.019 | 0.598 / 5.075 / 0.078 | 3 | 34058 | above base (hanging/pivot) |
 | cart | 0 | 0.536 | 0.893 × 0.536 × 1.34 | 0 / 0.268 / 0.025 | 3 | 608 | at base |
 | cartHigh | 0 | 0.861 | 0.893 × 0.861 × 1.39 | 0 / 0.43 / 0.05 | 3 | 1028 | at base |
 | stall | 0 | 0.366 | 0.65 × 0.366 × 1 | 0 / 0.183 / 0 | 1 | 106 | at base |
@@ -104,22 +153,24 @@ Physical classes: static-solid 716 · interactive 1 · decorative-non-solid 182 
 | flag | 0 | 0.866 | 0.106 × 0.866 × 0.432 | 0 / 0.433 / -0.163 | 1 | 144 | at base |
 | rocksBig | 0 | 0.5 | 1.201 × 0.5 × 1.348 | 0 / 0.25 / 0 | 1 | 150 | at base |
 
-Legacy manifest models not instantiated in this build: Phase2_CandyPlanter, bench, rockLarge, rockSmall, snowTreeA, snowTreeB, pine, pine1, pine2, pine3.
+Legacy manifest models not instantiated in this build: Phase2_CandyPlanter, Phase3_CandyBanner, Phase3_CandyWallSegment, Phase3_GrassRockA, Phase3_GrassRockB, Phase3_IceFloeA, Phase3_IceFloeB, Phase3_IceWallSegment, Phase3_SwampLilies, Phase3_SwampLog, Phase3_SwampReeds, bench, rockLarge, rockSmall, snowTreeA, snowTreeB, pine, pine1, pine2, pine3, flag.
 
 ## 2. Grounding and support
 
-- Terrain-seated records checked with dense footprint sampling: **796** (796 pass / 0 fail).
+- Terrain-seated records checked with dense footprint sampling: **804** (804 pass / 0 fail).
 - Cottage foundations checked: **9** — failures: 0.
 - Asset-surface items (market food / log-top breakfast): **26** checked — failures: 0.
 - Wall-mounted hanging lanterns: failures: 0.
 
 ## 3. Collider integrity
 
-- Collider issues: 0; static solids with a collider: 714/716; interactive with a collider: 1/1; missing: 0; footprint/height mismatches: 0.
+- Collider issues: 0; static solids with a collider: 722/724; interactive with a collider: 1/1; missing: 0; footprint/height mismatches: 0.
 
 ## 4. Unintended object intersections
 
-- Solid-vs-solid overlaps: **0**; decorative overlaps: 0.
+- Solid-vs-solid overlaps: **0**; decorative overlaps: 2.
+  - soft: ice-hanging-lantern × ice-wall-banner @ -573.06,226.26
+  - soft: ice-hanging-lantern × ice-wall-banner @ -366.94,153.74
 
 ## 5. Navigation
 
@@ -173,17 +224,17 @@ Legacy manifest models not instantiated in this build: Phase2_CandyPlanter, benc
 | Hero kind | Records | Triangles | Bounds min | Bounds max |
 |---|---:|---:|---|---|
 | treehouse | 1 | 10,421 | [-11.5,27.7,-11.7] | [24.9,58.9,17.3] |
-| firepit | 1 | 8,660 | [-19.4,22.2,-29.4] | [-12.6,27.8,-22.6] |
-| candy-castle | 1 | 99,312 | [424,30.3,-356] | [486,154.8,-294] |
-| candy-tower | 6 | 81,984 | [410.2,30.3,-354.4] | [442.9,162,-332.2] |
-| candy-wall | 1 | 80,412 | [362.1,30,-423.2] | [553.2,62.4,-226.8] |
+| firepit | 1 | 69,236 | [-19.3,22.6,-29.4] | [-12.5,27.8,-22.7] |
+| candy-castle | 1 | 279,826 | [438.1,30.3,-342.2] | [467.6,111.6,-309] |
+| candy-tower | 6 | 533,192 | [409.9,30.3,-354.1] | [432.3,100.7,-331.9] |
+| candy-wall | 1 | 2,416,164 | [357.7,30,-421.9] | [552.2,62.6,-229.5] |
 | candy-floor | 1 | 6,588 | [357,30,-421] | [551,30.3,-229] |
-| ice-mountain | 1 | 4,140 | [-528.5,21,136.1] | [-436.4,118,235.8] |
+| ice-mountain | 1 | 228,012 | [-532.7,20.8,137.7] | [-440.7,135.7,227.3] |
 | ice-stair | 1 | 27,300 | [-458,19.8,179] | [-373.8,62.6,189] |
 | ice-lake | 1 | 192 | [-381,19.1,44] | [-249,21.1,152] |
-| ice-jetty | 1 | 4,752 | [-377.8,20.3,127] | [-312.8,21.7,133] |
-| ice-wall | 1 | 24,564 | [-578.9,21,80.9] | [-364.3,53.5,299.1] |
-| candy-gate | 1 | 17,568 | [334,30,-353.4] | [357.6,81.6,-296.6] |
+| ice-jetty | 1 | 96,102 | [-377.5,17.3,127] | [-313.5,24.9,133] |
+| ice-wall | 1 | 2,383,220 | [-583.6,20.2,76.4] | [-361.9,53.9,303.6] |
+| candy-gate | 1 | 170,358 | [339.9,30.2,-349] | [358.5,75.5,-301] |
 | ice-gatehouse | 1 | 206,964 | [-367.5,19.3,164.5] | [-350,74,214] |
 
 ## Failure groups

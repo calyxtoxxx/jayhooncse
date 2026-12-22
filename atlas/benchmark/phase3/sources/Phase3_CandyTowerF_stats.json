@@ -1,0 +1,90 @@
+{
+  "asset": "Phase3_CandyTowerF",
+  "objects": 18,
+  "vertices": 45267,
+  "triangles": 85560,
+  "materials": [
+    "ctF_bottle_glass_clear",
+    "ctF_brass",
+    "ctF_cherry_glaze",
+    "ctF_chocolate",
+    "ctF_cocoa",
+    "ctF_copper_cap",
+    "ctF_frosting_cream",
+    "ctF_frosting_lilac",
+    "ctF_frosting_mint",
+    "ctF_frosting_rose",
+    "ctF_gold_leaf",
+    "ctF_porcelain",
+    "ctF_soda_bottle_emerald",
+    "ctF_soda_lip_glaze",
+    "ctF_soda_pop",
+    "ctF_wafer",
+    "ctF_window_honey",
+    "ctF_window_rose"
+  ],
+  "bounds_blender_min": [
+    -8.979,
+    -8.979,
+    0.0
+  ],
+  "bounds_blender_max": [
+    8.979,
+    8.979,
+    56.741
+  ],
+  "size_xyz": [
+    17.958,
+    17.958,
+    56.741
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 5591712,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_CandyTowerF.glb",
+  "export_meshes": 18,
+  "source_stats": {
+    "asset": "Phase3_CandyTowerF",
+    "objects": 630,
+    "vertices": 45267,
+    "triangles": 85560,
+    "materials": [
+      "ctF_bottle_glass_clear",
+      "ctF_brass",
+      "ctF_cherry_glaze",
+      "ctF_chocolate",
+      "ctF_cocoa",
+      "ctF_copper_cap",
+      "ctF_frosting_cream",
+      "ctF_frosting_lilac",
+      "ctF_frosting_mint",
+      "ctF_frosting_rose",
+      "ctF_gold_leaf",
+      "ctF_porcelain",
+      "ctF_soda_bottle_emerald",
+      "ctF_soda_lip_glaze",
+      "ctF_soda_pop",
+      "ctF_wafer",
+      "ctF_window_honey",
+      "ctF_window_rose"
+    ],
+    "bounds_blender_min": [
+      -8.979,
+      -8.979,
+      0.0
+    ],
+    "bounds_blender_max": [
+      8.979,
+      8.979,
+      56.741
+    ],
+    "size_xyz": [
+      17.958,
+      17.958,
+      56.741
+    ],
+    "blender": "5.3.1"
+  },
+  "tri_budget_ok": true,
+  "mat_budget_ok": true,
+  "glb_budget_ok": true
+}

@@ -1,0 +1,128 @@
+{
+  "asset": "Phase3_CandyGate",
+  "objects": 18,
+  "vertices": 89985,
+  "triangles": 170358,
+  "materials": [
+    "p3cand_candy_cane",
+    "p3cand_cherry_glaze",
+    "p3cand_cocoa_glaze",
+    "p3cand_dark_cocoa_iron",
+    "p3cand_dusk_glass",
+    "p3cand_frosting_cream",
+    "p3cand_frosting_mint",
+    "p3cand_frosting_rose",
+    "p3cand_gold_leaf",
+    "p3cand_lantern_glow",
+    "p3cand_mint_gloss",
+    "p3cand_mint_leaf",
+    "p3cand_pearl_white",
+    "p3cand_rose_gloss",
+    "p3cand_stained_glass",
+    "p3cand_sugar_marble",
+    "p3cand_wafer_ashlar",
+    "p3cand_wafer_block"
+  ],
+  "bounds_blender_min": [
+    -15.071,
+    -24.009,
+    0.0
+  ],
+  "bounds_blender_max": [
+    3.52,
+    24.009,
+    45.349
+  ],
+  "size_xyz": [
+    18.59,
+    48.019,
+    45.349
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 9022060,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_CandyGate.glb",
+  "export_meshes": 18,
+  "source_stats": {
+    "asset": "Phase3_CandyGate",
+    "objects": 1820,
+    "vertices": 89985,
+    "triangles": 170358,
+    "materials": [
+      "p3cand_candy_cane",
+      "p3cand_cherry_glaze",
+      "p3cand_cocoa_glaze",
+      "p3cand_dark_cocoa_iron",
+      "p3cand_dusk_glass",
+      "p3cand_frosting_cream",
+      "p3cand_frosting_mint",
+      "p3cand_frosting_rose",
+      "p3cand_gold_leaf",
+      "p3cand_lantern_glow",
+      "p3cand_mint_gloss",
+      "p3cand_mint_leaf",
+      "p3cand_pearl_white",
+      "p3cand_rose_gloss",
+      "p3cand_stained_glass",
+      "p3cand_sugar_marble",
+      "p3cand_wafer_ashlar",
+      "p3cand_wafer_block"
+    ],
+    "bounds_blender_min": [
+      -15.071,
+      -24.009,
+      0.0
+    ],
+    "bounds_blender_max": [
+      3.52,
+      24.009,
+      45.349
+    ],
+    "size_xyz": [
+      18.59,
+      48.019,
+      45.349
+    ],
+    "blender": "5.3.1"
+  },
+  "glb_mb": 8.604,
+  "design": {
+    "role": "replacement Candy Kingdom gateway at Candy local (-100, 0)",
+    "axis_convention": "origin on ground at passage centre; passage/road along local X; the two faces at +X and -X are detailed identically (twin fronts); towers at Z=+/-11.5; guardians at X=-13, Z=+/-22",
+    "placement_in_candy": "translate to Candy local (-100, 0, 0) with YAW 0 so local axes equal Candy axes. Guardians then sit exactly at Candy (-113, +/-22) on the existing radius-6.3 colliders. Because both faces are identical and equally ornate, the outer approach (world -X side) still sees a full baroque front. Do NOT rotate: yaw pi would move the statues to (-87, -/+22) and off their colliders.",
+    "tower_centres_z": [
+      11.5,
+      -11.5
+    ],
+    "tower_height_m": 45.35,
+    "three_ds_bounds_x": [
+      -15.071,
+      3.52
+    ],
+    "three_ds_bounds_y": [
+      -24.009,
+      24.009
+    ],
+    "three_ds_bounds_z": [
+      0.0,
+      45.349
+    ],
+    "arch_intrados_half_span_m": 9.3,
+    "arch_springing_z_m": 13.0,
+    "arch_crown_soffit_z_m": 23.55,
+    "arch_soffit_at_absZ_5_m": 21.896,
+    "clear_ground_gap_between_plinths_m": 17.88,
+    "clear_gap_between_shafts_m": 18.93,
+    "central_15m_reserved_corridor": "Z in [-7.5, +7.5] is free of all mesh below the soffit and above it all the way up (no banner or lantern enters it)",
+    "guardian_positions_rel_gate": [
+      [
+        -13.0,
+        22.0
+      ],
+      [
+        -13.0,
+        -22.0
+      ]
+    ],
+    "title_text_created": true
+  }
+}

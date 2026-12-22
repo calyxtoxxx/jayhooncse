@@ -1,0 +1,93 @@
+{
+  "asset": "Phase3_CandyHouseH",
+  "objects": 21,
+  "vertices": 34178,
+  "triangles": 62976,
+  "materials": [
+    "p3h_blue",
+    "p3h_brass",
+    "p3h_choco",
+    "p3h_cream",
+    "p3h_dark",
+    "p3h_glass",
+    "p3h_glass_cool",
+    "p3h_globe",
+    "p3h_gold",
+    "p3h_grape",
+    "p3h_icing",
+    "p3h_lamp",
+    "p3h_lemon",
+    "p3h_lilac",
+    "p3h_lime",
+    "p3h_mint",
+    "p3h_orange",
+    "p3h_pink",
+    "p3h_red",
+    "p3h_rose",
+    "p3h_wafer"
+  ],
+  "bounds_blender_min": [
+    -3.596,
+    -2.955,
+    0.0
+  ],
+  "bounds_blender_max": [
+    3.949,
+    3.511,
+    12.36
+  ],
+  "size_xyz": [
+    7.545,
+    6.466,
+    12.36
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 5506476,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_CandyHouseH.glb",
+  "export_meshes": 21,
+  "source_stats": {
+    "asset": "Phase3_CandyHouseH",
+    "objects": 21,
+    "vertices": 34178,
+    "triangles": 62976,
+    "materials": [
+      "p3h_blue",
+      "p3h_brass",
+      "p3h_choco",
+      "p3h_cream",
+      "p3h_dark",
+      "p3h_glass",
+      "p3h_glass_cool",
+      "p3h_globe",
+      "p3h_gold",
+      "p3h_grape",
+      "p3h_icing",
+      "p3h_lamp",
+      "p3h_lemon",
+      "p3h_lilac",
+      "p3h_lime",
+      "p3h_mint",
+      "p3h_orange",
+      "p3h_pink",
+      "p3h_red",
+      "p3h_rose",
+      "p3h_wafer"
+    ],
+    "bounds_blender_min": [
+      -3.596,
+      -2.955,
+      0.0
+    ],
+    "bounds_blender_max": [
+      3.949,
+      3.511,
+      12.36
+    ],
+    "size_xyz": [
+      7.545,
+      6.466,
+      12.36
+    ],
+    "blender": "5.3.1"
+  }
+}

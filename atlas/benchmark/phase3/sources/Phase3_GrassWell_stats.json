@@ -1,0 +1,102 @@
+{
+  "asset": "Phase3_GrassWell",
+  "objects": 24,
+  "vertices": 30600,
+  "triangles": 48250,
+  "materials": [
+    "bench_grasswell_coping",
+    "bench_grasswell_dark_oak",
+    "bench_grasswell_fieldstone",
+    "bench_grasswell_flower_center",
+    "bench_grasswell_flower_coral",
+    "bench_grasswell_flower_cream",
+    "bench_grasswell_flower_gold",
+    "bench_grasswell_flower_pink",
+    "bench_grasswell_forged_iron",
+    "bench_grasswell_grass_a",
+    "bench_grasswell_grass_b",
+    "bench_grasswell_ivy_dark",
+    "bench_grasswell_ivy_light",
+    "bench_grasswell_lantern_glass",
+    "bench_grasswell_lime_mortar",
+    "bench_grasswell_moss",
+    "bench_grasswell_oak",
+    "bench_grasswell_rope",
+    "bench_grasswell_slate",
+    "bench_grasswell_slate_brown",
+    "bench_grasswell_slate_lichen",
+    "bench_grasswell_stem",
+    "bench_grasswell_water",
+    "bench_grasswell_wet_shaft"
+  ],
+  "bounds_blender_min": [
+    -3.09,
+    -2.842,
+    -0.034
+  ],
+  "bounds_blender_max": [
+    3.09,
+    3.015,
+    6.479
+  ],
+  "size_xyz": [
+    6.18,
+    5.857,
+    6.513
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 6234488,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_GrassWell.glb",
+  "export_meshes": 24,
+  "source_stats": {
+    "asset": "Phase3_GrassWell",
+    "objects": 470,
+    "vertices": 30600,
+    "triangles": 48250,
+    "materials": [
+      "bench_grasswell_coping",
+      "bench_grasswell_dark_oak",
+      "bench_grasswell_fieldstone",
+      "bench_grasswell_flower_center",
+      "bench_grasswell_flower_coral",
+      "bench_grasswell_flower_cream",
+      "bench_grasswell_flower_gold",
+      "bench_grasswell_flower_pink",
+      "bench_grasswell_forged_iron",
+      "bench_grasswell_grass_a",
+      "bench_grasswell_grass_b",
+      "bench_grasswell_ivy_dark",
+      "bench_grasswell_ivy_light",
+      "bench_grasswell_lantern_glass",
+      "bench_grasswell_lime_mortar",
+      "bench_grasswell_moss",
+      "bench_grasswell_oak",
+      "bench_grasswell_rope",
+      "bench_grasswell_slate",
+      "bench_grasswell_slate_brown",
+      "bench_grasswell_slate_lichen",
+      "bench_grasswell_stem",
+      "bench_grasswell_water",
+      "bench_grasswell_wet_shaft"
+    ],
+    "bounds_blender_min": [
+      -3.09,
+      -2.842,
+      -0.034
+    ],
+    "bounds_blender_max": [
+      3.09,
+      3.015,
+      6.479
+    ],
+    "size_xyz": [
+      6.18,
+      5.857,
+      6.513
+    ],
+    "blender": "5.3.1"
+  },
+  "notes": {
+    "description": "Handcrafted fieldstone village well with slate gable roof, windlass, bucket and ivy."
+  }
+}

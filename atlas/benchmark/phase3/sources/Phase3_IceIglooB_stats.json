@@ -1,0 +1,123 @@
+{
+  "asset": "Phase3_IceIglooB",
+  "objects": 31,
+  "vertices": 14853,
+  "triangles": 26962,
+  "materials": [
+    "p3_antler_ivory",
+    "p3_antler_weathered",
+    "p3_coal_black",
+    "p3_dark_glacial_stone",
+    "p3_dark_leather",
+    "p3_deep_glacier_ice",
+    "p3_fish_dark_fins",
+    "p3_fish_pale_belly",
+    "p3_fish_peach_belly",
+    "p3_fish_salmon_fins",
+    "p3_fish_salmon_scales",
+    "p3_fish_silver_scales",
+    "p3_fish_teal_fins",
+    "p3_fish_teal_scales",
+    "p3_forged_dark_iron",
+    "p3_frosted_bronze",
+    "p3_frosted_ice_edge",
+    "p3_hemp_cord",
+    "p3_ice_packed_blocks",
+    "p3_lantern_amber",
+    "p3_mid_glacier_ice",
+    "p3_pale_glacier_ice",
+    "p3_rune_cyan_glow",
+    "p3_silver_inlay",
+    "p3_snow_crust",
+    "p3_warm_window_amber",
+    "p3_weathered_timber",
+    "p3_window_glacier_cyan",
+    "p3_wool_crimson",
+    "p3_wool_frost_blue",
+    "p3_wool_midnight"
+  ],
+  "bounds_blender_min": [
+    -5.333,
+    -4.04,
+    -0.07
+  ],
+  "bounds_blender_max": [
+    4.471,
+    5.006,
+    4.968
+  ],
+  "size_xyz": [
+    9.804,
+    9.046,
+    5.038
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 3513212,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_IceIglooB.glb",
+  "export_meshes": 31,
+  "source_stats": {
+    "asset": "Phase3_IceIglooB",
+    "objects": 618,
+    "vertices": 14853,
+    "triangles": 26962,
+    "materials": [
+      "p3_antler_ivory",
+      "p3_antler_weathered",
+      "p3_coal_black",
+      "p3_dark_glacial_stone",
+      "p3_dark_leather",
+      "p3_deep_glacier_ice",
+      "p3_fish_dark_fins",
+      "p3_fish_pale_belly",
+      "p3_fish_peach_belly",
+      "p3_fish_salmon_fins",
+      "p3_fish_salmon_scales",
+      "p3_fish_silver_scales",
+      "p3_fish_teal_fins",
+      "p3_fish_teal_scales",
+      "p3_forged_dark_iron",
+      "p3_frosted_bronze",
+      "p3_frosted_ice_edge",
+      "p3_hemp_cord",
+      "p3_ice_packed_blocks",
+      "p3_lantern_amber",
+      "p3_mid_glacier_ice",
+      "p3_pale_glacier_ice",
+      "p3_rune_cyan_glow",
+      "p3_silver_inlay",
+      "p3_snow_crust",
+      "p3_warm_window_amber",
+      "p3_weathered_timber",
+      "p3_window_glacier_cyan",
+      "p3_wool_crimson",
+      "p3_wool_frost_blue",
+      "p3_wool_midnight"
+    ],
+    "bounds_blender_min": [
+      -5.333,
+      -4.04,
+      -0.07
+    ],
+    "bounds_blender_max": [
+      4.471,
+      5.006,
+      4.968
+    ],
+    "size_xyz": [
+      9.804,
+      9.046,
+      5.038
+    ],
+    "blender": "5.3.1"
+  },
+  "metadata": {
+    "family": "ice-settlements",
+    "variant": "B community double-dome camp",
+    "texture_sets": [
+      "iglacie_ice",
+      "iglacie_snow",
+      "iglacie_wood"
+    ],
+    "notes": "foundation stone uses a flat dark stone material to stay within the 4 MB GLB budget"
+  }
+}

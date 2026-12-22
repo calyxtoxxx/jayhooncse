@@ -1,0 +1,742 @@
+{
+  "generatedAt": "2026-12-22T05:34:30.372Z",
+  "url": "http://127.0.0.1:53724/index.html?chars=0",
+  "viewport": "1600x900",
+  "shots": [
+    {
+      "name": "c01-candy-castle-entrance",
+      "pos": [
+        406,
+        52,
+        -300
+      ],
+      "target": [
+        452,
+        67,
+        -324
+      ],
+      "fov": 50,
+      "file": "phase3-evidence/c01-candy-castle-entrance.jpg"
+    },
+    {
+      "name": "c02-candy-castle-upper",
+      "pos": [
+        426,
+        66,
+        -312
+      ],
+      "target": [
+        454,
+        81,
+        -325
+      ],
+      "fov": 45,
+      "file": "phase3-evidence/c02-candy-castle-upper.jpg"
+    },
+    {
+      "name": "c03-candy-tower-peppermint-lighthouse",
+      "pos": [
+        455,
+        45,
+        -325
+      ],
+      "target": [
+        455,
+        58,
+        -325
+      ],
+      "fov": 52,
+      "file": "phase3-evidence/c03-candy-tower-peppermint-lighthouse.jpg"
+    },
+    {
+      "name": "c04-candy-tower-macaron-pagoda",
+      "pos": [
+        455,
+        46,
+        -325
+      ],
+      "target": [
+        455,
+        59,
+        -325
+      ],
+      "fov": 52,
+      "file": "phase3-evidence/c04-candy-tower-macaron-pagoda.jpg"
+    },
+    {
+      "name": "c05-candy-tower-soda-bottle",
+      "pos": [
+        455,
+        44,
+        -325
+      ],
+      "target": [
+        455,
+        57,
+        -325
+      ],
+      "fov": 52,
+      "file": "phase3-evidence/c05-candy-tower-soda-bottle.jpg"
+    },
+    {
+      "name": "c06-candy-gate-front",
+      "pos": [
+        312,
+        48,
+        -313
+      ],
+      "target": [
+        355,
+        52,
+        -325
+      ],
+      "fov": 51,
+      "file": "phase3-evidence/c06-candy-gate-front.jpg"
+    },
+    {
+      "name": "c07-candy-wall-bay",
+      "pos": [
+        380.76,
+        38.5,
+        -238.49
+      ],
+      "target": [
+        395.74,
+        41.5,
+        -255.94
+      ],
+      "fov": 48,
+      "file": "phase3-evidence/c07-candy-wall-bay.jpg"
+    },
+    {
+      "name": "c08-candy-marzipan-inn",
+      "pos": [
+        500.99,
+        36.6,
+        -308.27
+      ],
+      "target": [
+        509.73,
+        35.4,
+        -305.8
+      ],
+      "fov": 49,
+      "file": "phase3-evidence/c08-candy-marzipan-inn.jpg"
+    },
+    {
+      "name": "c09-candy-toy-emporium",
+      "pos": [
+        484.29,
+        36.4,
+        -291.58
+      ],
+      "target": [
+        497.74,
+        35.8,
+        -284.65
+      ],
+      "fov": 49,
+      "file": "phase3-evidence/c09-candy-toy-emporium.jpg"
+    },
+    {
+      "name": "c10-candy-peppermint-hamlet",
+      "pos": [
+        656.79,
+        31.93,
+        -222.52
+      ],
+      "target": [
+        642.37,
+        34,
+        -224.13
+      ],
+      "fov": 47,
+      "file": "phase3-evidence/c10-candy-peppermint-hamlet.jpg"
+    },
+    {
+      "name": "c11-candy-lollipop-bouquet",
+      "pos": [
+        591,
+        32.6,
+        -274.24
+      ],
+      "target": [
+        587,
+        35.4,
+        -262.74
+      ],
+      "fov": 50,
+      "file": "phase3-evidence/c11-candy-lollipop-bouquet.jpg"
+    },
+    {
+      "name": "c12-candy-waffle-softserve-tree",
+      "pos": [
+        411.54,
+        35.2,
+        -508.02
+      ],
+      "target": [
+        416.54,
+        35.2,
+        -489.52
+      ],
+      "fov": 49,
+      "file": "phase3-evidence/c12-candy-waffle-softserve-tree.jpg"
+    },
+    {
+      "name": "i01-ice-mountain-portal",
+      "pos": [
+        -392,
+        55,
+        177
+      ],
+      "target": [
+        -466,
+        72,
+        183
+      ],
+      "fov": 49,
+      "file": "phase3-evidence/i01-ice-mountain-portal.jpg"
+    },
+    {
+      "name": "i02-ice-mountain-southhall",
+      "pos": [
+        -448,
+        58,
+        260
+      ],
+      "target": [
+        -478,
+        69,
+        218
+      ],
+      "fov": 53,
+      "file": "phase3-evidence/i02-ice-mountain-southhall.jpg"
+    },
+    {
+      "name": "i03-ice-curtain-wall-bay",
+      "pos": [
+        -554.84,
+        29.5,
+        264.65
+      ],
+      "target": [
+        -548.08,
+        33.5,
+        258.7
+      ],
+      "fov": 48,
+      "file": "phase3-evidence/i03-ice-curtain-wall-bay.jpg"
+    },
+    {
+      "name": "i04-ice-curtain-wall-tower",
+      "pos": [
+        -564.34,
+        38,
+        137.43
+      ],
+      "target": [
+        -560.85,
+        42,
+        139.37
+      ],
+      "fov": 48,
+      "file": "phase3-evidence/i04-ice-curtain-wall-tower.jpg"
+    },
+    {
+      "name": "i05-ice-community-igloo",
+      "pos": [
+        -408.31,
+        24.8,
+        220.79
+      ],
+      "target": [
+        -408.59,
+        23.4,
+        229.48
+      ],
+      "fov": 48,
+      "file": "phase3-evidence/i05-ice-community-igloo.jpg"
+    },
+    {
+      "name": "i06-ice-classic-igloo",
+      "pos": [
+        -412.03,
+        23.8,
+        232.36
+      ],
+      "target": [
+        -412.6,
+        23.1,
+        238.36
+      ],
+      "fov": 47,
+      "file": "phase3-evidence/i06-ice-classic-igloo.jpg"
+    },
+    {
+      "name": "i07-ice-penguin",
+      "pos": [
+        -425.86,
+        22.35,
+        157.58
+      ],
+      "target": [
+        -427.44,
+        22.05,
+        160.78
+      ],
+      "fov": 38,
+      "file": "phase3-evidence/i07-ice-penguin.jpg"
+    },
+    {
+      "name": "i08-ice-snow-golem",
+      "pos": [
+        -439.46,
+        23.5,
+        131.53
+      ],
+      "target": [
+        -441.66,
+        23,
+        137.83
+      ],
+      "fov": 44,
+      "file": "phase3-evidence/i08-ice-snow-golem.jpg"
+    },
+    {
+      "name": "i09-ice-district-flag",
+      "pos": [
+        -558.88,
+        23.2,
+        262.34
+      ],
+      "target": [
+        -563.28,
+        23.6,
+        255.34
+      ],
+      "fov": 44,
+      "file": "phase3-evidence/i09-ice-district-flag.jpg"
+    },
+    {
+      "name": "i10-ice-heraldic-banner",
+      "pos": [
+        -358.08,
+        41.4,
+        243.49
+      ],
+      "target": [
+        -371.34,
+        40.2,
+        236.45
+      ],
+      "fov": 43,
+      "file": "phase3-evidence/i10-ice-heraldic-banner.jpg"
+    },
+    {
+      "name": "i11-ice-jetty-detail",
+      "pos": [
+        -320,
+        24.1,
+        135
+      ],
+      "target": [
+        -346,
+        22,
+        128
+      ],
+      "fov": 49,
+      "file": "phase3-evidence/i11-ice-jetty-detail.jpg"
+    },
+    {
+      "name": "i12-ice-pool-floes",
+      "pos": [
+        -299,
+        26.2,
+        94
+      ],
+      "target": [
+        -325,
+        21.6,
+        110
+      ],
+      "fov": 48,
+      "file": "phase3-evidence/i12-ice-pool-floes.jpg"
+    },
+    {
+      "name": "g01-grass-well-shaded-side",
+      "pos": [
+        36.27,
+        27.57,
+        -25.28
+      ],
+      "target": [
+        44.07,
+        27.46,
+        -24.08
+      ],
+      "fov": 42,
+      "file": "phase3-evidence/g01-grass-well-shaded-side.jpg"
+    },
+    {
+      "name": "g02-grass-swamp-pool",
+      "pos": [
+        61.93,
+        22.28,
+        -48.02
+      ],
+      "target": [
+        47.43,
+        15.63,
+        -60.52
+      ],
+      "fov": 53,
+      "file": "phase3-evidence/g02-grass-swamp-pool.jpg"
+    },
+    {
+      "name": "g03-grass-swamp-dock-punt",
+      "pos": [
+        35.03,
+        22.25,
+        -46.39
+      ],
+      "target": [
+        43.03,
+        19.15,
+        -50.89
+      ],
+      "fov": 46,
+      "file": "phase3-evidence/g03-grass-swamp-dock-punt.jpg"
+    },
+    {
+      "name": "g04-grass-swamp-lilies",
+      "pos": [
+        55.23,
+        17.59,
+        -54.32
+      ],
+      "target": [
+        50.83,
+        15.77,
+        -58.32
+      ],
+      "fov": 43,
+      "file": "phase3-evidence/g04-grass-swamp-lilies.jpg"
+    },
+    {
+      "name": "g05-grass-authored-fir",
+      "pos": [
+        -36.02,
+        -0.06,
+        -105.7
+      ],
+      "target": [
+        -44.52,
+        4.321837386416284,
+        -110.2
+      ],
+      "fov": 48,
+      "file": "phase3-evidence/g05-grass-authored-fir.jpg"
+    },
+    {
+      "name": "g06-grass-treehouse-surroundings",
+      "pos": [
+        54,
+        38,
+        70
+      ],
+      "target": [
+        0,
+        29,
+        0
+      ],
+      "fov": 48,
+      "file": "phase3-evidence/g06-grass-treehouse-surroundings.jpg"
+    }
+  ],
+  "layout": {
+    "world": {
+      "hill": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "candy": {
+        "x": 455,
+        "y": 0,
+        "z": -325
+      },
+      "ice": {
+        "x": -470,
+        "y": 0,
+        "z": 190
+      }
+    },
+    "towers": [
+      {
+        "id": "candy:candy-tower:71",
+        "key": "Phase3_CandyTowerA",
+        "x": 455,
+        "y": 30.28,
+        "z": -325,
+        "fx": 0,
+        "fz": -1,
+        "sy": 30.28,
+        "fy": 421,
+        "fz0": -343
+      },
+      {
+        "id": "candy:candy-tower:72",
+        "key": "Phase3_CandyTowerB",
+        "x": 455,
+        "y": 30.28,
+        "z": -325,
+        "fx": 0,
+        "fz": -1,
+        "sy": 30.28,
+        "fy": 485,
+        "fz0": -348
+      },
+      {
+        "id": "candy:candy-tower:73",
+        "key": "Phase3_CandyTowerC",
+        "x": 455,
+        "y": 30.28,
+        "z": -325,
+        "fx": 0,
+        "fz": -1,
+        "sy": 30.28,
+        "fy": 457,
+        "fz0": -289
+      },
+      {
+        "id": "candy:candy-tower:74",
+        "key": "Phase3_CandyTowerD",
+        "x": 455,
+        "y": 30.28,
+        "z": -325,
+        "fx": 0,
+        "fz": -1,
+        "sy": 30.28,
+        "fy": 428,
+        "fz0": -301
+      },
+      {
+        "id": "candy:candy-tower:75",
+        "key": "Phase3_CandyTowerE",
+        "x": 455,
+        "y": 30.28,
+        "z": -325,
+        "fx": 0,
+        "fz": -1,
+        "sy": 30.28,
+        "fy": 488,
+        "fz0": -307
+      },
+      {
+        "id": "candy:candy-tower:76",
+        "key": "Phase3_CandyTowerF",
+        "x": 455,
+        "y": 30.28,
+        "z": -325,
+        "fx": 0,
+        "fz": -1,
+        "sy": 30.28,
+        "fy": 408,
+        "fz0": -310
+      }
+    ],
+    "gate": {
+      "id": "candy:candy-gate:69",
+      "key": "Phase3_CandyGate",
+      "x": 455,
+      "y": 30,
+      "z": -325,
+      "fx": 0,
+      "fz": -1,
+      "sy": 30,
+      "fy": 355,
+      "fz0": -325
+    },
+    "houseG": {
+      "id": "candy:candy-house:86",
+      "key": "Phase3_CandyHouseG",
+      "x": 509.73,
+      "y": 30.28,
+      "z": -305.8,
+      "fx": -0.944,
+      "fz": -0.331,
+      "sy": 30.28,
+      "fy": 509.73,
+      "fz0": -305.8
+    },
+    "houseH": {
+      "id": "candy:candy-house:87",
+      "key": "Phase3_CandyHouseH",
+      "x": 497.74,
+      "y": 30.28,
+      "z": -284.65,
+      "fx": -0.727,
+      "fz": -0.687,
+      "sy": 30.28,
+      "fy": 497.74,
+      "fz0": -284.65
+    },
+    "hamlet": {
+      "id": "candy:candy-hamlet-house:257",
+      "key": "Phase3_CandyHamletB",
+      "x": 642.37,
+      "y": 29.82,
+      "z": -224.13,
+      "fx": 0.993,
+      "fz": -0.121,
+      "sy": 29.82,
+      "fy": 642.37,
+      "fz0": -224.13
+    },
+    "cotton": {
+      "id": "candy:cotton-tree:230",
+      "key": "Phase3_CandyCottonTreeB",
+      "x": 587,
+      "y": 30,
+      "z": -262.74,
+      "fx": 0,
+      "fz": -1,
+      "sy": 30,
+      "fy": 587,
+      "fz0": -262.74
+    },
+    "cottonC": {
+      "id": "candy:cotton-tree:229",
+      "key": "Phase3_CandyCottonTreeC",
+      "x": 416.54,
+      "y": 30,
+      "z": -489.52,
+      "fx": 0,
+      "fz": -1,
+      "sy": 30,
+      "fy": 416.54,
+      "fz0": -489.52
+    },
+    "iglooB": {
+      "id": "ice:igloo:375",
+      "key": "Phase3_IceIglooB",
+      "x": -408.59,
+      "y": 21,
+      "z": 229.48,
+      "fx": -0.227,
+      "fz": -0.974,
+      "sy": 21,
+      "fy": -408.59,
+      "fz0": 229.48
+    },
+    "iglooA": {
+      "id": "ice:igloo:374",
+      "key": "Phase3_IceIglooA",
+      "x": -412.6,
+      "y": 21,
+      "z": 238.36,
+      "fx": 0.323,
+      "fz": -0.947,
+      "sy": 21,
+      "fy": -412.6,
+      "fz0": 238.36
+    },
+    "penguin": {
+      "id": "ice:penguin:342",
+      "key": "Phase3_IcePenguinA",
+      "x": -427.44,
+      "y": 21,
+      "z": 160.78,
+      "fx": 0.04,
+      "fz": -0.999,
+      "sy": 21,
+      "fy": -427.44,
+      "fz0": 160.78
+    },
+    "golem": {
+      "id": "ice:snow-golem:366",
+      "key": "Phase3_IceGolem",
+      "x": -441.66,
+      "y": 21,
+      "z": 137.83,
+      "fx": 0,
+      "fz": -1,
+      "sy": 21,
+      "fy": -441.66,
+      "fz0": 137.83
+    },
+    "flag": {
+      "id": "ice:flag:394",
+      "key": "Phase3_IceFlag",
+      "x": -563.28,
+      "y": 21,
+      "z": 255.34,
+      "fx": 0.574,
+      "fz": 0.819,
+      "sy": 21,
+      "fy": -564.06,
+      "fz0": 255.82
+    },
+    "banner": {
+      "id": "ice:ice-wall-banner:414",
+      "key": "Phase3_IceBanner",
+      "x": -371.34,
+      "y": 40.45,
+      "z": 236.45,
+      "fx": 0.905,
+      "fz": 0.426,
+      "sy": 40.45,
+      "fy": -371.34,
+      "fz0": 236.45
+    },
+    "well": {
+      "id": "hill:village-well:17",
+      "key": "Phase3_GrassWell",
+      "x": 44.07,
+      "y": 24.76,
+      "z": -24.08,
+      "fx": 0,
+      "fz": -1,
+      "sy": 24.73,
+      "fy": 44.07,
+      "fz0": -24.08
+    },
+    "fir": {
+      "id": "hill:fir:422",
+      "key": "Phase3_GrassFirA",
+      "x": -44.52,
+      "y": -2.46,
+      "z": -110.2,
+      "fx": -0.388,
+      "fz": 0.922,
+      "sy": -2.36,
+      "fy": -44.52,
+      "fz0": -110.2
+    },
+    "swamp": {
+      "x": 48.43,
+      "z": -59.52,
+      "dock": {
+        "x": 44.53,
+        "z": -51.39,
+        "y": 19.247473857136907
+      }
+    },
+    "dock": {
+      "id": "hill:Phase3_SwampDock:29",
+      "key": "Phase3_SwampDock",
+      "x": 44.53,
+      "y": 19.42,
+      "z": -51.39,
+      "fx": -0.924,
+      "fz": -0.383,
+      "sy": 19.25,
+      "fy": 44.53,
+      "fz0": -51.39
+    },
+    "banners": 2
+  },
+  "pageExceptions": [],
+  "consoleErrors": []
+}

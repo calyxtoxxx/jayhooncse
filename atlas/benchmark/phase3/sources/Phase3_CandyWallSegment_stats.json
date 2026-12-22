@@ -1,0 +1,94 @@
+{
+  "asset": "Phase3_CandyWallSegment",
+  "objects": 17,
+  "vertices": 18722,
+  "triangles": 34920,
+  "materials": [
+    "p3cand_cherry_glaze",
+    "p3cand_cocoa_glaze",
+    "p3cand_dark_cocoa_iron",
+    "p3cand_dusk_glass",
+    "p3cand_frosting_cream",
+    "p3cand_frosting_lilac",
+    "p3cand_frosting_mint",
+    "p3cand_frosting_rose",
+    "p3cand_gold_leaf",
+    "p3cand_lantern_glow",
+    "p3cand_mint_gloss",
+    "p3cand_pearl_white",
+    "p3cand_rose_gloss",
+    "p3cand_stained_glass",
+    "p3cand_sugar_marble",
+    "p3cand_wafer_ashlar",
+    "p3cand_wafer_block"
+  ],
+  "bounds_blender_min": [
+    -4.88,
+    -2.14,
+    0.0
+  ],
+  "bounds_blender_max": [
+    4.88,
+    2.569,
+    17.963
+  ],
+  "size_xyz": [
+    9.76,
+    4.709,
+    17.963
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 3962132,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_CandyWallSegment.glb",
+  "export_meshes": 17,
+  "source_stats": {
+    "asset": "Phase3_CandyWallSegment",
+    "objects": 647,
+    "vertices": 18722,
+    "triangles": 34920,
+    "materials": [
+      "p3cand_cherry_glaze",
+      "p3cand_cocoa_glaze",
+      "p3cand_dark_cocoa_iron",
+      "p3cand_dusk_glass",
+      "p3cand_frosting_cream",
+      "p3cand_frosting_lilac",
+      "p3cand_frosting_mint",
+      "p3cand_frosting_rose",
+      "p3cand_gold_leaf",
+      "p3cand_lantern_glow",
+      "p3cand_mint_gloss",
+      "p3cand_pearl_white",
+      "p3cand_rose_gloss",
+      "p3cand_stained_glass",
+      "p3cand_sugar_marble",
+      "p3cand_wafer_ashlar",
+      "p3cand_wafer_block"
+    ],
+    "bounds_blender_min": [
+      -4.88,
+      -2.14,
+      0.0
+    ],
+    "bounds_blender_max": [
+      4.88,
+      2.569,
+      17.963
+    ],
+    "size_xyz": [
+      9.76,
+      4.709,
+      17.963
+    ],
+    "blender": "5.3.1"
+  },
+  "glb_mb": 3.779,
+  "design": {
+    "role": "replacement module for 72-segment Candy ring wall at radius 92 m",
+    "axis_convention": "local X = tangent along wall, +Y = outward/outside front, Z up, origin on ground at module centre",
+    "module_length_m": 9.4,
+    "nominal_wall_thickness_m": 3.0,
+    "ring_placement": "place centres every 9.4 m along the radius-92 m circle (64 modules close the ring; the documented 72-segment 8 m base spacing leaves slight overlap which the 9.4 m module absorbs)",
+    "passage_note": "solid defensive wall module, not a gateway"
+  }
+}

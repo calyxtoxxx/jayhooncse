@@ -1,0 +1,79 @@
+{
+  "asset": "Phase3_CandyHamletA",
+  "objects": 14,
+  "vertices": 15999,
+  "triangles": 29986,
+  "materials": [
+    "p3ha_brass",
+    "p3ha_choco",
+    "p3ha_cream",
+    "p3ha_glass",
+    "p3ha_gold",
+    "p3ha_icing",
+    "p3ha_lamp",
+    "p3ha_lemon",
+    "p3ha_lime",
+    "p3ha_mint",
+    "p3ha_pink",
+    "p3ha_red",
+    "p3ha_rose",
+    "p3ha_wafer"
+  ],
+  "bounds_blender_min": [
+    -3.12,
+    -2.898,
+    0.0
+  ],
+  "bounds_blender_max": [
+    3.12,
+    3.496,
+    7.578
+  ],
+  "size_xyz": [
+    6.24,
+    6.394,
+    7.578
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 3464676,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_CandyHamletA.glb",
+  "export_meshes": 14,
+  "source_stats": {
+    "asset": "Phase3_CandyHamletA",
+    "objects": 14,
+    "vertices": 15999,
+    "triangles": 29986,
+    "materials": [
+      "p3ha_brass",
+      "p3ha_choco",
+      "p3ha_cream",
+      "p3ha_glass",
+      "p3ha_gold",
+      "p3ha_icing",
+      "p3ha_lamp",
+      "p3ha_lemon",
+      "p3ha_lime",
+      "p3ha_mint",
+      "p3ha_pink",
+      "p3ha_red",
+      "p3ha_rose",
+      "p3ha_wafer"
+    ],
+    "bounds_blender_min": [
+      -3.12,
+      -2.898,
+      0.0
+    ],
+    "bounds_blender_max": [
+      3.12,
+      3.496,
+      7.578
+    ],
+    "size_xyz": [
+      6.24,
+      6.394,
+      7.578
+    ],
+    "blender": "5.3.1"
+  }
+}

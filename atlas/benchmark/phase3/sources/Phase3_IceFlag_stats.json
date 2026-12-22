@@ -1,0 +1,89 @@
+{
+  "asset": "Phase3_IceFlag",
+  "objects": 17,
+  "vertices": 4914,
+  "triangles": 9024,
+  "materials": [
+    "p3_heraldic_abyss_navy",
+    "p3_heraldic_aged_brass",
+    "p3_heraldic_cobalt",
+    "p3_heraldic_dark_stone",
+    "p3_heraldic_forged_iron",
+    "p3_heraldic_glacier_cyan",
+    "p3_heraldic_halyard_hemp",
+    "p3_heraldic_ice_sapphire",
+    "p3_heraldic_mid_ice",
+    "p3_heraldic_midnight_weave",
+    "p3_heraldic_pale_ice",
+    "p3_heraldic_pewter_thread",
+    "p3_heraldic_silver_thread",
+    "p3_heraldic_snow_cap",
+    "p3_heraldic_snow_linen",
+    "p3_heraldic_snowstone_pole",
+    "p3_heraldic_stone_edge"
+  ],
+  "bounds_blender_min": [
+    -0.618,
+    -0.646,
+    -0.05
+  ],
+  "bounds_blender_max": [
+    2.26,
+    0.559,
+    5.38
+  ],
+  "size_xyz": [
+    2.878,
+    1.204,
+    5.43
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 1120872,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_IceFlag.glb",
+  "export_meshes": 17,
+  "source_stats": {
+    "asset": "Phase3_IceFlag",
+    "objects": 170,
+    "vertices": 4914,
+    "triangles": 9024,
+    "materials": [
+      "p3_heraldic_abyss_navy",
+      "p3_heraldic_aged_brass",
+      "p3_heraldic_cobalt",
+      "p3_heraldic_dark_stone",
+      "p3_heraldic_forged_iron",
+      "p3_heraldic_glacier_cyan",
+      "p3_heraldic_halyard_hemp",
+      "p3_heraldic_ice_sapphire",
+      "p3_heraldic_mid_ice",
+      "p3_heraldic_midnight_weave",
+      "p3_heraldic_pale_ice",
+      "p3_heraldic_pewter_thread",
+      "p3_heraldic_silver_thread",
+      "p3_heraldic_snow_cap",
+      "p3_heraldic_snow_linen",
+      "p3_heraldic_snowstone_pole",
+      "p3_heraldic_stone_edge"
+    ],
+    "bounds_blender_min": [
+      -0.618,
+      -0.646,
+      -0.05
+    ],
+    "bounds_blender_max": [
+      2.26,
+      0.559,
+      5.38
+    ],
+    "size_xyz": [
+      2.878,
+      1.204,
+      5.43
+    ],
+    "blender": "5.3.1"
+  },
+  "metadata": {
+    "family": "ice-heraldry",
+    "variant": "district flag on snow-stone pole, swallowtail, double-sided snowflake crest"
+  }
+}

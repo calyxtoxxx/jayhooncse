@@ -1,0 +1,77 @@
+{
+  "asset": "Phase3_CandyBanner",
+  "objects": 13,
+  "vertices": 7886,
+  "triangles": 13986,
+  "materials": [
+    "p3bn_brass",
+    "p3bn_cloth_cream",
+    "p3bn_cloth_mint",
+    "p3bn_cream",
+    "p3bn_gold",
+    "p3bn_ink",
+    "p3bn_lemon",
+    "p3bn_mint",
+    "p3bn_mintf",
+    "p3bn_pink",
+    "p3bn_red",
+    "p3bn_rose",
+    "p3bn_white"
+  ],
+  "bounds_blender_min": [
+    -1.246,
+    -0.171,
+    0.061
+  ],
+  "bounds_blender_max": [
+    1.246,
+    0.173,
+    3.263
+  ],
+  "size_xyz": [
+    2.492,
+    0.344,
+    3.202
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 807380,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_CandyBanner.glb",
+  "export_meshes": 13,
+  "source_stats": {
+    "asset": "Phase3_CandyBanner",
+    "objects": 13,
+    "vertices": 7886,
+    "triangles": 13988,
+    "materials": [
+      "p3bn_brass",
+      "p3bn_cloth_cream",
+      "p3bn_cloth_mint",
+      "p3bn_cream",
+      "p3bn_gold",
+      "p3bn_ink",
+      "p3bn_lemon",
+      "p3bn_mint",
+      "p3bn_mintf",
+      "p3bn_pink",
+      "p3bn_red",
+      "p3bn_rose",
+      "p3bn_white"
+    ],
+    "bounds_blender_min": [
+      -1.246,
+      -0.171,
+      0.061
+    ],
+    "bounds_blender_max": [
+      1.246,
+      0.173,
+      3.263
+    ],
+    "size_xyz": [
+      2.492,
+      0.344,
+      3.202
+    ],
+    "blender": "5.3.1"
+  }
+}

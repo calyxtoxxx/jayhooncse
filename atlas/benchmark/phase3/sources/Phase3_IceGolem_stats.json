@@ -1,0 +1,86 @@
+{
+  "asset": "Phase3_IceGolem",
+  "objects": 15,
+  "vertices": 6330,
+  "triangles": 11864,
+  "materials": [
+    "p3_golem_blue_rock",
+    "p3_golem_coal",
+    "p3_golem_eye_amber",
+    "p3_golem_eye_glow",
+    "p3_golem_frost_edge",
+    "p3_golem_frosted_brass",
+    "p3_golem_frosted_twig",
+    "p3_golem_frozen_twig",
+    "p3_golem_ice_glow",
+    "p3_golem_icicle_glass",
+    "p3_golem_mid_ice",
+    "p3_golem_packed_snow",
+    "p3_golem_pale_ice",
+    "p3_golem_rock_edge",
+    "p3_golem_snow_cap"
+  ],
+  "bounds_blender_min": [
+    -1.959,
+    -1.057,
+    0.0
+  ],
+  "bounds_blender_max": [
+    2.027,
+    1.123,
+    3.504
+  ],
+  "size_xyz": [
+    3.986,
+    2.18,
+    3.504
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 1471796,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_IceGolem.glb",
+  "export_meshes": 15,
+  "source_stats": {
+    "asset": "Phase3_IceGolem",
+    "objects": 197,
+    "vertices": 6330,
+    "triangles": 11864,
+    "materials": [
+      "p3_golem_blue_rock",
+      "p3_golem_coal",
+      "p3_golem_eye_amber",
+      "p3_golem_eye_glow",
+      "p3_golem_frost_edge",
+      "p3_golem_frosted_brass",
+      "p3_golem_frosted_twig",
+      "p3_golem_frozen_twig",
+      "p3_golem_ice_glow",
+      "p3_golem_icicle_glass",
+      "p3_golem_mid_ice",
+      "p3_golem_packed_snow",
+      "p3_golem_pale_ice",
+      "p3_golem_rock_edge",
+      "p3_golem_snow_cap"
+    ],
+    "bounds_blender_min": [
+      -1.959,
+      -1.057,
+      0.0
+    ],
+    "bounds_blender_max": [
+      2.027,
+      1.123,
+      3.504
+    ],
+    "size_xyz": [
+      3.986,
+      2.18,
+      3.504
+    ],
+    "blender": "5.3.1"
+  },
+  "metadata": {
+    "family": "ice-creatures",
+    "variant": "A large carved snow-block ice guardian",
+    "height_m": 3.48
+  }
+}

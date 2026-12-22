@@ -1491,7 +1491,7 @@ function registerWalkableSurface(id, family, ownerId, a, b, halfWidth, kind, ySt
 const STALL_COUNTER = { name: 'counter', y: 0.3655, minX: -0.30, maxX: 0.30, minZ: -0.46, maxZ: 0.46 };
 const GLB_PROFILES = {
   gnarled: { shape: 'circle', mode: 'natural', supportPercentile: 0.25, anchor: 'pivot', embed: 0.16, contactKind: 'root', maxGapFactor: 0.24, physics: 'static-solid', collider: { type: 'circle', radius: 0.68 }, fpFactor: 0.95 },
-  rocksBig: { shape: 'circle', mode: 'natural', embed: 0.15, contactKind: 'base', maxGapFactor: 0.10, physics: 'static-solid', collider: { type: 'circle', factor: 0.94 }, fpFactor: 0.94 },
+  rocksBig: { shape: 'circle', mode: 'natural', embed: 0.28, contactKind: 'base', maxGapFactor: 0.10, physics: 'static-solid', collider: { type: 'circle', factor: 0.94 }, fpFactor: 0.94 },
   rockLarge: { shape: 'circle', mode: 'natural', embed: 0.14, contactKind: 'base', maxGapFactor: 0.10, physics: 'static-solid', collider: { type: 'circle', factor: 0.94 }, fpFactor: 0.94 },
   logLarge: { shape: 'obb', mode: 'natural', embed: 0.07, contactKind: 'base', maxGapFactor: 0.06, physics: 'static-solid', collider: { type: 'obb', factor: 0.95 }, surfaces: [{ name: 'top', y: 0.367, minX: -0.42, maxX: 0.42, minZ: -0.25, maxZ: 0.27 }] },
   logStack: { shape: 'obb', mode: 'natural', embed: 0.06, contactKind: 'base', maxGapFactor: 0.06, physics: 'static-solid', collider: { type: 'obb', factor: 0.95 }, surfaces: [{ name: 'top', y: 0.296, minX: -0.16, maxX: 0.16, minZ: -0.29, maxZ: 0.29 }] },
@@ -1500,7 +1500,7 @@ const GLB_PROFILES = {
   mug: { shape: 'circle', mode: 'center', embed: 0.03, contactKind: 'base', physics: 'decorative-non-solid', collider: 'none' },
   flowerRed: { shape: 'circle', mode: 'center', embed: 0.04, contactKind: 'base', physics: 'decorative-non-solid', collider: 'none' },
   flowerYel: { shape: 'circle', mode: 'center', embed: 0.04, contactKind: 'base', physics: 'decorative-non-solid', collider: 'none' },
-  mushRed: { shape: 'circle', mode: 'center', embed: 0.05, contactKind: 'base', physics: 'decorative-non-solid', collider: 'none' },
+  mushRed: { shape: 'circle', mode: 'center', embed: 0.085, contactKind: 'base', physics: 'decorative-non-solid', collider: 'none' },
   stall: { shape: 'obb', mode: 'rigid', embed: 0.012, contactKind: 'base', maxGapFactor: 0.02, physics: 'static-solid', collider: { type: 'obb', factor: 0.96 }, surfaces: [STALL_COUNTER] },
   stallRed: { shape: 'obb', mode: 'rigid', embed: 0.012, contactKind: 'base', maxGapFactor: 0.02, physics: 'static-solid', collider: { type: 'obb', factor: 0.94 }, surfaces: [STALL_COUNTER] },
   stallGreen: { shape: 'obb', mode: 'rigid', embed: 0.012, contactKind: 'base', maxGapFactor: 0.02, physics: 'static-solid', collider: { type: 'obb', factor: 0.94 }, surfaces: [STALL_COUNTER] },
@@ -2795,6 +2795,57 @@ const MANIFEST = [
   ['Phase2_IceCrystalSpireA', 'assets/models/benchmarks/Phase2_IceCrystalSpireA.glb'],
   ['Phase2_IceCrystalSpireB', 'assets/models/benchmarks/Phase2_IceCrystalSpireB.glb'],
   ['Phase2_IceGeode', 'assets/models/benchmarks/Phase2_IceGeode.glb'],
+  // PHASE3_MANIFEST_BEGIN
+  ['Phase3_CandyBanner', 'assets/models/benchmarks/Phase3_CandyBanner.glb'],
+  ['Phase3_CandyCastle', 'assets/models/benchmarks/Phase3_CandyCastle.glb'],
+  ['Phase3_CandyCottonTreeA', 'assets/models/benchmarks/Phase3_CandyCottonTreeA.glb'],
+  ['Phase3_CandyCottonTreeB', 'assets/models/benchmarks/Phase3_CandyCottonTreeB.glb'],
+  ['Phase3_CandyCottonTreeC', 'assets/models/benchmarks/Phase3_CandyCottonTreeC.glb'],
+  ['Phase3_CandyGate', 'assets/models/benchmarks/Phase3_CandyGate.glb'],
+  ['Phase3_CandyHamletA', 'assets/models/benchmarks/Phase3_CandyHamletA.glb'],
+  ['Phase3_CandyHamletB', 'assets/models/benchmarks/Phase3_CandyHamletB.glb'],
+  ['Phase3_CandyHouseE', 'assets/models/benchmarks/Phase3_CandyHouseE.glb'],
+  ['Phase3_CandyHouseF', 'assets/models/benchmarks/Phase3_CandyHouseF.glb'],
+  ['Phase3_CandyHouseG', 'assets/models/benchmarks/Phase3_CandyHouseG.glb'],
+  ['Phase3_CandyHouseH', 'assets/models/benchmarks/Phase3_CandyHouseH.glb'],
+  ['Phase3_CandyTowerA', 'assets/models/benchmarks/Phase3_CandyTowerA.glb'],
+  ['Phase3_CandyTowerB', 'assets/models/benchmarks/Phase3_CandyTowerB.glb'],
+  ['Phase3_CandyTowerC', 'assets/models/benchmarks/Phase3_CandyTowerC.glb'],
+  ['Phase3_CandyTowerD', 'assets/models/benchmarks/Phase3_CandyTowerD.glb'],
+  ['Phase3_CandyTowerE', 'assets/models/benchmarks/Phase3_CandyTowerE.glb'],
+  ['Phase3_CandyTowerF', 'assets/models/benchmarks/Phase3_CandyTowerF.glb'],
+  ['Phase3_CandyWallSegment', 'assets/models/benchmarks/Phase3_CandyWallSegment.glb'],
+  ['Phase3_CandyWallTower', 'assets/models/benchmarks/Phase3_CandyWallTower.glb'],
+  ['Phase3_GrassBanner', 'assets/models/benchmarks/Phase3_GrassBanner.glb'],
+  ['Phase3_GrassFirA', 'assets/models/benchmarks/Phase3_GrassFirA.glb'],
+  ['Phase3_GrassFirA_LOD', 'assets/models/benchmarks/Phase3_GrassFirA_LOD.glb'],
+  ['Phase3_GrassFirB', 'assets/models/benchmarks/Phase3_GrassFirB.glb'],
+  ['Phase3_GrassFirB_LOD', 'assets/models/benchmarks/Phase3_GrassFirB_LOD.glb'],
+  ['Phase3_GrassRockA', 'assets/models/benchmarks/Phase3_GrassRockA.glb'],
+  ['Phase3_GrassRockB', 'assets/models/benchmarks/Phase3_GrassRockB.glb'],
+  ['Phase3_GrassWell', 'assets/models/benchmarks/Phase3_GrassWell.glb'],
+  ['Phase3_IceBanner', 'assets/models/benchmarks/Phase3_IceBanner.glb'],
+  ['Phase3_IceFlag', 'assets/models/benchmarks/Phase3_IceFlag.glb'],
+  ['Phase3_IceFloeA', 'assets/models/benchmarks/Phase3_IceFloeA.glb'],
+  ['Phase3_IceFloeB', 'assets/models/benchmarks/Phase3_IceFloeB.glb'],
+  ['Phase3_IceGolem', 'assets/models/benchmarks/Phase3_IceGolem.glb'],
+  ['Phase3_IceGolemB', 'assets/models/benchmarks/Phase3_IceGolemB.glb'],
+  ['Phase3_IceIglooA', 'assets/models/benchmarks/Phase3_IceIglooA.glb'],
+  ['Phase3_IceIglooB', 'assets/models/benchmarks/Phase3_IceIglooB.glb'],
+  ['Phase3_IceIglooC', 'assets/models/benchmarks/Phase3_IceIglooC.glb'],
+  ['Phase3_IceJetty', 'assets/models/benchmarks/Phase3_IceJetty.glb'],
+  ['Phase3_IceMountain', 'assets/models/benchmarks/Phase3_IceMountain.glb'],
+  ['Phase3_IcePenguinA', 'assets/models/benchmarks/Phase3_IcePenguinA.glb'],
+  ['Phase3_IcePenguinB', 'assets/models/benchmarks/Phase3_IcePenguinB.glb'],
+  ['Phase3_IcePenguinC', 'assets/models/benchmarks/Phase3_IcePenguinC.glb'],
+  ['Phase3_IceWallSegment', 'assets/models/benchmarks/Phase3_IceWallSegment.glb'],
+  ['Phase3_IceWallTower', 'assets/models/benchmarks/Phase3_IceWallTower.glb'],
+  ['Phase3_SwampDock', 'assets/models/benchmarks/Phase3_SwampDock.glb'],
+  ['Phase3_SwampLilies', 'assets/models/benchmarks/Phase3_SwampLilies.glb'],
+  ['Phase3_SwampLog', 'assets/models/benchmarks/Phase3_SwampLog.glb'],
+  ['Phase3_SwampReeds', 'assets/models/benchmarks/Phase3_SwampReeds.glb'],
+  ['Phase3_SwampWillow', 'assets/models/benchmarks/Phase3_SwampWillow.glb'],
+  // PHASE3_MANIFEST_END
   // fantasy town
   ['cart', 'assets/kenney/fantasy-town-kit/cart.glb'],
   ['cartHigh', 'assets/kenney/fantasy-town-kit/cart-high.glb'],
@@ -3290,6 +3341,117 @@ function addTerrainRibbon(name, points, width, opts = {}) {
   return mesh;
 }
 
+function addTerrainPool(name, cx, cz, rx, rz, opts = {}) {
+  // Terrain-conforming shallow pool/bog water sheet for the Phase 3 swamp.
+  const rings = 7, segs = 32, pos = [], uv = [], idx = [];
+  const sampler = opts.sampler || terrainHeight, off = opts.offset ?? 0.065;
+  for (let i = 0; i <= rings; i++) {
+    const rr = i / rings;
+    for (let k = 0; k < segs; k++) {
+      const a = k * Math.PI * 2 / segs;
+      const wob = 1 + 0.07 * Math.sin(3 * a + 1.2) + 0.045 * Math.cos(5 * a - 0.4);
+      const x = cx + Math.cos(a) * rx * rr * wob, z = cz + Math.sin(a) * rz * rr * wob;
+      pos.push(x, sampler(x, z) + off - (i === rings ? 0.012 : 0.0), z);
+      uv.push(0.5 + Math.cos(a) * rr * 0.46, 0.5 + Math.sin(a) * rr * 0.46);
+    }
+  }
+  for (let i = 0; i < rings; i++) for (let k = 0; k < segs; k++) {
+    const a = i * segs + k, b = i * segs + (k + 1) % segs, c = (i + 1) * segs + (k + 1) % segs, d = (i + 1) * segs + k;
+    idx.push(a, d, b, b, d, c);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geo.setIndex(idx); geo.computeVertexNormals();
+  const mat = new THREE.MeshStandardMaterial({
+    map: phase2GroundTexture('water'), color: opts.color ?? 0x5f8268, roughness: opts.roughness ?? 0.24,
+    metalness: opts.metalness ?? 0.06, opacity: opts.opacity ?? 0.88, transparent: true, depthWrite: false,
+    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: THREE.DoubleSide,
+  });
+  const mesh = new THREE.Mesh(geo, mat); mesh.name = name; mesh.receiveShadow = true; mesh.renderOrder = 2; scene.add(mesh);
+  return mesh;
+}
+
+function plantAuthoredFirs(items, snowy, lod = false) {
+  // Instanced authored conifers: one InstancedMesh per mesh/material in the
+  // source GLB, so 300+ trees still cost only a handful of draw calls.
+  if (!items.length) return false;
+  const suffix = lod ? '_LOD' : '';
+  const keys = (snowy ? ['Phase3_GrassFirB', 'Phase3_GrassFirA'] : ['Phase3_GrassFirA', 'Phase3_GrassFirB']).map((k) => k + suffix).filter((k) => MODELS[k]);
+  if (!keys.length) return false;
+  const buckets = keys.map(() => []);
+  items.forEach((it, i) => buckets[i % keys.length].push(it));
+  const tmp = new THREE.Matrix4(), world = new THREE.Matrix4(), rotM = new THREE.Matrix4(), rel = new THREE.Matrix4();
+  buckets.forEach((bucket, bi) => {
+    if (!bucket.length) return;
+    const key = keys[bi], template = phase2TemplateClone(key), info = getAssetInfo(key);
+    template.updateWorldMatrix(true, true);
+    const invRoot = template.matrixWorld.clone().invert();
+    const parts = [];
+    template.traverse((o) => {
+      if (!o.isMesh || !o.geometry) return;
+      parts.push({ geo: o.geometry, mat: o.material, local: invRoot.clone().multiply(o.matrixWorld) });
+    });
+    const baseScale = snowy ? 0.72 : 0.86;
+    const inst = parts.map((p) => {
+      const im = new THREE.InstancedMesh(p.geo, p.mat, bucket.length);
+      im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; scene.add(im); return im;
+    });
+    bucket.forEach((it, j) => {
+      const scale = it.s * baseScale;
+      const trunkR = Math.max(0.3, (snowy ? 0.40 : 0.42) * scale);
+      const groundInfo = { min: { x: -trunkR, z: -trunkR }, max: { x: trunkR, z: trunkR }, cx: 0, cz: 0, hx: trunkR, hz: trunkR };
+      const gs = sampleTerrainFootprint(it.x, it.z, 0, groundInfo, 'circle', 1);
+      const baseY = gs.min - 0.10;
+      rotM.makeRotationY(it.rot);
+      world.makeScale(scale, scale, scale).premultiply(rotM).setPosition(it.x, baseY, it.z);
+      parts.forEach((p, pi) => { tmp.multiplyMatrices(world, p.local); inst[pi].setMatrixAt(j, tmp); });
+      const canopyR = Math.max(info.hx, info.hz) * scale * 0.84;
+      const marker = new THREE.Object3D(); marker.position.set(it.x, baseY, it.z); marker.rotation.y = it.rot; marker.scale.setScalar(scale); marker.visible = false; scene.add(marker);
+      const b = new THREE.Box3(new THREE.Vector3(it.x - canopyR, baseY + info.min.y * scale, it.z - canopyR), new THREE.Vector3(it.x + canopyR, baseY + info.max.y * scale, it.z + canopyR));
+      const rec = envRegister({
+        kind: snowy ? 'snow-fir' : 'fir', assetKey: key, zone: it.zone || zoneAt(it.x, it.z), root: marker, physics: 'static-solid', bounds: b,
+        footprint: { shape: 'circle', x: it.x, z: it.z, r: canopyR * 0.92 },
+        support: { type: 'terrain', mode: 'root-embed', supportY: gs.min, sampleCount: gs.count, terrainMin: gs.min, terrainMax: gs.max, relief: gs.relief },
+        placement: { x: it.x, z: it.z, scale, rot: it.rot, variant: bi, instanceIndex: j, baseY, phase3: true },
+      });
+      rec.qa.ground = { contactKind: 'root', contactPlaneY: baseY, gapMax: 0, penetrationMax: gs.max - baseY, relief: gs.relief, sampleCount: gs.count, sampleRadius: trunkR, allowedGap: 0.02, allowedPenetration: 1.05 * scale };
+      const c = addCircleCollider(it.x, it.z, trunkR, baseY - 0.4, b.max.y, snowy ? 'snow fir' : 'fir');
+      if (c) { c.envId = rec.id; rec.colliderIds.push(c.id); }
+      rec.phase3 = { key, tag: 'authored conifer replacement', authored: true };
+    });
+    inst.forEach((im) => { im.instanceMatrix.needsUpdate = true; });
+  });
+  return true;
+}
+
+function addInstancedAuthored(parent, key, instances, opts = {}) {
+  // Instanced authored module (e.g. 50+ curtain-wall bays). One draw per
+  // source mesh/material instead of one full clone per bay, so the detailed
+  // walls cost tens of draw calls while preserving every authored vertex.
+  if (!instances.length || !MODELS[key]) return null;
+  const template = phase2TemplateClone(key);
+  template.updateWorldMatrix(true, true);
+  const invRoot = template.matrixWorld.clone().invert();
+  const parts = [];
+  template.traverse((o) => {
+    if (o.isMesh && o.geometry) parts.push({ geo: o.geometry, mat: o.material, local: invRoot.clone().multiply(o.matrixWorld) });
+  });
+  const ims = parts.map((p) => {
+    const im = new THREE.InstancedMesh(p.geo, p.mat, instances.length);
+    im.castShadow = opts.castShadow !== false; im.receiveShadow = true; im.frustumCulled = false;
+    parent.add(im); return im;
+  });
+  const tmp = new THREE.Matrix4(), wm = new THREE.Matrix4(), rot = new THREE.Matrix4();
+  instances.forEach((it, j) => {
+    const s = it.s ?? 1;
+    rot.makeRotationY(it.rot); wm.makeScale(s, s, s).premultiply(rot).setPosition(it.x, it.y, it.z);
+    parts.forEach((p, pi) => { tmp.multiplyMatrices(wm, p.local); ims[pi].setMatrixAt(j, tmp); });
+  });
+  ims.forEach((im) => { im.instanceMatrix.needsUpdate = true; });
+  return { key, instances: instances.length, drawParts: ims.length };
+}
+
 function registerPhase2GLB(key, x, z, ry, opts = {}) {
   const src = MODELS[key];
   const info = getAssetInfo(key);
@@ -3297,7 +3459,15 @@ function registerPhase2GLB(key, x, z, ry, opts = {}) {
   const scale = opts.scale ?? 1;
   const shape = opts.shape || 'circle';
   const sampler = opts.sampler || terrainHeight;
-  const st = sampleTerrainFootprint(x, z, ry, info, shape, scale, sampler);
+  // When a root/trunk disk radius is supplied, sample contact only over that
+  // disk (not the full canopy bounding box) so wide trees on slopes are judged
+  // by their actual root contact, matching the qa.ground sampleRadius contract.
+  const sampleInfo = opts.sampleRadius ? {
+    min: { x: -opts.sampleRadius / scale, z: -opts.sampleRadius / scale },
+    max: { x: opts.sampleRadius / scale, z: opts.sampleRadius / scale },
+    cx: 0, cz: 0, hx: opts.sampleRadius / scale, hz: opts.sampleRadius / scale,
+  } : info;
+  const st = sampleTerrainFootprint(x, z, ry, sampleInfo, shape, scale, sampler);
   const mode = opts.mode || 'foundation';
   const supportY = opts.supportY !== undefined ? opts.supportY : (mode === 'center' ? st.center : st.max);
   const embed = opts.embed ?? 0;
@@ -3391,7 +3561,7 @@ function registerPhase2Bridge(key, x, z, ry, opts = {}) {
 }
 
 const PHASE2_COTTAGE_KEYS = ['Phase2_GrassCottageA', 'Phase2_GrassCottageB', 'Phase2_GrassCottageC', 'Phase2_GrassCottageD'];
-const PHASE2_CANDY_TOWNHOUSES = ['Phase2_CandyTownhouseA', 'Phase2_CandyTownhouseB', 'Phase2_CandyTownhouseC', 'Phase2_CandyTownhouseD'];
+const PHASE2_CANDY_TOWNHOUSES = ['Phase2_CandyTownhouseA', 'Phase2_CandyTownhouseB', 'Phase2_CandyTownhouseC', 'Phase2_CandyTownhouseD', 'Phase3_CandyHouseE', 'Phase3_CandyHouseF', 'Phase3_CandyHouseG', 'Phase3_CandyHouseH'];
 const PHASE2_TEMPLATES = {};
 function phase2TemplateClone(key) {
   // Repeated scatter (trees, crystals, lamps) shares one prepared geometry +
@@ -3507,14 +3677,25 @@ function buildTreehouseReal() {
   const g = new THREE.Group();
   g.position.set(0, fireY, 0);
   scene.add(g);
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2;
-    const s = new THREE.Mesh(G.sphere, toon(C.rock));
-    s.position.set(fx + Math.cos(a) * 2.8, 0.22, fz + Math.sin(a) * 2.8);
-    s.scale.setScalar(0.58);
-    s.castShadow = true;
-    ink(s, 0.05);
-    g.add(s);
+  if (MODELS.Phase3_GrassRockA) {
+    // Phase 3: carry the authored chipped-boulder/moss language into the
+    // fireside ring too (replaces the old 12 smooth spheres by instancing).
+    const ringInst = [];
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 + (i % 3) * 0.045;
+      ringInst.push({ x: fx + Math.cos(a) * 2.86, y: 0.08, z: fz + Math.sin(a) * 2.80, rot: -a + 0.35 + (i % 4) * 0.5, s: 0.34 + (i % 3) * 0.025 });
+    }
+    addInstancedAuthored(g, 'Phase3_GrassRockA', ringInst);
+  } else {
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      const s = new THREE.Mesh(G.sphere, toon(C.rock));
+      s.position.set(fx + Math.cos(a) * 2.8, 0.22, fz + Math.sin(a) * 2.8);
+      s.scale.setScalar(0.58);
+      s.castShadow = true;
+      ink(s, 0.05);
+      g.add(s);
+    }
   }
   // Layered flame cards: additive teardrops of different widths/heights sway
   // independently, so the campfire reads as living fire instead of a single
@@ -3632,53 +3813,59 @@ function buildTreehouseReal() {
     const wy = ts.max + 0.03;
     wg.position.set(x, wy, z);
     scene.add(wg);
-    const stoneMat = toon(0x8a8172), timberMat = toon(C.timber), roofMatW = toon(C.roof);
-    const wellWater = new THREE.MeshStandardMaterial({ color: 0x2c5a68, roughness: 0.16, metalness: 0.12, envMapIntensity: 1.2 });
-    const plinth = new THREE.Mesh(G.cyl, stoneMat);
-    plinth.position.y = -plinthH * 0.5;
-    plinth.scale.set(2.95, plinthH, 2.95);
-    plinth.castShadow = plinth.receiveShadow = true;
-    wg.add(plinth);
-    const ringStones = 12;
-    for (let i = 0; i < ringStones; i++) {
-      const a2 = (i / ringStones) * Math.PI * 2;
-      const s = new THREE.Mesh(G.sphere, stoneMat);
-      s.position.set(Math.cos(a2) * 1.95, 0.44, Math.sin(a2) * 1.95);
-      s.scale.set(0.56, 0.46 + (i % 3) * 0.04, 0.52);
-      s.rotation.y = a2;
-      s.castShadow = s.receiveShadow = true;
-      wg.add(s);
-    }
-    const water = new THREE.Mesh(G.cyl, wellWater);
-    water.position.y = 0.36; water.scale.set(1.6, 0.24, 1.6); water.receiveShadow = true; wg.add(water);
-    for (const sx of [-1.8, 1.8]) {
-      const post = new THREE.Mesh(G.box, timberMat);
-      post.position.set(sx, 2.0, 0); post.scale.set(0.3, 3.6, 0.3); post.castShadow = post.receiveShadow = true; wg.add(post);
-    }
-    const beam = new THREE.Mesh(G.cyl, timberMat);
-    beam.position.set(0, 3.45, 0); beam.rotation.z = Math.PI / 2; beam.scale.set(0.16, 4.25, 0.16); beam.castShadow = true; wg.add(beam);
-    // Small hand crank on the windlass.
-    for (const sx of [-2.05, 2.05]) {
-      const crank = new THREE.Mesh(G.cyl, timberMat);
-      crank.position.set(sx, 3.45, 0); crank.rotation.x = Math.PI / 2; crank.scale.set(0.11, 0.45, 0.11); crank.castShadow = true; wg.add(crank);
-      const handle = new THREE.Mesh(G.box, toon(0x4a3826));
-      handle.position.set(sx, 3.45, 0.28); handle.scale.set(0.14, 0.55, 0.14); wg.add(handle);
-    }
-    for (const sz of [-1, 1]) {
-      const slope = new THREE.Mesh(G.box, roofMatW);
-      slope.position.set(0, 4.42, sz * 0.82); slope.scale.set(4.8, 0.22, 2.15);
-      slope.rotation.x = sz * 0.57; slope.castShadow = slope.receiveShadow = true; wg.add(slope);
-    }
-    const ridge = new THREE.Mesh(G.box, toon(C.roofDark));
-    ridge.position.set(0, 4.98, 0); ridge.scale.set(4.95, 0.24, 0.3); wg.add(ridge);
-    // Rope drops from the windlass to a hanging oak bucket over the water.
-    const rope = new THREE.Mesh(G.cyl, toon(C.syrup));
-    rope.position.set(0.72, 2.25, 0.0); rope.scale.set(0.055, 2.4, 0.055); wg.add(rope);
-    const bucket = new THREE.Mesh(G.cyl, timberMat);
-    bucket.position.set(0.72, 1.08, 0.0); bucket.scale.set(0.4, 0.68, 0.4); bucket.castShadow = true; wg.add(bucket);
-    for (const by of [0.78, 1.38]) {
-      const band = new THREE.Mesh(new THREE.TorusGeometry(1, 0.06, 8, 20), toon(0x3d424a));
-      band.position.set(0.72, by, 0.0); band.rotation.x = Math.PI / 2; band.scale.set(0.42, 0.42, 0.42); wg.add(band);
+    if (MODELS.Phase3_GrassWell) {
+      // Phase 3: authored stone-and-timber village well replaces the old
+      // sphere-ring/box assembly at the same site, support and collider.
+      const wm = phase2TemplateClone('Phase3_GrassWell').clone(true);
+      wm.position.set(0, 0, 0); wg.add(wm);
+      wg.userData.assetKey = 'Phase3_GrassWell';
+    } else {
+      const stoneMat = toon(0x8a8172), timberMat = toon(C.timber), roofMatW = toon(C.roof);
+      const wellWater = new THREE.MeshStandardMaterial({ color: 0x2c5a68, roughness: 0.16, metalness: 0.12, envMapIntensity: 1.2 });
+      const plinth = new THREE.Mesh(G.cyl, stoneMat);
+      plinth.position.y = -plinthH * 0.5;
+      plinth.scale.set(2.95, plinthH, 2.95);
+      plinth.castShadow = plinth.receiveShadow = true;
+      wg.add(plinth);
+      const ringStones = 12;
+      for (let i = 0; i < ringStones; i++) {
+        const a2 = (i / ringStones) * Math.PI * 2;
+        const s = new THREE.Mesh(G.sphere, stoneMat);
+        s.position.set(Math.cos(a2) * 1.95, 0.44, Math.sin(a2) * 1.95);
+        s.scale.set(0.56, 0.46 + (i % 3) * 0.04, 0.52);
+        s.rotation.y = a2;
+        s.castShadow = s.receiveShadow = true;
+        wg.add(s);
+      }
+      const water = new THREE.Mesh(G.cyl, wellWater);
+      water.position.y = 0.36; water.scale.set(1.6, 0.24, 1.6); water.receiveShadow = true; wg.add(water);
+      for (const sx of [-1.8, 1.8]) {
+        const post = new THREE.Mesh(G.box, timberMat);
+        post.position.set(sx, 2.0, 0); post.scale.set(0.3, 3.6, 0.3); post.castShadow = post.receiveShadow = true; wg.add(post);
+      }
+      const beam = new THREE.Mesh(G.cyl, timberMat);
+      beam.position.set(0, 3.45, 0); beam.rotation.z = Math.PI / 2; beam.scale.set(0.16, 4.25, 0.16); beam.castShadow = true; wg.add(beam);
+      for (const sx of [-2.05, 2.05]) {
+        const crank = new THREE.Mesh(G.cyl, timberMat);
+        crank.position.set(sx, 3.45, 0); crank.rotation.x = Math.PI / 2; crank.scale.set(0.11, 0.45, 0.11); crank.castShadow = true; wg.add(crank);
+        const handle = new THREE.Mesh(G.box, toon(0x4a3826));
+        handle.position.set(sx, 3.45, 0.28); handle.scale.set(0.14, 0.55, 0.14); wg.add(handle);
+      }
+      for (const sz of [-1, 1]) {
+        const slope = new THREE.Mesh(G.box, roofMatW);
+        slope.position.set(0, 4.42, sz * 0.82); slope.scale.set(4.8, 0.22, 2.15);
+        slope.rotation.x = sz * 0.57; slope.castShadow = slope.receiveShadow = true; wg.add(slope);
+      }
+      const ridge = new THREE.Mesh(G.box, toon(C.roofDark));
+      ridge.position.set(0, 4.98, 0); ridge.scale.set(4.95, 0.24, 0.3); wg.add(ridge);
+      const rope = new THREE.Mesh(G.cyl, toon(C.syrup));
+      rope.position.set(0.72, 2.25, 0.0); rope.scale.set(0.055, 2.4, 0.055); wg.add(rope);
+      const bucket = new THREE.Mesh(G.cyl, timberMat);
+      bucket.position.set(0.72, 1.08, 0.0); bucket.scale.set(0.4, 0.68, 0.4); bucket.castShadow = true; wg.add(bucket);
+      for (const by of [0.78, 1.38]) {
+        const band = new THREE.Mesh(new THREE.TorusGeometry(1, 0.06, 8, 20), toon(0x3d424a));
+        band.position.set(0.72, by, 0.0); band.rotation.x = Math.PI / 2; band.scale.set(0.42, 0.42, 0.42); wg.add(band);
+      }
     }
     const wcol = addCircleCollider(x, z, 2.85, wy - plinthH - .1, wy + 5.1, 'hill:village-well');
     wellRecord = envRegister({
@@ -3688,6 +3875,12 @@ function buildTreehouseReal() {
       placement: { x, z, radius: 2.95, originY: wy, plinthH },
     });
     wcol.envId = wellRecord.id;
+    if (MODELS.Phase3_GrassWell) {
+      wellRecord.assetKey = 'Phase3_GrassWell';
+      wellRecord.phase3 = { key: 'Phase3_GrassWell', tag: 'authored village well replacement', authored: true, triangles: getAssetStats('Phase3_GrassWell') };
+      wcol.yMin = Math.min(wcol.yMin, wellRecord.bounds.min.y - 0.2);
+      wcol.yMax = Math.max(wcol.yMax, wellRecord.bounds.max.y + 0.15);
+    }
     wellRecord.qa.ground = {
       contactKind: 'retaining-plinth', contactPlaneY: wy, gapMax: Math.max(0, wy - ts.min),
       penetrationMax: 0, relief: ts.relief, sampleCount: ts.count,
@@ -3815,6 +4008,98 @@ function buildPhase2Grass() {
         for (const pts of links) {
           if (addTerrainRibbon('phase2_village_link', pts, 1.8, { kind: 'cobble', offset: 0.065, tile: 1.9 })) summary.paths++;
         }
+        // Phase 3: the brook runs on into a mossy village swamp pool, with an
+        // authored boardwalk, reeds, lilies, fallen log, mossy boulders and a
+        // swamp willow. The pool is an exclusion so the tree scatter (below)
+        // and later vegetation leave the wet hollow clear.
+        {
+          const [swampX, swampZ] = across(16.8);
+          const rxS = 8.6, rzS = 7.2;
+          summary.swamp = { x: +swampX.toFixed(2), z: +swampZ.toFixed(2), assets: [] };
+          addTerrainPool('phase3_swamp_pool', swampX, swampZ, rxS, rzS, { color: 0x526f5d, opacity: 0.90, offset: 0.065 });
+          // A second small peaty pool lobe and wet mud apron, terrain-conforming.
+          addTerrainPool('phase3_swamp_pool_lobe', swampX + 5.4, swampZ - 2.1, 4.1, 3.4, { color: 0x4e6959, opacity: 0.88, offset: 0.07 });
+          const swampDeco = (key, x, z, scale, rot, yLift = 0) => {
+            if (!MODELS[key]) return null;
+            const info = getAssetInfo(key), m = phase2TemplateClone(key).clone(true);
+            m.position.set(x, terrainHeight(x, z) + yLift - info.min.y * scale, z); m.rotation.y = rot; m.scale.setScalar(scale);
+            scene.add(m); summary.swamp.assets.push(key); return m;
+          };
+          const dockKey = MODELS.Phase3_SwampDock ? 'Phase3_SwampDock' : null;
+          let dockDirX = best.x - swampX, dockDirZ = best.z - swampZ; const dockL = Math.hypot(dockDirX, dockDirZ) || 1; dockDirX /= dockL; dockDirZ /= dockL;
+          if (dockKey) {
+            const dInfo = getAssetInfo(dockKey);
+            const dockX = swampX + dockDirX * (rxS + 1.6), dockZ = swampZ + dockDirZ * (rzS + 1.6);
+            const dockRy = Math.atan2(-dockDirZ, dockDirX) + Math.PI; // local -X extends into the pool
+            const dockRec = registerPhase2GLB(dockKey, dockX, dockZ, dockRy, {
+              shape: 'obb', hx: dInfo.hx * 0.9, hz: dInfo.hz * 0.9, scale: 0.94, colliderFactor: 0.9,
+              mode: 'foundation', embed: 0.22, maxAllowedGap: 2.2, allowedPenetration: 0.45,
+              physics: 'static-solid', contactKind: 'dock', tag: 'Swamp boardwalk & punt', margin: 0.25,
+            });
+            if (dockRec) { dockRec.placement.localX = dockX; dockRec.placement.localZ = dockZ; summary.swamp.assets.push(dockKey); summary.swamp.dock = { x: +dockX.toFixed(2), z: +dockZ.toFixed(2), y: dockRec.support.supportY }; }
+          }
+          // Reserve the wet hollow from subsequent scatter once the dock is placed.
+          ENV.exclusions.push({ id: 'phase3:swamp-pool', label: 'Phase 3 swamp pool clearing', footprint: { shape: 'circle', x: swampX, z: swampZ, r: 10.2 } });
+          const reedKey = ['Phase3_SwampReeds'].find((k) => MODELS[k]);
+          const lilyKey = ['Phase3_SwampLilies'].find((k) => MODELS[k]);
+          const rockKeys = ['Phase3_GrassRockA', 'Phase3_GrassRockB'].filter((k) => MODELS[k]);
+          const srng = mulberry32(0x5A3A9);
+          if (reedKey) {
+            for (let k = 0; k < 24; k++) {
+              const a = (k / 24) * Math.PI * 2 + srng() * 0.16;
+              if (Math.cos(a) * dockDirX + Math.sin(a) * dockDirZ > 0.72) continue;
+              const rw = 0.94 + srng() * 0.16;
+              swampDeco(reedKey, swampX + Math.cos(a) * rxS * rw, swampZ + Math.sin(a) * rzS * rw, 0.82 + srng() * 0.5, srng() * Math.PI * 2);
+            }
+          }
+          if (lilyKey) {
+            for (let k = 0; k < 11; k++) {
+              const a = srng() * Math.PI * 2, rr = 0.18 + srng() * 0.64;
+              const lx = swampX + Math.cos(a) * rxS * rr, lz = swampZ + Math.sin(a) * rzS * rr;
+              const lm = phase2TemplateClone(lilyKey).clone(true);
+              lm.position.set(lx, terrainHeight(lx, lz) + 0.078, lz); lm.rotation.y = srng() * Math.PI * 2; lm.scale.setScalar(0.62 + srng() * 0.36); scene.add(lm);
+              summary.swamp.assets.push(lilyKey);
+            }
+          }
+          for (let k = 0; k < 9 && rockKeys.length; k++) {
+            const a = k * 0.69 + 0.3 + srng() * 0.22;
+            if (Math.cos(a) * dockDirX + Math.sin(a) * dockDirZ > 0.78) continue;
+            const rw = 1.06 + srng() * 0.12;
+            const key = rockKeys[k % rockKeys.length];
+            const rock = swampDeco(key, swampX + Math.cos(a) * rxS * rw, swampZ + Math.sin(a) * rzS * rw, 0.55 + srng() * 0.42, srng() * Math.PI * 2, 0.02);
+            if (rock) rock.userData.phase3 = 'swamp bank boulder';
+          }
+          if (MODELS.Phase3_SwampLog) swampDeco('Phase3_SwampLog', swampX - 5.0, swampZ + 4.0, 0.92, 0.7, 0.08);
+          // Authored swamp willow on the dry bank, west of the pool.
+          if (MODELS.Phase3_SwampWillow) {
+            const wInfo = getAssetInfo('Phase3_SwampWillow');
+            let wRec = null, wlx = 0, wlz = 0, bestRel = 1e9;
+            const baseA = Math.atan2(dockDirZ, dockDirX);
+            for (const off of [Math.PI * 0.72, Math.PI * 0.85, Math.PI * 1.05, Math.PI * 0.55, -Math.PI * 0.7]) {
+              for (const rr0 of [0.0, 1.4, 2.6]) {
+                const wa = baseA + off + rr0 * 0.12;
+                const cxw = swampX + Math.cos(wa) * (rxS + 4.7 + rr0), czw = swampZ + Math.sin(wa) * (rzS + 4.7 + rr0);
+                const dfp = { shape: 'circle', x: cxw, z: czw, r: 2.3 };
+                if (!clearPlacement(dfp, { margin: 0.35, path: true, full: true }).ok) continue;
+                const tsW = sampleTerrainFootprint(cxw, czw, 0, { min: { x: -0.8, z: -0.8 }, max: { x: 0.8, z: 0.8 }, cx: 0, cz: 0, hx: 0.8, hz: 0.8 }, 'circle', 1);
+                if (tsW.relief < bestRel) { bestRel = tsW.relief; wlx = cxw; wlz = czw; }
+              }
+            }
+            if (bestRel < 0.78) {
+              wRec = registerPhase2GLB('Phase3_SwampWillow', wlx, wlz, srng() * Math.PI * 2, {
+                scale: 0.86, physics: 'static-solid', collider: 'none', mode: 'center', embed: 0.08,
+                radius: Math.max(wInfo.hx, wInfo.hz) * 0.86 * 0.62, allowedGap: 0.55, maxAllowedGap: 0.8, allowedPenetration: 0.55,
+                contactKind: 'root', sampleRadius: 0.62, tag: 'Swamp willow', margin: 0.3,
+              });
+            }
+            if (wRec) {
+              const tc = addCircleCollider(wlx, wlz, 0.55, wRec.bounds.min.y - 0.25, wRec.bounds.max.y + 0.1, 'swamp willow trunk');
+              if (tc) { tc.envId = wRec.id; wRec.colliderIds.push(tc.id); }
+              summary.swamp.assets.push('Phase3_SwampWillow'); summary.swamp.willow = wRec;
+            }
+          }
+          summary.swamp.assets = [...new Set(summary.swamp.assets)];
+        }
       }
     }
   }
@@ -3827,6 +4112,10 @@ function buildPhase2Grass() {
       const a = r2(0, Math.PI * 2), rad = r2(18, 116);
       const x = Math.cos(a) * rad, z = Math.sin(a) * rad;
       if (Math.hypot(x - FIRE_SITE.x, z - FIRE_SITE.z) < 16.5) continue;
+      // Never plant an authored tree in the original fireside inspection
+      // camera's foreground: trees added after a scatter-stream shift could
+      // otherwise fill the frame with a trunk at 2.7 m from the lens.
+      if (Math.hypot(x + 34, z + 22) < 7.5) continue;
       if (Math.hypot(x, z) < 22) continue;
       // Preserve the open south-east foreground of the hill hero camera.
       if (x > 12 && z > 10 && Math.hypot(x, z) < 72) continue;
@@ -3854,6 +4143,30 @@ function buildPhase2Grass() {
       if (trunk) { trunk.envId = rec.id; rec.colliderIds.push(trunk.id); }
       summary.trees++;
     }
+  }
+  // Phase 3: authored festival banners dress the village green and well.
+  if (MODELS.Phase3_GrassBanner) {
+    const wRec = ENV.records.find((r) => r.kind === 'village-well');
+    const anchors = [];
+    if (wRec) anchors.push([wRec.placement.x - 5.4, wRec.placement.z + 2.8], [wRec.placement.x + 4.9, wRec.placement.z + 4.4]);
+    if (summary.inn) anchors.push([summary.inn.placement.x + 6.4, summary.inn.placement.z - 2.1]);
+    let made = 0;
+    for (const [bx, bz] of anchors) {
+      const fp = { shape: 'circle', x: bx, z: bz, r: 0.55 };
+      if (!clearPlacement(fp, { margin: 0.55, path: true, full: true }).ok) continue;
+      const rec = registerPhase2GLB('Phase3_GrassBanner', bx, bz, r2(-0.65, 0.65), {
+        shape: 'circle', physics: 'static-solid', collider: 'none', mode: 'foundation', embed: 0.04,
+        allowedGap: 0.34, maxAllowedGap: 0.5, allowedPenetration: 0.15, contactKind: 'base', sampleRadius: 0.36,
+        tag: 'Festival banner', kind: 'village-banner', scale: 1.0,
+      });
+      if (rec) {
+        const c = addCircleCollider(bx, bz, 0.19, rec.bounds.min.y - 0.15, rec.bounds.max.y + 0.05, 'banner pole');
+        if (c) { c.envId = rec.id; rec.colliderIds.push(c.id); }
+        rec.phase3 = { key: 'Phase3_GrassBanner', tag: 'authored village festival banner', authored: true };
+        made++;
+      }
+    }
+    summary.banners = made;
   }
   return summary;
 }
@@ -4147,7 +4460,7 @@ function makeFirVariant(seed, snowy) {
   };
 }
 
-function plantFirs(items, snowy) {
+function plantLegacyFirs(items, snowy) {
   if (!items.length) return;
   const variants = [0, 1, 2].map((i) => makeFirVariant(i * 3.17 + (snowy ? 11.3 : 1.4), snowy));
   const variantBoxes = variants.map((v) => {
@@ -4234,6 +4547,30 @@ function plantFirs(items, snowy) {
     scene.add(trunk, fol);
     if (snow) scene.add(snow);
   });
+}
+
+function plantFirs(items, snowy) {
+  if (!items.length) return;
+  if (!MODELS.Phase3_GrassFirA || !MODELS.Phase3_GrassFirB) { plantLegacyFirs(items, snowy); return; }
+  // Performance-managed LOD: the detailed 28k/34k-tri authored conifers are
+  // used for the playable surroundings (treehouse hill, village, Ice court and
+  // lake shore). The low-poly legacy firs remain only as the distant forest
+  // silhouette beyond the inspected environment, saving millions of sub-pixel
+  // needle triangles without weakening any near/mid view.
+  // Two authored tiers: full 28k/34k-tri master firs within 140 m of the
+  // playable centre, and decimated copies of the SAME authored firs (A_LOD
+  // 3.9k, B_LOD 7.0k tris) for the outer forest. No primitive cone firs remain.
+  const lim = 140;
+  const near = [], far = [];
+  for (const it of items) {
+    const dx = snowy ? it.x - WORLD.ice.x : it.x, dz = snowy ? it.z - WORLD.ice.z : it.z;
+    (Math.hypot(dx, dz) < lim ? near : far).push(it);
+  }
+  if (near.length) plantAuthoredFirs(near, snowy, false);
+  if (far.length) {
+    const hasLods = MODELS.Phase3_GrassFirA_LOD && MODELS.Phase3_GrassFirB_LOD;
+    if (hasLods) plantAuthoredFirs(far, snowy, true); else plantAuthoredFirs(far, snowy, false);
+  }
 }
 
 // Dressing the world with the CC0 kits
@@ -4453,56 +4790,72 @@ function buildCandy() {
   });
 
   // --- curtain wall, built as one logical ring -----------------------------
-  const wallR = 92, segs = 72;
+  const wallR = 92, segs = 62; // authored 9.76 m bays at 9.323 m pitch (0.077 m joint overlap)
   const ring = addRingCollider(c.x, c.z, wallR, 3.4, baseY - 20, baseY + 45, Math.PI, 0.115, 'candy wall');
   const wallGroup = new THREE.Group();
   g.add(wallGroup);
+  const cWallSeg = MODELS.Phase3_CandyWallSegment ? 'Phase3_CandyWallSegment' : null;
+  const cWallTower = MODELS.Phase3_CandyWallTower ? 'Phase3_CandyWallTower' : null;
+  const cWallSegInstances = [], cWallTowerInstances = [];
   for (let i = 0; i < segs; i++) {
     const a = (i / segs) * Math.PI * 2;
     if (Math.abs(Math.atan2(Math.sin(a - Math.PI), Math.cos(a - Math.PI))) < 0.09) continue;
     const x = Math.cos(a) * wallR, z = Math.sin(a) * wallR;
-    add(wallGroup, G.box, i % 2 ? cream : vanilla, x, 8.5, z, 9.4, 17, 3.0, -a + Math.PI / 2);
-    add(wallGroup, G.sphere, i % 2 ? rose : mint, x, 18.2, z, 1.2, 1.2, 1.2);
-    if (i % 6 === 0) {
-      add(wallGroup, G.cyl, vanilla, x, 11, z, 5.2, 22, 5.2);
-      add(wallGroup, G.cone, rose, x, 25, z, 6.2, 8.0, 6.2);
-      add(wallGroup, G.sphere, orbMat, x, 30.2, z, 2.2, 2.2, 2.2);
+    if (cWallSeg && cWallTower) {
+      const useTower = i % 6 === 0;
+      (useTower ? cWallTowerInstances : cWallSegInstances).push({ x, y: 0.04, z, rot: Math.atan2(-Math.cos(a), -Math.sin(a)), s: 1.0 });
+    } else {
+      add(wallGroup, G.box, i % 2 ? cream : vanilla, x, 8.5, z, 9.4, 17, 3.0, -a + Math.PI / 2);
+      add(wallGroup, G.sphere, i % 2 ? rose : mint, x, 18.2, z, 1.2, 1.2, 1.2);
+      if (i % 6 === 0) {
+        add(wallGroup, G.cyl, vanilla, x, 11, z, 5.2, 22, 5.2);
+        add(wallGroup, G.cone, rose, x, 25, z, 6.2, 8.0, 6.2);
+        add(wallGroup, G.sphere, orbMat, x, 30.2, z, 2.2, 2.2, 2.2);
+      }
     }
   }
+  if (cWallSeg) addInstancedAuthored(wallGroup, cWallSeg, cWallSegInstances);
+  if (cWallTower) addInstancedAuthored(wallGroup, cWallTower, cWallTowerInstances);
   const wallRec = registerDistrictGroup(wallGroup, 'candy-wall', {
     footprint: { shape: 'ring', x: c.x, z: c.z, r: wallR, half: 1.7 },
     colliderIds: [ring.id], noPlacementBlock: true, complex: true,
     support: { type: 'district-floor', mode: 'flat', supportY: baseY }, placement: { segments: segs },
   });
   ring.envId = wallRec.id;
+  if (cWallSeg || cWallTower) {
+    wallRec.assetKey = cWallTower || cWallSeg;
+    wallRec.phase3 = { keys: [cWallSeg, cWallTower].filter(Boolean), tag: 'authored Candy curtain wall replacement', authored: true };
+  }
 
   // --- gate: candy-cane pillars, arch and gumball guardians ----------------
   const gateGroup = new THREE.Group();
   g.add(gateGroup);
   const gateX = -100;
-  for (const zs of [-1, 1]) {
-    const z = zs * 11.5;
-    for (let i = 0; i < 22; i++) add(gateGroup, G.cyl, i % 2 ? cream : pink, gateX, 1.8 + i * 2.1, z, 2.1, 2.1, 2.1);
-    add(gateGroup, G.sphere, rose, gateX, 49.0, z, 2.6, 2.6, 2.6);
-  }
-  for (let i = 0; i < 21; i++) {
-    const t = i / 20, a = Math.PI * t;
-    add(gateGroup, G.cyl, i % 2 ? cream : pink, gateX, 35.0 + Math.sin(a) * 4.4, -11.5 * Math.cos(a), 1.2, 2.2, 1.2, 0, Math.PI / 2);
-  }
-  // Raised portcullis: the grate hangs in the upper third of the arch so the
-  // 21 m gate passage is genuinely clear at walking/jumping height. (It used
-  // to be a solid wall of bars from y=4 to 42 while the collider allowed
-  // visitors to walk straight through it.)
-  for (let i = 0; i < 7; i++) add(gateGroup, G.cyl, toon(C.timber), gateX, 25.0 + i * 1.9, 0, 0.30, 20.0, 0.30, 0, Math.PI / 2);
-  for (const zs of [-1, 1]) {
-    const x = gateX - 13, z = zs * 22;
-    add(gateGroup, G.cyl, vanilla, x, 1.6, z, 6.4, 3.2, 6.4);
-    add(gateGroup, G.sphere, pink, x, 7.4, z, 6.0, 6.0, 6.0);
-    add(gateGroup, G.sphere, cream, x, 13.6, z, 4.0, 4.0, 4.0);
-    for (const arm of [-1, 1]) {
-      add(gateGroup, G.sphere, pink, x + arm * 5.6, 7.2, z, 2.4, 3.0, 2.4);
-      add(gateGroup, G.cyl, cream, x + arm * 6.2, 11.6, z + 1.0, 0.4, 7.0, 0.4, 0, 0.2 * arm);
-      add(gateGroup, G.sphere, cream, x + arm * 6.6, 15.4, z + 2.4, 1.3, 1.3, 1.3);
+  if (MODELS.Phase3_CandyGate) {
+    const gm = phase2TemplateClone('Phase3_CandyGate').clone(true);
+    gm.position.set(gateX, 0.18, 0); gm.rotation.y = 0; gateGroup.add(gm);
+    gateGroup.userData.assetKey = 'Phase3_CandyGate';
+  } else {
+    for (const zs of [-1, 1]) {
+      const z = zs * 11.5;
+      for (let i = 0; i < 22; i++) add(gateGroup, G.cyl, i % 2 ? cream : pink, gateX, 1.8 + i * 2.1, z, 2.1, 2.1, 2.1);
+      add(gateGroup, G.sphere, rose, gateX, 49.0, z, 2.6, 2.6, 2.6);
+    }
+    for (let i = 0; i < 21; i++) {
+      const t = i / 20, a = Math.PI * t;
+      add(gateGroup, G.cyl, i % 2 ? cream : pink, gateX, 35.0 + Math.sin(a) * 4.4, -11.5 * Math.cos(a), 1.2, 2.2, 1.2, 0, Math.PI / 2);
+    }
+    for (let i = 0; i < 7; i++) add(gateGroup, G.cyl, toon(C.timber), gateX, 25.0 + i * 1.9, 0, 0.30, 20.0, 0.30, 0, Math.PI / 2);
+    for (const zs of [-1, 1]) {
+      const x = gateX - 13, z = zs * 22;
+      add(gateGroup, G.cyl, vanilla, x, 1.6, z, 6.4, 3.2, 6.4);
+      add(gateGroup, G.sphere, pink, x, 7.4, z, 6.0, 6.0, 6.0);
+      add(gateGroup, G.sphere, cream, x, 13.6, z, 4.0, 4.0, 4.0);
+      for (const arm of [-1, 1]) {
+        add(gateGroup, G.sphere, pink, x + arm * 5.6, 7.2, z, 2.4, 3.0, 2.4);
+        add(gateGroup, G.cyl, cream, x + arm * 6.2, 11.6, z + 1.0, 0.4, 7.0, 0.4, 0, 0.2 * arm);
+        add(gateGroup, G.sphere, cream, x + arm * 6.6, 15.4, z + 2.4, 1.3, 1.3, 1.3);
+      }
     }
   }
   const gateCols = [];
@@ -4516,12 +4869,25 @@ function buildCandy() {
     support: { type: 'terrain', mode: 'flat-shelf', supportY: baseY }, placement: { localX: gateX },
   });
   for (const col of gateCols) if (col) col.envId = gateRec.id;
+  if (MODELS.Phase3_CandyGate) {
+    gateRec.assetKey = 'Phase3_CandyGate';
+    gateRec.phase3 = { key: 'Phase3_CandyGate', tag: 'authored Candy gateway replacement', authored: true };
+  }
 
   // --- castle complex: base tiers + straight central tower ----------------
   const castleFloor = candyFloorLocal(0, 0);
   const castleGroup = new THREE.Group();
   castleGroup.position.y = castleFloor;
   g.add(castleGroup);
+  let shaftMat = null;
+  if (MODELS.Phase3_CandyCastle) {
+    // Phase 3: the authored Sugar-Queen's castle replaces the old cylinder
+    // tiers, cone roof and striped central column. Front (+Y) is turned toward
+    // the western gate (local -X).
+    const cm = phase2TemplateClone('Phase3_CandyCastle').clone(true);
+    cm.position.set(0, 0, 0); cm.rotation.y = Math.PI / 2; castleGroup.add(cm);
+    castleGroup.userData.assetKey = 'Phase3_CandyCastle';
+  } else {
   add(castleGroup, G.cyl, vanilla, 0, 9, 0, 30, 18, 30);
   add(castleGroup, G.cyl, cream, 0, 19, 0, 24, 6, 24);
   add(castleGroup, G.cyl, vanilla, 0, 23, 0, 18, 4, 18);
@@ -4550,7 +4916,7 @@ function buildCandy() {
   const shaftTex = new THREE.CanvasTexture(stripeCv);
   shaftTex.colorSpace = THREE.SRGBColorSpace; shaftTex.wrapS = shaftTex.wrapT = THREE.RepeatWrapping;
   shaftTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const shaftMat = new THREE.MeshStandardMaterial({
+  shaftMat = new THREE.MeshStandardMaterial({
     map: shaftTex, bumpMap: detailMaps('candy').bump, bumpScale: 0.14,
     roughness: 0.36, metalness: 0.0, envMapIntensity: 0.95,
   });
@@ -4571,6 +4937,8 @@ function buildCandy() {
     const rr2 = 11.0 - t * (11.0 - 7.4);
     add(castleGroup, G.sphere, winMat, Math.cos(a) * (rr2 - 0.55), wy, Math.sin(a) * (rr2 - 0.55), 1.45, 2.05, 1.45);
   }
+  }
+  if (!shaftMat) shaftMat = new THREE.MeshStandardMaterial({ color: 0xe8a0b5, roughness: 0.45, metalness: 0.0 });
   const castleCol = addCircleCollider(c.x, c.z, 31, baseY + castleFloor - 0.5, baseY + castleFloor + 124.5, 'candy castle');
   const castleRec = registerDistrictGroup(castleGroup, 'candy-castle', {
     footprint: { shape: 'circle', x: c.x, z: c.z, r: 31 }, colliderIds: [castleCol.id],
@@ -4578,10 +4946,17 @@ function buildCandy() {
     support: { type: 'district-floor', mode: 'flat', supportY: baseY + castleFloor },
   });
   castleCol.envId = castleRec.id;
+  if (MODELS.Phase3_CandyCastle) {
+    castleCol.yMin = castleRec.bounds.min.y - 0.3;
+    castleCol.yMax = castleRec.bounds.max.y + 0.25;
+    castleRec.assetKey = 'Phase3_CandyCastle';
+    castleRec.phase3 = { key: 'Phase3_CandyCastle', tag: 'authored Candy castle landmark replacement', authored: true };
+  }
 
   // --- six leaning towers: smooth continuous shafts, groups + colliders ----
   const beltGeo = new THREE.TorusGeometry(1, 0.045, 10, 48);
   const towerRecords = [];
+  const phase3TowerKeys = ['Phase3_CandyTowerA', 'Phase3_CandyTowerB', 'Phase3_CandyTowerC', 'Phase3_CandyTowerD', 'Phase3_CandyTowerE', 'Phase3_CandyTowerF'].filter((k) => MODELS[k]);
   for (let ti = 0; ti < CANDY_BENT.length; ti++) {
     const [dx, dz, h, r, bendX] = CANDY_BENT[ti];
     const totalH = 22 + h;
@@ -4590,23 +4965,32 @@ function buildCandy() {
     g.add(tg);
     const tf = candyFloorLocal(dx, dz);
     tg.position.y = tf;
-    const towerMesh = add(tg, bentTowerGeometry(totalH, r, bendX, leanZ), shaftMat, dx, 0, dz, 1, 1, 1);
-    towerMesh.castShadow = true;
-    for (const t of [0.30, 0.59, 0.86]) {
-      const bx = dx + bendX * t * t, bz = dz + leanZ * t * t;
-      const br = r * (1 - 0.34 * t);
-      add(tg, beltGeo, icing, bx, totalH * t, bz, br * 1.035, br * 1.035, br * 1.035, 0, Math.PI / 2, 0);
+    const tkey = phase3TowerKeys[ti] || null;
+    if (tkey) {
+      const tInfo = getAssetInfo(tkey);
+      const tSc = Math.min(1.22, Math.max(0.88, r / Math.max(tInfo.hx, tInfo.hz, 1)));
+      const tm = phase2TemplateClone(tkey).clone(true);
+      tm.position.set(dx, -tInfo.min.y * tSc, dz); tm.rotation.y = Math.atan2(dx, dz); tm.scale.setScalar(tSc);
+      tg.add(tm); tg.userData.assetKey = tkey; tg.userData.authoredScale = tSc;
+    } else {
+      const towerMesh = add(tg, bentTowerGeometry(totalH, r, bendX, leanZ), shaftMat, dx, 0, dz, 1, 1, 1);
+      towerMesh.castShadow = true;
+      for (const t of [0.30, 0.59, 0.86]) {
+        const bx = dx + bendX * t * t, bz = dz + leanZ * t * t;
+        const br = r * (1 - 0.34 * t);
+        add(tg, beltGeo, icing, bx, totalH * t, bz, br * 1.035, br * 1.035, br * 1.035, 0, Math.PI / 2, 0);
+      }
+      for (let k = 0; k < 9; k++) {
+        const t = 0.16 + k * 0.088, a = k * 2.28 + dx * 0.17;
+        const bx = dx + bendX * t * t, bz = dz + leanZ * t * t, br = r * (1 - 0.34 * t);
+        add(tg, G.sphere, winMat, bx + Math.cos(a) * br * 0.965, totalH * t, bz + Math.sin(a) * br * 0.965, 1.25, 1.75, 1.25);
+      }
+      add(tg, G.cyl, cream, dx, 1.8, dz, r * 1.28, 3.6, r * 1.28);
+      add(tg, G.cyl, rose, dx, 3.8, dz, r * 1.18, 1.1, r * 1.18);
+      add(tg, G.sphere, icing, dx, 4.6, dz, r * 1.15, 0.55, r * 1.15);
+      add(tg, G.cone, rose, dx + bendX, totalH + r * 1.5, dz + leanZ, r * 1.3, r * 3.0, r * 1.3);
+      add(tg, G.sphere, orbMat, dx + bendX, totalH + r * 3.4, dz + leanZ, r * 0.62, r * 0.62, r * 0.62);
     }
-    for (let k = 0; k < 9; k++) {
-      const t = 0.16 + k * 0.088, a = k * 2.28 + dx * 0.17;
-      const bx = dx + bendX * t * t, bz = dz + leanZ * t * t, br = r * (1 - 0.34 * t);
-      add(tg, G.sphere, winMat, bx + Math.cos(a) * br * 0.965, totalH * t, bz + Math.sin(a) * br * 0.965, 1.25, 1.75, 1.25);
-    }
-    add(tg, G.cyl, cream, dx, 1.8, dz, r * 1.28, 3.6, r * 1.28);
-    add(tg, G.cyl, rose, dx, 3.8, dz, r * 1.18, 1.1, r * 1.18);
-    add(tg, G.sphere, icing, dx, 4.6, dz, r * 1.15, 0.55, r * 1.15);
-    add(tg, G.cone, rose, dx + bendX, totalH + r * 1.5, dz + leanZ, r * 1.3, r * 3.0, r * 1.3);
-    add(tg, G.sphere, orbMat, dx + bendX, totalH + r * 3.4, dz + leanZ, r * 0.62, r * 0.62, r * 0.62);
     const col = addCircleCollider(c.x + dx, c.z + dz, r * 1.28, baseY + tf - 1, baseY + tf + 24 + h, 'candy tower');
     const rec = registerDistrictGroup(tg, 'candy-tower', {
       footprint: { shape: 'circle', x: c.x + dx, z: c.z + dz, r: r * 1.28 },
@@ -4615,6 +4999,10 @@ function buildCandy() {
       placement: { localX: dx, localZ: dz, height: totalH, baseRadius: r, bendX, leanZ },
     });
     col.envId = rec.id;
+    if (tkey) {
+      col.yMin = rec.bounds.min.y - 0.3; col.yMax = rec.bounds.max.y + 0.25;
+      rec.assetKey = tkey; rec.phase3 = { key: tkey, tag: 'individually authored leaning-tower replacement', authored: true };
+    }
     towerRecords.push(rec);
   }
 
@@ -4682,7 +5070,7 @@ function buildCandy() {
   let heroShopPlaced = false;
   let clocktowerPlaced = false;
   let phase2VariantHouses = 0;
-  const PHASE2_HOUSE_BUDGET = 18;
+  const PHASE2_HOUSE_BUDGET = 70;
   // Sugarplum Confectionery has a reserved site independent of the deterministic
   // candidate stream. Registering it before the generic house loop guarantees
   // the benchmark shop is never displaced when newer authored variants or the
@@ -4805,8 +5193,35 @@ function buildCandy() {
               });
               vcol.envId = vrec.id; vrec.assetKey = vkey;
               vrec.phase2 = { key: vkey, tag: 'authored townhouse replacement', authored: true, triangles: getAssetStats(vkey) };
+              if (vkey.startsWith('Phase3_')) vrec.phase3 = { key: vkey, tag: 'authored Phase 3 townhouse replacement', authored: true, triangles: getAssetStats(vkey) };
               houseRecords.push(vrec); phase2VariantHouses++; break;
             }
+          }
+        }
+        // Phase 3 guarantee: if the strict-footprint pass above is blocked,
+        // place an authored variant within the candidate's original cleared
+        // lot radius instead of falling back to a primitive cylinder/dome/box.
+        // This is how the final remaining generic Candy houses were retired.
+        if (phase2VariantHouses < PHASE2_HOUSE_BUDGET) {
+          const avail = PHASE2_CANDY_TOWNHOUSES.filter((k) => MODELS[k]);
+          if (avail.length) {
+            const vkey = avail[(phase2VariantHouses + ringI * 3 + i) % avail.length];
+            const vi = getAssetInfo(vkey);
+            const vr = Math.max(houseR + 0.3, Math.max(vi.hx, vi.hz) * 0.86);
+            const vfp = { shape: 'circle', x: wx, z: wz, r: vr };
+            const vh = phase2TemplateClone(vkey).clone(true);
+            vh.position.set(x, floor, z); vh.rotation.y = Math.atan2(x, z); g.add(vh);
+            const vhb = computeWorldBounds(vh);
+            const vcol = addCircleCollider(wx, wz, vr * 0.93, vhb.min.y - 0.2, vhb.max.y + 0.2, 'candy house');
+            const vrec = registerDistrictGroup(vh, 'candy-house', {
+              footprint: vfp, colliderIds: [vcol.id], floor,
+              support: { type: 'district-floor', mode: 'flat', supportY: baseY + floor },
+              placement: { localX: x, localZ: z, houseKind: 'phase3-' + vkey.replace('Phase3_CandyHouse', 'townhouse-'), width: 7.4, houseR, ring: ringI, phase2: true, phase3: true, asset: vkey + '.glb' },
+            });
+            vcol.envId = vrec.id; vrec.assetKey = vkey;
+            vrec.phase2 = { key: vkey, tag: 'Phase 3 authored townhouse replacement', authored: true, triangles: getAssetStats(vkey) };
+            vrec.phase3 = { key: vkey, tag: 'authored Phase 3 townhouse replacement', authored: true, triangles: getAssetStats(vkey) };
+            houseRecords.push(vrec); phase2VariantHouses++; break;
           }
         }
         const hg = new THREE.Group();
@@ -5028,6 +5443,7 @@ function buildCandy() {
   // --- cotton-candy grove: whole trees (trunk + attached fluffs) -----------
   const cottonRecords = [];
   const cottonBlockers = [];
+  const phase3CottonKeys = ['Phase3_CandyCottonTreeA', 'Phase3_CandyCottonTreeB', 'Phase3_CandyCottonTreeC'].filter((k) => MODELS[k]);
   for (let tries = 0; tries < 1600 && cottonRecords.length < 28; tries++) {
     const a = R(0, Math.PI * 2), r = R(110, 184);
     const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
@@ -5040,13 +5456,22 @@ function buildCandy() {
     const tg = new THREE.Group();
     tg.position.set(lx, 0, lz);
     g.add(tg);
-    add(tg, G.cyl, toon(C.bark), 0, s * 3.2, 0, 0.7 * s, 6.4 * s, 0.7 * s, 0, 0.08, 0);
-    const floss = rng() > 0.5 ? toon(0xf7a8c4) : toon(0xa8c6f7);
-    for (let i = 0; i < 6; i++) {
-      const fa = R(0, Math.PI * 2), fd = R(0, 3.0) * s;
-      add(tg, fluffs[i % fluffs.length], floss,
-        Math.cos(fa) * fd, R(7, 12) * s, Math.sin(fa) * fd,
-        R(3.4, 5.0) * s, R(2.8, 4.2) * s, R(3.4, 5.0) * s, R(0, 6.3));
+    let cottonKey = null;
+    if (phase3CottonKeys.length) {
+      cottonKey = phase3CottonKeys[(cottonRecords.length + tries) % phase3CottonKeys.length];
+      const cInfo = getAssetInfo(cottonKey), cSc = s * 0.94;
+      const cm = phase2TemplateClone(cottonKey).clone(true);
+      cm.rotation.y = R(0, Math.PI * 2); cm.scale.setScalar(cSc); cm.position.y = -cInfo.min.y * cSc;
+      tg.add(cm); tg.userData.assetKey = cottonKey;
+    } else {
+      add(tg, G.cyl, toon(C.bark), 0, s * 3.2, 0, 0.7 * s, 6.4 * s, 0.7 * s, 0, 0.08, 0);
+      const floss = rng() > 0.5 ? toon(0xf7a8c4) : toon(0xa8c6f7);
+      for (let i = 0; i < 6; i++) {
+        const fa = R(0, Math.PI * 2), fd = R(0, 3.0) * s;
+        add(tg, fluffs[i % fluffs.length], floss,
+          Math.cos(fa) * fd, R(7, 12) * s, Math.sin(fa) * fd,
+          R(3.4, 5.0) * s, R(2.8, 4.2) * s, R(3.4, 5.0) * s, R(0, 6.3));
+      }
     }
     const col = addCircleCollider(wx, wz, Math.max(.55, .75 * s), baseY - .4, baseY + 14 * s, 'cotton tree');
     const rec = registerDistrictGroup(tg, 'cotton-tree', {
@@ -5060,6 +5485,7 @@ function buildCandy() {
     col.yMin = rec.bounds.min.y - 0.3;
     col.yMax = rec.bounds.max.y + 0.25;
     rec.qa.ground = { contactKind: 'trunk', contactPlaneY: baseY, gapMax: 0, penetrationMax: 0.15, relief: 0, sampleCount: 9, allowedGap: .08, allowedPenetration: .6 };
+    if (cottonKey) { rec.assetKey = cottonKey; rec.phase3 = { key: cottonKey, tag: 'authored cotton-candy tree replacement', authored: true, triangles: getAssetStats(cottonKey) }; }
     cottonBlockers.push(fp);
     cottonRecords.push(rec);
   }
@@ -5101,6 +5527,18 @@ function buildCandy() {
         hg.rotation.y = Math.atan2(-bx, -bz);
         const bodyY = ry * 0.95;
         const coneH = ry * 1.25;
+        let authoredHamletKey = null;
+        const hamletKeys3 = ['Phase3_CandyHamletA', 'Phase3_CandyHamletB'].filter((k) => MODELS[k]);
+        if (hamletKeys3.length) {
+          authoredHamletKey = hamletKeys3[(hi + oi) % hamletKeys3.length];
+          const hInfo = getAssetInfo(authoredHamletKey);
+          const hSc = Math.min(1.85, Math.max(0.62, (1.85 * rx) / Math.max(2 * hInfo.hx, 2 * hInfo.hz, 1)));
+          const hm = phase2TemplateClone(authoredHamletKey).clone(true);
+          hm.scale.setScalar(hSc); hm.position.y = -hInfo.min.y * hSc - 0.03;
+          hg.rotation.y = Math.atan2(bx, bz); hg.add(hm); hg.userData.assetKey = authoredHamletKey;
+        } else {
+        const bodyY = ry * 0.95;
+        const coneH = ry * 1.25;
         // Each village varies its gumdrop / icing / roof palette and adds a real
         // door frame, lintel, window surround and an icing belt — no two
         // neighbouring houses read as the same prefab.
@@ -5120,6 +5558,7 @@ function buildCandy() {
         add(hg, G.box, toon(C.door), 0, 1.52, -rx * 0.985, rx * 0.32, 2.76, 0.16);
         add(hg, G.sphere, toon(0xf1c15a), rx * 0.10, 1.55, -rx * 1.075, 0.13, 0.13, 0.13);
         add(hg, G.box, roofMatH, 0, 3.14, -rx * 0.93, rx * 0.56, 0.16, 0.78);
+        }
         const col = addCircleCollider(wx, wz, rx * 0.86, originY - .3, originY + bodyY + coneH, 'candy hamlet house');
         const rec = envRegister({
           root: hg, zone: 'candy', kind: 'candy-hamlet-house', physics: 'static-solid',
@@ -5129,6 +5568,10 @@ function buildCandy() {
           placement: { localX: lx, localZ: lz, hamlet: hi, radiusX: rx, radiusY: ry, originY },
         });
         col.envId = rec.id;
+        if (authoredHamletKey) {
+          col.yMin = rec.bounds.min.y - 0.3; col.yMax = rec.bounds.max.y + 0.25;
+          rec.assetKey = authoredHamletKey; rec.phase3 = { key: authoredHamletKey, tag: 'authored gumdrop-hamlet cottage replacement', authored: true, triangles: getAssetStats(authoredHamletKey) };
+        }
         rec.qa.ground = {
           contactKind: 'gumdrop', contactPlaneY: originY - 0.08 * ry,
           gapMax: 0, penetrationMax: Math.max(0, ts.max - (originY - 0.08 * ry)),
@@ -5248,6 +5691,7 @@ function buildIce() {
   const floeGroup = new THREE.Group();
   g.add(floeGroup);
   const floes = [];
+  const iceFloeKeys = ['Phase3_IceFloeA', 'Phase3_IceFloeB'].filter((k) => MODELS[k]);
   for (let tries = 0; tries < 160 && floes.length < 18; tries++) {
     const a = R(0, Math.PI * 2), rr = Math.sqrt(rng()) * 0.72;
     const lx = lakeX + Math.cos(a) * 60 * rr, lz = lakeZ + Math.sin(a) * 48 * rr;
@@ -5257,7 +5701,15 @@ function buildIce() {
     if (lx > 90 && lx < 160 && Math.abs(lz + 60) < 5.2) continue;
     if (Math.hypot(lx - canoeLocal.x, lz - canoeLocal.z) < 10.5) continue;
     if (floes.some((f) => Math.hypot(f.lx - lx, f.lz - lz) < 8.0)) continue;
-    add(floeGroup, snowCrags[floes.length % 2], white, lx, 0.14 + sy * 0.30, lz, sx, sy, sz, R(0, 6.3));
+    const floeRot = R(0, 6.3);
+    if (iceFloeKeys.length) {
+      const fk = iceFloeKeys[floes.length % iceFloeKeys.length], fi = getAssetInfo(fk);
+      const fsc = Math.min(1.75, Math.max(0.98, (sx / 3.8 + sz / 3.0) * 0.60));
+      const fm = phase2TemplateClone(fk).clone(true);
+      fm.position.set(lx, 0.14 - fi.min.y * fsc, lz); fm.rotation.y = floeRot; fm.scale.setScalar(fsc); floeGroup.add(fm);
+    } else {
+      add(floeGroup, snowCrags[floes.length % 2], white, lx, 0.14 + sy * 0.30, lz, sx, sy, sz, floeRot);
+    }
     floes.push({ lx, lz, sx, sy, sz });
   }
   const floeRec = reg(floeGroup, 'ice-floes', {
@@ -5268,10 +5720,16 @@ function buildIce() {
   // Jetty: thick planks on visible piles, walkable at localY .515.
   const jettyGroup = new THREE.Group();
   g.add(jettyGroup);
-  for (let i = 0; i < 12; i++) add(jettyGroup, G.box, toon(C.timber), lakeX - 60 + i * 5.4, 0.24, lakeZ + 32, 5.6, 0.55, 6.0);
-  for (let i = 0; i < 12; i += 2) {
-    for (const pz of [lakeZ + 29.2, lakeZ + 34.8]) {
-      add(jettyGroup, G.cyl, toon(C.barkDark), lakeX - 60 + i * 5.4, 0.02, pz, 0.24, 1.45, 0.24);
+  if (MODELS.Phase3_IceJetty) {
+    const jm = phase2TemplateClone('Phase3_IceJetty').clone(true);
+    jm.position.set(124.5, 0, -60); jm.rotation.y = 0; jettyGroup.add(jm);
+    jettyGroup.userData.assetKey = 'Phase3_IceJetty';
+  } else {
+    for (let i = 0; i < 12; i++) add(jettyGroup, G.box, toon(C.timber), lakeX - 60 + i * 5.4, 0.24, lakeZ + 32, 5.6, 0.55, 6.0);
+    for (let i = 0; i < 12; i += 2) {
+      for (const pz of [lakeZ + 29.2, lakeZ + 34.8]) {
+        add(jettyGroup, G.cyl, toon(C.barkDark), lakeX - 60 + i * 5.4, 0.02, pz, 0.24, 1.45, 0.24);
+      }
     }
   }
   const jettyRec = reg(jettyGroup, 'ice-jetty', {
@@ -5279,6 +5737,11 @@ function buildIce() {
     support: { type: 'timber-piles', mode: 'elevated-deck', supportY: baseY + 0.515, datum: baseY + 0.515 },
     noPlacementBlock: true, complex: true, placement: { x0: lakeX - 62.8, x1: lakeX + 2.2, z0: lakeZ + 29, z1: lakeZ + 35, topLocalY: 0.515 },
   });
+  if (MODELS.Phase3_IceJetty) {
+    jettyRec.assetKey = 'Phase3_IceJetty';
+    jettyRec.phase3 = { key: 'Phase3_IceJetty', tag: 'authored ice-pool jetty replacement', authored: true };
+  }
+  if (iceFloeKeys.length) floeRec.phase3 = { keys: iceFloeKeys, tag: 'authored ice floe replacement', authored: true };
   ENV.walkables.push({
     type: 'walkable-surface', id: 'ice:jetty', family: 'ice-jetty', ownerId: jettyRec.id,
     rect: { x0: p.x + lakeX - 62.8, x1: p.x + lakeX + 2.2, z0: p.z + lakeZ + 29, z1: p.z + lakeZ + 35, localY: 0.515, baseY }, kind: 'piled-jetty',
@@ -5288,23 +5751,40 @@ function buildIce() {
   const mountainGroup = new THREE.Group();
   g.add(mountainGroup);
   const peakH = 96;
-  add(mountainGroup, crags[0], ice, -14, peakH * 0.5, -6, 46, peakH, 46);
-  add(mountainGroup, snowCrags[0], snow, -14, peakH - 23, -6, 31, 48, 31);
-  add(mountainGroup, crags[1], ice, -14, peakH - 52, -6, 41, 43, 41);
-  add(mountainGroup, G.sphere, eyeMat, 6.4, 62, -16, 4.0, 3.2, 2.2);
-  add(mountainGroup, G.sphere, eyeMat, 6.4, 62, 4, 4.0, 3.2, 2.2);
-  add(mountainGroup, G.cyl, cave, 11.2, 40, -6, 14, 5, 18, 0, 0, Math.PI / 2);
-  for (let i = 0; i < 14; i++) {
-    const z = -18 + i * 1.7, h = R(4, 9);
-    add(mountainGroup, G.cone, white, 13.4, 53 - h * 0.5, z, 1.0, h, 1.0, 0, Math.PI, 0);
+  const authMountain = MODELS.Phase3_IceMountain ? 'Phase3_IceMountain' : null;
+  if (authMountain) {
+    // Phase 3: authored carved mountain-castle replaces the smooth cone/face.
+    // Authored origin is ground centre; +X is the portal direction, so placing
+    // it at Ice local (-14,-6) puts the threshold at (12,-6), exactly on the
+    // existing stair landing and threshold collider.
+    const mm = phase2TemplateClone(authMountain).clone(true);
+    mm.position.set(-14, 0, -6); mountainGroup.add(mm);
+    mountainGroup.userData.assetKey = authMountain;
+  } else {
+    add(mountainGroup, crags[0], ice, -14, peakH * 0.5, -6, 46, peakH, 46);
+    add(mountainGroup, snowCrags[0], snow, -14, peakH - 23, -6, 31, 48, 31);
+    add(mountainGroup, crags[1], ice, -14, peakH - 52, -6, 41, 43, 41);
+    add(mountainGroup, G.sphere, eyeMat, 6.4, 62, -16, 4.0, 3.2, 2.2);
+    add(mountainGroup, G.sphere, eyeMat, 6.4, 62, 4, 4.0, 3.2, 2.2);
+    add(mountainGroup, G.cyl, cave, 11.2, 40, -6, 14, 5, 18, 0, 0, Math.PI / 2);
+    for (let i = 0; i < 14; i++) {
+      const z = -18 + i * 1.7, h = R(4, 9);
+      add(mountainGroup, G.cone, white, 13.4, 53 - h * 0.5, z, 1.0, h, 1.0, 0, Math.PI, 0);
+    }
+    add(mountainGroup, G.box, warmMat, 6.0, 22, -22, 4.0, 5.0, 1.4);
   }
-  add(mountainGroup, G.box, warmMat, 6.0, 22, -22, 4.0, 5.0, 1.4);
-  const mountainCol = addCircleCollider(p.x - 14, p.z - 6, 38, baseY - 12, baseY + 8, 'ice mountain foot');
+  const mountainCol = addCircleCollider(p.x - 14, p.z - 6, 42, baseY - 12, baseY + 8, 'ice mountain foot');
   const mountainRec = reg(mountainGroup, 'ice-mountain', {
-    footprint: { shape: 'circle', x: p.x - 14, z: p.z - 6, r: 40 }, colliderIds: [mountainCol.id],
-    noPlacementBlock: true, complex: true, overlapGroup: 'ice-mountain', placement: { peakH, localX: -14, localZ: -6 },
+    footprint: { shape: 'circle', x: p.x - 14, z: p.z - 6, r: 42 }, colliderIds: [mountainCol.id],
+    noPlacementBlock: true, complex: true, overlapGroup: 'ice-mountain', placement: { peakH: authMountain ? 115 : peakH, localX: -14, localZ: -6 },
   });
   mountainCol.envId = mountainRec.id;
+  if (authMountain) {
+    mountainCol.yMin = Math.max(mountainCol.yMin, mountainRec.bounds.min.y - 1.4);
+    mountainCol.yMax = Math.min(mountainCol.yMax, mountainRec.bounds.max.y + 1.5);
+    mountainRec.assetKey = authMountain;
+    mountainRec.phase3 = { key: authMountain, tag: 'authored carved mountain-castle replacement', authored: true, triangles: getAssetStats(authMountain) };
+  }
 
   // --- walkable frozen stair + landing + rails ------------------------------
   const stairGroup = new THREE.Group();
@@ -5349,21 +5829,35 @@ function buildIce() {
   const ring = addRingCollider(p.x, p.z, wallR, 3.8, baseY - 20, baseY + 55, 0, 0.044, 'ice wall');
   const wallGroup = new THREE.Group();
   g.add(wallGroup);
+  const iWallSeg = MODELS.Phase3_IceWallSegment ? 'Phase3_IceWallSegment' : null;
+  const iWallTower = MODELS.Phase3_IceWallTower ? 'Phase3_IceWallTower' : null;
+  const iWallSegInstances = [], iWallTowerInstances = [];
   for (let i = 0; i < segs; i++) {
     const a = (i / segs) * Math.PI * 2;
     if (Math.abs(a) < 0.09) continue;
     const x = Math.cos(a) * wallR, z = Math.sin(a) * wallR;
-    add(wallGroup, G.box, white, x, 9.5, z, 11.0, 19, 3.4, -a + Math.PI / 2);
-    if (i % 5 === 0) {
-      add(wallGroup, crags[2], ice, x, 24, z, 5.0, 14, 5.0, a);
-      add(wallGroup, snowCrags[1], snow, x, 30, z, 3.6, 5.0, 3.6, a);
+    if (iWallSeg && iWallTower) {
+      const useTower = i % 5 === 0;
+      (useTower ? iWallTowerInstances : iWallSegInstances).push({ x, y: 0.04, z, rot: Math.atan2(-Math.cos(a), -Math.sin(a)), s: 1.0 });
+    } else {
+      add(wallGroup, G.box, white, x, 9.5, z, 11.0, 19, 3.4, -a + Math.PI / 2);
+      if (i % 5 === 0) {
+        add(wallGroup, crags[2], ice, x, 24, z, 5.0, 14, 5.0, a);
+        add(wallGroup, snowCrags[1], snow, x, 30, z, 3.6, 5.0, 3.6, a);
+      }
     }
   }
+  if (iWallSeg) addInstancedAuthored(wallGroup, iWallSeg, iWallSegInstances);
+  if (iWallTower) addInstancedAuthored(wallGroup, iWallTower, iWallTowerInstances);
   const iceWallRec = reg(wallGroup, 'ice-wall', {
     footprint: { shape: 'ring', x: p.x, z: p.z, r: wallR, half: 1.9 }, colliderIds: [ring.id],
     noPlacementBlock: true, complex: true, placement: { segments: 60, gateAngle: 0 },
   });
   ring.envId = iceWallRec.id;
+  if (iWallSeg && iWallTower) {
+    iceWallRec.assetKey = iWallTower;
+    iceWallRec.phase3 = { keys: [iWallSeg, iWallTower], tag: 'authored frozen curtain-wall replacement', authored: true };
+  }
 
   // --- gatehouse ------------------------------------------------------------
   const gateGroup = new THREE.Group();
@@ -5468,18 +5962,28 @@ function buildIce() {
       const pg = new THREE.Group();
       pg.position.set(x, 0, z);
       g.add(pg);
-      const black = toon(0x10131c), belly = toon(0xf2f4ef), beak = toon(0xf28a20);
-      add(pg, G.sphere, black, 0, 1.0 * s, 0, 1.1 * s, 1.6 * s, 1.05 * s);
-      add(pg, G.sphere, belly, 0, 0.95 * s, 0.35 * s, 0.8 * s, 1.1 * s, 0.7 * s);
-      add(pg, G.sphere, black, 0, 2.5 * s, 0, 0.8 * s, 0.8 * s, 0.8 * s);
-      for (const side of [-1, 1]) {
-        add(pg, G.sphere, black, side * 0.98 * s, 1.12 * s, 0.02 * s, 0.25 * s, 0.86 * s, 0.48 * s, 0, 0, side * -0.24);
-        add(pg, G.sphere, belly, side * 0.3 * s, 2.62 * s, 0.55 * s, 0.2 * s, 0.23 * s, 0.14 * s);
-        add(pg, G.sphere, black, side * 0.3 * s, 2.6 * s, 0.66 * s, 0.085 * s, 0.1 * s, 0.07 * s);
-        add(pg, G.sphere, beak, side * 0.38 * s, 0.14 * s, 0.58 * s, 0.36 * s, 0.13 * s, 0.46 * s);
+      const penguinKeys = ['Phase3_IcePenguinA', 'Phase3_IcePenguinB', 'Phase3_IcePenguinC'].filter((kk) => MODELS[kk]);
+      if (penguinKeys.length) {
+        const pk = penguinKeys[(ci * 6 + k) % penguinKeys.length];
+        const pInfo = getAssetInfo(pk);
+        const pSc = s * 0.82 * (0.95 + 0.10 * ((ci + k) % 2));
+        const pm = phase2TemplateClone(pk).clone(true);
+        pm.scale.setScalar(pSc); pm.position.y = -pInfo.min.y * pSc - 0.03; pg.add(pm);
+        pg.userData.assetKey = pk;
+      } else {
+        const black = toon(0x10131c), belly = toon(0xf2f4ef), beak = toon(0xf28a20);
+        add(pg, G.sphere, black, 0, 1.0 * s, 0, 1.1 * s, 1.6 * s, 1.05 * s);
+        add(pg, G.sphere, belly, 0, 0.95 * s, 0.35 * s, 0.8 * s, 1.1 * s, 0.7 * s);
+        add(pg, G.sphere, black, 0, 2.5 * s, 0, 0.8 * s, 0.8 * s, 0.8 * s);
+        for (const side of [-1, 1]) {
+          add(pg, G.sphere, black, side * 0.98 * s, 1.12 * s, 0.02 * s, 0.25 * s, 0.86 * s, 0.48 * s, 0, 0, side * -0.24);
+          add(pg, G.sphere, belly, side * 0.3 * s, 2.62 * s, 0.55 * s, 0.2 * s, 0.23 * s, 0.14 * s);
+          add(pg, G.sphere, black, side * 0.3 * s, 2.6 * s, 0.66 * s, 0.085 * s, 0.1 * s, 0.07 * s);
+          add(pg, G.sphere, beak, side * 0.38 * s, 0.14 * s, 0.58 * s, 0.36 * s, 0.13 * s, 0.46 * s);
+        }
+        add(pg, G.cone, beak, 0, 2.45 * s, 0.75 * s, 0.26 * s, 0.6 * s, 0.26 * s, 0, Math.PI / 2);
+        if (k === 0) add(pg, G.cyl, glowMat(0xf4c649, 0xd9a12a, 1.2), 0, 3.1 * s, 0, 0.5 * s, 0.3 * s, 0.5 * s);
       }
-      add(pg, G.cone, beak, 0, 2.45 * s, 0.75 * s, 0.26 * s, 0.6 * s, 0.26 * s, 0, Math.PI / 2);
-      if (k === 0) add(pg, G.cyl, glowMat(0xf4c649, 0xd9a12a, 1.2), 0, 3.1 * s, 0, 0.5 * s, 0.3 * s, 0.5 * s);
       pg.rotation.y = R(-0.6, 0.6);
       const rec = reg(pg, 'penguin', {
         physics: 'decorative-non-solid', footprint: fp,
@@ -5487,6 +5991,7 @@ function buildIce() {
         placement: { localX: x, localZ: z, scale: s, colony: ci },
       });
       rec.qa.ground = { contactKind: 'feet', contactPlaneY: baseY - 0.05 * s, gapMax: 0, penetrationMax: .05 * s, relief: 0, sampleCount: 9, allowedGap: .02, allowedPenetration: .15 };
+      if (penguinKeys.length) { rec.assetKey = pg.userData.assetKey; rec.phase3 = { key: rec.assetKey, tag: 'authored penguin replacement', authored: true }; }
       penguinRecords.push(rec);
       k++;
     }
@@ -5504,19 +6009,32 @@ function buildIce() {
     const sg = new THREE.Group();
     sg.position.set(x, 0, z);
     g.add(sg);
-    add(sg, G.sphere, snow, 0, 1.0 * s, 0, 1.3 * s, 1.2 * s, 1.2 * s);
-    add(sg, G.sphere, snow, 0, 2.0 * s, 0, 0.95 * s, 0.85 * s, 0.85 * s);
-    add(sg, G.sphere, snow, 0, 2.9 * s, 0, 0.65 * s, 0.6 * s, 0.65 * s);
-    add(sg, G.sphere, eyeMat, -0.25 * s, 2.98 * s, -0.54 * s, 0.13 * s, 0.13 * s, 0.13 * s);
-    add(sg, G.sphere, eyeMat, 0.25 * s, 2.98 * s, -0.54 * s, 0.13 * s, 0.13 * s, 0.13 * s);
-    add(sg, G.cone, toon(0xf28a20), 0, 2.9 * s, -0.72 * s, 0.13 * s, 0.33 * s, 0.13 * s, 0, Math.PI / 2);
-    add(sg, G.box, toon(C.timber), 0, 3.45 * s, 0, 1.15 * s, 0.09 * s, 0.12 * s);
+    const golemKeys = ['Phase3_IceGolem', 'Phase3_IceGolemB'].filter((kk) => MODELS[kk]);
+    if (golemKeys.length) {
+      const gk = golemKeys[i % golemKeys.length], gInfo = getAssetInfo(gk);
+      const gSc = s * 0.94;
+      const gm = phase2TemplateClone(gk).clone(true);
+      gm.scale.setScalar(gSc); gm.position.y = -gInfo.min.y * gSc - 0.02; gm.rotation.y = R(-0.5, 0.5); sg.add(gm);
+      sg.userData.assetKey = gk;
+    } else {
+      add(sg, G.sphere, snow, 0, 1.0 * s, 0, 1.3 * s, 1.2 * s, 1.2 * s);
+      add(sg, G.sphere, snow, 0, 2.0 * s, 0, 0.95 * s, 0.85 * s, 0.85 * s);
+      add(sg, G.sphere, snow, 0, 2.9 * s, 0, 0.65 * s, 0.6 * s, 0.65 * s);
+      add(sg, G.sphere, eyeMat, -0.25 * s, 2.98 * s, -0.54 * s, 0.13 * s, 0.13 * s, 0.13 * s);
+      add(sg, G.sphere, eyeMat, 0.25 * s, 2.98 * s, -0.54 * s, 0.13 * s, 0.13 * s, 0.13 * s);
+      add(sg, G.cone, toon(0xf28a20), 0, 2.9 * s, -0.72 * s, 0.13 * s, 0.33 * s, 0.13 * s, 0, Math.PI / 2);
+      add(sg, G.box, toon(C.timber), 0, 3.45 * s, 0, 1.15 * s, 0.09 * s, 0.12 * s);
+    }
     const col = addCircleCollider(p.x + x, p.z + z, 1.15 * s, baseY - .4, baseY + 3.55 * s, 'snow golem');
     const rec = reg(sg, 'snow-golem', {
       footprint: fp, colliderIds: [col.id], support: { type: 'ice-shelf', mode: 'flat', supportY: baseY, datum: baseY },
       placement: { localX: x, localZ: z, scale: s },
     });
     col.envId = rec.id;
+    if (golemKeys.length) {
+      col.yMin = rec.bounds.min.y - 0.3; col.yMax = rec.bounds.max.y + 0.25;
+      rec.assetKey = sg.userData.assetKey; rec.phase3 = { key: rec.assetKey, tag: 'authored snow golem replacement', authored: true };
+    }
     rec.qa.ground = { contactKind: 'snowball', contactPlaneY: baseY - .2 * s, gapMax: 0, penetrationMax: .2 * s, relief: 0, sampleCount: 9, allowedGap: .02, allowedPenetration: .35 * s };
     golemRecords.push(rec);
     i++;
@@ -5538,9 +6056,18 @@ function buildIce() {
       const ig = new THREE.Group();
       ig.position.set(x, 0, z);
       g.add(ig);
-      add(ig, G.sphere, snow, 0, 1.2 * s, 0, 1.5 * s, 1.25 * s, 1.4 * s);
-      add(ig, G.cyl, cave, 0, .62 * s, 1.36 * s, .46 * s, .55 * s, .46 * s, 0, Math.PI / 2, 0);
-      add(ig, G.box, ice, 0, .88 * s, 1.32 * s, .98 * s, .16 * s, .18 * s);
+      const iglooKeys = ['Phase3_IceIglooA', 'Phase3_IceIglooB', 'Phase3_IceIglooC'].filter((kk) => MODELS[kk]);
+      if (iglooKeys.length) {
+        const ik = iglooKeys[(ci + k) % iglooKeys.length], iInfo = getAssetInfo(ik);
+        const iSc = Math.min(1.75, Math.max(0.5, (2.9 * s) / Math.max(2 * iInfo.hx, 2 * iInfo.hz, 1)));
+        const im = phase2TemplateClone(ik).clone(true);
+        im.scale.setScalar(iSc); im.position.y = -iInfo.min.y * iSc - 0.03; ig.add(im);
+        ig.userData.assetKey = ik; ig.userData.authoredScale = iSc;
+      } else {
+        add(ig, G.sphere, snow, 0, 1.2 * s, 0, 1.5 * s, 1.25 * s, 1.4 * s);
+        add(ig, G.cyl, cave, 0, .62 * s, 1.36 * s, .46 * s, .55 * s, .46 * s, 0, Math.PI / 2, 0);
+        add(ig, G.box, ice, 0, .88 * s, 1.32 * s, .98 * s, .16 * s, .18 * s);
+      }
       ig.rotation.y = R(-0.4, 0.4);
       const col = addCircleCollider(p.x + x, p.z + z, 1.45 * s, baseY - .3, baseY + 2.5 * s, 'igloo');
       const rec = reg(ig, 'igloo', {
@@ -5548,6 +6075,10 @@ function buildIce() {
         placement: { localX: x, localZ: z, scale: s, camp: ci },
       });
       col.envId = rec.id;
+      if (iglooKeys.length) {
+        col.yMin = rec.bounds.min.y - 0.3; col.yMax = rec.bounds.max.y + 0.25;
+        rec.assetKey = ig.userData.assetKey; rec.phase3 = { key: rec.assetKey, tag: 'authored igloo / ice dwelling replacement', authored: true };
+      }
       rec.qa.ground = { contactKind: 'dome', contactPlaneY: baseY - .05 * s, gapMax: 0, penetrationMax: .05 * s, relief: 0, sampleCount: 9, allowedGap: .02, allowedPenetration: .25 * s };
       iglooRecords.push(rec);
       k++;
@@ -5606,19 +6137,24 @@ function buildIce() {
   }
 
   // --- flags outside the wall, human scale, clear of trail/gate --------------
+  const flagKey = MODELS.Phase3_IceFlag ? 'Phase3_IceFlag' : 'flag';
+  const flagProfile = flagKey === 'flag' ? undefined : { shape: 'circle', mode: 'rigid', embed: 0.05, contactKind: 'base', maxGapFactor: 0.06, physics: 'static-solid', collider: { type: 'circle', radius: 0.34, centerAtPivot: true } };
   for (let k = 0, tries = 0; k < 12 && tries < 80; tries++) {
     const a = R(0, Math.PI * 2), r = R(109, 116);
     if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < 0.45) continue;
     const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
     const wx = p.x + lx, wz = p.z + lz;
-    const info = getAssetInfo('flag');
-    const fp = footprintFromLocal(wx, wz, -a, info, 'circle', 3.0, null, 1);
+    const info = getAssetInfo(flagKey);
+    const fSc = flagKey === 'flag' ? 3.0 + R(-.2, .25) : (1.04 + R(-.07, .10));
+    const fp = footprintFromLocal(wx, wz, -a, info, 'circle', fSc, null, flagKey === 'flag' ? 1 : 0.86);
     if (!clearPlacement(fp, { margin: 0.7, path: true, full: true }).ok) continue;
-    const rec = placeGLB('flag', wx, wz, 3.0 + R(-.2, .25), -a, {
-      zone: 'ice', supportY: terrainHeight(wx, wz), supportType: 'ice-shelf',
+    const rec = placeGLB(flagKey, wx, wz, fSc, -a, {
+      kind: 'flag', label: 'phase3:ice-banner-pole', zone: 'ice', supportY: terrainHeight(wx, wz), supportType: 'ice-shelf',
+      profile: flagProfile,
       sampler: terrainHeight, placement: { localX: lx, localZ: lz },
     });
     if (!rec) continue;
+    if (flagKey !== 'flag') rec.phase3 = { key: flagKey, tag: 'authored district flag replacement', authored: true };
     k++;
   }
 
@@ -5631,7 +6167,7 @@ function buildIce() {
     // Skip an angle if it coincides with a wall crown tower (i % 5 === 0).
     const segAcc = Math.round((a / (Math.PI * 2)) * 60);
     if (segAcc % 5 === 0) continue;
-    const wx = p.x + Math.cos(a) * 105.6, wz = p.z + Math.sin(a) * 105.6;
+    const wx = p.x + Math.cos(a) * 109.25, wz = p.z + Math.sin(a) * 109.25;
     const hg = new THREE.Group();
     hg.position.set(wx, wallTopY + 0.18, wz);
     hg.rotation.y = -a;
@@ -5646,16 +6182,45 @@ function buildIce() {
     const rec = reg(hg, 'ice-hanging-lantern', {
       physics: 'decorative-non-solid', footprint: { shape: 'circle', x: wx, z: wz, r: 1.15 },
       support: { type: 'wall-bracket', assetId: iceWallRec.id, bracketY: wallTopY, lanternPivotY: wallTopY + 0.15 },
-      noPlacementBlock: true, placement: { angle: a, wallRadius: 105.6, scale: 2.2 },
+      noPlacementBlock: true, placement: { angle: a, wallRadius: 109.25, scale: 2.2 },
     });
     rec.assetKey = 'lanternHang';
     rec.qa.support = { attachedTo: iceWallRec.id, bracketOverlap: true, hung: true };
     hangingRecords.push(rec);
   }
+  // Phase 3 authored heraldic wall banners replace primitive cloth decoration.
+  const bannerRecords = [];
+  if (MODELS.Phase3_IceBanner) {
+    const bInfo = getAssetInfo('Phase3_IceBanner');
+    for (let k = 0; k < 8; k++) {
+      const a = (k / 8) * Math.PI * 2 + 0.44;
+      if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < 0.3) continue;
+      const segAcc = Math.round((a / (Math.PI * 2)) * 60);
+      if (segAcc % 5 === 0) continue;
+      // The authored wall module's outer face reaches r≈108.1, so banners
+      // hang just proud of that face (not embedded in the wall thickness).
+      const wx = p.x + Math.cos(a) * 109.05, wz = p.z + Math.sin(a) * 109.05;
+      const by = baseY + 19.45;
+      const bg = new THREE.Group(); bg.position.set(wx, by, wz);
+      bg.rotation.y = Math.atan2(-Math.cos(a), -Math.sin(a)); // cloth front +Y -> radial outward
+      const bm = phase2TemplateClone('Phase3_IceBanner').clone(true);
+      bm.scale.setScalar(1.0); bm.position.y = -bInfo.max.y * 0.5; bg.add(bm);
+      scene.add(bg);
+      const rec = envRegister({
+        root: bg, kind: 'ice-wall-banner', assetKey: 'Phase3_IceBanner', zone: 'ice', physics: 'decorative-non-solid',
+        footprint: { shape: 'circle', x: wx, z: wz, r: 0.95 }, noPlacementBlock: true,
+        support: { type: 'wall-bracket', assetId: iceWallRec.id, bracketY: by, mode: 'hanging-banner' },
+        placement: { angle: a, wallRadius: 109.05, phase3: true, scale: 1.0 },
+      });
+      rec.phase3 = { key: 'Phase3_IceBanner', tag: 'authored heraldic wall banner', authored: true };
+      bannerRecords.push(rec);
+    }
+  }
 
   window.__iceSummary = {
     spires: spireRecords.length, penguins: penguinRecords.length, golems: golemRecords.length,
     igloos: iglooRecords.length, lanterns: lanternRecords.length, hangingLanterns: hangingRecords.length,
+    wallBanners: bannerRecords.length,
     floes: floes.length,
   };
 }

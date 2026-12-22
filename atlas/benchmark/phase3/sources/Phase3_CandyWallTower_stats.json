@@ -1,0 +1,90 @@
+{
+  "asset": "Phase3_CandyWallTower",
+  "objects": 15,
+  "vertices": 32315,
+  "triangles": 60924,
+  "materials": [
+    "p3cand_candy_cane",
+    "p3cand_cherry_glaze",
+    "p3cand_cocoa_glaze",
+    "p3cand_dusk_glass",
+    "p3cand_frosting_cream",
+    "p3cand_frosting_mint",
+    "p3cand_frosting_rose",
+    "p3cand_gold_leaf",
+    "p3cand_lantern_glow",
+    "p3cand_mint_gloss",
+    "p3cand_pearl_white",
+    "p3cand_rose_gloss",
+    "p3cand_stained_glass",
+    "p3cand_wafer_ashlar",
+    "p3cand_wafer_block"
+  ],
+  "bounds_blender_min": [
+    -5.242,
+    -5.242,
+    0.0
+  ],
+  "bounds_blender_max": [
+    5.242,
+    5.242,
+    32.547
+  ],
+  "size_xyz": [
+    10.484,
+    10.484,
+    32.547
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 4273556,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_CandyWallTower.glb",
+  "export_meshes": 15,
+  "source_stats": {
+    "asset": "Phase3_CandyWallTower",
+    "objects": 599,
+    "vertices": 32315,
+    "triangles": 60924,
+    "materials": [
+      "p3cand_candy_cane",
+      "p3cand_cherry_glaze",
+      "p3cand_cocoa_glaze",
+      "p3cand_dusk_glass",
+      "p3cand_frosting_cream",
+      "p3cand_frosting_mint",
+      "p3cand_frosting_rose",
+      "p3cand_gold_leaf",
+      "p3cand_lantern_glow",
+      "p3cand_mint_gloss",
+      "p3cand_pearl_white",
+      "p3cand_rose_gloss",
+      "p3cand_stained_glass",
+      "p3cand_wafer_ashlar",
+      "p3cand_wafer_block"
+    ],
+    "bounds_blender_min": [
+      -5.242,
+      -5.242,
+      0.0
+    ],
+    "bounds_blender_max": [
+      5.242,
+      5.242,
+      32.547
+    ],
+    "size_xyz": [
+      10.484,
+      10.484,
+      32.547
+    ],
+    "blender": "5.3.1"
+  },
+  "glb_mb": 4.076,
+  "design": {
+    "role": "bastion / turret module for the Candy ring wall (replaces cylinder + cone crowns)",
+    "axis_convention": "origin on ground at tower centre, Z up; +Y front/outside (cardinal windows at +Y,+X,-Y,-X)",
+    "base_radius_m": 5.2,
+    "depth_m": 10.4,
+    "overall_height_m": 32.55,
+    "placement": "centre on the radius-92 m wall line at chosen intervals, replacing legacy cylinder towers; the wall module passes through the tower centre at ground"
+  }
+}

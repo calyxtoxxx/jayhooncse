@@ -1,0 +1,81 @@
+{
+  "asset": "Phase3_CandyCottonTreeA",
+  "objects": 15,
+  "vertices": 17576,
+  "triangles": 34188,
+  "materials": [
+    "p3ta_bark",
+    "p3ta_bark2",
+    "p3ta_floss_cream",
+    "p3ta_floss_lilac",
+    "p3ta_floss_mint",
+    "p3ta_floss_rose",
+    "p3ta_gold",
+    "p3ta_icing",
+    "p3ta_lemon",
+    "p3ta_lilac",
+    "p3ta_mint",
+    "p3ta_pink",
+    "p3ta_red",
+    "p3ta_thread",
+    "p3ta_thread_mint"
+  ],
+  "bounds_blender_min": [
+    -4.13,
+    -3.01,
+    0.004
+  ],
+  "bounds_blender_max": [
+    4.035,
+    3.411,
+    10.198
+  ],
+  "size_xyz": [
+    8.166,
+    6.422,
+    10.194
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 2811168,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_CandyCottonTreeA.glb",
+  "export_meshes": 15,
+  "source_stats": {
+    "asset": "Phase3_CandyCottonTreeA",
+    "objects": 15,
+    "vertices": 17576,
+    "triangles": 34188,
+    "materials": [
+      "p3ta_bark",
+      "p3ta_bark2",
+      "p3ta_floss_cream",
+      "p3ta_floss_lilac",
+      "p3ta_floss_mint",
+      "p3ta_floss_rose",
+      "p3ta_gold",
+      "p3ta_icing",
+      "p3ta_lemon",
+      "p3ta_lilac",
+      "p3ta_mint",
+      "p3ta_pink",
+      "p3ta_red",
+      "p3ta_thread",
+      "p3ta_thread_mint"
+    ],
+    "bounds_blender_min": [
+      -4.13,
+      -3.01,
+      0.004
+    ],
+    "bounds_blender_max": [
+      4.035,
+      3.411,
+      10.198
+    ],
+    "size_xyz": [
+      8.166,
+      6.422,
+      10.194
+    ],
+    "blender": "5.3.1"
+  }
+}

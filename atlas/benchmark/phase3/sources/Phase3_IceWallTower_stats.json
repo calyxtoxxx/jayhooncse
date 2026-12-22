@@ -1,0 +1,96 @@
+{
+  "asset": "Phase3_IceWallTower",
+  "objects": 16,
+  "vertices": 34534,
+  "triangles": 64060,
+  "materials": [
+    "ice_legacy_ashlar",
+    "ice_legacy_blue_crystal",
+    "ice_legacy_bronze",
+    "ice_legacy_dark_iron",
+    "ice_legacy_deep_ice",
+    "ice_legacy_froststone",
+    "ice_legacy_glacial",
+    "ice_legacy_glow_pale",
+    "ice_legacy_heart_crystal",
+    "ice_legacy_lantern_amber",
+    "ice_legacy_rime_snow",
+    "ice_legacy_rune_glow",
+    "ice_legacy_silver_thread",
+    "ice_legacy_window_amber",
+    "ice_legacy_window_cyan",
+    "ice_legacy_window_dark"
+  ],
+  "bounds_blender_min": [
+    -7.567,
+    -6.832,
+    -0.028
+  ],
+  "bounds_blender_max": [
+    7.793,
+    9.584,
+    32.838
+  ],
+  "size_xyz": [
+    15.36,
+    16.416,
+    32.866
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 7648496,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_IceWallTower.glb",
+  "export_meshes": 16,
+  "source_stats": {
+    "asset": "Phase3_IceWallTower",
+    "objects": 1138,
+    "vertices": 34534,
+    "triangles": 64060,
+    "materials": [
+      "ice_legacy_ashlar",
+      "ice_legacy_blue_crystal",
+      "ice_legacy_bronze",
+      "ice_legacy_dark_iron",
+      "ice_legacy_deep_ice",
+      "ice_legacy_froststone",
+      "ice_legacy_glacial",
+      "ice_legacy_glow_pale",
+      "ice_legacy_heart_crystal",
+      "ice_legacy_lantern_amber",
+      "ice_legacy_rime_snow",
+      "ice_legacy_rune_glow",
+      "ice_legacy_silver_thread",
+      "ice_legacy_window_amber",
+      "ice_legacy_window_cyan",
+      "ice_legacy_window_dark"
+    ],
+    "bounds_blender_min": [
+      -7.567,
+      -6.832,
+      -0.028
+    ],
+    "bounds_blender_max": [
+      7.793,
+      9.584,
+      32.838
+    ],
+    "size_xyz": [
+      15.36,
+      16.416,
+      32.866
+    ],
+    "blender": "5.3.1"
+  },
+  "integration": {
+    "role": "curtain_wall_tower_bastion",
+    "bank_radius_m": 104.0,
+    "bank_segment_period": 5,
+    "nominal_arc_width_m": 10.891,
+    "local_tangent_width_m": 11.96,
+    "front_axis": "+Y",
+    "axis_offset_y_m": 0.85,
+    "door_floor_z_m": 2.48,
+    "door_threshold_y_m": 6.184,
+    "height_note": "roof crown crystals cap near z=32.8 m; shaft wall-walk at 23 m; gallery radius ~7.0 m",
+    "joint_note": "use as every fifth module on the R=104 m bank, replacing a segment; slight overlap hides joints, front projects to y~+7.0, rear to y~-5.2"
+  }
+}

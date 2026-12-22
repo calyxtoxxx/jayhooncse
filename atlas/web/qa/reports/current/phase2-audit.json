@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22T04:22:55.750Z",
-  "url": "http://127.0.0.1:55637/index.html?chars=0",
+  "generatedAt": "2026-12-22T05:42:28.390Z",
+  "url": "http://127.0.0.1:58512/index.html?chars=0",
   "passed": 12,
   "total": 12,
   "results": [
@@ -12,7 +12,7 @@
     {
       "name": "no missing/failed manifest assets",
       "ok": true,
-      "detail": "manifest=85 missing=0 failed=0"
+      "detail": "manifest=134 missing=0 failed=0"
     },
     {
       "name": "Grass Lands village composition present",
@@ -27,7 +27,7 @@
     {
       "name": "Candy public realm and commercial street present",
       "ok": true,
-      "detail": "{\"fountain\":true,\"clocktower\":true,\"variants\":18,\"carriages\":2,\"furniture\":21,\"carriageKind\":\"Phase2_CandyCarriage\"}"
+      "detail": "{\"fountain\":true,\"clocktower\":true,\"variants\":42,\"carriages\":2,\"furniture\":21,\"carriageKind\":\"Phase2_CandyCarriage\"}"
     },
     {
       "name": "Ice palace, bridge, relics and authored replacements present",
@@ -47,12 +47,12 @@
     {
       "name": "Grass bridge keyboard crossing climbs and clears the far end",
       "ok": true,
-      "detail": "startY=20.21 peakY=21.54 maxLocalX=14.63 end=(28.2,19.73,-49.7) localZ=-0.00 onGround=true"
+      "detail": "startY=20.21 peakY=21.55 maxLocalX=15.25 end=(27.6,19.65,-50.0) localZ=-0.00 onGround=true"
     },
     {
       "name": "Ice bridge keyboard crossing climbs and clears the far end",
       "ok": true,
-      "detail": "startY=21.00 peakY=25.82 maxLocalX=15.09 end=(-354.4,21.00,196.6) localZ=0.62 onGround=true"
+      "detail": "startY=21.00 peakY=25.80 maxLocalX=15.71 end=(-354.6,21.00,196.0) localZ=0.62 onGround=true"
     },
     {
       "name": "no page exceptions",
@@ -83,10 +83,10 @@
       "ice.monuments": true,
       "ice.pavilion": true
     },
-    "manifest": 85,
+    "manifest": 134,
     "missing": [],
     "assetFailures": [],
-    "phase2Records": 140,
+    "phase2Records": 168,
     "grass": {
       "inn": true,
       "apothecary": true,
@@ -99,7 +99,7 @@
     "candy": {
       "fountain": true,
       "clocktower": true,
-      "variants": 18,
+      "variants": 42,
       "carriages": 2,
       "furniture": 21,
       "carriageKind": "Phase2_CandyCarriage"
@@ -127,7 +127,7 @@
       "yCrown": 21.546335973324396
     },
     "iceBridge": {
-      "id": "ice:phase2-ice-bridge:297",
+      "id": "ice:phase2-ice-bridge:301",
       "kind": "phase2-ice-bridge",
       "x": -349,
       "z": 211,

@@ -98,7 +98,8 @@ def check_glb(path):
 def main():
     report = {"assets": {}, "web_copies_in_sync": {}}
     phase2 = sorted(p.stem for p in ASSETS.glob("Phase2_*.glb"))
-    for name in EXPECTED + phase2:
+    phase3 = sorted(p.stem for p in ASSETS.glob("Phase3_*.glb"))
+    for name in EXPECTED + phase2 + phase3:
         src = ASSETS / name / f"{name}.glb" if (ASSETS / name).exists() else ASSETS / f"{name}.glb"
         # exports live as flat files; support a nested path for future versioned packs
         if not src.exists():

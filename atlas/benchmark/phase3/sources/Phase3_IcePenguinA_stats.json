@@ -1,0 +1,96 @@
+{
+  "asset": "Phase3_IcePenguinA",
+  "objects": 20,
+  "vertices": 4249,
+  "triangles": 7840,
+  "materials": [
+    "p3_penguin_beak_dark",
+    "p3_penguin_beak_lower",
+    "p3_penguin_beak_upper",
+    "p3_penguin_claws_dark",
+    "p3_penguin_emperor_belly_shadow",
+    "p3_penguin_emperor_bright_crest",
+    "p3_penguin_emperor_dark_plumage",
+    "p3_penguin_emperor_glossy_belly",
+    "p3_penguin_emperor_gold_accent",
+    "p3_penguin_emperor_mid_plumage",
+    "p3_penguin_emperor_rim_plumage",
+    "p3_penguin_eye_black",
+    "p3_penguin_eye_white",
+    "p3_penguin_feet_orange",
+    "p3_penguin_iris_amber",
+    "p3_penguin_scarf_crimson",
+    "p3_penguin_scarf_gold_band",
+    "p3_penguin_scarf_shadow",
+    "penguin_a_eye_L_catchlight",
+    "penguin_a_eye_R_catchlight"
+  ],
+  "bounds_blender_min": [
+    -0.442,
+    -0.461,
+    0.0
+  ],
+  "bounds_blender_max": [
+    0.467,
+    0.464,
+    1.316
+  ],
+  "size_xyz": [
+    0.91,
+    0.925,
+    1.316
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 381924,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_IcePenguinA.glb",
+  "export_meshes": 20,
+  "source_stats": {
+    "asset": "Phase3_IcePenguinA",
+    "objects": 152,
+    "vertices": 4249,
+    "triangles": 7840,
+    "materials": [
+      "p3_penguin_beak_dark",
+      "p3_penguin_beak_lower",
+      "p3_penguin_beak_upper",
+      "p3_penguin_claws_dark",
+      "p3_penguin_emperor_belly_shadow",
+      "p3_penguin_emperor_bright_crest",
+      "p3_penguin_emperor_dark_plumage",
+      "p3_penguin_emperor_glossy_belly",
+      "p3_penguin_emperor_gold_accent",
+      "p3_penguin_emperor_mid_plumage",
+      "p3_penguin_emperor_rim_plumage",
+      "p3_penguin_eye_black",
+      "p3_penguin_eye_white",
+      "p3_penguin_feet_orange",
+      "p3_penguin_iris_amber",
+      "p3_penguin_scarf_crimson",
+      "p3_penguin_scarf_gold_band",
+      "p3_penguin_scarf_shadow",
+      "penguin_a_eye_L_catchlight",
+      "penguin_a_eye_R_catchlight"
+    ],
+    "bounds_blender_min": [
+      -0.442,
+      -0.461,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.467,
+      0.464,
+      1.316
+    ],
+    "size_xyz": [
+      0.91,
+      0.925,
+      1.316
+    ],
+    "blender": "5.3.1"
+  },
+  "metadata": {
+    "family": "ice-creatures",
+    "variant": "A alert standing emperor-type with scarf",
+    "height_m": 1.34
+  }
+}

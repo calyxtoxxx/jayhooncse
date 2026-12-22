@@ -1,0 +1,73 @@
+{
+  "asset": "Phase3_IceJetty",
+  "objects": 6,
+  "vertices": 60111,
+  "triangles": 96102,
+  "materials": [
+    "fp_jetty_iron",
+    "fp_jetty_lantern_glow",
+    "fp_jetty_rope",
+    "fp_jetty_snow",
+    "fp_jetty_timber",
+    "fp_jetty_wetwood"
+  ],
+  "bounds_blender_min": [
+    -31.999,
+    -3.01,
+    -3.744
+  ],
+  "bounds_blender_max": [
+    31.999,
+    2.996,
+    3.94
+  ],
+  "size_xyz": [
+    63.998,
+    6.007,
+    7.684
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 8883700,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_IceJetty.glb",
+  "export_meshes": 6,
+  "source_stats": {
+    "triangles": 96102,
+    "vertices": 60111,
+    "bounds_blender_min": [
+      -31.999,
+      -3.01,
+      -3.744
+    ],
+    "bounds_blender_max": [
+      31.999,
+      2.996,
+      3.94
+    ],
+    "size_xyz": [
+      63.998,
+      6.007,
+      7.684
+    ]
+  },
+  "design": "Weathered 64 m timber ice pier: 14 warped deck boards, 3 stringers, 32 joists, 18 log piles on 9 braced bents, forged ironwork, 8 rope-wrapped mooring bitts, 2 glowing lantern posts, snow drifts.",
+  "alignment": {
+    "length_x": 64.0,
+    "deck_width_boards": 5.6,
+    "overall_width_with_bitts": 6.0,
+    "deck_top_z": 0.515,
+    "deck_top_measured_max": 0.5320215753974821,
+    "pile_bottom_z": -3.744006214293198,
+    "lantern_emitters": [
+      [
+        -17.4,
+        1.89,
+        2.875
+      ],
+      [
+        15.8,
+        1.89,
+        2.875
+      ]
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "asset": "Phase3_SwampLilies",
+  "objects": 18,
+  "vertices": 13753,
+  "triangles": 8358,
+  "materials": [
+    "bench_swamplily_frog_belly",
+    "bench_swamplily_frog_dark",
+    "bench_swamplily_frog_eye",
+    "bench_swamplily_frog_green",
+    "bench_swamplily_frog_pupil",
+    "bench_swamplily_pad_dark",
+    "bench_swamplily_pad_light",
+    "bench_swamplily_pad_mid",
+    "bench_swamplily_pad_under",
+    "bench_swamplily_petal_pale",
+    "bench_swamplily_petal_pink",
+    "bench_swamplily_petal_rose",
+    "bench_swamplily_seed",
+    "bench_swamplily_seedpod",
+    "bench_swamplily_seedpod_disc",
+    "bench_swamplily_stamen",
+    "bench_swamplily_stem",
+    "bench_swamplily_vein"
+  ],
+  "bounds_blender_min": [
+    -1.452,
+    -1.28,
+    -0.019
+  ],
+  "bounds_blender_max": [
+    1.366,
+    1.326,
+    0.321
+  ],
+  "size_xyz": [
+    2.819,
+    2.606,
+    0.34
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 528280,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_SwampLilies.glb",
+  "export_meshes": 18,
+  "source_stats": {
+    "asset": "Phase3_SwampLilies",
+    "objects": 23,
+    "vertices": 13753,
+    "triangles": 8358,
+    "materials": [
+      "bench_swamplily_frog_belly",
+      "bench_swamplily_frog_dark",
+      "bench_swamplily_frog_eye",
+      "bench_swamplily_frog_green",
+      "bench_swamplily_frog_pupil",
+      "bench_swamplily_pad_dark",
+      "bench_swamplily_pad_light",
+      "bench_swamplily_pad_mid",
+      "bench_swamplily_pad_under",
+      "bench_swamplily_petal_pale",
+      "bench_swamplily_petal_pink",
+      "bench_swamplily_petal_rose",
+      "bench_swamplily_seed",
+      "bench_swamplily_seedpod",
+      "bench_swamplily_seedpod_disc",
+      "bench_swamplily_stamen",
+      "bench_swamplily_stem",
+      "bench_swamplily_vein"
+    ],
+    "bounds_blender_min": [
+      -1.452,
+      -1.28,
+      -0.019
+    ],
+    "bounds_blender_max": [
+      1.366,
+      1.326,
+      0.321
+    ],
+    "size_xyz": [
+      2.819,
+      2.606,
+      0.34
+    ],
+    "blender": "5.3.1"
+  },
+  "notes": {
+    "description": "Authored floating water-lily group: notched veined pads, raised pink blooms, buds, seed pod, sitting frog."
+  }
+}

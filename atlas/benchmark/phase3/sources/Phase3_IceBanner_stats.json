@@ -1,0 +1,83 @@
+{
+  "asset": "Phase3_IceBanner",
+  "objects": 14,
+  "vertices": 5346,
+  "triangles": 9976,
+  "materials": [
+    "p3_heraldic_abyss_navy",
+    "p3_heraldic_aged_brass",
+    "p3_heraldic_cobalt",
+    "p3_heraldic_forged_iron",
+    "p3_heraldic_glacier_cyan",
+    "p3_heraldic_ice_sapphire",
+    "p3_heraldic_midnight_weave",
+    "p3_heraldic_pale_ice",
+    "p3_heraldic_pewter_thread",
+    "p3_heraldic_silver_thread",
+    "p3_heraldic_snow_cap",
+    "p3_heraldic_snow_linen",
+    "p3_heraldic_snowstone_pole",
+    "p3_heraldic_stone_edge"
+  ],
+  "bounds_blender_min": [
+    -1.569,
+    -0.121,
+    0.812
+  ],
+  "bounds_blender_max": [
+    1.569,
+    0.771,
+    4.755
+  ],
+  "size_xyz": [
+    3.137,
+    0.892,
+    3.943
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 1112456,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_IceBanner.glb",
+  "export_meshes": 14,
+  "source_stats": {
+    "asset": "Phase3_IceBanner",
+    "objects": 185,
+    "vertices": 5346,
+    "triangles": 9976,
+    "materials": [
+      "p3_heraldic_abyss_navy",
+      "p3_heraldic_aged_brass",
+      "p3_heraldic_cobalt",
+      "p3_heraldic_forged_iron",
+      "p3_heraldic_glacier_cyan",
+      "p3_heraldic_ice_sapphire",
+      "p3_heraldic_midnight_weave",
+      "p3_heraldic_pale_ice",
+      "p3_heraldic_pewter_thread",
+      "p3_heraldic_silver_thread",
+      "p3_heraldic_snow_cap",
+      "p3_heraldic_snow_linen",
+      "p3_heraldic_snowstone_pole",
+      "p3_heraldic_stone_edge"
+    ],
+    "bounds_blender_min": [
+      -1.569,
+      -0.121,
+      0.812
+    ],
+    "bounds_blender_max": [
+      1.569,
+      0.771,
+      4.755
+    ],
+    "size_xyz": [
+      3.137,
+      0.892,
+      3.943
+    ],
+    "blender": "5.3.1"
+  },
+  "metadata": {
+    "family": "ice-heraldry",
+    "variant": "wall-mount great banner 2.0 x 3.2 m, double-sided snowflake crest"
+  }
+}

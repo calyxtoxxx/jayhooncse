@@ -1,0 +1,50 @@
+{
+  "asset": "Phase3_SwampWillow",
+  "objects": 3,
+  "vertices": 28404,
+  "triangles": 34058,
+  "materials": [
+    "fp_willow_bark",
+    "fp_willow_foliage",
+    "fp_willow_moss"
+  ],
+  "bounds_blender_min": [
+    -6.32,
+    -6.587,
+    -0.195
+  ],
+  "bounds_blender_max": [
+    7.516,
+    6.432,
+    10.345
+  ],
+  "size_xyz": [
+    13.836,
+    13.019,
+    10.54
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 3461676,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_SwampWillow.glb",
+  "export_meshes": 3,
+  "source_stats": {
+    "triangles": 34058,
+    "vertices": 28404,
+    "bounds_blender_min": [
+      -6.32,
+      -6.587,
+      -0.195
+    ],
+    "bounds_blender_max": [
+      7.516,
+      6.432,
+      10.345
+    ],
+    "size_xyz": [
+      13.836,
+      13.019,
+      10.54
+    ]
+  },
+  "design": "Authored weeping swamp willow: leaning fluted trunk, root knees, twisted scaffold limbs, hanging leaf streamers and moss beards."
+}

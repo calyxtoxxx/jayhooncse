@@ -1,0 +1,91 @@
+{
+  "asset": "Phase3_IceIglooA",
+  "objects": 15,
+  "vertices": 8176,
+  "triangles": 15040,
+  "materials": [
+    "p3_antler_ivory",
+    "p3_antler_weathered",
+    "p3_dark_leather",
+    "p3_deep_glacier_ice",
+    "p3_forged_dark_iron",
+    "p3_frosted_bronze",
+    "p3_frosted_ice_edge",
+    "p3_glacial_rock",
+    "p3_ice_packed_blocks",
+    "p3_pale_glacier_ice",
+    "p3_rune_cyan_glow",
+    "p3_silver_inlay",
+    "p3_snow_crust",
+    "p3_warm_window_amber",
+    "p3_weathered_timber"
+  ],
+  "bounds_blender_min": [
+    -3.357,
+    -3.411,
+    -0.07
+  ],
+  "bounds_blender_max": [
+    3.302,
+    4.339,
+    4.713
+  ],
+  "size_xyz": [
+    6.659,
+    7.75,
+    4.783
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 3554204,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_IceIglooA.glb",
+  "export_meshes": 15,
+  "source_stats": {
+    "asset": "Phase3_IceIglooA",
+    "objects": 303,
+    "vertices": 8176,
+    "triangles": 15040,
+    "materials": [
+      "p3_antler_ivory",
+      "p3_antler_weathered",
+      "p3_dark_leather",
+      "p3_deep_glacier_ice",
+      "p3_forged_dark_iron",
+      "p3_frosted_bronze",
+      "p3_frosted_ice_edge",
+      "p3_glacial_rock",
+      "p3_ice_packed_blocks",
+      "p3_pale_glacier_ice",
+      "p3_rune_cyan_glow",
+      "p3_silver_inlay",
+      "p3_snow_crust",
+      "p3_warm_window_amber",
+      "p3_weathered_timber"
+    ],
+    "bounds_blender_min": [
+      -3.357,
+      -3.411,
+      -0.07
+    ],
+    "bounds_blender_max": [
+      3.302,
+      4.339,
+      4.713
+    ],
+    "size_xyz": [
+      6.659,
+      7.75,
+      4.783
+    ],
+    "blender": "5.3.1"
+  },
+  "metadata": {
+    "family": "ice-settlements",
+    "variant": "A classic domed igloo",
+    "texture_sets": [
+      "iglacie_ice",
+      "iglacie_snow",
+      "iglacie_wood",
+      "iglacie_rock"
+    ]
+  }
+}

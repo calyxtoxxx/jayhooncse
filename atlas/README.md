@@ -4,6 +4,43 @@ A small, walkable 3D prebuild of the Adventure Time world in Rust/Bevy, now on i
 
 The old `jayhoon-atlas` Ashidori/Woodsboro research scenes remain as a second binary. This README covers the Hill build.
 
+## Phase 3 — legacy world repair (22 Dec 2026)
+
+Phase 3 freezes showcase production and replaces the surviving primitive world
+geometry in place. The audit is in
+[`benchmark/phase3/DEFECT_REGISTER.md`](benchmark/phase3/DEFECT_REGISTER.md);
+the complete repair inventory, integration record, measured performance and
+honest limitations are in
+[`benchmark/phase3/README.md`](benchmark/phase3/README.md).
+
+- **Candy:** the cylinder castle became the authored 81 m Sugarspire palace;
+  all six striped leaning towers are individually designed; the box wall and
+  stacked-cylinder gate were replaced by authored wafer bays, bastions and a
+  guardian-flanked gateway. Twenty remaining generic houses became four new
+  authored shops (the other 22 already use Phase 2 townhouses — zero generic
+  Candy houses remain), all 24 hamlet gumdrop houses became authored cottages,
+  and all 28 sphere-cluster cotton trees became three branched candy tree types.
+- **Ice:** the cone-and-face mountain became a 228k-tri carved mountain-castle
+  with its vaulted portal aligned to the existing stair landing; plain box
+  curtain walls became 48 instanced authored bays + 11 bastions; 10 igloos,
+  24 penguins and 8 snow golems are authored; 12 flags and 8 wall banners use
+  modelled cloth; the frozen pool jetty and 18 floes were replaced.
+- **Grass:** the sphere-stone well became an authored slate-roofed, windlass-and-
+  bucket village well. Every hill and Ice conifer (184 + 148) now uses authored
+  firs: full masters inside 140 m, decimated copies of the same trees beyond.
+  The brook now runs into a new mossy swamp pool with a boardwalk and moored
+  punt, reeds, cattails, lilies, fallen mossy log, bank boulders and swamp
+  willow. The fireside ring uses authored mossy boulders.
+
+**Phase 3 evidence:** 47 authored repair GLBs + 2 runtime fir LODs (49 files);
+all 49 Phase 3 GLBs pass validation (88/88 across all phases), and the texture
+optimizer reduced 189.4 MB → 140.4 MB. Final QA: world audit **921 records,
+0 failure groups, 134/134 assets loaded**; traversal **23/23**; Phase 2
+acceptance **12/12**; Phase 3 acceptance **14/14**; 53 live inspection plates
+plus 30 close-up geometry plates. Matching-camera before/after evidence uses
+the untouched original 21 cameras: `web/qa/reports/current/phase3-*-before-after.jpg`
+and `phase3-repairs-contact.jpg`.
+
 ## Phase 2 — full world asset production (22 Dec 2026)
 
 Phase 2 extends the three-asset benchmark into every district with **36

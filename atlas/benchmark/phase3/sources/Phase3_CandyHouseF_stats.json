@@ -1,0 +1,77 @@
+{
+  "asset": "Phase3_CandyHouseF",
+  "objects": 13,
+  "vertices": 33931,
+  "triangles": 61986,
+  "materials": [
+    "p3f_brass",
+    "p3f_choco",
+    "p3f_cream",
+    "p3f_glass",
+    "p3f_gold",
+    "p3f_lemon",
+    "p3f_lilac",
+    "p3f_lime",
+    "p3f_mint",
+    "p3f_pink",
+    "p3f_red",
+    "p3f_rose",
+    "p3f_wafer"
+  ],
+  "bounds_blender_min": [
+    -3.19,
+    -2.911,
+    0.0
+  ],
+  "bounds_blender_max": [
+    3.19,
+    3.632,
+    12.922
+  ],
+  "size_xyz": [
+    6.38,
+    6.543,
+    12.922
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 6102568,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_CandyHouseF.glb",
+  "export_meshes": 13,
+  "source_stats": {
+    "asset": "Phase3_CandyHouseF",
+    "objects": 13,
+    "vertices": 33931,
+    "triangles": 61986,
+    "materials": [
+      "p3f_brass",
+      "p3f_choco",
+      "p3f_cream",
+      "p3f_glass",
+      "p3f_gold",
+      "p3f_lemon",
+      "p3f_lilac",
+      "p3f_lime",
+      "p3f_mint",
+      "p3f_pink",
+      "p3f_red",
+      "p3f_rose",
+      "p3f_wafer"
+    ],
+    "bounds_blender_min": [
+      -3.19,
+      -2.911,
+      0.0
+    ],
+    "bounds_blender_max": [
+      3.19,
+      3.632,
+      12.922
+    ],
+    "size_xyz": [
+      6.38,
+      6.543,
+      12.922
+    ],
+    "blender": "5.3.1"
+  }
+}

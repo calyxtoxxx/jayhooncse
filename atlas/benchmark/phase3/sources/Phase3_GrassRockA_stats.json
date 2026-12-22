@@ -1,0 +1,72 @@
+{
+  "asset": "Phase3_GrassRockA",
+  "objects": 9,
+  "vertices": 6543,
+  "triangles": 5768,
+  "materials": [
+    "bench_grassrocka_fern",
+    "bench_grassrocka_grass_a",
+    "bench_grassrocka_grass_b",
+    "bench_grassrocka_grass_straw",
+    "bench_grassrocka_lichen",
+    "bench_grassrocka_moss_dark",
+    "bench_grassrocka_moss_light",
+    "bench_grassrocka_moss_mid",
+    "bench_grassrocka_wet_fieldstone"
+  ],
+  "bounds_blender_min": [
+    -1.633,
+    -1.056,
+    -0.221
+  ],
+  "bounds_blender_max": [
+    1.575,
+    1.233,
+    1.519
+  ],
+  "size_xyz": [
+    3.208,
+    2.289,
+    1.74
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 794400,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_GrassRockA.glb",
+  "export_meshes": 9,
+  "source_stats": {
+    "asset": "Phase3_GrassRockA",
+    "objects": 26,
+    "vertices": 6543,
+    "triangles": 5768,
+    "materials": [
+      "bench_grassrocka_fern",
+      "bench_grassrocka_grass_a",
+      "bench_grassrocka_grass_b",
+      "bench_grassrocka_grass_straw",
+      "bench_grassrocka_lichen",
+      "bench_grassrocka_moss_dark",
+      "bench_grassrocka_moss_light",
+      "bench_grassrocka_moss_mid",
+      "bench_grassrocka_wet_fieldstone"
+    ],
+    "bounds_blender_min": [
+      -1.633,
+      -1.056,
+      -0.221
+    ],
+    "bounds_blender_max": [
+      1.575,
+      1.233,
+      1.519
+    ],
+    "size_xyz": [
+      3.208,
+      2.289,
+      1.74
+    ],
+    "blender": "5.3.1"
+  },
+  "notes": {
+    "description": "Broad moss-capped fieldstone boulder cluster (~3.3m wide) for paths, bridges and swamp edges."
+  }
+}

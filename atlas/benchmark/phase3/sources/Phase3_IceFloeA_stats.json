@@ -1,0 +1,49 @@
+{
+  "asset": "Phase3_IceFloeA",
+  "objects": 2,
+  "vertices": 3036,
+  "triangles": 5226,
+  "materials": [
+    "fp_floe_ice",
+    "fp_floe_snow"
+  ],
+  "bounds_blender_min": [
+    -2.58,
+    -2.585,
+    -0.075
+  ],
+  "bounds_blender_max": [
+    2.788,
+    2.446,
+    0.572
+  ],
+  "size_xyz": [
+    5.368,
+    5.03,
+    0.647
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 350676,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_IceFloeA.glb",
+  "export_meshes": 2,
+  "source_stats": {
+    "triangles": 5226,
+    "vertices": 3036,
+    "bounds_blender_min": [
+      -2.58,
+      -2.585,
+      -0.075
+    ],
+    "bounds_blender_max": [
+      2.788,
+      2.446,
+      0.572
+    ],
+    "size_xyz": [
+      5.368,
+      5.03,
+      0.647
+    ]
+  },
+  "design": "Vertex-coloured lake-ice floe with stratified fractured rim, upturned pressure-ridge splinters, frosted crack ribbons, trapped bubble discs and snow drifts."
+}

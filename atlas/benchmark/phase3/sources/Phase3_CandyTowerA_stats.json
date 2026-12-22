@@ -1,0 +1,80 @@
+{
+  "asset": "Phase3_CandyTowerA",
+  "objects": 13,
+  "vertices": 48874,
+  "triangles": 93326,
+  "materials": [
+    "ctA_brass",
+    "ctA_chocolate",
+    "ctA_cocoa_trim",
+    "ctA_copper_bell",
+    "ctA_frosting_cream",
+    "ctA_frosting_mint",
+    "ctA_frosting_rose",
+    "ctA_gold_leaf",
+    "ctA_porcelain",
+    "ctA_wafer_cut",
+    "ctA_wafer_stone",
+    "ctA_window_honey",
+    "ctA_window_rose"
+  ],
+  "bounds_blender_min": [
+    -8.26,
+    -8.252,
+    0.0
+  ],
+  "bounds_blender_max": [
+    8.26,
+    8.67,
+    70.93
+  ],
+  "size_xyz": [
+    16.519,
+    16.922,
+    70.93
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 5906036,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_CandyTowerA.glb",
+  "export_meshes": 13,
+  "source_stats": {
+    "asset": "Phase3_CandyTowerA",
+    "objects": 608,
+    "vertices": 48874,
+    "triangles": 93326,
+    "materials": [
+      "ctA_brass",
+      "ctA_chocolate",
+      "ctA_cocoa_trim",
+      "ctA_copper_bell",
+      "ctA_frosting_cream",
+      "ctA_frosting_mint",
+      "ctA_frosting_rose",
+      "ctA_gold_leaf",
+      "ctA_porcelain",
+      "ctA_wafer_cut",
+      "ctA_wafer_stone",
+      "ctA_window_honey",
+      "ctA_window_rose"
+    ],
+    "bounds_blender_min": [
+      -8.26,
+      -8.252,
+      0.0
+    ],
+    "bounds_blender_max": [
+      8.26,
+      8.67,
+      70.93
+    ],
+    "size_xyz": [
+      16.519,
+      16.922,
+      70.93
+    ],
+    "blender": "5.3.1"
+  },
+  "tri_budget_ok": true,
+  "mat_budget_ok": true,
+  "glb_budget_ok": true
+}

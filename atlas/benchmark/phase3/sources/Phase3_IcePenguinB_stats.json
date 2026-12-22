@@ -1,0 +1,90 @@
+{
+  "asset": "Phase3_IcePenguinB",
+  "objects": 17,
+  "vertices": 3828,
+  "triangles": 7064,
+  "materials": [
+    "p3_penguin_beak_dark",
+    "p3_penguin_beak_lower",
+    "p3_penguin_beak_upper",
+    "p3_penguin_claws_dark",
+    "p3_penguin_eye_black",
+    "p3_penguin_eye_white",
+    "p3_penguin_feet_orange",
+    "p3_penguin_iris_crimson",
+    "p3_penguin_rockhopper_belly_shadow",
+    "p3_penguin_rockhopper_bright_crest",
+    "p3_penguin_rockhopper_dark_plumage",
+    "p3_penguin_rockhopper_glossy_belly",
+    "p3_penguin_rockhopper_gold_accent",
+    "p3_penguin_rockhopper_mid_plumage",
+    "p3_penguin_rockhopper_rim_plumage",
+    "penguin_b_eye_L_catchlight",
+    "penguin_b_eye_R_catchlight"
+  ],
+  "bounds_blender_min": [
+    -0.507,
+    -0.456,
+    0.004
+  ],
+  "bounds_blender_max": [
+    0.676,
+    0.46,
+    1.262
+  ],
+  "size_xyz": [
+    1.184,
+    0.916,
+    1.258
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 342780,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_IcePenguinB.glb",
+  "export_meshes": 17,
+  "source_stats": {
+    "asset": "Phase3_IcePenguinB",
+    "objects": 133,
+    "vertices": 3828,
+    "triangles": 7064,
+    "materials": [
+      "p3_penguin_beak_dark",
+      "p3_penguin_beak_lower",
+      "p3_penguin_beak_upper",
+      "p3_penguin_claws_dark",
+      "p3_penguin_eye_black",
+      "p3_penguin_eye_white",
+      "p3_penguin_feet_orange",
+      "p3_penguin_iris_crimson",
+      "p3_penguin_rockhopper_belly_shadow",
+      "p3_penguin_rockhopper_bright_crest",
+      "p3_penguin_rockhopper_dark_plumage",
+      "p3_penguin_rockhopper_glossy_belly",
+      "p3_penguin_rockhopper_gold_accent",
+      "p3_penguin_rockhopper_mid_plumage",
+      "p3_penguin_rockhopper_rim_plumage",
+      "penguin_b_eye_L_catchlight",
+      "penguin_b_eye_R_catchlight"
+    ],
+    "bounds_blender_min": [
+      -0.507,
+      -0.456,
+      0.004
+    ],
+    "bounds_blender_max": [
+      0.676,
+      0.46,
+      1.262
+    ],
+    "size_xyz": [
+      1.184,
+      0.916,
+      1.258
+    ],
+    "blender": "5.3.1"
+  },
+  "metadata": {
+    "family": "ice-creatures",
+    "variant": "B waddling crested rockhopper-type, waving flipper",
+    "height_m": 1.28
+  }
+}

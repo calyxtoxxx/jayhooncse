@@ -1,0 +1,523 @@
+{
+  "Phase3_CandyWallSegment": {
+    "asset": "Phase3_CandyWallSegment",
+    "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_CandyWallSegment.glb",
+    "glb_bytes": 3962132,
+    "glb_mb": 3.779,
+    "triangles": 34920,
+    "vertices": 49748,
+    "primitives": 17,
+    "materials_used": 17,
+    "mesh_materials": 17,
+    "textures": 25,
+    "images_embedded": 25,
+    "image_bytes": 2137806,
+    "image_mb": 2.039,
+    "geometry_mb_approx": 1.74,
+    "bounds_blender_min": [
+      -4.88,
+      -2.14,
+      0.0
+    ],
+    "bounds_blender_max": [
+      4.88,
+      2.569,
+      17.963
+    ],
+    "size_xyz": [
+      9.76,
+      4.709,
+      17.963
+    ],
+    "budget_tris": [
+      12000,
+      35000
+    ],
+    "budget_mb": 5.0,
+    "budget_materials": 18,
+    "checks": {
+      "tris_in_budget": true,
+      "glb_mb_in_budget": true,
+      "materials_in_budget": true,
+      "grounded": true
+    },
+    "images": [
+      {
+        "name": "cocoa_glaze_normal",
+        "mime": "image/png",
+        "bytes": 50917
+      },
+      {
+        "name": "cocoa_glaze_basecolor",
+        "mime": "image/png",
+        "bytes": 168312
+      },
+      {
+        "name": "cocoa_glaze_roughness",
+        "mime": "image/png",
+        "bytes": 14177
+      },
+      {
+        "name": "frosting_cream_normal",
+        "mime": "image/png",
+        "bytes": 17064
+      },
+      {
+        "name": "frosting_cream_basecolor",
+        "mime": "image/png",
+        "bytes": 130967
+      },
+      {
+        "name": "frosting_cream_roughness",
+        "mime": "image/png",
+        "bytes": 12752
+      },
+      {
+        "name": "frosting_lilac_normal",
+        "mime": "image/png",
+        "bytes": 17254
+      },
+      {
+        "name": "frosting_lilac_basecolor",
+        "mime": "image/png",
+        "bytes": 137244
+      },
+      {
+        "name": "frosting_lilac_roughness",
+        "mime": "image/png",
+        "bytes": 12931
+      },
+      {
+        "name": "frosting_mint_normal",
+        "mime": "image/png",
+        "bytes": 17186
+      },
+      {
+        "name": "frosting_mint_basecolor",
+        "mime": "image/png",
+        "bytes": 132106
+      },
+      {
+        "name": "frosting_mint_roughness",
+        "mime": "image/png",
+        "bytes": 12798
+      },
+      {
+        "name": "frosting_rose_normal",
+        "mime": "image/png",
+        "bytes": 17060
+      },
+      {
+        "name": "frosting_rose_basecolor",
+        "mime": "image/png",
+        "bytes": 132093
+      },
+      {
+        "name": "frosting_rose_roughness",
+        "mime": "image/png",
+        "bytes": 12877
+      },
+      {
+        "name": "stained_glass_basecolor",
+        "mime": "image/png",
+        "bytes": 58431
+      },
+      {
+        "name": "sugar_marble_normal",
+        "mime": "image/png",
+        "bytes": 14737
+      },
+      {
+        "name": "sugar_marble_basecolor",
+        "mime": "image/png",
+        "bytes": 140268
+      },
+      {
+        "name": "sugar_marble_roughness",
+        "mime": "image/png",
+        "bytes": 9428
+      },
+      {
+        "name": "wafer_ashlar_normal",
+        "mime": "image/png",
+        "bytes": 123037
+      },
+      {
+        "name": "wafer_ashlar_basecolor",
+        "mime": "image/png",
+        "bytes": 593914
+      },
+      {
+        "name": "wafer_ashlar_roughness",
+        "mime": "image/png",
+        "bytes": 16897
+      },
+      {
+        "name": "wafer_block_normal",
+        "mime": "image/png",
+        "bytes": 67744
+      },
+      {
+        "name": "wafer_block_basecolor",
+        "mime": "image/png",
+        "bytes": 215240
+      },
+      {
+        "name": "wafer_block_roughness",
+        "mime": "image/png",
+        "bytes": 12372
+      }
+    ]
+  },
+  "Phase3_CandyWallTower": {
+    "asset": "Phase3_CandyWallTower",
+    "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_CandyWallTower.glb",
+    "glb_bytes": 4273556,
+    "glb_mb": 4.076,
+    "triangles": 60924,
+    "vertices": 62884,
+    "primitives": 15,
+    "materials_used": 15,
+    "mesh_materials": 15,
+    "textures": 22,
+    "images_embedded": 22,
+    "image_bytes": 1875486,
+    "image_mb": 1.789,
+    "geometry_mb_approx": 2.287,
+    "bounds_blender_min": [
+      -5.242,
+      -5.242,
+      0.0
+    ],
+    "bounds_blender_max": [
+      5.242,
+      5.242,
+      32.547
+    ],
+    "size_xyz": [
+      10.484,
+      10.484,
+      32.547
+    ],
+    "budget_tris": [
+      25000,
+      65000
+    ],
+    "budget_mb": 7.0,
+    "budget_materials": 20,
+    "checks": {
+      "tris_in_budget": true,
+      "glb_mb_in_budget": true,
+      "materials_in_budget": true,
+      "grounded": true
+    },
+    "images": [
+      {
+        "name": "candy_cane_normal",
+        "mime": "image/png",
+        "bytes": 1359
+      },
+      {
+        "name": "candy_cane_basecolor",
+        "mime": "image/png",
+        "bytes": 66122
+      },
+      {
+        "name": "candy_cane_roughness",
+        "mime": "image/png",
+        "bytes": 2061
+      },
+      {
+        "name": "cocoa_glaze_normal",
+        "mime": "image/png",
+        "bytes": 50917
+      },
+      {
+        "name": "cocoa_glaze_basecolor",
+        "mime": "image/png",
+        "bytes": 168312
+      },
+      {
+        "name": "cocoa_glaze_roughness",
+        "mime": "image/png",
+        "bytes": 14177
+      },
+      {
+        "name": "frosting_cream_normal",
+        "mime": "image/png",
+        "bytes": 17064
+      },
+      {
+        "name": "frosting_cream_basecolor",
+        "mime": "image/png",
+        "bytes": 130967
+      },
+      {
+        "name": "frosting_cream_roughness",
+        "mime": "image/png",
+        "bytes": 12752
+      },
+      {
+        "name": "frosting_mint_normal",
+        "mime": "image/png",
+        "bytes": 17186
+      },
+      {
+        "name": "frosting_mint_basecolor",
+        "mime": "image/png",
+        "bytes": 132106
+      },
+      {
+        "name": "frosting_mint_roughness",
+        "mime": "image/png",
+        "bytes": 12798
+      },
+      {
+        "name": "frosting_rose_normal",
+        "mime": "image/png",
+        "bytes": 17060
+      },
+      {
+        "name": "frosting_rose_basecolor",
+        "mime": "image/png",
+        "bytes": 132093
+      },
+      {
+        "name": "frosting_rose_roughness",
+        "mime": "image/png",
+        "bytes": 12877
+      },
+      {
+        "name": "stained_glass_basecolor",
+        "mime": "image/png",
+        "bytes": 58431
+      },
+      {
+        "name": "wafer_ashlar_normal",
+        "mime": "image/png",
+        "bytes": 123037
+      },
+      {
+        "name": "wafer_ashlar_basecolor",
+        "mime": "image/png",
+        "bytes": 593914
+      },
+      {
+        "name": "wafer_ashlar_roughness",
+        "mime": "image/png",
+        "bytes": 16897
+      },
+      {
+        "name": "wafer_block_normal",
+        "mime": "image/png",
+        "bytes": 67744
+      },
+      {
+        "name": "wafer_block_basecolor",
+        "mime": "image/png",
+        "bytes": 215240
+      },
+      {
+        "name": "wafer_block_roughness",
+        "mime": "image/png",
+        "bytes": 12372
+      }
+    ],
+    "max_radial_extent_m": 5.275
+  },
+  "Phase3_CandyGate": {
+    "asset": "Phase3_CandyGate",
+    "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_CandyGate.glb",
+    "glb_bytes": 9022060,
+    "glb_mb": 8.604,
+    "triangles": 170358,
+    "vertices": 185501,
+    "primitives": 18,
+    "materials_used": 18,
+    "mesh_materials": 18,
+    "textures": 25,
+    "images_embedded": 25,
+    "image_bytes": 2039919,
+    "image_mb": 1.945,
+    "geometry_mb_approx": 6.659,
+    "bounds_blender_min": [
+      -15.071,
+      -24.009,
+      0.0
+    ],
+    "bounds_blender_max": [
+      3.52,
+      24.009,
+      45.349
+    ],
+    "size_xyz": [
+      18.59,
+      48.019,
+      45.349
+    ],
+    "budget_tris": [
+      80000,
+      180000
+    ],
+    "budget_mb": 14.0,
+    "budget_materials": 24,
+    "checks": {
+      "tris_in_budget": true,
+      "glb_mb_in_budget": true,
+      "materials_in_budget": true,
+      "grounded": true,
+      "central_15m_clear_to_18m": true,
+      "clear_over_absZ_le_5m_above_10m": true,
+      "road_strip_absZ_le_2p6m_clear_to_15m": true
+    },
+    "images": [
+      {
+        "name": "candy_cane_normal",
+        "mime": "image/png",
+        "bytes": 1359
+      },
+      {
+        "name": "candy_cane_basecolor",
+        "mime": "image/png",
+        "bytes": 66122
+      },
+      {
+        "name": "candy_cane_roughness",
+        "mime": "image/png",
+        "bytes": 2061
+      },
+      {
+        "name": "cocoa_glaze_normal",
+        "mime": "image/png",
+        "bytes": 50917
+      },
+      {
+        "name": "cocoa_glaze_basecolor",
+        "mime": "image/png",
+        "bytes": 168312
+      },
+      {
+        "name": "cocoa_glaze_roughness",
+        "mime": "image/png",
+        "bytes": 14177
+      },
+      {
+        "name": "frosting_cream_normal",
+        "mime": "image/png",
+        "bytes": 17064
+      },
+      {
+        "name": "frosting_cream_basecolor",
+        "mime": "image/png",
+        "bytes": 130967
+      },
+      {
+        "name": "frosting_cream_roughness",
+        "mime": "image/png",
+        "bytes": 12752
+      },
+      {
+        "name": "frosting_mint_normal",
+        "mime": "image/png",
+        "bytes": 17186
+      },
+      {
+        "name": "frosting_mint_basecolor",
+        "mime": "image/png",
+        "bytes": 132106
+      },
+      {
+        "name": "frosting_mint_roughness",
+        "mime": "image/png",
+        "bytes": 12798
+      },
+      {
+        "name": "frosting_rose_normal",
+        "mime": "image/png",
+        "bytes": 17060
+      },
+      {
+        "name": "frosting_rose_basecolor",
+        "mime": "image/png",
+        "bytes": 132093
+      },
+      {
+        "name": "frosting_rose_roughness",
+        "mime": "image/png",
+        "bytes": 12877
+      },
+      {
+        "name": "stained_glass_basecolor",
+        "mime": "image/png",
+        "bytes": 58431
+      },
+      {
+        "name": "sugar_marble_normal",
+        "mime": "image/png",
+        "bytes": 14737
+      },
+      {
+        "name": "sugar_marble_basecolor",
+        "mime": "image/png",
+        "bytes": 140268
+      },
+      {
+        "name": "sugar_marble_roughness",
+        "mime": "image/png",
+        "bytes": 9428
+      },
+      {
+        "name": "wafer_ashlar_normal",
+        "mime": "image/png",
+        "bytes": 123037
+      },
+      {
+        "name": "wafer_ashlar_basecolor",
+        "mime": "image/png",
+        "bytes": 593914
+      },
+      {
+        "name": "wafer_ashlar_roughness",
+        "mime": "image/png",
+        "bytes": 16897
+      },
+      {
+        "name": "wafer_block_normal",
+        "mime": "image/png",
+        "bytes": 67744
+      },
+      {
+        "name": "wafer_block_basecolor",
+        "mime": "image/png",
+        "bytes": 215240
+      },
+      {
+        "name": "wafer_block_roughness",
+        "mime": "image/png",
+        "bytes": 12372
+      }
+    ],
+    "passage": {
+      "vertices_inside_central15m_below_18m": 0,
+      "min_z_over_central15m": 18.826,
+      "min_absZ_below_10m": 8.893,
+      "min_z_over_absZ_le_5m": 21.938,
+      "aabb_candidate_triangles": 36,
+      "triangles_intersecting_central15m_below_18m": 0,
+      "min_z_over_road_absZ_le_2p6m": 22.954
+    },
+    "guardians": {
+      "expected": [
+        [
+          -13.0,
+          22.0
+        ],
+        [
+          -13.0,
+          -22.0
+        ]
+      ],
+      "note": "figure/plinth centres as authored"
+    }
+  }
+}

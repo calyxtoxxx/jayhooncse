@@ -88,4 +88,26 @@ Drives actual `KeyboardEvent` inputs after pressing `V`, measuring real walk sta
   (512 px detail cap, 768 px hero cap, JPEG recompression with compacted binary
   chunks); `.blend` sources retain the full original textures.
 
-Evidence is in [`reports/current/`](reports/current/): `world-audit.json/.md`, `traversal-audit.json/.md`, `inspection-shots.json`, `inspection-contact-sheet.jpg`, `shots/`.
+## Phase 3 legacy world repair (22 Dec 2026)
+
+- `run-phase3-audit.mjs` verifies in-world replacement (not just loading):
+  authored Candy castle/six towers/gate/wall, zero generic Candy houses,
+  24/24 hamlet houses, 28/28 cotton trees, 10/10 igloos, 24/24 penguins,
+  8/8 golems, 12/12 flags, 8 wall banners, 184/184 hill + 148/148 Ice authored
+  firs (master/LOD), the authored well, village banners and the full swamp kit.
+  It also reports live scene triangles/draw units and real rAF frame pacing.
+- `capture-phase3-evidence.mjs` writes **30 live-world geometry close-ups** to
+  `reports/current/phase3-evidence/`; `make-phase3-evidence.py` composes the
+  **21 exact same-camera before/after pairs** from `phase3-before/` (original
+  Phase 2 state) and `shots/` (post-repair) into the four
+  `phase3-*-before-after.jpg` sheets and `phase3-repairs-contact.jpg`.
+  Original 21 camera definitions were not edited.
+- Final counts: manifest **134/134**, world audit **921 records / 0 failure
+  groups**, traversal **23/23**, Phase 2 acceptance **12/12**, Phase 3
+  acceptance **14/14**, **53** inspection plates + **30** evidence close-ups.
+  Scene: **19,135,131** triangles (chars=0 audit) / 19,159,647 with actors,
+  5,402 draw units; rAF avg 16.67 ms (60 fps) on this host at 1600×900.
+- Phase 3 repair sources, generators and measurement notes live in
+  `atlas/benchmark/phase3/`.
+
+Evidence is in [`reports/current/`](reports/current/): `world-audit.json/.md`, `traversal-audit.json/.md`, `inspection-shots.json`, `inspection-contact-sheet.jpg`, `shots/`, `phase3-audit.md`, `phase3-*-before-after.jpg`, `phase3-repairs-contact.jpg`, `phase3-evidence/`.

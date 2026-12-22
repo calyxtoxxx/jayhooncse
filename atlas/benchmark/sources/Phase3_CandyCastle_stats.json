@@ -1,0 +1,49 @@
+{
+  "asset": "Phase3_CandyCastle",
+  "objects": 22,
+  "vertices": 151536,
+  "triangles": 279826,
+  "materials": [
+    "CC_banner_raspberry",
+    "CC_belfry_bronze",
+    "CC_brass_hardware",
+    "CC_cherry_door",
+    "CC_chocolate_wood",
+    "CC_cocoa_biscuit",
+    "CC_frosting_cream",
+    "CC_frosting_lilac",
+    "CC_frosting_mint",
+    "CC_frosting_rose",
+    "CC_gold_leaf",
+    "CC_gummy_ruby",
+    "CC_petal_porcelain",
+    "CC_porcelain_ivory",
+    "CC_sugar_marble",
+    "CC_sugar_thread",
+    "CC_sugar_thread_green",
+    "CC_wafer_biscuit",
+    "CC_window_amethyst",
+    "CC_window_dusk",
+    "CC_window_honey",
+    "CC_window_rose"
+  ],
+  "bounds_blender_min": [
+    -15.995,
+    -12.65,
+    -0.0
+  ],
+  "bounds_blender_max": [
+    17.16,
+    16.93,
+    81.28
+  ],
+  "size_xyz": [
+    33.155,
+    29.58,
+    81.28
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 14973288,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_CandyCastle.glb",
+  "export_meshes": 22
+}

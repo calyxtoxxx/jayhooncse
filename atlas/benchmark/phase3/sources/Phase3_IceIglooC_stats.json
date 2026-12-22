@@ -1,0 +1,89 @@
+{
+  "asset": "Phase3_IceIglooC",
+  "objects": 14,
+  "vertices": 9277,
+  "triangles": 17054,
+  "materials": [
+    "p3_deep_glacier_ice",
+    "p3_forged_dark_iron",
+    "p3_frosted_bronze",
+    "p3_frosted_ice_edge",
+    "p3_glacial_rock",
+    "p3_ice_crystal_glow",
+    "p3_ice_packed_blocks",
+    "p3_lantern_amber",
+    "p3_mid_glacier_ice",
+    "p3_pale_glacier_ice",
+    "p3_rune_cyan_glow",
+    "p3_silver_inlay",
+    "p3_snow_crust",
+    "p3_window_glacier_cyan"
+  ],
+  "bounds_blender_min": [
+    -3.38,
+    -3.415,
+    -0.102
+  ],
+  "bounds_blender_max": [
+    3.379,
+    4.323,
+    5.34
+  ],
+  "size_xyz": [
+    6.758,
+    7.738,
+    5.442
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 3156388,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_IceIglooC.glb",
+  "export_meshes": 14,
+  "source_stats": {
+    "asset": "Phase3_IceIglooC",
+    "objects": 363,
+    "vertices": 9277,
+    "triangles": 17054,
+    "materials": [
+      "p3_deep_glacier_ice",
+      "p3_forged_dark_iron",
+      "p3_frosted_bronze",
+      "p3_frosted_ice_edge",
+      "p3_glacial_rock",
+      "p3_ice_crystal_glow",
+      "p3_ice_packed_blocks",
+      "p3_lantern_amber",
+      "p3_mid_glacier_ice",
+      "p3_pale_glacier_ice",
+      "p3_rune_cyan_glow",
+      "p3_silver_inlay",
+      "p3_snow_crust",
+      "p3_window_glacier_cyan"
+    ],
+    "bounds_blender_min": [
+      -3.38,
+      -3.415,
+      -0.102
+    ],
+    "bounds_blender_max": [
+      3.379,
+      4.323,
+      5.34
+    ],
+    "size_xyz": [
+      6.758,
+      7.738,
+      5.442
+    ],
+    "blender": "5.3.1"
+  },
+  "metadata": {
+    "family": "ice-settlements",
+    "variant": "C faceted crystal-snow hut",
+    "texture_sets": [
+      "iglacie_ice",
+      "iglacie_snow",
+      "iglacie_wood",
+      "iglacie_rock"
+    ]
+  }
+}

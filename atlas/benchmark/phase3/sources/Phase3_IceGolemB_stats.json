@@ -1,0 +1,92 @@
+{
+  "asset": "Phase3_IceGolemB",
+  "objects": 18,
+  "vertices": 6034,
+  "triangles": 11352,
+  "materials": [
+    "p3_golem_carrot_ice",
+    "p3_golem_coal",
+    "p3_golem_eye_amber",
+    "p3_golem_eye_glow",
+    "p3_golem_frost_edge",
+    "p3_golem_frosted_brass",
+    "p3_golem_frosted_twig",
+    "p3_golem_frozen_twig",
+    "p3_golem_ice_glow",
+    "p3_golem_icicle_glass",
+    "p3_golem_mid_ice",
+    "p3_golem_packed_snow",
+    "p3_golem_pale_ice",
+    "p3_golem_scarf_cyan",
+    "p3_golem_scarf_midnight",
+    "p3_golem_scarf_shadow",
+    "p3_golem_scarf_white",
+    "p3_golem_silver"
+  ],
+  "bounds_blender_min": [
+    -2.038,
+    -1.13,
+    0.0
+  ],
+  "bounds_blender_max": [
+    1.839,
+    1.161,
+    3.45
+  ],
+  "size_xyz": [
+    3.877,
+    2.291,
+    3.45
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 1254104,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_IceGolemB.glb",
+  "export_meshes": 18,
+  "source_stats": {
+    "asset": "Phase3_IceGolemB",
+    "objects": 197,
+    "vertices": 6034,
+    "triangles": 11352,
+    "materials": [
+      "p3_golem_carrot_ice",
+      "p3_golem_coal",
+      "p3_golem_eye_amber",
+      "p3_golem_eye_glow",
+      "p3_golem_frost_edge",
+      "p3_golem_frosted_brass",
+      "p3_golem_frosted_twig",
+      "p3_golem_frozen_twig",
+      "p3_golem_ice_glow",
+      "p3_golem_icicle_glass",
+      "p3_golem_mid_ice",
+      "p3_golem_packed_snow",
+      "p3_golem_pale_ice",
+      "p3_golem_scarf_cyan",
+      "p3_golem_scarf_midnight",
+      "p3_golem_scarf_shadow",
+      "p3_golem_scarf_white",
+      "p3_golem_silver"
+    ],
+    "bounds_blender_min": [
+      -2.038,
+      -1.13,
+      0.0
+    ],
+    "bounds_blender_max": [
+      1.839,
+      1.161,
+      3.45
+    ],
+    "size_xyz": [
+      3.877,
+      2.291,
+      3.45
+    ],
+    "blender": "5.3.1"
+  },
+  "metadata": {
+    "family": "ice-creatures",
+    "variant": "B rounded snowman sentinel with scarf, ice shield and spear",
+    "height_m": 3.5
+  }
+}

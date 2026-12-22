@@ -1,0 +1,72 @@
+{
+  "asset": "Phase3_GrassBanner",
+  "objects": 9,
+  "vertices": 7802,
+  "triangles": 14202,
+  "materials": [
+    "bench_grassbanner_amber",
+    "bench_grassbanner_amber_glint",
+    "bench_grassbanner_antique_gold",
+    "bench_grassbanner_brass",
+    "bench_grassbanner_forged_iron",
+    "bench_grassbanner_gold_thread",
+    "bench_grassbanner_green_weave",
+    "bench_grassbanner_oiled_oak",
+    "bench_grassbanner_pole"
+  ],
+  "bounds_blender_min": [
+    -0.116,
+    -0.208,
+    -0.03
+  ],
+  "bounds_blender_max": [
+    1.801,
+    0.193,
+    3.705
+  ],
+  "size_xyz": [
+    1.917,
+    0.4,
+    3.735
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 1324428,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_GrassBanner.glb",
+  "export_meshes": 9,
+  "source_stats": {
+    "asset": "Phase3_GrassBanner",
+    "objects": 68,
+    "vertices": 7802,
+    "triangles": 14202,
+    "materials": [
+      "bench_grassbanner_amber",
+      "bench_grassbanner_amber_glint",
+      "bench_grassbanner_antique_gold",
+      "bench_grassbanner_brass",
+      "bench_grassbanner_forged_iron",
+      "bench_grassbanner_gold_thread",
+      "bench_grassbanner_green_weave",
+      "bench_grassbanner_oiled_oak",
+      "bench_grassbanner_pole"
+    ],
+    "bounds_blender_min": [
+      -0.116,
+      -0.208,
+      -0.03
+    ],
+    "bounds_blender_max": [
+      1.801,
+      0.193,
+      3.705
+    ],
+    "size_xyz": [
+      1.917,
+      0.4,
+      3.735
+    ],
+    "blender": "5.3.1"
+  },
+  "notes": {
+    "description": "Warm green/gold festival banner: double-sided folded cloth swallowtail with woven bands, leaf-and-amber crest (front and back), tassels, on a bracketed oak pole."
+  }
+}

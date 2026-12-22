@@ -1,0 +1,113 @@
+{
+  "asset": "Phase3_IcePenguinC",
+  "objects": 28,
+  "vertices": 4246,
+  "triangles": 7824,
+  "materials": [
+    "p3_penguin_antique_brass",
+    "p3_penguin_banded_belly_shadow",
+    "p3_penguin_banded_bright_crest",
+    "p3_penguin_banded_dark_plumage",
+    "p3_penguin_banded_glossy_belly",
+    "p3_penguin_banded_gold_accent",
+    "p3_penguin_banded_mid_plumage",
+    "p3_penguin_banded_rim_plumage",
+    "p3_penguin_beak_dark",
+    "p3_penguin_beak_lower",
+    "p3_penguin_beak_upper",
+    "p3_penguin_claws_dark",
+    "p3_penguin_driftwood",
+    "p3_penguin_eye_black",
+    "p3_penguin_eye_white",
+    "p3_penguin_feet_orange",
+    "p3_penguin_fish_belly",
+    "p3_penguin_fish_fins",
+    "p3_penguin_fish_scales",
+    "p3_penguin_fishing_cord",
+    "p3_penguin_ice_glow",
+    "p3_penguin_ice_mid",
+    "p3_penguin_ice_pale",
+    "p3_penguin_iris_topaz",
+    "p3_penguin_scarf_crimson",
+    "p3_penguin_scarf_shadow",
+    "penguin_c_eye_L_catchlight",
+    "penguin_c_eye_R_catchlight"
+  ],
+  "bounds_blender_min": [
+    -0.498,
+    -0.457,
+    0.0
+  ],
+  "bounds_blender_max": [
+    0.593,
+    0.753,
+    2.0
+  ],
+  "size_xyz": [
+    1.091,
+    1.21,
+    2.0
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 407176,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase3_IcePenguinC.glb",
+  "export_meshes": 28,
+  "source_stats": {
+    "asset": "Phase3_IcePenguinC",
+    "objects": 143,
+    "vertices": 4246,
+    "triangles": 7824,
+    "materials": [
+      "p3_penguin_antique_brass",
+      "p3_penguin_banded_belly_shadow",
+      "p3_penguin_banded_bright_crest",
+      "p3_penguin_banded_dark_plumage",
+      "p3_penguin_banded_glossy_belly",
+      "p3_penguin_banded_gold_accent",
+      "p3_penguin_banded_mid_plumage",
+      "p3_penguin_banded_rim_plumage",
+      "p3_penguin_beak_dark",
+      "p3_penguin_beak_lower",
+      "p3_penguin_beak_upper",
+      "p3_penguin_claws_dark",
+      "p3_penguin_driftwood",
+      "p3_penguin_eye_black",
+      "p3_penguin_eye_white",
+      "p3_penguin_feet_orange",
+      "p3_penguin_fish_belly",
+      "p3_penguin_fish_fins",
+      "p3_penguin_fish_scales",
+      "p3_penguin_fishing_cord",
+      "p3_penguin_ice_glow",
+      "p3_penguin_ice_mid",
+      "p3_penguin_ice_pale",
+      "p3_penguin_iris_topaz",
+      "p3_penguin_scarf_crimson",
+      "p3_penguin_scarf_shadow",
+      "penguin_c_eye_L_catchlight",
+      "penguin_c_eye_R_catchlight"
+    ],
+    "bounds_blender_min": [
+      -0.498,
+      -0.457,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.593,
+      0.753,
+      2.0
+    ],
+    "size_xyz": [
+      1.091,
+      1.21,
+      2.0
+    ],
+    "blender": "5.3.1"
+  },
+  "metadata": {
+    "family": "ice-creatures",
+    "variant": "C bowing crested fisher with ice spear-staff and fish",
+    "height_m": 1.09,
+    "staff_top_m": 1.89
+  }
+}
