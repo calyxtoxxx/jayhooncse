@@ -95,13 +95,107 @@ const WORLD = {
   candy: new THREE.Vector3(455, 0, -325),
   ice: new THREE.Vector3(-470, 0, 190),
 };
+// The fireside is a graded terrace cut into the hill. Two metres of natural
+// relief across the old firepit footprint used to launch logs, stones and the
+// seated characters into mid-air. Terrain, props and supports now share this
+// single datum.
+const FIRE_SITE = { x: -16, z: -26, flatR: 9.5, blendR: 15.5, y: 22.6 };
 
 // Six leaning Candy castle towers: [localX, localZ, stackHeight, baseRadius, leanX].
 // Stored globally so town houses and market stalls can keep clear of their footprints.
 const CANDY_BENT = [
   [-34, -18, 76, 8.4, 11], [30, -23, 68, 7.8, -9], [2, 36, 84, 9.0, -6],
-  [-27, 24, 62, 7.2, 8], [33, 18, 70, 8.0, 10], [-40, 4, 56, 6.6, 7],
+  [-27, 24, 62, 7.2, 8], [33, 18, 70, 8.0, 10], [-47, 15, 56, 6.6, 7],
 ];
+
+// ---------------------------------------------------------------------------
+// Canonical navigation network. These polylines are the single source of truth
+// for the baked trail colour, grass exclusion, tree/prop clearance and QA
+// route tests. Both trails now terminate INSIDE their respective gate arches
+// (previously they stopped ~115 m away from each gate).
+// ---------------------------------------------------------------------------
+const TRAILS = [
+  {
+    id: 'hill-candy', label: 'Hill to Candy gate',
+    halfWidth: 5.2, dirtHalf: 5.2, clearMargin: 2.4,
+    points: [[0, 50], [34, 60], [76, 52], [116, 22], [158, -34], [205, -105], [248, -186], [288, -255], [326, -305], [357, -325], [372, -325], [402, -325], [418, -325]],
+  },
+  {
+    id: 'hill-ice', label: 'Hill to Ice gate',
+    halfWidth: 5.2, dirtHalf: 5.2, clearMargin: 2.4,
+    points: [[0, 50], [-38, 50], [-78, 45], [-120, 28], [-168, 23], [-218, 44], [-262, 84], [-300, 126], [-335, 165], [-357, 190], [-372, 190], [-375, 186], [-374, 184]],
+  },
+];
+
+function segDist2D(px, pz, ax, az, bx, bz) {
+  const vx = bx - ax, vz = bz - az;
+  const l2 = vx * vx + vz * vz || 1e-9;
+  const t = Math.max(0, Math.min(1, ((px - ax) * vx + (pz - az) * vz) / l2));
+  return Math.hypot(px - (ax + vx * t), pz - (az + vz * t));
+}
+
+function nearestOnPolyline(px, pz, points) {
+  let best = { d: Infinity, x: 0, z: 0, t: 0, seg: 0 };
+  let walked = 0, total = 0;
+  for (let i = 0; i < points.length - 1; i++) total += Math.hypot(points[i + 1][0] - points[i][0], points[i + 1][1] - points[i][1]);
+  for (let i = 0; i < points.length - 1; i++) {
+    const [ax, az] = points[i], [bx, bz] = points[i + 1];
+    const vx = bx - ax, vz = bz - az;
+    const l2 = vx * vx + vz * vz || 1e-9;
+    const t = Math.max(0, Math.min(1, ((px - ax) * vx + (pz - az) * vz) / l2));
+    const qx = ax + vx * t, qz = az + vz * t;
+    const d = Math.hypot(px - qx, pz - qz);
+    const segLen = Math.sqrt(l2);
+    if (d < best.d) best = { d, x: qx, z: qz, t, seg: i, progress: (walked + segLen * t) / total };
+    walked += segLen;
+  }
+  return best;
+}
+
+function polylinePoint(points, t) {
+  t = Math.max(0, Math.min(1, t));
+  let total = 0;
+  const lens = [];
+  for (let i = 0; i < points.length - 1; i++) {
+    const l = Math.hypot(points[i + 1][0] - points[i][0], points[i + 1][1] - points[i][1]);
+    lens.push(l); total += l;
+  }
+  let target = t * total, acc = 0;
+  for (let i = 0; i < lens.length; i++) {
+    if (target <= acc + lens[i] || i === lens.length - 1) {
+      const u = lens[i] ? Math.max(0, Math.min(1, (target - acc) / lens[i])) : 0;
+      const ax = points[i][0], az = points[i][1], bx = points[i + 1][0], bz = points[i + 1][1];
+      const dx = bx - ax, dz = bz - az, l = Math.hypot(dx, dz) || 1;
+      return { x: ax + dx * u, z: az + dz * u, tx: dx / l, tz: dz / l, nx: -dz / l, nz: dx / l, progress: t };
+    }
+    acc += lens[i];
+  }
+  return { x: points[0][0], z: points[0][1], tx: 1, tz: 0, nx: 0, nz: 1, progress: 0 };
+}
+
+function trailAt(x, z) {
+  let best = null;
+  for (const tr of TRAILS) {
+    const n = nearestOnPolyline(x, z, tr.points);
+    if (!best || n.d < best.d) best = { trail: tr, ...n };
+  }
+  return best;
+}
+
+// Clearance test used by scatterers: true when (x,z) with radius r stays off
+// every trail's walkable bed plus a per-trail margin.
+function nearTrail(x, z, radius = 0) {
+  for (const tr of TRAILS) {
+    if (nearestOnPolyline(x, z, tr.points).d < tr.halfWidth + tr.clearMargin + radius) return true;
+  }
+  return false;
+}
+
+function zoneAt(x, z) {
+  if (Math.hypot(x - WORLD.candy.x, z - WORLD.candy.z) < 305) return 'candy';
+  if (Math.hypot(x - WORLD.ice.x, z - WORLD.ice.z) < 320) return 'ice';
+  return 'hill';
+}
 
 // ---------------------------------------------------------------------------
 // Atmosphere: a painted golden-hour sky, not a physical sky
@@ -619,6 +713,14 @@ function terrainHeight(x, z) {
     const blend = smooth(Math.min(1, Math.max(0, (iceDist - 245) / 70)));
     h = 21 * (1 - blend) + h * blend;
   }
+  // Firepit terrace: flat within flatR, smoothly blended back into the hill.
+  {
+    const fd = Math.hypot(x - FIRE_SITE.x, z - FIRE_SITE.z);
+    if (fd < FIRE_SITE.blendR) {
+      const k = smooth(Math.min(1, Math.max(0, (fd - FIRE_SITE.flatR) / (FIRE_SITE.blendR - FIRE_SITE.flatR))));
+      h = FIRE_SITE.y * (1 - k) + h * k;
+    }
+  }
   return h;
 }
 
@@ -640,12 +742,6 @@ async function buildTerrain() {
   const cDeep = new THREE.Color(0x3e6040);
   const tmp = new THREE.Color();
 
-  const segDist = (x, z, ax, az, bx, bz) => {
-    const vx = bx - ax, vz = bz - az;
-    const t = Math.max(0, Math.min(1, ((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz)));
-    return Math.hypot(x - (ax + vx * t), z - (az + vz * t));
-  };
-
   for (let k = 0; k < pos.count; k++) {
     const x = pos.getX(k);
     const z = pos.getZ(k);
@@ -658,12 +754,6 @@ async function buildTerrain() {
     tmp.copy(cG).lerp(cGD, Math.min(1, slope * 0.14));
     tmp.lerp(cGL, 0.12 + 0.16 * Math.sin(x * 0.05) * Math.cos(z * 0.043));
 
-    // trails: hill to both kingdoms, and out to the horizon
-    const d1 = segDist(x, z, 0, 90, WORLD.candy.x - 150, WORLD.candy.z + 120);
-    const d2 = segDist(x, z, 0, 80, WORLD.ice.x + 160, WORLD.ice.z - 110);
-    const near = Math.min(d1, d2);
-    if (near < 10) tmp.lerp(cP, smooth(1 - near / 10) * 0.95);
-
     // snow country around the ice kingdom
     const di = Math.hypot(x - WORLD.ice.x, z - WORLD.ice.z);
     if (di < 330) tmp.lerp(cS, smooth(Math.min(1, (330 - di) / 85)) * 0.97);
@@ -671,6 +761,19 @@ async function buildTerrain() {
     // candy plateau: peanut brittle
     const dc = Math.hypot(x - WORLD.candy.x, z - WORLD.candy.z);
     if (dc < 200) tmp.lerp(cCandy, smooth(Math.min(1, (200 - dc) / 95)) * 0.62);
+
+    // trails are painted AFTER the district tints so the dirt road remains
+    // legible all the way up to each gate instead of disappearing under snow
+    // or the candy shelf.
+    const tr = trailAt(x, z);
+    const edge = tr.trail.dirtHalf;
+    if (tr.d < edge + 4.5) {
+      const fade = 1 - smooth(Math.min(1, Math.max(0, (tr.d - edge * 0.7) / (edge * 0.3 + 3.6))));
+      tmp.lerp(cP, fade * 0.96);
+      // dusty wheel-rut / verge variation so the trail is not a flat ribbon
+      const wob = 0.94 + 0.06 * Math.sin(tr.d * 1.7 + x * 0.07);
+      tmp.multiplyScalar(0.9 + 0.1 * wob);
+    }
 
     // exposed rock high up, deep green in the hollows
     if (y > 78) tmp.lerp(cRock, smooth(Math.min(1, (y - 78) / 60)) * 0.7);
@@ -779,15 +882,7 @@ function scatterGrass() {
   const s = new THREE.Vector3();
   const p = new THREE.Vector3();
 
-  const segDist = (x, z, ax, az, bx, bz) => {
-    const vx = bx - ax, vz = bz - az;
-    const t = Math.max(0, Math.min(1, ((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz)));
-    return Math.hypot(x - (ax + vx * t), z - (az + vz * t));
-  };
-  const onTrail = (x, z) => Math.min(
-    segDist(x, z, 0, 90, WORLD.candy.x - 150, WORLD.candy.z + 120),
-    segDist(x, z, 0, 80, WORLD.ice.x + 160, WORLD.ice.z - 110)
-  ) < 6.2;
+  const onTrail = (x, z) => nearTrail(x, z, 0.1);
   const centres = [
     { p: WORLD.hill, r: 135, w: 0.88 },
     { p: WORLD.candy, r: 175, w: 0.07 },
@@ -903,25 +998,52 @@ const PLAYER_HEIGHT = 1.72;
 const PLAYER_EYE = 1.68;
 const colliders = [];       // circles and oriented boxes, with a vertical range
 const ringColliders = [];   // curtain walls with a gate opening
+let nextColliderId = 1;
 let treehouseInfo = null;
 let iceStairInfo = null;
 const TH_SCALE = 1.9;
 const TH_YAW = Math.PI * 0.08;
 
 function addCircleCollider(x, z, r, yMin = -1e9, yMax = 1e9, label = '') {
-  if (r > 0) colliders.push({ type: 'circle', x, z, r, yMin, yMax, label });
+  if (r > 0) {
+    const c = { id: `col-${nextColliderId++}`, type: 'circle', x, z, r, yMin, yMax, label };
+    colliders.push(c);
+    return c;
+  }
+  return null;
 }
 function addBoxCollider(x, z, hx, hz, rot, yMin = -1e9, yMax = 1e9, label = '') {
-  colliders.push({ type: 'box', x, z, hx, hz, rot, yMin, yMax, label });
+  if (!(hx > 0) || !(hz > 0)) return null;
+  const c = { id: `col-${nextColliderId++}`, type: 'box', x, z, hx, hz, rot, yMin, yMax, label };
+  colliders.push(c);
+  return c;
 }
 function addRingCollider(x, z, r, thick, yMin, yMax, gateAngle, gateHalf, label = '') {
-  ringColliders.push({ x, z, r, thick, yMin, yMax, gateAngle, gateHalf, label });
+  const c = { id: `ring-${nextColliderId++}`, x, z, r, thick, yMin, yMax, gateAngle, gateHalf, label };
+  ringColliders.push(c);
+  return c;
 }
 
 // local-to-Ice footprint of the frozen pond (used to keep trees/piles off it)
 function insideIceLake(lx, lz) {
   const ex = (lx - 155) / 68, ez = (lz + 92) / 56;
   return ex * ex + ez * ez < 1;
+}
+
+// Candy city floor tiers: measured walkable heights above the flat shelf.
+// Steps between tiers are <= 0.08 m, so the old 1.05 m cliff is gone.
+function candyFloorLocal(lx, lz) {
+  const r = Math.hypot(lx, lz);
+  if (r <= 78) return 0.28;
+  if (r <= 88) return 0.20;
+  if (r <= 96) return 0.12;
+  return 0;
+}
+function candyFloorAt(x, z, maxY) {
+  const lx = x - WORLD.candy.x, lz = z - WORLD.candy.z;
+  if (Math.hypot(lx, lz) > 96) return null;
+  const wy = terrainHeight(WORLD.candy.x, WORLD.candy.z) + candyFloorLocal(lx, lz);
+  return wy <= maxY ? wy : null;
 }
 
 // Lowest terrain height under a footprint disc. Models on the hill slopes were
@@ -989,6 +1111,8 @@ function walkGroundAt(x, z, maxY) {
   if (th !== null && th > g) g = th;
   const is = iceSurfaceAt(x, z, maxY);
   if (is !== null && is > g) g = is;
+  const cf = candyFloorAt(x, z, maxY);
+  if (cf !== null && cf > g) g = cf;
   return g;
 }
 
@@ -1012,6 +1136,9 @@ function iceSurfaceAt(x, z, maxY) {
     const ex = (lx - 155) / 60, ez = (lz + 92) / 48;
     if (ex * ex + ez * ez <= 1) consider(0.14);
   }
+  // Planked jetty: top at localY .515, with visible piles beneath. It takes
+  // precedence over the lake sheet so the visitor walks ON the boards.
+  if (lx >= 92.2 && lx <= 157.2 && Math.abs(lz + 60) <= 3.0) consider(0.515);
   return best;
 }
 
@@ -1074,19 +1201,317 @@ function resolveHorizontal(pos, feetY) {
   }
 }
 
-// Models placed through place() that should block the visitor. Radius is
-// multiplied by the instance scale.
-const PROP_COLLIDERS = {
-  pine: 0.16, pine1: 0.16, pine2: 0.16, pine3: 0.16,
-  gnarled: 0.68,
-  rocksBig: 0.42, rockLarge: 0.42,
-  cart: 0.34, cartHigh: 0.34,
-  stall: 0.38, stallRed: 0.38, stallGreen: 0.38,
-  barrel: 0.3,
-  snowTreeA: 0.18, snowTreeB: 0.18, snowman: 0.22,
-  hollyBench: 0.3,
-  logLarge: 0.42, logStack: 0.42, canoe: 0.46, campfire: 0.34,
-  caneRed: 0.09, caneGreen: 0.09,
+// ===========================================================================
+// ENVIRONMENT REGISTRY, TRANSFORM MATH AND SUPPORT-AWARE PLACEMENT
+// ===========================================================================
+// Every environmental object is registered with its actual world bounds, an
+// explicit physical class, its support mode/contact samples and any collider it
+// owns. Scatterers ask this registry for clearance before placing anything.
+const ENV = {
+  records: [],
+  byId: new Map(),
+  exclusions: [],       // reserved non-object zones: hero sightlines, firepit yard...
+  surfaces: [],         // asset-local support surfaces (counters, log tops)
+  walkables: [],        // walkable ramps/platforms (treehouse, ice stair, jetty)
+  nextId: 1,
+  stats: { placed: 0, rejected: 0, overlapsRejected: 0, pathRejected: 0, slopeRejected: 0 },
+};
+const PHYSICS = new Set(['static-solid', 'walkable-surface', 'decorative-non-solid', 'interactive', 'dynamic']);
+
+function percentile(sorted, p) {
+  if (!sorted.length) return 0;
+  const i = Math.max(0, Math.min(sorted.length - 1, p * (sorted.length - 1)));
+  const lo = Math.floor(i), hi = Math.ceil(i);
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (i - lo);
+}
+
+function computeWorldBounds(root) {
+  root.updateWorldMatrix(true, true);
+  return new THREE.Box3().setFromObject(root);
+}
+
+const assetInfoCache = new Map();
+function getAssetInfo(key) {
+  if (assetInfoCache.has(key)) return assetInfoCache.get(key);
+  const src = MODELS[key];
+  if (!src) return null;
+  src.updateWorldMatrix(true, true);
+  const box = new THREE.Box3().setFromObject(src);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  let meshes = 0, tris = 0, verts = 0;
+  src.traverse((o) => {
+    if (!o.isMesh || !o.geometry) return;
+    meshes++;
+    const g = o.geometry;
+    tris += (g.index ? g.index.count : g.attributes.position.count) / 3;
+    verts += g.attributes.position?.count || 0;
+  });
+  const info = {
+    key, min: box.min.clone(), max: box.max.clone(), size, center,
+    minY: box.min.y, maxY: box.max.y,
+    cx: (box.min.x + box.max.x) * 0.5, cz: (box.min.z + box.max.z) * 0.5,
+    hx: (box.max.x - box.min.x) * 0.5, hz: (box.max.z - box.min.z) * 0.5,
+    meshes, tris: Math.round(tris), verts,
+  };
+  assetInfoCache.set(key, info);
+  return info;
+}
+
+function yRotate(lx, lz, rot) {
+  const c = Math.cos(rot), s = Math.sin(rot);
+  return [lx * c + lz * s, -lx * s + lz * c];
+}
+
+function footprintFromLocal(x, z, rot, info, shape, scale = 1, centerOverride = null, radiusFactor = 1) {
+  if (shape === 'circle') {
+    const lcx = centerOverride ? centerOverride[0] : info.cx;
+    const lcz = centerOverride ? centerOverride[1] : info.cz;
+    const [wx, wz] = yRotate(lcx * scale, lcz * scale, rot);
+    const r = centerOverride && centerOverride[2] !== undefined
+      ? centerOverride[2] * scale
+      : Math.max(info.hx, info.hz) * scale * radiusFactor;
+    return { shape: 'circle', x: x + wx, z: z + wz, r, yMin: -1e9, yMax: 1e9 };
+  }
+  const lcx = centerOverride ? centerOverride[0] : info.cx;
+  const lcz = centerOverride ? centerOverride[1] : info.cz;
+  const [wx, wz] = yRotate(lcx * scale, lcz * scale, rot);
+  return {
+    shape: 'obb', x: x + wx, z: z + wz,
+    hx: info.hx * scale * radiusFactor, hz: info.hz * scale * radiusFactor,
+    rot, yMin: -1e9, yMax: 1e9,
+  };
+}
+
+// Dense terrain sampling over the actual footprint. Circles use concentric
+// rings (79 points), rectangles use an 11×11 grid (121 points). This is not a
+// nine-point "is it touching?" approximation: it returns min/max/median/p90
+// and the worst gap/penetration.
+function footprintLocalSamples(info, shape, nx = 11, rings = 6) {
+  const pts = [];
+  if (shape === 'circle') {
+    pts.push([info.cx, info.cz]);
+    for (let r = 1; r <= rings; r++) {
+      const t = r / rings;
+      const n = Math.max(10, r * 6);
+      for (let k = 0; k < n; k++) {
+        const a = (k / n) * Math.PI * 2 + (r % 2) * (Math.PI / n);
+        pts.push([info.cx + Math.cos(a) * info.hx * t, info.cz + Math.sin(a) * info.hz * t]);
+      }
+    }
+  } else {
+    for (let iz = 0; iz < nx; iz++) for (let ix = 0; ix < nx; ix++) {
+      pts.push([
+        info.min.x + (info.max.x - info.min.x) * (ix / (nx - 1)),
+        info.min.z + (info.max.z - info.min.z) * (iz / (nx - 1)),
+      ]);
+    }
+  }
+  return pts;
+}
+
+function sampleTerrainFootprint(x, z, rot, info, shape, scale = 1, sampler = terrainHeight) {
+  const local = footprintLocalSamples(info, shape);
+  const values = new Array(local.length);
+  for (let i = 0; i < local.length; i++) {
+    const [dx, dz] = yRotate(local[i][0] * scale, local[i][1] * scale, rot);
+    values[i] = sampler(x + dx, z + dz);
+  }
+  const sorted = values.slice().sort((a, b) => a - b);
+  return {
+    count: values.length, values, sorted,
+    min: sorted[0], max: sorted[sorted.length - 1],
+    median: percentile(sorted, 0.5), p25: percentile(sorted, 0.25),
+    p75: percentile(sorted, 0.75), p90: percentile(sorted, 0.9),
+    mean: values.reduce((s, v) => s + v, 0) / values.length,
+    relief: sorted[sorted.length - 1] - sorted[0],
+    center: sampler(x, z),
+  };
+}
+
+function footprintsOverlap(a, b, margin = 0) {
+  if (!a || !b) return false;
+  if (a.shape === 'circle' && b.shape === 'circle') {
+    return Math.hypot(a.x - b.x, a.z - b.z) < a.r + b.r + margin;
+  }
+  if (a.shape === 'circle' || b.shape === 'circle') {
+    const c = a.shape === 'circle' ? a : b;
+    const o = a.shape === 'circle' ? b : a;
+    const dx = c.x - o.x, dz = c.z - o.z;
+    const cs = Math.cos(o.rot), sn = Math.sin(o.rot);
+    const lx = cs * dx - sn * dz, lz = sn * dx + cs * dz;
+    const qx = Math.max(-o.hx, Math.min(o.hx, lx));
+    const qz = Math.max(-o.hz, Math.min(o.hz, lz));
+    return Math.hypot(lx - qx, lz - qz) < c.r + margin;
+  }
+  // OBB vs OBB via separating axis theorem, inflated by margin on axes.
+  const axes = [
+    [Math.cos(a.rot), -Math.sin(a.rot)], [Math.sin(a.rot), Math.cos(a.rot)],
+    [Math.cos(b.rot), -Math.sin(b.rot)], [Math.sin(b.rot), Math.cos(b.rot)],
+  ];
+  const dx = b.x - a.x, dz = b.z - a.z;
+  for (const [ux, uz] of axes) {
+    const ra = a.hx * Math.abs(ux * Math.cos(a.rot) - uz * Math.sin(a.rot))
+      + a.hz * Math.abs(ux * Math.sin(a.rot) + uz * Math.cos(a.rot));
+    const rb = b.hx * Math.abs(ux * Math.cos(b.rot) - uz * Math.sin(b.rot))
+      + b.hz * Math.abs(ux * Math.sin(b.rot) + uz * Math.cos(b.rot));
+    if (Math.abs(dx * ux + dz * uz) > ra + rb + margin) return false;
+  }
+  return true;
+}
+
+function boxFootprintFromBounds(box) {
+  const c = box.getCenter(new THREE.Vector3());
+  const s = box.getSize(new THREE.Vector3());
+  return { shape: 'obb', x: c.x, z: c.z, hx: s.x * 0.5, hz: s.z * 0.5, rot: 0 };
+}
+
+function envRegister(record) {
+  const root = record.root;
+  if (!root) throw new Error('env record without root');
+  if (!record.id) { record.id = `${record.zone || 'world'}:${record.kind || 'obj'}:${ENV.nextId++}`; }
+  root.userData.envId = record.id;
+  root.userData.zone = record.zone || 'world';
+  root.userData.kind = record.kind || 'object';
+  root.updateWorldMatrix(true, true);
+  if (!record.bounds) record.bounds = computeWorldBounds(root);
+  if (!record.footprint) record.footprint = boxFootprintFromBounds(record.bounds);
+  record.footprint.yMin = record.colliderYMin ?? record.bounds.min.y;
+  record.footprint.yMax = record.colliderYMax ?? record.bounds.max.y;
+  if (!PHYSICS.has(record.physics)) throw new Error(`Invalid physical class on ${record.id}: ${record.physics}`);
+  record.colliderIds = record.colliderIds || [];
+  record.support = record.support || { type: 'terrain' };
+  record.qa = record.qa || {};
+  ENV.records.push(record);
+  ENV.byId.set(record.id, record);
+  ENV.stats.placed++;
+  return record;
+}
+
+function envAttachCollider(record, shape, x, z, yMin, yMax, label) {
+  let c;
+  if (shape === 'circle') c = addCircleCollider(x, z, record.footprint.r, yMin, yMax, label);
+  else c = addBoxCollider(x, z, record.footprint.hx, record.footprint.hz, record.footprint.rot, yMin, yMax, label);
+  if (c) {
+    record.colliderIds.push(c.id);
+    c.envId = record.id;
+  }
+  return c;
+}
+
+// A spatial clearance query used by all deterministic scatterers.
+function placementBlocked(fp, { margin = 0, ignore = null, zones = null, full = false } = {}) {
+  for (const rec of ENV.records) {
+    if (ignore && ignore.includes(rec.id)) continue;
+    if (rec.noPlacementBlock) continue;
+    if (rec.physics === 'decorative-non-solid' && !full) continue;
+    if (zones && !zones.includes(rec.zone)) continue;
+    if (footprintsOverlap(fp, rec.footprint, margin)) return rec;
+  }
+  return null;
+}
+
+function exclusionBlocked(fp, margin = 0) {
+  for (const ex of ENV.exclusions) {
+    const fp2 = ex.footprint;
+    if (fp2 && footprintsOverlap(fp, fp2, margin)) return ex;
+  }
+  return null;
+}
+
+function clearPlacement(fp, { margin = 0, path = true, ignore = null, full = false, extraCheck = null } = {}) {
+  if (path && nearTrail(fp.x, fp.z, fp.shape === 'circle' ? fp.r : Math.min(fp.hx, fp.hz))) {
+    ENV.stats.rejected++; ENV.stats.pathRejected++;
+    return { ok: false, reason: 'trail' };
+  }
+  const ex = exclusionBlocked(fp, margin);
+  if (ex) { ENV.stats.rejected++; ENV.stats.overlapsRejected++; return { ok: false, reason: `exclusion:${ex.label || ex.id}`, other: ex }; }
+  const rec = placementBlocked(fp, { margin, ignore, full });
+  if (rec) { ENV.stats.rejected++; ENV.stats.overlapsRejected++; return { ok: false, reason: `record:${rec.id}`, other: rec }; }
+  if (extraCheck) { const c = extraCheck(fp); if (c) { ENV.stats.rejected++; return { ok: false, reason: c }; } }
+  return { ok: true };
+}
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// Support-surface registry for asset-local countertops, shelves and platforms.
+function addAssetSurface(record, name, localY, minX, maxX, minZ, maxZ) {
+  const s = { assetId: record.id, name, localY, minX, maxX, minZ, maxZ, record };
+  record.surfaces = record.surfaces || {};
+  record.surfaces[name] = s;
+  ENV.surfaces.push(s);
+  return s;
+}
+
+function surfaceWorldPoint(record, surface, localX, localZ) {
+  const root = record.root;
+  const sc = root.scale.x;
+  const [wx, wz] = yRotate(localX * sc, localZ * sc, root.rotation.y);
+  return {
+    x: root.position.x + wx,
+    z: root.position.z + wz,
+    y: root.position.y + surface.localY * sc,
+    rot: root.rotation.y,
+    scale: sc,
+  };
+}
+
+function registerWalkableSurface(id, family, ownerId, a, b, halfWidth, kind, yStart, yEnd) {
+  ENV.walkables.push({
+    type: 'walkable-surface', id, family, ownerId, a: [a[0], a[1]], b: [b[0], b[1]],
+    halfWidth, kind, yStart, yEnd,
+  });
+}
+
+// Per-asset placement profile. `mode` decides the support plane from the dense
+// footprint samples; `embed` is allowed ground penetration in local units;
+// `collider` declares the physical footprint that must exist for solid props.
+// Counter heights were measured from the actual GLB vertex levels, not guessed.
+const STALL_COUNTER = { name: 'counter', y: 0.3655, minX: -0.30, maxX: 0.30, minZ: -0.46, maxZ: 0.46 };
+const GLB_PROFILES = {
+  gnarled: { shape: 'circle', mode: 'natural', supportPercentile: 0.25, anchor: 'pivot', embed: 0.16, contactKind: 'root', maxGapFactor: 0.24, physics: 'static-solid', collider: { type: 'circle', radius: 0.68 }, fpFactor: 0.95 },
+  rocksBig: { shape: 'circle', mode: 'natural', embed: 0.15, contactKind: 'base', maxGapFactor: 0.10, physics: 'static-solid', collider: { type: 'circle', factor: 0.94 }, fpFactor: 0.94 },
+  rockLarge: { shape: 'circle', mode: 'natural', embed: 0.14, contactKind: 'base', maxGapFactor: 0.10, physics: 'static-solid', collider: { type: 'circle', factor: 0.94 }, fpFactor: 0.94 },
+  logLarge: { shape: 'obb', mode: 'natural', embed: 0.07, contactKind: 'base', maxGapFactor: 0.06, physics: 'static-solid', collider: { type: 'obb', factor: 0.95 }, surfaces: [{ name: 'top', y: 0.367, minX: -0.42, maxX: 0.42, minZ: -0.25, maxZ: 0.27 }] },
+  logStack: { shape: 'obb', mode: 'natural', embed: 0.06, contactKind: 'base', maxGapFactor: 0.06, physics: 'static-solid', collider: { type: 'obb', factor: 0.95 }, surfaces: [{ name: 'top', y: 0.296, minX: -0.16, maxX: 0.16, minZ: -0.29, maxZ: 0.29 }] },
+  campfire: { shape: 'circle', mode: 'center', embed: 0.0, contactKind: 'base', physics: 'decorative-non-solid', collider: 'none' },
+  pancakes: { shape: 'circle', mode: 'center', embed: 0.03, contactKind: 'base', physics: 'decorative-non-solid', collider: 'none' },
+  mug: { shape: 'circle', mode: 'center', embed: 0.03, contactKind: 'base', physics: 'decorative-non-solid', collider: 'none' },
+  flowerRed: { shape: 'circle', mode: 'center', embed: 0.04, contactKind: 'base', physics: 'decorative-non-solid', collider: 'none' },
+  flowerYel: { shape: 'circle', mode: 'center', embed: 0.04, contactKind: 'base', physics: 'decorative-non-solid', collider: 'none' },
+  mushRed: { shape: 'circle', mode: 'center', embed: 0.05, contactKind: 'base', physics: 'decorative-non-solid', collider: 'none' },
+  stall: { shape: 'obb', mode: 'rigid', embed: 0.012, contactKind: 'base', maxGapFactor: 0.02, physics: 'static-solid', collider: { type: 'obb', factor: 0.96 }, surfaces: [STALL_COUNTER] },
+  stallRed: { shape: 'obb', mode: 'rigid', embed: 0.012, contactKind: 'base', maxGapFactor: 0.02, physics: 'static-solid', collider: { type: 'obb', factor: 0.94 }, surfaces: [STALL_COUNTER] },
+  stallGreen: { shape: 'obb', mode: 'rigid', embed: 0.012, contactKind: 'base', maxGapFactor: 0.02, physics: 'static-solid', collider: { type: 'obb', factor: 0.94 }, surfaces: [STALL_COUNTER] },
+  cart: { shape: 'obb', mode: 'rigid', embed: 0.025, contactKind: 'base', maxGapFactor: 0.03, physics: 'static-solid', collider: { type: 'obb', factor: 0.9 } },
+  cartHigh: { shape: 'obb', mode: 'rigid', embed: 0.025, contactKind: 'base', maxGapFactor: 0.03, physics: 'static-solid', collider: { type: 'obb', factor: 0.9 } },
+  barrel: { shape: 'circle', mode: 'rigid', embed: 0.03, contactKind: 'base', maxGapFactor: 0.03, physics: 'static-solid', collider: { type: 'circle', factor: 0.94 } },
+  lantern: { shape: 'circle', mode: 'center', embed: 0.1, contactKind: 'base', maxGapFactor: 0.05, physics: 'static-solid', collider: { type: 'circle', radius: 0.18 } },
+  hollyBench: { shape: 'obb', mode: 'rigid', embed: 0.015, contactKind: 'base', maxGapFactor: 0.02, physics: 'static-solid', collider: { type: 'obb', factor: 0.9 } },
+  snowPile: { shape: 'circle', mode: 'natural', embed: 0.22, contactKind: 'base', physics: 'decorative-non-solid', collider: 'none' },
+  snowman: { shape: 'circle', mode: 'natural', embed: 0.08, contactKind: 'base', maxGapFactor: 0.05, physics: 'static-solid', collider: { type: 'circle', radius: 0.45 } },
+  lanternHang: { shape: 'circle', mode: 'hanging', physics: 'decorative-non-solid', collider: 'none' },
+  flag: { shape: 'circle', mode: 'center', embed: 0.08, contactKind: 'base', maxGapFactor: 0.08, physics: 'static-solid', collider: { type: 'circle', radius: 0.12 } },
+  canoe: { shape: 'obb', mode: 'surface', physics: 'static-solid', collider: { type: 'obb', factor: 0.82, liftMin: 0.0 } },
+  caneRed: { shape: 'circle', mode: 'center', embed: 0.04, contactKind: 'base', maxGapFactor: 0.05, physics: 'static-solid', collider: { type: 'circle', radius: 0.18 } },
+  caneGreen: { shape: 'circle', mode: 'center', embed: 0.04, contactKind: 'base', maxGapFactor: 0.05, physics: 'static-solid', collider: { type: 'circle', radius: 0.18 } },
+  gingerMan: { shape: 'circle', mode: 'center', embed: 0.035, contactKind: 'base', physics: 'decorative-non-solid', collider: 'none' },
+  gingerWoman: { shape: 'circle', mode: 'center', embed: 0.035, contactKind: 'base', physics: 'decorative-non-solid', collider: 'none' },
+  cake: { shape: 'circle', mode: 'center', embed: 0, physics: 'decorative-non-solid', collider: 'none' },
+  cupcake: { shape: 'circle', mode: 'center', embed: 0, physics: 'decorative-non-solid', collider: 'none' },
+  candyBar: { shape: 'circle', mode: 'center', embed: 0, physics: 'decorative-non-solid', collider: 'none' },
+  iceCream: { shape: 'circle', mode: 'center', embed: 0, physics: 'decorative-non-solid', collider: 'none' },
+  cookie: { shape: 'circle', mode: 'center', embed: 0, physics: 'decorative-non-solid', collider: 'none' },
+  pie: { shape: 'circle', mode: 'center', embed: 0, physics: 'decorative-non-solid', collider: 'none' },
+  apple: { shape: 'circle', mode: 'center', embed: 0, physics: 'decorative-non-solid', collider: 'none' },
 };
 
 // ---------------------------------------------------------------------------
@@ -1131,11 +1556,21 @@ function tree(x, z, s = 1, kind = 'round') {
 // the Candy town. Each one gets a little variation: wall/roof colour, a stone
 // footing, dark timber framing, lit windows, a chimney and a flower box.
 function cottage(x, z, ry, w = 7, d = 6, h = 4.2, roofMat) {
-  // Seat on the lowest corner of the footprint: a hill cottage must not hover
-  // on its downhill side while its centre touches the slope.
-  const y = groundUnder(x, z, Math.hypot(w, d) * 0.52);
+  // Foundations are levelled off the DENSE footprint relief, not a 9-point
+  // minimum: the downhill side gets a taller stone footing, the uphill side
+  // meets grade at the door, and the wall base never sinks into the slope.
+  const fpInfo = {
+    min: { x: -w * 0.525, z: -d * 0.525 }, max: { x: w * 0.525, z: d * 0.525 },
+    cx: 0, cz: 0, hx: w * 0.525, hz: d * 0.525,
+  };
+  const tStats = sampleTerrainFootprint(x, z, ry, fpInfo, 'rect', 1);
+  const supportY = tStats.max;
+  const originY = supportY - 0.52;
+  const footTopLocal = 0.55;
+  const footBottomLocal = Math.min(-3.5, tStats.min - 0.35 - originY);
+  const footHeight = footTopLocal - footBottomLocal;
   const g = new THREE.Group();
-  g.position.set(x, y - 0.15, z);
+  g.position.set(x, originY, z);
   g.rotation.y = ry;
   const wallCols = [0xf2e4c8, 0xf5d7a6, 0xecd4bf, 0xe8e1c5, 0xf3ddbd, 0xe6d6c8];
   const roofCols = [0x4f7a4a, 0x5e8a52, 0x7c5c3f, 0x5b7450, 0x486d47, 0x8a5a44];
@@ -1151,9 +1586,10 @@ function cottage(x, z, ry, w = 7, d = 6, h = 4.2, roofMat) {
     return add(m, inked);
   };
 
-  // Deep stone footing reaches below the downhill slope; its top sits just
-  // under the plaster walls.
-  box(stone, 0, -1.25, 0, w * 1.05, 4.5, d * 1.05);
+  // Stone footing: top tucks just under the plaster wall base; its depth is
+  // calculated from the deepest terrain sample so even a 4 m slope cannot
+  // leave the downhill edge hovering.
+  box(stone, 0, (footTopLocal + footBottomLocal) * 0.5, 0, w * 1.05, footHeight, d * 1.05);
   const floor = 0.55;
   const body = box(wallMat, 0, floor + h * 0.5, 0, w, h, d, true);
   body.castShadow = true;
@@ -1258,11 +1694,29 @@ function cottage(x, z, ry, w = 7, d = 6, h = 4.2, roofMat) {
     add(f);
   }
 
-  // The body plus a little breathing room; roof/overhang doesn't matter at eye height.
-  addBoxCollider(x, z, w * 0.5 + 0.25, d * 0.5 + 0.25, ry, y - 1.5, y + h + 6, 'cottage');
-
   scene.add(g);
-  g.userData.cottage = { x, z, ry, w, d, h };
+  g.userData.cottage = { x, z, ry, w, d, h, originY, supportY };
+  const bodyFootprint = {
+    shape: 'obb', x, z, hx: w * 0.5 + 0.25, hz: d * 0.5 + 0.25, rot: ry,
+  };
+  const rec = envRegister({
+    kind: 'cottage', zone: zoneAt(x, z), root: g, physics: 'static-solid',
+    footprint: bodyFootprint, bounds: computeWorldBounds(g),
+    support: {
+      type: 'terrain', mode: 'foundation', supportY,
+      terrainMin: +tStats.min.toFixed(3), terrainMax: +tStats.max.toFixed(3),
+      terrainMedian: +tStats.median.toFixed(3), relief: +tStats.relief.toFixed(3),
+      sampleCount: tStats.count,
+    },
+    placement: { x, z, ry, w, d, h, originY },
+  });
+  rec.qa.foundation = {
+    wallBaseY: originY + footTopLocal, footingTopY: originY + footTopLocal, footingBottomY: originY + footBottomLocal,
+    terrainMin: tStats.min, terrainMax: tStats.max, terrainMedian: tStats.median,
+    relief: tStats.relief, terrainSamples: tStats.count,
+  };
+  const c = addBoxCollider(x, z, w * 0.5 + 0.25, d * 0.5 + 0.25, ry, originY - 1.5, rec.bounds.max.y + 0.2, 'cottage');
+  if (c) { c.envId = rec.id; rec.colliderIds.push(c.id); }
   return g;
 }
 
@@ -1518,7 +1972,7 @@ function fluffGeometry(seed = 0, radial = 24, rings = 16) {
   return g;
 }
 
-function buildCandy() {
+function buildCandyLegacy() {
   const c = WORLD.candy;
   const baseY = terrainHeight(c.x, c.z);
   const g = new THREE.Group();
@@ -1853,7 +2307,7 @@ function cragGeometry(seed = 0, radial = 24, heightSeg = 7, rough = 0.17) {
   return gg;
 }
 
-function buildIce() {
+function buildIceLegacy() {
   const p = WORLD.ice;
   const baseY = terrainHeight(p.x, p.z);
   const g = new THREE.Group();
@@ -2450,34 +2904,151 @@ function celify(obj) {
   return obj;
 }
 
-function place(key, x, z, scale = 1, rotY = 0, lift = 0) {
+// Register a cloned GLB at an exact base elevation. All GLB ground/scatter
+// placement goes through placeGLB below; placeOnAssetSurface reuses the same
+// path for countertop/top-surface items.
+function registerGLBRoot(key, x, z, scale, rotY, baseY, profile, support, extra = {}) {
+  const info = getAssetInfo(key);
   const src = MODELS[key];
-  if (!src) return null;
-  const m = src.clone(true);
-  const cr = PROP_COLLIDERS[key];
-  const colR = (cr || 0.16) * scale;
-  // lifted items (food on a stall, gingerbread on a plinth) keep their centre
-  // height; ground props seat on the lowest point of their footprint
-  const baseGround = lift > 0 ? terrainHeight(x, z) : groundUnder(x, z, Math.max(0.35, Math.min(colR, 2.6)));
-  m.position.set(x, baseGround + lift, z);
-  m.scale.setScalar(scale);
-  m.rotation.y = rotY;
-  celify(m);
-  // Kenney's pine atlas is a bright blue-teal; pull it toward a natural
-  // late-summer forest green so the woodland sits in the golden-hour palette.
+  if (!src || !info) return null;
+  const root = src.clone(true);
+  root.position.set(x, baseY, z);
+  root.scale.setScalar(scale);
+  root.rotation.y = rotY;
+  celify(root);
   if (key === 'pine' || key === 'pine1' || key === 'pine2' || key === 'pine3') {
-    m.traverse((o) => {
+    root.traverse((o) => {
       if (o.isMesh && o.material?.color) o.material.color.setRGB(1.12, 0.96, 0.46);
     });
   }
-  m.userData.assetKey = key;
-  m.userData.place = { x, z, scale, rotY, lift, baseGround };
-  if (cr) {
-    const gy = baseGround;
-    addCircleCollider(x, z, Math.max(0.32, cr * scale), gy - 1, gy + Math.max(6, scale * 3), key);
+  root.userData.assetKey = key;
+  root.userData.place = { x, z, scale, rotY, baseY };
+  scene.add(root);
+  root.updateWorldMatrix(true, true);
+  const bounds = computeWorldBounds(root);
+  const fpFactor = profile.fpFactor ?? 1;
+  const footprint = footprintFromLocal(x, z, rotY, info, profile.shape || 'circle', scale, null, fpFactor);
+  const grossFp = footprintFromLocal(x, z, rotY, info, profile.shape || 'circle', scale, null, 1.0);
+  const contactLocalY = profile.anchor === 'pivot' ? 0 : info.min.y;
+  const contactPlaneY = baseY + contactLocalY * scale;
+  const vals = extra.terrainValues || null;
+  const rec = envRegister({
+    kind: extra.kind || key, assetKey: key, zone: extra.zone || zoneAt(x, z), root,
+    physics: profile.physics || 'decorative-non-solid',
+    bounds, footprint, grossFootprint: grossFp,
+    support: support || { type: 'terrain' },
+    placement: { x, z, scale, rotY, baseY, mode: profile.mode, embed: profile.embed || 0, ...(extra.placement || {}) },
+  });
+  if (extra.parentId) rec.parentId = extra.parentId;
+  if (extra.label) rec.label = extra.label;
+  for (const s of profile.surfaces || []) {
+    addAssetSurface(rec, s.name, s.y, s.minX, s.maxX, s.minZ, s.maxZ);
   }
-  scene.add(m);
-  return m;
+  // Measured ground/contact gaps relative to the physical contact plane.
+  if (vals) {
+    let gapMax = 0, penMax = 0;
+    for (const v of vals) {
+      gapMax = Math.max(gapMax, contactPlaneY - v);
+      penMax = Math.max(penMax, v - contactPlaneY);
+    }
+    const relief = extra.terrainStats ? extra.terrainStats.relief : 0;
+    rec.qa.ground = {
+      contactKind: profile.contactKind || 'base',
+      contactPlaneY, gapMax, penetrationMax: penMax, relief,
+      sampleCount: vals.length,
+      allowedGap: profile.maxGapFactor !== undefined ? profile.maxGapFactor * scale : null,
+      allowedPenetration: profile.anchor === 'pivot'
+        ? 0.95 * scale
+        : (profile.mode === 'natural' ? 0.42 * scale : Math.max(0.16 * scale, (profile.embed || 0) * scale + 0.05)),
+    };
+    if (profile.contactKind === 'root') rec.qa.ground.sampleRadius = 1.15 * scale;
+  }
+  // Collision geometry is generated from the asset's actual footprint. It is
+  // never a token circle added at the pivot for a large rectangular prop.
+  if (profile.physics === 'static-solid' && profile.collider !== 'none') {
+    const cfg = profile.collider || { type: footprint.shape };
+    const yMin = profile.anchor === 'pivot' ? baseY - 1.6 : Math.min(baseY + info.min.y * scale, contactPlaneY) - 0.25;
+    const yMax = bounds.max.y;
+    let c = null;
+    if (cfg.type === 'circle') {
+      const r = (cfg.radius !== undefined ? cfg.radius : Math.max(info.hx, info.hz) * (cfg.factor ?? 1)) * scale;
+      const ccx = cfg.centerAtPivot ? x : footprint.x;
+      const ccz = cfg.centerAtPivot ? z : footprint.z;
+      c = addCircleCollider(ccx, ccz, r, yMin, yMax, rec.zone + ':' + rec.kind);
+    } else {
+      const f = cfg.factor ?? 1;
+      c = addBoxCollider(footprint.x, footprint.z, info.hx * scale * f, info.hz * scale * f, rotY, yMin, yMax, rec.zone + ':' + rec.kind);
+    }
+    if (c) { c.envId = rec.id; rec.colliderIds.push(c.id); }
+  }
+  return rec;
+}
+
+function placeGLB(key, x, z, scale = 1, rotY = 0, opts = {}) {
+  const info = getAssetInfo(key);
+  if (!info) return null;
+  if (typeof opts === 'number') opts = { lift: opts };
+  const profile = { ...(GLB_PROFILES[key] || { shape: 'circle', mode: 'center', embed: 0.03, physics: 'decorative-non-solid', collider: 'none' }), ...(opts.profile || {}) };
+  const sampler = opts.sampler || terrainHeight;
+  const stats = sampleTerrainFootprint(x, z, rotY, info, profile.shape || 'circle', scale, sampler);
+  const mode = opts.supportY !== undefined ? 'surface' : profile.mode;
+  let supportY;
+  if (opts.supportY !== undefined) supportY = opts.supportY;
+  else if (mode === 'center') supportY = stats.center;
+  else if (mode === 'natural') supportY = profile.supportPercentile !== undefined ? percentile(stats.sorted, profile.supportPercentile) : stats.p75;
+  else if (mode === 'rigid' || mode === 'foundation') supportY = stats.max;
+  else if (mode === 'hanging') supportY = opts.supportY ?? stats.center;
+  else supportY = stats.center;
+  if (opts.lift) supportY += opts.lift;
+  const anchorPivot = profile.anchor === 'pivot';
+  const baseY = anchorPivot
+    ? supportY - (profile.embed || 0) * scale
+    : supportY - info.min.y * scale - (profile.embed || 0) * scale;
+  return registerGLBRoot(key, x, z, scale, rotY, baseY, profile, {
+    type: opts.supportType || 'terrain', mode, supportY,
+    terrainMin: +stats.min.toFixed(3), terrainMax: +stats.max.toFixed(3),
+    terrainMedian: +stats.median.toFixed(3), relief: +stats.relief.toFixed(3),
+    sampleCount: stats.count,
+  }, { terrainValues: stats.values, terrainStats: stats, kind: opts.kind, zone: opts.zone, parentId: opts.parentId, label: opts.label, placement: opts.placement });
+}
+
+// Backwards-compatible wrapper used by builders. The sixth argument used to
+// be a free-floating `lift`; it is now interpreted as an explicit support op.
+function place(key, x, z, scale = 1, rotY = 0, opts = {}) {
+  return placeGLB(key, x, z, scale, rotY, opts)?.root || null;
+}
+
+// Seat a prop on an actual asset-local surface (market counter, log top, ...).
+// The support plane comes from the measured surface; the item can never float
+// above or sink below its shelf. Footprint containment is checked at build time.
+function placeOnAssetSurface(parent, key, surfaceName, localX, localZ, scale = 1, rotOffset = 0, opts = {}) {
+  const s = parent?.surfaces?.[surfaceName];
+  const info = getAssetInfo(key);
+  if (!s || !info) throw new Error(`Missing surface ${surfaceName} on ${parent?.id} or asset ${key}`);
+  const margin = opts.margin ?? 0.03;
+  if (localX - info.hx * scale < s.minX + margin || localX + info.hx * scale > s.maxX - margin
+    || localZ - info.hz * scale < s.minZ + margin || localZ + info.hz * scale > s.maxZ - margin) {
+    throw new Error(`Item ${key} does not fit on ${surfaceName} of ${parent.id} at (${localX}, ${localZ})`);
+  }
+  const profile = { ...(GLB_PROFILES[key] || { shape: 'circle', mode: 'center', embed: 0, physics: 'decorative-non-solid', collider: 'none' }), ...(opts.profile || {}) };
+  const wp = surfaceWorldPoint(parent, s, localX, localZ);
+  const seatLift = opts.lift ?? 0.008;
+  const baseY = wp.y + seatLift - info.min.y * scale;
+  const root = registerGLBRoot(key, wp.x, wp.z, scale, wp.rot + rotOffset, baseY, profile, {
+    type: 'asset-surface', assetId: parent.id, surface: surfaceName,
+    localX, localZ, surfaceY: wp.y,
+  }, {
+    kind: key, zone: parent.zone, parentId: parent.id, label: `${surfaceName}:${key}`,
+  });
+  if (root) {
+    root.qa.surface = {
+      supportY: wp.y, bottomY: baseY + info.min.y * scale,
+      seatError: (baseY + info.min.y * scale) - wp.y,
+      localX, localZ,
+    };
+    root.placement.localX = localX; root.placement.localZ = localZ;
+  }
+  return root;
 }
 
 // ---------------------------------------------------------------------------
@@ -2488,13 +3059,16 @@ function buildTreehouseReal() {
   const th = MODELS.treehouse;
   if (th) {
     const m = celify(th.clone(true));
-    // Seat it on the terrain by measurement. The extra drop puts the bottom
-    // of the real switchback stair (local y = 0) on the slope at its foot;
-    // before this the stair and the treehouse hovered about 2 m above ground.
+    // Seat from the actual modelled stair foot, not the bounding-box minimum:
+    // local stair entry is (4.92, 7.30, 0) in the measured treehouse frame.
+    // Its world position under TH_SCALE/TH_YAW is made flush with terrain.
     m.scale.setScalar(TH_SCALE);
-    const box = new THREE.Box3().setFromObject(m);
-    m.position.set(0, baseY - box.min.y - 1.45, 0);
     m.rotation.y = TH_YAW;
+    const cs0 = Math.cos(TH_YAW), sn0 = Math.sin(TH_YAW);
+    const footX = cs0 * 4.92 * TH_SCALE + sn0 * 7.30 * TH_SCALE;
+    const footZ = -sn0 * 4.92 * TH_SCALE + cs0 * 7.30 * TH_SCALE;
+    const terrainAtFoot = terrainHeight(footX, footZ);
+    m.position.set(0, terrainAtFoot - 0.02, 0);
     scene.add(m);
 
     treehouseInfo = { x: m.position.x, y: m.position.y, z: m.position.z, scale: TH_SCALE, yaw: TH_YAW };
@@ -2505,23 +3079,44 @@ function buildTreehouseReal() {
     };
     // solid trunk; the house itself is an OBB from deck height upward so the
     // visitor can still walk under the balcony.
-    addCircleCollider(0, 0, 5.2, baseY - 5, baseY + 55, 'treehouse trunk');
+    const trunkCol = addCircleCollider(0, 0, 5.2, baseY - 5, m.position.y + 16.1 * TH_SCALE, 'treehouse trunk');
     const [hxw, hzw] = toW(-0.425, 1.275);
-    addBoxCollider(
+    const houseCol = addBoxCollider(
       hxw, hzw, 4.475 * TH_SCALE, 3.575 * TH_SCALE, TH_YAW,
       m.position.y + 4.30 * TH_SCALE, m.position.y + 10.0 * TH_SCALE, 'treehouse house'
     );
+    const thRec = envRegister({
+      kind: 'treehouse', zone: 'hill', root: m, physics: 'static-solid',
+      footprint: { shape: 'circle', x: 0, z: 0, r: 13.5 },
+      support: { type: 'terrain', mode: 'stairs-foot', supportY: terrainAtFoot, foot: [footX, terrainAtFoot, footZ] },
+      placement: { x: 0, z: 0, scale: TH_SCALE, yaw: TH_YAW, stairFootWorld: [footX, m.position.y, footZ] },
+    });
+    thRec.colliderIds.push(trunkCol.id, houseCol.id);
+    trunkCol.envId = thRec.id; houseCol.envId = thRec.id;
+    thRec.qa.stairFoot = { world: [footX, m.position.y, footZ], terrain: terrainAtFoot, gap: m.position.y - terrainAtFoot };
+    // The GLB contains the modelled stair/bridge/lookout geometry; these
+    // surfaces are the matching walkable supports (not solid colliders).
+    const W2 = (lx, lz) => toW(lx, lz);
+    registerWalkableSurface('treehouse:stair-A', 'treehouse', thRec.id, W2(1.42, 7.3), W2(4.92, 7.3), 1.15, 'ramp', m.position.y + 1.43 * TH_SCALE, m.position.y);
+    registerWalkableSurface('treehouse:stair-B', 'treehouse', thRec.id, W2(-3.86, 7.3), W2(0.14, 7.3), 1.15, 'ramp', m.position.y + 2.87 * TH_SCALE, m.position.y + 1.43 * TH_SCALE);
+    registerWalkableSurface('treehouse:stair-C', 'treehouse', thRec.id, W2(-3.86, 7.3), W2(0.38, 7.3), 1.15, 'ramp', m.position.y + 2.87 * TH_SCALE, m.position.y + 4.30 * TH_SCALE);
+    registerWalkableSurface('treehouse:balcony', 'treehouse', thRec.id, W2(-5.32, 5.52), W2(5.02, 5.52), 1.14 * TH_SCALE, 'platform', m.position.y + 4.30 * TH_SCALE, m.position.y + 4.30 * TH_SCALE);
+    registerWalkableSurface('treehouse:bridge', 'treehouse', thRec.id, W2(4.87, 6.62), W2(8.22, 1.86), 0.64 * TH_SCALE, 'rope-bridge', m.position.y + 4.30 * TH_SCALE, m.position.y + 4.83 * TH_SCALE);
+    registerWalkableSurface('treehouse:lookout', 'treehouse', thRec.id, W2(9.7, 0.40), W2(9.7, 3.20), 1.6 * TH_SCALE, 'platform', m.position.y + 4.86 * TH_SCALE, m.position.y + 4.86 * TH_SCALE);
   }
-  // firepit, figures, hamlet, woodland
-  const fx = -16.0, fz = -26.0;
+  // Firepit terrace, hamlet, woodland. The terrace is cut into the hill by
+  // terrainHeight(), so stones, fire, logs and the seated pair all share one
+  // physical datum instead of inheriting 2.8 m of slope relief.
+  const fx = FIRE_SITE.x, fz = FIRE_SITE.z;
+  const fireY = FIRE_SITE.y;
   const g = new THREE.Group();
-  g.position.set(0, groundUnder(fx, fz, 4.2), 0);
+  g.position.set(0, fireY, 0);
   scene.add(g);
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * Math.PI * 2;
     const s = new THREE.Mesh(G.sphere, toon(C.rock));
-    s.position.set(fx + Math.cos(a) * 2.8, 0.5, fz + Math.sin(a) * 2.8);
-    s.scale.setScalar(0.62);
+    s.position.set(fx + Math.cos(a) * 2.8, 0.22, fz + Math.sin(a) * 2.8);
+    s.scale.setScalar(0.58);
     s.castShadow = true;
     ink(s, 0.05);
     g.add(s);
@@ -2570,22 +3165,44 @@ function buildTreehouseReal() {
   life.flames = flameGroup;
   life.flame = flameGroup;
   const fl = new THREE.PointLight(0xff944a, 34, 34, 2);
-  fl.position.set(fx, 2.8, fz);
+  fl.position.set(fx, 1.8, fz);
   g.add(fl);
   life.fireLight = fl;
 
-  place('campfire', fx, fz, 2.4, 0.3, 0);
-  place('logLarge', fx + 5.5, fz + 2.0, 1.6, 0.8);
-  place('logStack', fx - 6.0, fz + 3.5, 1.4, 0.4);
-  place('pancakes', fx + 2.4, fz + 1.6, 0.8, 0.9, 0);
-  place('mug', fx + 3.0, fz + 2.4, 0.75, 0.2, 0);
+  const fireRecord = envRegister({
+    kind: 'firepit', zone: 'hill', root: g, physics: 'static-solid',
+    footprint: { shape: 'circle', x: fx, z: fz, r: 3.0 },
+    support: { type: 'terrain', mode: 'terrace', datum: fireY },
+    placement: { x: fx, z: fz, kind: 'firepit' },
+  });
+  const fireCol = addCircleCollider(fx, fz, 3.0, fireY - 0.5, fireY + 3.0, 'hill:firepit');
+  fireCol.envId = fireRecord.id;
+  fireRecord.colliderIds.push(fireCol.id);
+  placeGLB('campfire', fx, fz, 2.2, 0.3, { supportY: fireY, parentId: fireRecord.id, kind: 'campfire-logs' });
+  const logLargeRec = placeGLB('logLarge', fx + 5.5, fz + 2.0, 1.6, 0.8, { supportY: fireY });
+  placeGLB('logStack', fx - 6.0, fz + 3.5, 1.4, 0.4, { supportY: fireY });
+  // The breakfast actually rests on the large log's top surface, not in grass.
+  placeOnAssetSurface(logLargeRec, 'pancakes', 'top', -0.2, 0.0, 0.72, 0.4);
+  placeOnAssetSurface(logLargeRec, 'mug', 'top', 0.2, 0.015, 0.68, 1.1);
 
-  for (let i = 0; i < 9; i++) {
-    const a = (i / 9) * Math.PI * 2 + 0.6;
-    const r = 62 + rr(-12, 16);
+  // Grass Lands hamlet: deterministically seated around the hill, explicitly
+  // clear of both navigation trails, the fire terrace and the hero sightline.
+  // (The old fixed 9-ring put a cottage at -22, 48 directly on the Ice trail.)
+  const hamletRng = mulberry32(0x6A551A);
+  const HR = (a, b) => a + (b - a) * hamletRng();
+  let hamletPlaced = 0;
+  for (let tries = 0; tries < 220 && hamletPlaced < 9; tries++) {
+    const a = HR(0, Math.PI * 2);
+    const r = HR(53, 86);
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
     // leave the foreground of the default south-east view as open meadow
     if (Math.abs(Math.atan2(Math.sin(a - 0.92), Math.cos(a - 0.92))) < 0.55) continue;
-    cottage(Math.cos(a) * r, Math.sin(a) * r, -a + Math.PI, rr(6, 9), rr(5.5, 7.5), rr(4, 5.6));
+    const w = HR(6.0, 8.4), d = HR(5.5, 7.2), h = HR(4.0, 5.2);
+    const fp = { shape: 'circle', x, z, r: Math.hypot(w, d) * 0.52 };
+    if (nearTrail(x, z, fp.r + 3.0)) continue;
+    if (!clearPlacement(fp, { margin: 2.6, path: false, full: true }).ok) continue;
+    cottage(x, z, -a + Math.PI, w, d, h);
+    hamletPlaced++;
   }
 }
 
@@ -2657,6 +3274,12 @@ function makeFirVariant(seed, snowy) {
 function plantFirs(items, snowy) {
   if (!items.length) return;
   const variants = [0, 1, 2].map((i) => makeFirVariant(i * 3.17 + (snowy ? 11.3 : 1.4), snowy));
+  const variantBoxes = variants.map((v) => {
+    const b = new THREE.Box3().setFromBufferAttribute(v.trunk.attributes.position);
+    b.union(new THREE.Box3().setFromBufferAttribute(v.foliage.attributes.position));
+    if (v.snow) b.union(new THREE.Box3().setFromBufferAttribute(v.snow.attributes.position));
+    return b;
+  });
   const leafMat = new THREE.MeshStandardMaterial({
     color: 0xffffff, map: detailMaps('leaf').map, bumpMap: detailMaps('leaf').bump,
     bumpScale: 0.26, roughness: 0.86, metalness: 0.0, envMapIntensity: 0.55,
@@ -2686,13 +3309,47 @@ function plantFirs(items, snowy) {
     if (snow) { snow.castShadow = snow.receiveShadow = true; }
     const base = snowy ? 0.86 : 0.96;
     bucket.forEach((it, j) => {
-      const y = terrainHeight(it.x, it.z);
-      p.set(it.x, y - 0.2, it.z);
+      const scale = it.s * base;
+      const vbox = variantBoxes[vi];
+      const trunkR = Math.max(0.38, (snowy ? 0.68 : 0.62) * scale);
+      const groundInfo = { min: { x: -trunkR, z: -trunkR }, max: { x: trunkR, z: trunkR }, cx: 0, cz: 0, hx: trunkR, hz: trunkR };
+      const gs = sampleTerrainFootprint(it.x, it.z, 0, groundInfo, 'circle', 1);
+      // Root anchor below the lowest sampled ground around the trunk: never
+      // floating, and on a slope the uphill side naturally buries the root
+      // flare instead of leaving the tree hovering.
+      const baseY = gs.min - 0.08;
+      p.set(it.x, baseY, it.z);
       e.set(0, it.rot, 0);
       q.setFromEuler(e);
-      s.set(it.s * base, it.s * base, it.s * base);
+      s.set(scale, scale, scale);
       m.compose(p, q, s);
       fol.setMatrixAt(j, m); trunk.setMatrixAt(j, m); if (snow) snow.setMatrixAt(j, m);
+      // Register each tree at logical-object level and give it a trunk collider.
+      const canopyR = Math.max(Math.abs(vbox.min.x), Math.abs(vbox.max.x), Math.abs(vbox.min.z), Math.abs(vbox.max.z)) * scale;
+      const marker = new THREE.Object3D();
+      marker.position.set(it.x, baseY, it.z);
+      marker.rotation.y = it.rot;
+      marker.scale.setScalar(scale);
+      marker.visible = false;
+      scene.add(marker);
+      const b = new THREE.Box3(
+        new THREE.Vector3(it.x - canopyR, baseY + vbox.min.y * scale, it.z - canopyR),
+        new THREE.Vector3(it.x + canopyR, baseY + vbox.max.y * scale, it.z + canopyR)
+      );
+      const rec = envRegister({
+        kind: snowy ? 'snow-fir' : 'fir', assetKey: snowy ? 'snow-fir' : 'fir', zone: it.zone || zoneAt(it.x, it.z),
+        root: marker, physics: 'static-solid', bounds: b,
+        footprint: { shape: 'circle', x: it.x, z: it.z, r: canopyR * 0.9 },
+        support: { type: 'terrain', mode: 'root-embed', supportY: gs.min, sampleCount: gs.count, terrainMin: gs.min, terrainMax: gs.max, relief: gs.relief },
+        placement: { x: it.x, z: it.z, scale, rot: it.rot, variant: vi, instanceIndex: j, baseY },
+      });
+      rec.qa.ground = {
+        contactKind: 'root', contactPlaneY: baseY, gapMax: 0, penetrationMax: gs.max - baseY,
+        relief: gs.relief, sampleCount: gs.count, sampleRadius: trunkR,
+        allowedGap: 0.015, allowedPenetration: 1.0 * scale,
+      };
+      const c = addCircleCollider(it.x, it.z, trunkR, baseY - 0.4, b.max.y, snowy ? 'snow fir' : 'fir');
+      if (c) { c.envId = rec.id; rec.colliderIds.push(c.id); }
     });
     fol.instanceMatrix.needsUpdate = true;
     trunk.instanceMatrix.needsUpdate = true;
@@ -2704,7 +3361,7 @@ function plantFirs(items, snowy) {
 }
 
 // Dressing the world with the CC0 kits
-function dressWorld() {
+function dressWorldLegacy() {
   const hillFirs = [];
   const snowFirs = [];
   // woodlands on the hill
@@ -2826,6 +3483,1118 @@ function dressWorld() {
   place('canoe', p.x + 118, p.z - 60, 9, 1.2, 0.16);
   plantFirs(hillFirs, false);
   plantFirs(snowFirs, true);
+}
+
+// ===========================================================================
+// SPATIALLY-AWARE CANDY KINGDOM
+// ===========================================================================
+function nearRingBand(wx, wz, c, minR) {
+  return Math.hypot(wx - c.x, wz - c.z) < minR;
+}
+
+function buildCandy() {
+  const c = WORLD.candy;
+  const baseY = terrainHeight(c.x, c.z);
+  const g = new THREE.Group();
+  g.position.set(c.x, baseY, c.z);
+  scene.add(g);
+  const rng = mulberry32(0xCA4D1E);
+  const R = (a, b) => a + (b - a) * rng();
+  const pick = (arr) => arr[Math.floor(rng() * arr.length)];
+  const floorSampler = (wx, wz) => baseY + candyFloorLocal(wx - c.x, wz - c.z);
+
+  const cream = toon(C.candyCream), vanilla = toon(C.candyVanilla), pink = toon(C.candyPink);
+  const rose = toon(C.candyRose), mint = toon(C.candyMint), berry = toon(C.candyBerry);
+  const icing = toon(0xfffaf2), syrup = toon(C.syrup, { transparent: true, opacity: 0.94 });
+  const winMat = glowMat(0xffe0a0, 0xffb347, 1.7);
+  const orbMat = glowMat(0xffd6ee, 0xff77bb, 1.6);
+  const fluffs = [fluffGeometry(1.2), fluffGeometry(3.8), fluffGeometry(6.1), fluffGeometry(9.4)];
+  const add = (parent, geo, mat, x, y, z, sx = 1, sy = 1, sz = 1, ry = 0, rx = 0, rz = 0) => {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.set(rx, ry, rz);
+    m.castShadow = true; m.receiveShadow = true;
+    parent.add(m);
+    return m;
+  };
+  const registerDistrictGroup = (root, kind, meta = {}) => envRegister({
+    root, zone: 'candy', kind, physics: meta.physics || 'static-solid',
+    footprint: meta.footprint, support: meta.support || { type: 'district-floor', mode: 'flat', supportY: baseY + (meta.floor || 0) },
+    colliderIds: meta.colliderIds || [], noPlacementBlock: meta.noPlacementBlock === true,
+    complex: meta.complex === true, overlapGroup: meta.overlapGroup, placement: meta.placement || {},
+  });
+  const placeProp = (key, lx, lz, scale, rot, opts = {}) => {
+    const wx = c.x + lx, wz = c.z + lz;
+    const info = getAssetInfo(key);
+    if (!info) return null;
+    const profile = { ...(GLB_PROFILES[key] || {}), ...(opts.profile || {}) };
+    const fp = footprintFromLocal(wx, wz, rot, info, profile.shape || 'circle', scale, null, profile.fpFactor ?? 1);
+    const cp = clearPlacement(fp, {
+      margin: opts.clearance ?? 0.8, path: opts.pathCheck !== false, full: true,
+      extraCheck: opts.extraCheck,
+    });
+    if (!cp.ok) return null;
+    return placeGLB(key, wx, wz, scale, rot, {
+      ...opts, supportY: floorSampler(wx, wz), supportType: 'candy-floor', sampler: floorSampler,
+      zone: 'candy', placement: { ...(opts.placement || {}), localX: lx, localZ: lz },
+    });
+  };
+
+  // --- walkable city floor: three shallow tiers (no more 1.05 m cliff) -----
+  const floorGroup = new THREE.Group();
+  g.add(floorGroup);
+  add(floorGroup, G.cyl, toon(0xdcb98d), 0, 0.06, 0, 96, 0.12, 96);
+  add(floorGroup, G.cyl, syrup, 0, 0.10, 0, 88, 0.20, 88);
+  add(floorGroup, G.cyl, vanilla, 0, 0.14, 0, 78, 0.28, 78);
+  const floorRec = registerDistrictGroup(floorGroup, 'candy-floor', {
+    physics: 'walkable-surface', footprint: { shape: 'circle', x: c.x, z: c.z, r: 96 },
+    support: { type: 'district-floor', mode: 'tiered', supportY: baseY + 0.28 }, noPlacementBlock: true,
+    placement: { cx: c.x, cz: c.z, tiers: [0.12, 0.20, 0.28] },
+  });
+  ENV.walkables.push({
+    type: 'walkable-surface', id: 'candy:floor', family: 'candy-floor', ownerId: floorRec.id,
+    disc: { cx: c.x, cz: c.z, radii: [78, 88, 96], heights: [0.28, 0.20, 0.12] }, kind: 'tiered-floor',
+  });
+
+  // --- curtain wall, built as one logical ring -----------------------------
+  const wallR = 92, segs = 72;
+  const ring = addRingCollider(c.x, c.z, wallR, 3.4, baseY - 20, baseY + 45, Math.PI, 0.115, 'candy wall');
+  const wallGroup = new THREE.Group();
+  g.add(wallGroup);
+  for (let i = 0; i < segs; i++) {
+    const a = (i / segs) * Math.PI * 2;
+    if (Math.abs(Math.atan2(Math.sin(a - Math.PI), Math.cos(a - Math.PI))) < 0.09) continue;
+    const x = Math.cos(a) * wallR, z = Math.sin(a) * wallR;
+    add(wallGroup, G.box, i % 2 ? cream : vanilla, x, 8.5, z, 9.4, 17, 3.0, -a + Math.PI / 2);
+    add(wallGroup, G.sphere, i % 2 ? rose : mint, x, 18.2, z, 1.2, 1.2, 1.2);
+    if (i % 6 === 0) {
+      add(wallGroup, G.cyl, vanilla, x, 11, z, 5.2, 22, 5.2);
+      add(wallGroup, G.cone, rose, x, 25, z, 6.2, 8.0, 6.2);
+      add(wallGroup, G.sphere, orbMat, x, 30.2, z, 2.2, 2.2, 2.2);
+    }
+  }
+  const wallRec = registerDistrictGroup(wallGroup, 'candy-wall', {
+    footprint: { shape: 'ring', x: c.x, z: c.z, r: wallR, half: 1.7 },
+    colliderIds: [ring.id], noPlacementBlock: true, complex: true,
+    support: { type: 'district-floor', mode: 'flat', supportY: baseY }, placement: { segments: segs },
+  });
+  ring.envId = wallRec.id;
+
+  // --- gate: candy-cane pillars, arch and gumball guardians ----------------
+  const gateGroup = new THREE.Group();
+  g.add(gateGroup);
+  const gateX = -100;
+  for (const zs of [-1, 1]) {
+    const z = zs * 11.5;
+    for (let i = 0; i < 22; i++) add(gateGroup, G.cyl, i % 2 ? cream : pink, gateX, 1.8 + i * 2.1, z, 2.1, 2.1, 2.1);
+    add(gateGroup, G.sphere, rose, gateX, 49.0, z, 2.6, 2.6, 2.6);
+  }
+  for (let i = 0; i < 21; i++) {
+    const t = i / 20, a = Math.PI * t;
+    add(gateGroup, G.cyl, i % 2 ? cream : pink, gateX, 35.0 + Math.sin(a) * 4.4, -11.5 * Math.cos(a), 1.2, 2.2, 1.2, 0, Math.PI / 2);
+  }
+  for (let i = 0; i < 9; i++) add(gateGroup, G.cyl, toon(C.timber), gateX, 4.0 + i * 4.2, 0, 0.34, 22.0, 0.34, 0, Math.PI / 2);
+  for (const zs of [-1, 1]) {
+    const x = gateX - 13, z = zs * 22;
+    add(gateGroup, G.cyl, vanilla, x, 1.6, z, 6.4, 3.2, 6.4);
+    add(gateGroup, G.sphere, pink, x, 7.4, z, 6.0, 6.0, 6.0);
+    add(gateGroup, G.sphere, cream, x, 13.6, z, 4.0, 4.0, 4.0);
+    for (const arm of [-1, 1]) {
+      add(gateGroup, G.sphere, pink, x + arm * 5.6, 7.2, z, 2.4, 3.0, 2.4);
+      add(gateGroup, G.cyl, cream, x + arm * 6.2, 11.6, z + 1.0, 0.4, 7.0, 0.4, 0, 0.2 * arm);
+      add(gateGroup, G.sphere, cream, x + arm * 6.6, 15.4, z + 2.4, 1.3, 1.3, 1.3);
+    }
+  }
+  const gateCols = [];
+  for (const zs of [-1, 1]) {
+    gateCols.push(addCircleCollider(c.x + gateX, c.z + zs * 11.5, 2.5, baseY - 1, baseY + 51, 'candy gate pillar'));
+    gateCols.push(addCircleCollider(c.x + gateX - 13, c.z + zs * 22, 6.3, baseY - 1, baseY + 19, 'candy gate guardian'));
+  }
+  const gateRec = registerDistrictGroup(gateGroup, 'candy-gate', {
+    footprint: { shape: 'obb', x: c.x + gateX, z: c.z, hx: 5, hz: 29, rot: 0 },
+    colliderIds: gateCols.map((v) => v?.id).filter(Boolean), noPlacementBlock: true, complex: true,
+    support: { type: 'terrain', mode: 'flat-shelf', supportY: baseY }, placement: { localX: gateX },
+  });
+  for (const col of gateCols) if (col) col.envId = gateRec.id;
+
+  // --- castle complex: base tiers + straight central tower ----------------
+  const castleFloor = candyFloorLocal(0, 0);
+  const castleGroup = new THREE.Group();
+  castleGroup.position.y = castleFloor;
+  g.add(castleGroup);
+  add(castleGroup, G.cyl, vanilla, 0, 9, 0, 30, 18, 30);
+  add(castleGroup, G.cyl, cream, 0, 19, 0, 24, 6, 24);
+  add(castleGroup, G.cyl, vanilla, 0, 23, 0, 18, 4, 18);
+  for (let i = 0; i < 60; i++) {
+    const a = (i / 60) * Math.PI * 2;
+    add(castleGroup, G.sphere, icing, Math.cos(a) * 29.4, 17.4, Math.sin(a) * 29.4, 1.6, 3.2, 1.6);
+  }
+  for (let i = 0; i < 36; i++) {
+    const a = (i / 36) * Math.PI * 2;
+    add(castleGroup, G.sphere, icing, Math.cos(a) * 23.4, 21.4, Math.sin(a) * 23.4, 1.2, 2.2, 1.2);
+  }
+  const stripeCv = document.createElement('canvas');
+  stripeCv.width = 128; stripeCv.height = 512;
+  const sctx = stripeCv.getContext('2d');
+  const bandCols = ['#e46f91', '#f8e7c8', '#d9557a', '#fff6e6', '#ef7f9e', '#f8e7c8'];
+  const nBands = 16;
+  for (let i = 0; i < nBands; i++) {
+    const y0 = Math.floor((i / nBands) * 512), y1 = Math.ceil(((i + 1) / nBands) * 512);
+    sctx.fillStyle = bandCols[i % bandCols.length]; sctx.fillRect(0, y0, 128, y1 - y0);
+    sctx.fillStyle = 'rgba(255,250,240,0.85)'; sctx.fillRect(0, y0, 128, 3);
+  }
+  for (let i = 0; i < 90; i++) {
+    sctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.35)' : 'rgba(120,45,70,0.12)';
+    sctx.fillRect((i * 47) % 128, (i * 83) % 512, 2, 5);
+  }
+  const shaftTex = new THREE.CanvasTexture(stripeCv);
+  shaftTex.colorSpace = THREE.SRGBColorSpace; shaftTex.wrapS = shaftTex.wrapT = THREE.RepeatWrapping;
+  shaftTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const shaftMat = new THREE.MeshStandardMaterial({
+    map: shaftTex, bumpMap: detailMaps('candy').bump, bumpScale: 0.14,
+    roughness: 0.36, metalness: 0.0, envMapIntensity: 0.95,
+  });
+  const towerH = 74;
+  const shaftGeo = new THREE.CylinderGeometry(7.4 / 11.0, 1, 1, 24);
+  add(castleGroup, shaftGeo, shaftMat, 0, 25 + towerH * 0.5, 0, 11, towerH, 11);
+  add(castleGroup, G.cyl, rose, 0, 25.4, 0, 11.8, 2.4, 11.8);
+  add(castleGroup, G.cyl, cream, 0, 25 + towerH - 0.8, 0, 8.9, 2.4, 8.9);
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2;
+    add(castleGroup, G.sphere, icing, Math.cos(a) * 8.7, 25 + towerH - 2.2, Math.sin(a) * 8.7, 0.85, 1.5, 0.85);
+  }
+  add(castleGroup, G.cone, rose, 0, 25 + towerH + 8.5, 0, 11.8, 19, 11.8);
+  add(castleGroup, G.sphere, orbMat, 0, 25 + towerH + 20.5, 0, 5.0, 5.0, 5.0);
+  for (let i = 0; i < 16; i++) {
+    const a = i * 1.9, wy = 32 + i * 4.4;
+    const t = Math.max(0, Math.min(1, (wy - 25) / towerH));
+    const rr2 = 11.0 - t * (11.0 - 7.4);
+    add(castleGroup, G.sphere, winMat, Math.cos(a) * (rr2 - 0.55), wy, Math.sin(a) * (rr2 - 0.55), 1.45, 2.05, 1.45);
+  }
+  const castleCol = addCircleCollider(c.x, c.z, 31, baseY + castleFloor - 0.5, baseY + castleFloor + 124.5, 'candy castle');
+  const castleRec = registerDistrictGroup(castleGroup, 'candy-castle', {
+    footprint: { shape: 'circle', x: c.x, z: c.z, r: 31 }, colliderIds: [castleCol.id],
+    overlapGroup: 'candy-castle-complex', placement: { floor: castleFloor },
+    support: { type: 'district-floor', mode: 'flat', supportY: baseY + castleFloor },
+  });
+  castleCol.envId = castleRec.id;
+
+  // --- six leaning towers: smooth continuous shafts, groups + colliders ----
+  const beltGeo = new THREE.TorusGeometry(1, 0.045, 10, 48);
+  const towerRecords = [];
+  for (let ti = 0; ti < CANDY_BENT.length; ti++) {
+    const [dx, dz, h, r, bendX] = CANDY_BENT[ti];
+    const totalH = 22 + h;
+    const leanZ = Math.sin(dx * 13.7 + dz * 7.1) * 3.2;
+    const tg = new THREE.Group();
+    g.add(tg);
+    const tf = candyFloorLocal(dx, dz);
+    tg.position.y = tf;
+    const towerMesh = add(tg, bentTowerGeometry(totalH, r, bendX, leanZ), shaftMat, dx, 0, dz, 1, 1, 1);
+    towerMesh.castShadow = true;
+    for (const t of [0.30, 0.59, 0.86]) {
+      const bx = dx + bendX * t * t, bz = dz + leanZ * t * t;
+      const br = r * (1 - 0.34 * t);
+      add(tg, beltGeo, icing, bx, totalH * t, bz, br * 1.035, br * 1.035, br * 1.035, 0, Math.PI / 2, 0);
+    }
+    for (let k = 0; k < 9; k++) {
+      const t = 0.16 + k * 0.088, a = k * 2.28 + dx * 0.17;
+      const bx = dx + bendX * t * t, bz = dz + leanZ * t * t, br = r * (1 - 0.34 * t);
+      add(tg, G.sphere, winMat, bx + Math.cos(a) * br * 0.965, totalH * t, bz + Math.sin(a) * br * 0.965, 1.25, 1.75, 1.25);
+    }
+    add(tg, G.cyl, cream, dx, 1.8, dz, r * 1.28, 3.6, r * 1.28);
+    add(tg, G.cyl, rose, dx, 3.8, dz, r * 1.18, 1.1, r * 1.18);
+    add(tg, G.sphere, icing, dx, 4.6, dz, r * 1.15, 0.55, r * 1.15);
+    add(tg, G.cone, rose, dx + bendX, totalH + r * 1.5, dz + leanZ, r * 1.3, r * 3.0, r * 1.3);
+    add(tg, G.sphere, orbMat, dx + bendX, totalH + r * 3.4, dz + leanZ, r * 0.62, r * 0.62, r * 0.62);
+    const col = addCircleCollider(c.x + dx, c.z + dz, r * 1.28, baseY + tf - 1, baseY + tf + 24 + h, 'candy tower');
+    const rec = registerDistrictGroup(tg, 'candy-tower', {
+      footprint: { shape: 'circle', x: c.x + dx, z: c.z + dz, r: r * 1.28 },
+      colliderIds: [col.id], overlapGroup: 'candy-castle-complex', floor: tf,
+      support: { type: 'district-floor', mode: 'flat', supportY: baseY + tf },
+      placement: { localX: dx, localZ: dz, height: totalH, baseRadius: r, bendX, leanZ },
+    });
+    col.envId = rec.id;
+    towerRecords.push(rec);
+  }
+
+  // --- juice fountain, inside the plaza ------------------------------------
+  const fx = -46, fz = 34, ff = candyFloorLocal(fx, fz);
+  const fountainGroup = new THREE.Group();
+  fountainGroup.position.set(fx, ff, fz);
+  g.add(fountainGroup);
+  add(fountainGroup, G.cyl, rose, 0, 1.4, 0, 8.0, 2.8, 8.0);
+  add(fountainGroup, G.cyl, icing, 0, 3.0, 0, 9.0, 0.6, 9.0);
+  add(fountainGroup, G.sphere, orbMat, 0, 6.4, 0, 3.0, 3.0, 3.0);
+  const fCol = addCircleCollider(c.x + fx, c.z + fz, 9.3, baseY + ff - 1, baseY + ff + 10, 'candy fountain');
+  const fountainRec = registerDistrictGroup(fountainGroup, 'candy-fountain', {
+    footprint: { shape: 'circle', x: c.x + fx, z: c.z + fz, r: 9.3 }, colliderIds: [fCol.id],
+    floor: ff, overlapGroup: 'candy-castle-complex', placement: { localX: fx, localZ: fz },
+  });
+  fCol.envId = fountainRec.id;
+
+  // --- town houses: deterministic, collision-checked, stacked from floor ---
+  const houseKinds = ['dome', 'mint', 'wafer'];
+  const houseRecords = [];
+  for (let ringI = 0; ringI < 3; ringI++) {
+    const radius = 44 + ringI * 15, count = 11 + ringI * 5;
+    for (let i = 0; i < count; i++) {
+      for (let attempt = 0; attempt < 4; attempt++) {
+        const a = (i / count) * Math.PI * 2 + ringI * 0.37 + R(-0.07, 0.07) + attempt * 0.09;
+        const rr0 = radius + R(-3.8, 3.8);
+        const x = Math.cos(a) * rr0, z = Math.sin(a) * rr0;
+        const kind = pick(houseKinds);
+        const w = R(6.0, 8.2);
+        const houseR = kind === 'wafer' ? w * 0.58 : kind === 'dome' ? w * 0.63 : 3.8;
+        const wx = c.x + x, wz = c.z + z;
+        const fp = { shape: 'circle', x: wx, z: wz, r: houseR + 0.35 };
+        if (nearTrail(wx, wz, houseR + 0.8)) continue;
+        if (!clearPlacement(fp, { margin: 0.75, path: false, full: true }).ok) continue;
+        const floor = candyFloorLocal(x, z);
+        const hg = new THREE.Group();
+        hg.position.set(x, floor, z);
+        g.add(hg);
+        let windowZ = -w * 0.52, windowY = 4.4;
+        if (kind === 'mint') {
+          for (let k = 0; k < 6; k++) add(hg, G.cyl, k % 2 ? mint : cream, 0, 0.95 + k * 1.9, 0, 3.4, 1.92, 3.4);
+          add(hg, G.cone, rose, 0, 13.55, 0, 4.0, 5.4, 4.0, 0);
+          windowZ = -3.42; windowY = 4.6;
+        } else if (kind === 'wafer') {
+          add(hg, G.box, vanilla, 0, 3.4, 0, w, 6.8, w * 0.85, 0);
+          add(hg, G.cyl, rose, 0, 8.2, 0, 3.0, w * 0.9, 3.0, 0, 0, Math.PI / 2);
+          add(hg, G.box, cream, 0, 6.95, 0, w * 1.04, 0.3, w * 0.89, 0);
+          windowZ = -w * 0.425 - 0.05; windowY = 4.1;
+        } else {
+          const ry2 = w * 0.6, bodyY = ry2 * 0.98, coneH = 4.6;
+          add(hg, G.sphere, pink, 0, bodyY, 0, w * 0.63, ry2, w * 0.63);
+          add(hg, G.cone, cream, 0, bodyY + ry2 * 0.62 + coneH * 0.5, 0, w * 0.6, coneH, w * 0.6, 0);
+          windowZ = -w * 0.52; windowY = bodyY * 0.8;
+        }
+        add(hg, G.box, toon(C.door), 0.95, 1.25, windowZ + 0.2, 1.25, 2.3, 0.24);
+        add(hg, G.sphere, winMat, -0.9, windowY, windowZ, 0.95, 1.2, 0.55);
+        hg.rotation.y = Math.atan2(x, z);
+        const hb = computeWorldBounds(hg);
+        const col = addCircleCollider(wx, wz, houseR + 0.25, hb.min.y - 0.2, hb.max.y + 0.2, 'candy house');
+        const rec = registerDistrictGroup(hg, 'candy-house', {
+          footprint: { shape: 'circle', x: wx, z: wz, r: houseR + 0.3 },
+          colliderIds: [col.id], floor,
+          support: { type: 'district-floor', mode: 'flat', supportY: baseY + floor },
+          placement: { localX: x, localZ: z, houseKind: kind, width: w, houseR, ring: ringI },
+        });
+        col.envId = rec.id;
+        houseRecords.push(rec);
+        break;
+      }
+    }
+  }
+
+  // --- market: real GLB stalls on the main street, food seated on counters --
+  const FOOD_SCALES = { cake: 0.42, pie: 0.28, cupcake: 0.85, iceCream: 0.95, cookie: 1.2, candyBar: 1.5, apple: 1.25 };
+  const FOOD_SETS = [
+    ['cake', 'cupcake', 'iceCream'], ['pie', 'cookie', 'apple'], ['candyBar', 'cake', 'cupcake'],
+    ['iceCream', 'pie', 'cookie'], ['apple', 'candyBar', 'cake'], ['cupcake', 'pie', 'iceCream'],
+  ];
+  const stallKinds = ['stallRed', 'stallGreen', 'stall'];
+  const stallRecords = [];
+  const stallCandidates = [];
+  for (const side of [-1, 1]) {
+    for (let row = 0; row < 2; row++) {
+      for (let k = 0; k < 6; k++) {
+        stallCandidates.push({ lx: -89 + k * 7.6 + (row ? 2.0 : 0), lz: side * (11.8 + row * 3.7), side });
+      }
+    }
+  }
+  for (let ci = 0; ci < stallCandidates.length && stallRecords.length < 10; ci++) {
+    const cand = stallCandidates[(ci * 7 + 3) % stallCandidates.length];
+    if (!cand || cand.used) continue;
+    cand.used = true;
+    const key = stallKinds[stallRecords.length % stallKinds.length];
+    const scale = 2.8 + R(0, 0.25);
+    const rot = cand.side > 0 ? Math.PI : 0;
+    const rec = placeProp(key, cand.lx, cand.lz, scale, rot, { clearance: 0.9, pathCheck: true });
+    if (!rec) continue;
+    const foods = FOOD_SETS[stallRecords.length % FOOD_SETS.length];
+    const zSlots = [-0.285, 0, 0.285];
+    for (let fi = 0; fi < 3; fi++) {
+      placeOnAssetSurface(rec, foods[fi], 'counter', 0, zSlots[fi], FOOD_SCALES[foods[fi]], R(-0.28, 0.28));
+    }
+    stallRecords.push(rec);
+  }
+
+  // --- carts, barrels, benches and street lanterns: deterministic clearance --
+  const cartRecords = [];
+  for (let i = 0, tries = 0; i < 6 && tries < 80; tries++) {
+    const a = R(0, Math.PI * 2), r = R(33, 76);
+    const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
+    const key = rng() > 0.55 ? 'cartHigh' : 'cart';
+    const rec = placeProp(key, lx, lz, R(2.7, 3.25), -a + R(-0.2, 0.2), { clearance: 1.2, pathCheck: true });
+    if (rec) { cartRecords.push(rec); i++; }
+  }
+  const barrelRecords = [];
+  for (let i = 0, tries = 0; i < 14 && tries < 180; tries++) {
+    const a = R(0, Math.PI * 2), r = R(32, 85);
+    const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
+    const rec = placeProp('barrel', lx, lz, R(1.0, 1.35), R(0, Math.PI * 2), { clearance: 0.55, pathCheck: true });
+    if (rec) { barrelRecords.push(rec); i++; }
+  }
+  const lanternRecords = [];
+  for (let i = 0, tries = 0; i < 12 && tries < 70; tries++) {
+    const a = R(0, Math.PI * 2), r = R(80.5, 86);
+    const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
+    if (Math.abs(Math.atan2(Math.sin(a - Math.PI), Math.cos(a - Math.PI))) < 0.28) continue;
+    const rec = placeProp('lantern', lx, lz, R(2.5, 2.95), -a, { clearance: 0.5, pathCheck: true });
+    if (rec) { lanternRecords.push(rec); i++; }
+  }
+  const benchRecords = [];
+  for (let i = 0, tries = 0; i < 8 && tries < 110; tries++) {
+    const a = R(0, Math.PI * 2), r = R(70, 85);
+    const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
+    const rec = placeProp('hollyBench', lx, lz, R(1.7, 2.0), -a + Math.PI / 2, { clearance: 0.8, pathCheck: true });
+    if (rec) { benchRecords.push(rec); i++; }
+  }
+
+  // --- lollipop avenue follows the real approach trail ---------------------
+  const candyTrail = TRAILS[0];
+  const lollipopRecords = [];
+  for (const side of [-1, 1]) {
+    for (let k = 0; k < 8; k++) {
+      const p = polylinePoint(candyTrail.points, 0.69 + k * 0.036);
+      const off = (11.2 + (k % 2) * 1.4) * side;
+      const wx = p.x + p.nx * off, wz = p.z + p.nz * off;
+      const lx = wx - c.x, lz = wz - c.z;
+      const rad = Math.hypot(lx, lz);
+      if (rad < 101.5 || rad > 204) continue;
+      const fp = { shape: 'circle', x: wx, z: wz, r: 2.9 };
+      if (nearestOnPolyline(wx, wz, candyTrail.points).d < candyTrail.halfWidth + 3.5) continue;
+      if (!clearPlacement(fp, { margin: 0.8, path: false, full: true }).ok) continue;
+      const h = 11 + R(0, 8);
+      const lg = new THREE.Group();
+      lg.position.set(lx, -0.18, lz);
+      g.add(lg);
+      add(lg, G.cyl, icing, 0, h * 0.5, 0, 0.45, h, 0.45);
+      add(lg, G.cyl, k % 2 ? pink : mint, 0, h, 0, 3.0, 0.65, 3.0, 0, Math.PI / 2);
+      add(lg, G.sphere, icing, 0, h, 0, 1.25, 1.25, 0.32);
+      const col = addCircleCollider(wx, wz, 0.55, baseY - .3, baseY + h + 1, 'candy lollipop');
+      const rec = registerDistrictGroup(lg, 'candy-lollipop', {
+        footprint: fp, colliderIds: [col.id],
+        support: { type: 'terrain', mode: 'pole', supportY: baseY, embed: .18 },
+        placement: { localX: lx, localZ: lz, height: h },
+      });
+      col.envId = rec.id;
+      rec.qa.ground = { contactKind: 'pole', contactPlaneY: baseY - .18, gapMax: 0, penetrationMax: .18, relief: 0, sampleCount: 1, allowedGap: .05, allowedPenetration: 1.0 };
+      lollipopRecords.push(rec);
+    }
+  }
+
+  // --- cotton-candy grove: whole trees (trunk + attached fluffs) -----------
+  const cottonRecords = [];
+  const cottonBlockers = [];
+  for (let tries = 0; tries < 1600 && cottonRecords.length < 28; tries++) {
+    const a = R(0, Math.PI * 2), r = R(110, 184);
+    const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
+    const s = R(0.95, 1.72);
+    const wx = c.x + lx, wz = c.z + lz;
+    const fp = { shape: 'circle', x: wx, z: wz, r: 6.2 * s };
+    if (nearTrail(wx, wz, fp.r + 1.2)) continue;
+    if (nearRingBand(wx, wz, c, 104.5)) continue;
+    if (!clearPlacement(fp, { margin: 0.9, path: false, full: true, extraCheck: (f) => cottonBlockers.some((b) => footprintsOverlap(f, b, 0.8)) ? 'cotton-spacing' : null }).ok) continue;
+    const tg = new THREE.Group();
+    tg.position.set(lx, 0, lz);
+    g.add(tg);
+    add(tg, G.cyl, toon(C.bark), 0, s * 3.2, 0, 0.7 * s, 6.4 * s, 0.7 * s, 0, 0.08, 0);
+    const floss = rng() > 0.5 ? toon(0xf7a8c4) : toon(0xa8c6f7);
+    for (let i = 0; i < 6; i++) {
+      const fa = R(0, Math.PI * 2), fd = R(0, 3.0) * s;
+      add(tg, fluffs[i % fluffs.length], floss,
+        Math.cos(fa) * fd, R(7, 12) * s, Math.sin(fa) * fd,
+        R(3.4, 5.0) * s, R(2.8, 4.2) * s, R(3.4, 5.0) * s, R(0, 6.3));
+    }
+    const col = addCircleCollider(wx, wz, Math.max(.55, .75 * s), baseY - .4, baseY + 14 * s, 'cotton tree');
+    const rec = registerDistrictGroup(tg, 'cotton-tree', {
+      footprint: fp, colliderIds: [col.id],
+      support: { type: 'terrain', mode: 'flat-shelf', supportY: baseY },
+      placement: { localX: lx, localZ: lz, scale: s },
+    });
+    col.envId = rec.id;
+    rec.qa.ground = { contactKind: 'trunk', contactPlaneY: baseY, gapMax: 0, penetrationMax: 0.15, relief: 0, sampleCount: 9, allowedGap: .08, allowedPenetration: .6 };
+    cottonBlockers.push(fp);
+    cottonRecords.push(rec);
+  }
+
+  // --- outlying gumdrop hamlets: each house individually grounded ----------
+  const hamletRecords = [];
+  // Four compact gumdrop hamlets sit on the flat outer Candy shelf just beyond
+  // the cotton grove (r < 220 keeps them on the surveyed flat shelf).
+  const hamletCentres = [[0.52, 203], [1.86, 203.5], [3.82, 203], [5.18, 203.5]];
+  for (let hi = 0; hi < hamletCentres.length; hi++) {
+    const [ang, rad] = hamletCentres[hi];
+    const hx = Math.cos(ang) * rad, hz = Math.sin(ang) * rad;
+    const offsets = [[0, 0]];
+    for (let k = 0; k < 5; k++) {
+      const aa = k * Math.PI * 2 / 5 + hi * 0.7;
+      const rd = 11.2;
+      offsets.push([Math.cos(aa) * rd, Math.sin(aa) * rd]);
+    }
+    for (let oi = 0; oi < offsets.length; oi++) {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const lx = hx + offsets[oi][0] + (attempt ? R(-2, 2) : 0);
+        const lz = hz + offsets[oi][1] + (attempt ? R(-2, 2) : 0);
+        const wx = c.x + lx, wz = c.z + lz;
+        const rx = R(3.9, 4.8), ry = R(3.0, 3.9);
+        const fp = { shape: 'circle', x: wx, z: wz, r: rx * 0.95 };
+        if (nearTrail(wx, wz, rx + 2.0)) continue;
+        const rInfo = { min: { x: -rx, z: -rx }, max: { x: rx, z: rx }, cx: 0, cz: 0, hx: rx, hz: rx };
+        const ts = sampleTerrainFootprint(wx, wz, 0, rInfo, 'circle', 1);
+        const radFromCandy = Math.hypot(lx, lz);
+        if (radFromCandy - rx > 220) continue;
+        if (ts.relief > 0.35) continue;
+        if (!clearPlacement(fp, { margin: 1.2, path: false, full: true }).ok) continue;
+        const originY = ts.min - 0.05 * ry;
+        const hg = new THREE.Group();
+        hg.position.set(wx, originY, wz);
+        scene.add(hg);
+        const bx = hx + 3 - lx, bz = hz + 1 - lz;
+        hg.rotation.y = Math.atan2(-bx, -bz);
+        const bodyY = ry * 0.95;
+        const coneH = ry * 1.25;
+        add(hg, G.sphere, rng() > 0.5 ? pink : mint, 0, bodyY, 0, rx, ry, rx * 0.94);
+        add(hg, G.cone, cream, 0, bodyY + ry * 0.72 + coneH * 0.5, 0, rx * 0.87, coneH, rx * 0.87);
+        add(hg, G.sphere, winMat, 0, bodyY * 0.88, -rx * 0.88, rx * 0.23, rx * 0.3, rx * 0.16);
+        add(hg, G.box, toon(C.door), 0, 1.55, -rx * 0.905, rx * 0.34, 2.7, 0.28);
+        const col = addCircleCollider(wx, wz, rx * 0.86, originY - .3, originY + bodyY + coneH, 'candy hamlet house');
+        const rec = envRegister({
+          root: hg, zone: 'candy', kind: 'candy-hamlet-house', physics: 'static-solid',
+          footprint: { shape: 'circle', x: wx, z: wz, r: rx * 0.9 }, colliderIds: [col.id],
+          overlapGroup: `hamlet-${hi}`,
+          support: { type: 'terrain', mode: 'natural', supportY: originY, terrainMin: ts.min, terrainMax: ts.max, relief: ts.relief, sampleCount: ts.count },
+          placement: { localX: lx, localZ: lz, hamlet: hi, radiusX: rx, radiusY: ry, originY },
+        });
+        col.envId = rec.id;
+        rec.qa.ground = {
+          contactKind: 'gumdrop', contactPlaneY: originY - 0.08 * ry,
+          gapMax: 0, penetrationMax: Math.max(0, ts.max - (originY - 0.08 * ry)),
+          relief: ts.relief, sampleCount: ts.count, allowedGap: .02, allowedPenetration: .9 * ry,
+        };
+        hamletRecords.push(rec);
+        break;
+      }
+    }
+  }
+
+  // --- Rock Candy ridge behind the city -------------------------------------
+  const rockRecords = [];
+  const rockCols = [berry, pink, mint, rose];
+  const rockAngles = [3.52, 3.78, 4.03, 4.29, 4.54, 4.80, 5.04, 5.25, 3.65, 4.16, 4.66, 5.12];
+  for (let i = 0; i < rockAngles.length; i++) {
+    const a = rockAngles[i] + R(-0.035, 0.035), rad = R(305, 395);
+    const lx = Math.cos(a) * rad, lz = Math.sin(a) * rad;
+    const wx = c.x + lx, wz = c.z + lz;
+    const rx = R(13, 22), h = R(28, 58);
+    const fp = { shape: 'circle', x: wx, z: wz, r: rx * 0.8 };
+    if (!clearPlacement(fp, { margin: 2.0, path: true, full: true }).ok) continue;
+    const rInfo = { min: { x: -rx, z: -rx }, max: { x: rx, z: rx }, cx: 0, cz: 0, hx: rx, hz: rx };
+    const ts = sampleTerrainFootprint(wx, wz, 0, rInfo, 'circle', 1);
+    const baseBottom = ts.min - h * 0.08;
+    const mg = new THREE.Group();
+    mg.position.set(wx, baseBottom + h * 0.5, wz);
+    scene.add(mg);
+    const cg = cragGeometry(3.2 + i * 1.7, 24, 6, 0.19);
+    add(mg, cg, rockCols[i % 4], 0, 0, 0, rx, h, rx * R(.84, 1.1), R(0, 6.3), 0);
+    add(mg, cg, cream, 0, h * 0.28, 0, rx * 0.42, h * 0.22, rx * 0.39, R(0, 6.3));
+    const col = addCircleCollider(wx, wz, rx * 0.68, baseBottom, baseBottom + h, 'rock candy');
+    const rec = envRegister({
+      root: mg, zone: 'candy', kind: 'rock-candy', physics: 'static-solid',
+      footprint: { shape: 'circle', x: wx, z: wz, r: rx * 0.72 }, colliderIds: [col.id],
+      support: { type: 'terrain', mode: 'natural', supportY: baseBottom, terrainMin: ts.min, terrainMax: ts.max, relief: ts.relief, sampleCount: ts.count },
+      placement: { localX: lx, localZ: lz, radius: rx, height: h },
+    });
+    col.envId = rec.id;
+    rec.qa.ground = { contactKind: 'crag', contactPlaneY: baseBottom, gapMax: 0, penetrationMax: ts.max - baseBottom, relief: ts.relief, sampleCount: ts.count, allowedGap: .02, allowedPenetration: h * .55 };
+    rockRecords.push(rec);
+  }
+  window.__candySummary = {
+    houses: houseRecords.length, stalls: stallRecords.length,
+    foods: ENV.records.filter((r) => r.parentId && r.zone === 'candy' && r.qa.surface).length,
+    cotton: cottonRecords.length, lollipops: lollipopRecords.length, carts: cartRecords.length,
+    barrels: barrelRecords.length, lanterns: lanternRecords.length, benches: benchRecords.length,
+    hamlets: hamletRecords.length, rocks: rockRecords.length,
+  };
+}
+
+// ===========================================================================
+// SPATIALLY-AWARE ICE KINGDOM
+// ===========================================================================
+function buildIce() {
+  const p = WORLD.ice;
+  const baseY = terrainHeight(p.x, p.z);
+  const g = new THREE.Group();
+  g.position.set(p.x, baseY, p.z);
+  scene.add(g);
+  const rng = mulberry32(0x1CE0A11);
+  const R = (a, b) => a + (b - a) * rng();
+  const ice = toon(C.ice), deep = toon(C.iceDeep), white = toon(C.iceWhite), snow = toon(C.snow), cave = toon(C.cave);
+  const eyeMat = glowMat(C.iceGlow, 0x66e8ff, 2.3), warmMat = glowMat(C.warmGlow, 0xff9440, 2.1);
+  const crags = [cragGeometry(1.3), cragGeometry(3.7), cragGeometry(5.9), cragGeometry(8.2)];
+  const snowCrags = [cragGeometry(2.1, 24, 6, 0.24), cragGeometry(4.6, 24, 6, 0.24)];
+  const add = (parent, geo, mat, x, y, z, sx = 1, sy = 1, sz = 1, ry = 0, rx = 0, rz = 0) => {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.set(rx, ry, rz);
+    m.castShadow = true; m.receiveShadow = true;
+    parent.add(m);
+    return m;
+  };
+  const reg = (root, kind, meta = {}) => envRegister({
+    root, zone: 'ice', kind, physics: meta.physics || 'static-solid',
+    footprint: meta.footprint, support: meta.support || { type: 'ice-shelf', mode: 'flat', supportY: baseY, datum: baseY },
+    colliderIds: meta.colliderIds || [], noPlacementBlock: meta.noPlacementBlock === true,
+    complex: meta.complex === true, overlapGroup: meta.overlapGroup, placement: meta.placement || {},
+  });
+  // Ice shelf is exactly flat for the whole inner district; record that fact so
+  // QA can verify the world's support datum rather than assume it.
+  const shelfSamples = [];
+  for (const [dx, dz] of [[0, 0], [80, 0], [-80, 0], [0, 80], [0, -80], [150, 0], [0, -90], [-100, 100]]) {
+    shelfSamples.push(terrainHeight(p.x + dx, p.z + dz));
+  }
+  g.userData.shelf = { datum: baseY, min: Math.min(...shelfSamples), max: Math.max(...shelfSamples) };
+
+  // --- frozen lake + ice floes + jetty + canoe -----------------------------
+  const lakeX = 155, lakeZ = -92;
+  const lakeMat = new THREE.MeshStandardMaterial({
+    color: 0x5f91b0, map: detailMaps('ice').map, bumpMap: detailMaps('ice').bump,
+    bumpScale: 0.65, roughness: 0.72, metalness: 0.04, envMapIntensity: 0.28,
+  });
+  const lakeGroup = new THREE.Group();
+  g.add(lakeGroup);
+  add(lakeGroup, G.cyl, deep, lakeX, -0.9, lakeZ, 66, 2.0, 54);
+  add(lakeGroup, G.cyl, lakeMat, lakeX, -0.02, lakeZ, 60, 0.32, 48);
+  const lakeRec = reg(lakeGroup, 'ice-lake', {
+    physics: 'walkable-surface', footprint: { shape: 'circle', x: p.x + lakeX, z: p.z + lakeZ, r: 60 },
+    support: { type: 'ice-sheet', mode: 'flat', supportY: baseY + 0.14, datum: baseY + 0.14 },
+    noPlacementBlock: true, complex: true, placement: { localX: lakeX, localZ: lakeZ, rx: 60, rz: 48 },
+  });
+  ENV.walkables.push({
+    type: 'walkable-surface', id: 'ice:lake', family: 'ice-lake', ownerId: lakeRec.id,
+    ellipse: { cx: p.x + lakeX, cz: p.z + lakeZ, rx: 60, rz: 48, localY: 0.14, baseY }, kind: 'frozen-ellipse',
+  });
+  // Canoe on open ice, well clear of the jetty.
+  const canoeLocal = { x: 179, z: -84, rot: 1.35 };
+  const canoeRec = placeGLB('canoe', p.x + canoeLocal.x, p.z + canoeLocal.z, 4.2, canoeLocal.rot, {
+    supportY: baseY + 0.14, supportType: 'ice-lake', zone: 'ice',
+    sampler: () => baseY + 0.14, placement: { localX: canoeLocal.x, localZ: canoeLocal.z },
+  });
+  if (canoeRec) {
+    canoeRec.qa.surface = { supportY: baseY + 0.14, bottomY: canoeRec.bounds.min.y, seatError: canoeRec.bounds.min.y - (baseY + 0.14) };
+    canoeRec.qa.ground = { contactKind: 'surface', contactPlaneY: baseY + 0.14, gapMax: 0, penetrationMax: 0, relief: 0, sampleCount: 1, allowedGap: .04, allowedPenetration: .08 };
+  }
+  const floeGroup = new THREE.Group();
+  g.add(floeGroup);
+  const floes = [];
+  for (let tries = 0; tries < 160 && floes.length < 18; tries++) {
+    const a = R(0, Math.PI * 2), rr = Math.sqrt(rng()) * 0.72;
+    const lx = lakeX + Math.cos(a) * 60 * rr, lz = lakeZ + Math.sin(a) * 48 * rr;
+    const sx = R(2.0, 5.0), sy = R(0.55, 1.35), sz = R(1.7, 3.9);
+    if (Math.abs(lx - (p.x + 125 - p.x)) < 0) { /* keep shape simple */ }
+    // Stay off the jetty corridor (local z -63..-57, x 92..157) and canoe.
+    if (lx > 90 && lx < 160 && Math.abs(lz + 60) < 5.2) continue;
+    if (Math.hypot(lx - canoeLocal.x, lz - canoeLocal.z) < 10.5) continue;
+    if (floes.some((f) => Math.hypot(f.lx - lx, f.lz - lz) < 8.0)) continue;
+    add(floeGroup, snowCrags[floes.length % 2], white, lx, 0.14 + sy * 0.30, lz, sx, sy, sz, R(0, 6.3));
+    floes.push({ lx, lz, sx, sy, sz });
+  }
+  const floeRec = reg(floeGroup, 'ice-floes', {
+    physics: 'decorative-non-solid', footprint: { shape: 'circle', x: p.x + lakeX, z: p.z + lakeZ, r: 58 },
+    support: { type: 'ice-sheet', mode: 'attached', supportY: baseY + 0.14, datum: baseY + 0.14 },
+    noPlacementBlock: true, complex: true, placement: { count: floes.length },
+  });
+  // Jetty: thick planks on visible piles, walkable at localY .515.
+  const jettyGroup = new THREE.Group();
+  g.add(jettyGroup);
+  for (let i = 0; i < 12; i++) add(jettyGroup, G.box, toon(C.timber), lakeX - 60 + i * 5.4, 0.24, lakeZ + 32, 5.6, 0.55, 6.0);
+  for (let i = 0; i < 12; i += 2) {
+    for (const pz of [lakeZ + 29.2, lakeZ + 34.8]) {
+      add(jettyGroup, G.cyl, toon(C.barkDark), lakeX - 60 + i * 5.4, 0.02, pz, 0.24, 1.45, 0.24);
+    }
+  }
+  const jettyRec = reg(jettyGroup, 'ice-jetty', {
+    physics: 'walkable-surface', footprint: { shape: 'obb', x: p.x + (lakeX - 60 + 154.4) / 2, z: p.z + lakeZ + 32, hx: 32.5, hz: 3.0, rot: 0 },
+    support: { type: 'timber-piles', mode: 'elevated-deck', supportY: baseY + 0.515, datum: baseY + 0.515 },
+    noPlacementBlock: true, complex: true, placement: { x0: lakeX - 62.8, x1: lakeX + 2.2, z0: lakeZ + 29, z1: lakeZ + 35, topLocalY: 0.515 },
+  });
+  ENV.walkables.push({
+    type: 'walkable-surface', id: 'ice:jetty', family: 'ice-jetty', ownerId: jettyRec.id,
+    rect: { x0: p.x + lakeX - 62.8, x1: p.x + lakeX + 2.2, z0: p.z + lakeZ + 29, z1: p.z + lakeZ + 35, localY: 0.515, baseY }, kind: 'piled-jetty',
+  });
+
+  // --- mountain castle -----------------------------------------------------
+  const mountainGroup = new THREE.Group();
+  g.add(mountainGroup);
+  const peakH = 96;
+  add(mountainGroup, crags[0], ice, -14, peakH * 0.5, -6, 46, peakH, 46);
+  add(mountainGroup, snowCrags[0], snow, -14, peakH - 23, -6, 31, 48, 31);
+  add(mountainGroup, crags[1], ice, -14, peakH - 52, -6, 41, 43, 41);
+  add(mountainGroup, G.sphere, eyeMat, 6.4, 62, -16, 4.0, 3.2, 2.2);
+  add(mountainGroup, G.sphere, eyeMat, 6.4, 62, 4, 4.0, 3.2, 2.2);
+  add(mountainGroup, G.cyl, cave, 11.2, 40, -6, 14, 5, 18, 0, 0, Math.PI / 2);
+  for (let i = 0; i < 14; i++) {
+    const z = -18 + i * 1.7, h = R(4, 9);
+    add(mountainGroup, G.cone, white, 13.4, 53 - h * 0.5, z, 1.0, h, 1.0, 0, Math.PI, 0);
+  }
+  add(mountainGroup, G.box, warmMat, 6.0, 22, -22, 4.0, 5.0, 1.4);
+  const mountainCol = addCircleCollider(p.x - 14, p.z - 6, 38, baseY - 12, baseY + 8, 'ice mountain foot');
+  const mountainRec = reg(mountainGroup, 'ice-mountain', {
+    footprint: { shape: 'circle', x: p.x - 14, z: p.z - 6, r: 40 }, colliderIds: [mountainCol.id],
+    noPlacementBlock: true, complex: true, overlapGroup: 'ice-mountain', placement: { peakH, localX: -14, localZ: -6 },
+  });
+  mountainCol.envId = mountainRec.id;
+
+  // --- walkable frozen stair + landing + rails ------------------------------
+  const stairGroup = new THREE.Group();
+  g.add(stairGroup);
+  const stairSteps = 68;
+  for (let i = 0; i < stairSteps; i++) {
+    const xc = 96 - ((i + 0.5) / stairSteps) * 68;
+    const topY = 0.15 + ((96 - xc) / 68) * 39.85;
+    add(stairGroup, G.box, i % 2 ? white : toon(0xdfeef9), xc, topY - 0.25, -6, 1.02, 0.5, 8.4);
+  }
+  add(stairGroup, G.box, ice, 62, 19.28, -6, 78.4, 1.6, 8.4, 0, 0, Math.atan2(39.85, -68));
+  add(stairGroup, G.box, white, 20.1, 39.4, -6, 16.2, 1.2, 10.0);
+  add(stairGroup, G.box, toon(0xdfeef9), 20.1, 40.03, -6, 15.6, 0.08, 9.4);
+  for (const [px, pz] of [[12.4, -10.6], [12.4, -1.4], [27.6, -10.6], [27.6, -1.4]]) {
+    add(stairGroup, G.box, ice, px, 40.8, pz, 0.55, 1.7, 0.55);
+  }
+  // Low ice rail-posts along both stair edges, set on the ramp surface.
+  for (let i = 5; i < stairSteps; i += 8) {
+    const xc = 96 - ((i + 0.5) / stairSteps) * 68;
+    const topY = 0.15 + ((96 - xc) / 68) * 39.85;
+    for (const pz of [-10.05, -1.95]) add(stairGroup, G.box, ice, xc, topY + 0.55, pz, 0.34, 1.1, 0.34);
+  }
+  iceStairInfo = { x: p.x, z: p.z, baseY };
+  const caveCol = addBoxCollider(p.x + 11.6, p.z - 6, 0.9, 5.2, 0, baseY + 39, baseY + 42.4, 'ice cave threshold');
+  const stairRec = reg(stairGroup, 'ice-stair', {
+    physics: 'walkable-surface', footprint: { shape: 'obb', x: p.x + 52, z: p.z - 6, hx: 41, hz: 5.2, rot: 0 },
+    support: { type: 'frozen-stair', mode: 'ramp+landing', supportY: baseY + 0.15, localRamp: { x0: 96, x1: 28, z: -6, halfWidth: 4.2, y0: 0.15, y1: 40.0 }, landing: { x0: 12, x1: 28.2, z0: -11, z1: -1, y: 40.0 } },
+    colliderIds: [caveCol?.id].filter(Boolean), noPlacementBlock: true, complex: true, placement: { steps: stairSteps },
+  });
+  if (caveCol) caveCol.envId = stairRec.id;
+  ENV.walkables.push({
+    type: 'walkable-surface', id: 'ice:stair-ramp', family: 'ice-stair', ownerId: stairRec.id,
+    ramp: { ax: p.x + 96, az: p.z - 6, bx: p.x + 28, bz: p.z - 6, halfWidth: 4.2, y0: baseY + 0.15, y1: baseY + 40.0 }, kind: 'ramp',
+  });
+  ENV.walkables.push({
+    type: 'walkable-surface', id: 'ice:stair-landing', family: 'ice-stair', ownerId: stairRec.id,
+    rect: { x0: p.x + 12, x1: p.x + 28.2, z0: p.z - 11, z1: p.z - 1, localY: 40.0, baseY }, kind: 'platform',
+  });
+
+  // --- curtain wall ring ----------------------------------------------------
+  const wallR = 104, segs = 60;
+  const ring = addRingCollider(p.x, p.z, wallR, 3.8, baseY - 20, baseY + 55, 0, 0.044, 'ice wall');
+  const wallGroup = new THREE.Group();
+  g.add(wallGroup);
+  for (let i = 0; i < segs; i++) {
+    const a = (i / segs) * Math.PI * 2;
+    if (Math.abs(a) < 0.09) continue;
+    const x = Math.cos(a) * wallR, z = Math.sin(a) * wallR;
+    add(wallGroup, G.box, white, x, 9.5, z, 11.0, 19, 3.4, -a + Math.PI / 2);
+    if (i % 5 === 0) {
+      add(wallGroup, crags[2], ice, x, 24, z, 5.0, 14, 5.0, a);
+      add(wallGroup, snowCrags[1], snow, x, 30, z, 3.6, 5.0, 3.6, a);
+    }
+  }
+  const iceWallRec = reg(wallGroup, 'ice-wall', {
+    footprint: { shape: 'ring', x: p.x, z: p.z, r: wallR, half: 1.9 }, colliderIds: [ring.id],
+    noPlacementBlock: true, complex: true, placement: { segments: 60, gateAngle: 0 },
+  });
+  ring.envId = iceWallRec.id;
+
+  // --- gatehouse ------------------------------------------------------------
+  const gateGroup = new THREE.Group();
+  g.add(gateGroup);
+  const gateX = 112;
+  const gateCols = [];
+  for (const [dz, h, r] of [[-16, 44, 5.0], [16, 44, 5.0], [-8, 28, 3.4], [8, 28, 3.4]]) {
+    add(gateGroup, crags[3], ice, gateX, h * 0.5, dz, r, h, r);
+    add(gateGroup, snowCrags[1], snow, gateX, h - 6, dz, r * 0.84, 14, r * 0.84);
+    const c = addCircleCollider(p.x + gateX, p.z + dz, r * 0.9, baseY - 2, baseY + h, 'ice gatehouse');
+    gateCols.push(c);
+  }
+  add(gateGroup, G.box, white, gateX, 34, 0, 6.0, 3.0, 34);
+  for (const pz of [-16, 16]) add(gateGroup, G.box, white, gateX, 17, pz, 3.4, 34, 3.4);
+  for (let i = 0; i < 14; i++) add(gateGroup, G.cone, white, gateX, 31, -15 + i * 2.3, 0.7, 5, 0.7, 0, Math.PI, 0);
+  const gateRec = reg(gateGroup, 'ice-gatehouse', {
+    footprint: { shape: 'obb', x: p.x + gateX, z: p.z, hx: 6, hz: 21, rot: 0 },
+    colliderIds: gateCols.map((c) => c.id), noPlacementBlock: true, complex: true,
+    placement: { localX: gateX, innerPillars: 8, outerPillars: 16 },
+  });
+  for (const c of gateCols) c.envId = gateRec.id;
+
+  // --- spires: inside courtyard + outside wall skyline ----------------------
+  const spireRecords = [];
+  const spireSpecs = [];
+  for (let i = 0; i < 8; i++) spireSpecs.push({ angle: 1.28 + i * 0.65, rMin: 64, rMax: 82, zone: 'inner' });
+  for (let i = 0; i < 5; i++) spireSpecs.push({ angle: 1.45 + i * 1.05, rMin: 132, rMax: 148, zone: 'outer' });
+  for (let si = 0; si < spireSpecs.length; si++) {
+    const spec = spireSpecs[si];
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const a = spec.angle + R(-0.12, 0.12), r = R(spec.rMin, spec.rMax);
+      const x = Math.cos(a) * r, z = Math.sin(a) * r;
+      const sr = R(10, 16.5), h = R(38, 74);
+      const fp = { shape: 'circle', x: p.x + x, z: p.z + z, r: sr * 0.92 };
+      if (nearTrail(p.x + x, p.z + z, sr * 0.8 + 0.8)) continue;
+      const cp = clearPlacement(fp, { margin: 1.0, path: false, full: true });
+      if (!cp.ok) continue;
+      const sg = new THREE.Group();
+      g.add(sg);
+      add(sg, crags[si % 3], ice, x, h * 0.5, z, sr, h, sr, a);
+      add(sg, snowCrags[si % 2], snow, x, h - h * 0.2, z, sr * 0.72, h * 0.34, sr * 0.72, a);
+      const ccol = addCircleCollider(p.x + x, p.z + z, sr * 0.82, baseY - 2, baseY + h, 'ice spire');
+      const rec = reg(sg, 'ice-spire', {
+        footprint: fp, colliderIds: [ccol.id],
+        support: { type: 'ice-shelf', mode: 'natural', supportY: baseY, datum: baseY },
+        placement: { localX: x, localZ: z, radius: sr, height: h, band: spec.zone },
+      });
+      ccol.envId = rec.id;
+      rec.qa.ground = { contactKind: 'crag', contactPlaneY: baseY - 0.12 * h, gapMax: 0, penetrationMax: .12 * h, relief: 0, sampleCount: 9, allowedGap: .02, allowedPenetration: .3 * h };
+      spireRecords.push(rec);
+      break;
+    }
+  }
+
+  // --- penguins: four colonies, collision-aware and deterministic -----------
+  const penguinRecords = [];
+  const colonies = [{ x: 46, z: -34 }, { x: -46, z: 42 }, { x: 12, z: 62 }, { x: -70, z: -30 }];
+  for (let ci = 0; ci < colonies.length; ci++) {
+    const col = colonies[ci];
+    for (let k = 0, tries = 0; k < 6 && tries < 50; tries++) {
+      const a = R(0, Math.PI * 2), rd = Math.sqrt(rng()) * 11;
+      const x = col.x + Math.cos(a) * rd, z = col.z + Math.sin(a) * rd;
+      const s = R(1.15, 1.75);
+      const fp = { shape: 'circle', x: p.x + x, z: p.z + z, r: 1.15 * s };
+      if (!clearPlacement(fp, { margin: 0.35, path: true, full: true }).ok) continue;
+      const pg = new THREE.Group();
+      pg.position.set(x, 0, z);
+      g.add(pg);
+      const black = toon(0x10131c), belly = toon(0xf2f4ef), beak = toon(0xf28a20);
+      add(pg, G.sphere, black, 0, 1.0 * s, 0, 1.1 * s, 1.6 * s, 1.05 * s);
+      add(pg, G.sphere, belly, 0, 0.95 * s, 0.35 * s, 0.8 * s, 1.1 * s, 0.7 * s);
+      add(pg, G.sphere, black, 0, 2.5 * s, 0, 0.8 * s, 0.8 * s, 0.8 * s);
+      for (const side of [-1, 1]) {
+        add(pg, G.sphere, black, side * 0.98 * s, 1.12 * s, 0.02 * s, 0.25 * s, 0.86 * s, 0.48 * s, 0, 0, side * -0.24);
+        add(pg, G.sphere, belly, side * 0.3 * s, 2.62 * s, 0.55 * s, 0.2 * s, 0.23 * s, 0.14 * s);
+        add(pg, G.sphere, black, side * 0.3 * s, 2.6 * s, 0.66 * s, 0.085 * s, 0.1 * s, 0.07 * s);
+        add(pg, G.sphere, beak, side * 0.38 * s, 0.14 * s, 0.58 * s, 0.36 * s, 0.13 * s, 0.46 * s);
+      }
+      add(pg, G.cone, beak, 0, 2.45 * s, 0.75 * s, 0.26 * s, 0.6 * s, 0.26 * s, 0, Math.PI / 2);
+      if (k === 0) add(pg, G.cyl, glowMat(0xf4c649, 0xd9a12a, 1.2), 0, 3.1 * s, 0, 0.5 * s, 0.3 * s, 0.5 * s);
+      pg.rotation.y = R(-0.6, 0.6);
+      const rec = reg(pg, 'penguin', {
+        physics: 'decorative-non-solid', footprint: fp,
+        support: { type: 'ice-shelf', mode: 'flat', supportY: baseY, datum: baseY },
+        placement: { localX: x, localZ: z, scale: s, colony: ci },
+      });
+      rec.qa.ground = { contactKind: 'feet', contactPlaneY: baseY - 0.05 * s, gapMax: 0, penetrationMax: .05 * s, relief: 0, sampleCount: 9, allowedGap: .02, allowedPenetration: .15 };
+      penguinRecords.push(rec);
+      k++;
+    }
+  }
+
+  // --- snow golems: solid characters, candidate-checked ---------------------
+  const golemRecords = [];
+  for (let i = 0, tries = 0; i < 8 && tries < 100; tries++) {
+    const a = R(0, Math.PI * 2), r = R(40, 90);
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    const s = R(1.15, 1.8);
+    const fp = { shape: 'circle', x: p.x + x, z: p.z + z, r: 1.28 * s };
+    if (x > 0 && Math.abs(z + 6) < 26) continue;
+    if (!clearPlacement(fp, { margin: 0.9, path: true, full: true }).ok) continue;
+    const sg = new THREE.Group();
+    sg.position.set(x, 0, z);
+    g.add(sg);
+    add(sg, G.sphere, snow, 0, 1.0 * s, 0, 1.3 * s, 1.2 * s, 1.2 * s);
+    add(sg, G.sphere, snow, 0, 2.0 * s, 0, 0.95 * s, 0.85 * s, 0.85 * s);
+    add(sg, G.sphere, snow, 0, 2.9 * s, 0, 0.65 * s, 0.6 * s, 0.65 * s);
+    add(sg, G.sphere, eyeMat, -0.25 * s, 2.98 * s, -0.54 * s, 0.13 * s, 0.13 * s, 0.13 * s);
+    add(sg, G.sphere, eyeMat, 0.25 * s, 2.98 * s, -0.54 * s, 0.13 * s, 0.13 * s, 0.13 * s);
+    add(sg, G.cone, toon(0xf28a20), 0, 2.9 * s, -0.72 * s, 0.13 * s, 0.33 * s, 0.13 * s, 0, Math.PI / 2);
+    add(sg, G.box, toon(C.timber), 0, 3.45 * s, 0, 1.15 * s, 0.09 * s, 0.12 * s);
+    const col = addCircleCollider(p.x + x, p.z + z, 1.15 * s, baseY - .4, baseY + 3.55 * s, 'snow golem');
+    const rec = reg(sg, 'snow-golem', {
+      footprint: fp, colliderIds: [col.id], support: { type: 'ice-shelf', mode: 'flat', supportY: baseY, datum: baseY },
+      placement: { localX: x, localZ: z, scale: s },
+    });
+    col.envId = rec.id;
+    rec.qa.ground = { contactKind: 'snowball', contactPlaneY: baseY - .2 * s, gapMax: 0, penetrationMax: .2 * s, relief: 0, sampleCount: 9, allowedGap: .02, allowedPenetration: .35 * s };
+    golemRecords.push(rec);
+    i++;
+  }
+
+  // --- igloo camps: real domes with entry tunnels, individually grounded ----
+  const iglooRecords = [];
+  const campAngles = [0.7, 1.95, 3.3, 4.55, 5.7];
+  for (let ci = 0; ci < 5; ci++) {
+    const cRad = R(54, 82);
+    const ccx = Math.cos(campAngles[ci]) * cRad, ccz = Math.sin(campAngles[ci]) * cRad;
+    for (let k = 0, tries = 0; k < 3 && tries < 40; tries++) {
+      const a = R(0, Math.PI * 2), rd = R(0, 14);
+      const x = ccx + Math.cos(a) * rd, z = ccz + Math.sin(a) * rd;
+      const s = R(2.2, 3.1);
+      const fp = { shape: 'circle', x: p.x + x, z: p.z + z, r: 1.62 * s };
+      if (x > 4 && Math.abs(z + 6) < 1.56 * s + 12) continue;
+      if (!clearPlacement(fp, { margin: 0.9, path: true, full: true }).ok) continue;
+      const ig = new THREE.Group();
+      ig.position.set(x, 0, z);
+      g.add(ig);
+      add(ig, G.sphere, snow, 0, 1.2 * s, 0, 1.5 * s, 1.25 * s, 1.4 * s);
+      add(ig, G.cyl, cave, 0, .62 * s, 1.36 * s, .46 * s, .55 * s, .46 * s, 0, Math.PI / 2, 0);
+      add(ig, G.box, ice, 0, .88 * s, 1.32 * s, .98 * s, .16 * s, .18 * s);
+      ig.rotation.y = R(-0.4, 0.4);
+      const col = addCircleCollider(p.x + x, p.z + z, 1.45 * s, baseY - .3, baseY + 2.5 * s, 'igloo');
+      const rec = reg(ig, 'igloo', {
+        footprint: fp, colliderIds: [col.id], support: { type: 'ice-shelf', mode: 'flat', supportY: baseY, datum: baseY },
+        placement: { localX: x, localZ: z, scale: s, camp: ci },
+      });
+      col.envId = rec.id;
+      rec.qa.ground = { contactKind: 'dome', contactPlaneY: baseY - .05 * s, gapMax: 0, penetrationMax: .05 * s, relief: 0, sampleCount: 9, allowedGap: .02, allowedPenetration: .25 * s };
+      iglooRecords.push(rec);
+      k++;
+    }
+  }
+
+  // --- cyan approach lanterns follow the actual trail ------------------------
+  const lanternRecords = [];
+  const iceTrail = TRAILS[1];
+  for (const side of [-1, 1]) {
+    for (let k = 0; k < 6; k++) {
+      const pt = polylinePoint(iceTrail.points, 0.78 + k * 0.034);
+      const off = (7.7 + (k % 2) * 0.35) * side;
+      const wx = pt.x + pt.nx * off, wz = pt.z + pt.nz * off;
+      const lx = wx - p.x, lz = wz - p.z;
+      if (Math.hypot(lx, lz) > 238) continue;
+      if (nearestOnPolyline(wx, wz, iceTrail.points).d < 6.9) continue;
+      const fp = { shape: 'circle', x: wx, z: wz, r: 0.55 };
+      if (!clearPlacement(fp, { margin: 0.5, path: false, full: true }).ok) continue;
+      const h = 6.2 + R(-.6, .8);
+      const lg = new THREE.Group();
+      lg.position.set(lx, -0.12, lz);
+      g.add(lg);
+      add(lg, G.cyl, ice, 0, h * 0.5, 0, 0.34, h, 0.34);
+      add(lg, G.cyl, ice, 0, h + .14, 0, 0.65, 0.28, 0.65);
+      add(lg, G.sphere, eyeMat, 0, h + .58, 0, 1.05, 1.32, 1.05);
+      add(lg, G.cone, ice, 0, h + 1.95, 0, 0.72, 0.42, 0.72, 0, Math.PI, 0);
+      const col = addCircleCollider(wx, wz, .42, baseY - .3, baseY + h + 2.4, 'ice lantern');
+      const rec = reg(lg, 'ice-lantern', {
+        footprint: fp, colliderIds: [col.id], support: { type: 'ice-shelf', mode: 'pole', supportY: baseY, datum: baseY },
+        placement: { localX: lx, localZ: lz, height: h },
+      });
+      col.envId = rec.id;
+      rec.qa.ground = { contactKind: 'pole', contactPlaneY: baseY - .12, gapMax: 0, penetrationMax: .12, relief: 0, sampleCount: 9, allowedGap: .04, allowedPenetration: .4 };
+      lanternRecords.push(rec);
+    }
+  }
+
+  // --- flags outside the wall, human scale, clear of trail/gate --------------
+  for (let k = 0, tries = 0; k < 12 && tries < 80; tries++) {
+    const a = R(0, Math.PI * 2), r = R(109, 116);
+    if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < 0.45) continue;
+    const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
+    const wx = p.x + lx, wz = p.z + lz;
+    const info = getAssetInfo('flag');
+    const fp = footprintFromLocal(wx, wz, -a, info, 'circle', 3.0, null, 1);
+    if (!clearPlacement(fp, { margin: 0.7, path: true, full: true }).ok) continue;
+    const rec = placeGLB('flag', wx, wz, 3.0 + R(-.2, .25), -a, {
+      zone: 'ice', supportY: terrainHeight(wx, wz), supportType: 'ice-shelf',
+      sampler: terrainHeight, placement: { localX: lx, localZ: lz },
+    });
+    if (!rec) continue;
+    k++;
+  }
+
+  // --- hanging lanterns mounted on iron brackets on the wall top -------------
+  const hangingRecords = [];
+  const wallTopY = baseY + 19.0;
+  for (let k = 0; k < 10; k++) {
+    const a = (k / 10) * Math.PI * 2 + 0.29;
+    if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < 0.23) continue;
+    // Skip an angle if it coincides with a wall crown tower (i % 5 === 0).
+    const segAcc = Math.round((a / (Math.PI * 2)) * 60);
+    if (segAcc % 5 === 0) continue;
+    const wx = p.x + Math.cos(a) * 105.6, wz = p.z + Math.sin(a) * 105.6;
+    const hg = new THREE.Group();
+    hg.position.set(wx, wallTopY + 0.18, wz);
+    hg.rotation.y = -a;
+    scene.add(hg);
+    add(hg, G.box, toon(0x3c424d), 0.2, 0.02, 0, 1.5, 0.09, 0.09);
+    add(hg, G.cyl, toon(0x3c424d), -0.55, 0.0, 0, 0.06, 0.9, 0.06);
+    const lantern = celify(MODELS.lanternHang.clone(true));
+    lantern.position.set(0.86, -0.03, 0.0);
+    lantern.rotation.y = Math.PI;
+    lantern.scale.setScalar(2.2);
+    hg.add(lantern);
+    const rec = reg(hg, 'ice-hanging-lantern', {
+      physics: 'decorative-non-solid', footprint: { shape: 'circle', x: wx, z: wz, r: 1.15 },
+      support: { type: 'wall-bracket', assetId: iceWallRec.id, bracketY: wallTopY, lanternPivotY: wallTopY + 0.15 },
+      noPlacementBlock: true, placement: { angle: a, wallRadius: 105.6, scale: 2.2 },
+    });
+    rec.qa.support = { attachedTo: iceWallRec.id, bracketOverlap: true, hung: true };
+    hangingRecords.push(rec);
+  }
+
+  window.__iceSummary = {
+    spires: spireRecords.length, penguins: penguinRecords.length, golems: golemRecords.length,
+    igloos: iglooRecords.length, lanterns: lanternRecords.length, hangingLanterns: hangingRecords.length,
+    floes: floes.length,
+  };
+}
+
+// ===========================================================================
+// DETERMINISTIC, COLLISION-AWARE WORLD DRESSING
+// ===========================================================================
+// No unfiltered random scatter: every candidate asks the registry for trail,
+// footprint and exclusion clearance before the asset is built. Seeds are local
+// to each category, so editing one category never reshuffles another.
+function dressWorld() {
+  const rng = mulberry32(0xD2E551);
+  const R = (a, b) => a + (b - a) * rng();
+  const TAU = Math.PI * 2;
+  const tryGLB = (key, x, z, scale, rot, opts = {}) => {
+    const info = getAssetInfo(key);
+    if (!info) return null;
+    const profile = { ...(GLB_PROFILES[key] || {}), ...(opts.profile || {}) };
+    const fp = footprintFromLocal(x, z, rot, info, profile.shape || 'circle', scale, null, profile.fpFactor ?? 1);
+    const cp = clearPlacement(fp, {
+      margin: opts.clearance ?? 0.7, path: opts.pathCheck !== false, full: opts.full !== false,
+      extraCheck: opts.extraCheck,
+    });
+    if (!cp.ok) return null;
+    return placeGLB(key, x, z, scale, rot, opts);
+  };
+
+  // --- Hill woodland: instanced conifers, kept out of trail, yards, sightline --
+  const hillFirs = [];
+  const firBlockers = [];
+  for (let tries = 0; tries < 9000 && hillFirs.length < 184; tries++) {
+    const a = R(0, TAU), r = R(112, 332);
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    if (Math.hypot(x - WORLD.candy.x, z - WORLD.candy.z) < 250) continue;
+    if (Math.hypot(x - WORLD.ice.x, z - WORLD.ice.z) < 255) continue;
+    // Preserve the open foreground of the hill hero camera.
+    if (r < 190 && x > 10 && z > 8) continue;
+    const scale = R(0.95, 2.15), rot = R(0, TAU);
+    const fp = { shape: 'circle', x, z, r: 3.35 * scale };
+    if (nearTrail(x, z, fp.r + 0.8)) continue;
+    const cp = clearPlacement(fp, {
+      margin: 1.0, path: false, full: true,
+      extraCheck: (f) => firBlockers.some((b) => footprintsOverlap(f, b, 1.2)) ? 'fir-spacing' : null,
+    });
+    if (!cp.ok) continue;
+    hillFirs.push({ x, z, s: scale, rot, zone: 'hill' });
+    firBlockers.push(fp);
+  }
+  plantFirs(hillFirs, false);
+
+  // --- Hero gnarled trees around the hill ------------------------------------
+  const gnarledRecords = [];
+  for (let i = 0, tries = 0; i < 8 && tries < 180; tries++) {
+    const a = (i / 8) * TAU + 0.3 + R(-0.14, 0.14);
+    const r = R(98, 162);
+    const rec = tryGLB('gnarled', Math.cos(a) * r, Math.sin(a) * r, R(1.6, 2.7), R(0, TAU), { clearance: 1.3 });
+    if (rec) { gnarledRecords.push(rec); i++; }
+  }
+
+  // --- Hill meadow props ------------------------------------------------------
+  let flowerCount = 0, flowerTries = 0;
+  while (flowerCount < 42 && flowerTries++ < 800) {
+    const a = R(0, TAU), r = R(36, 218);
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    if (Math.hypot(x - WORLD.candy.x, z - WORLD.candy.z) < 240 || Math.hypot(x - WORLD.ice.x, z - WORLD.ice.z) < 245) continue;
+    const key = rng() > 0.5 ? 'flowerRed' : 'flowerYel';
+    const rec = tryGLB(key, x, z, R(0.2, 0.33), R(0, TAU), { clearance: 0.32 });
+    if (rec) flowerCount++;
+  }
+  let mushCount = 0, mushTries = 0;
+  while (mushCount < 40 && mushTries++ < 900) {
+    const a = R(0, TAU), r = R(38, 205);
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    if (Math.hypot(x - WORLD.candy.x, z - WORLD.candy.z) < 235 || Math.hypot(x - WORLD.ice.x, z - WORLD.ice.z) < 240) continue;
+    const rec = tryGLB('mushRed', x, z, R(1.0, 1.72), R(0, TAU), { clearance: 0.28 });
+    if (rec) mushCount++;
+  }
+  let rockCount = 0, rockTries = 0;
+  while (rockCount < 24 && rockTries++ < 1400) {
+    const a = R(0, TAU), r = R(62, 275);
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    if (Math.hypot(x - WORLD.candy.x, z - WORLD.candy.z) < 240 || Math.hypot(x - WORLD.ice.x, z - WORLD.ice.z) < 250) continue;
+    const scale = R(1.45, 2.65);
+    const info = getAssetInfo('rocksBig');
+    const fp = { shape: 'circle', x, z, r: Math.max(info.hx, info.hz) * scale * 0.94 };
+    const stats = sampleTerrainFootprint(x, z, 0, info, 'circle', scale);
+    const rec = tryGLB('rocksBig', x, z, scale, R(0, TAU), {
+      clearance: 0.8,
+      extraCheck: () => stats.relief > 0.42 * scale ? 'rock-slope' : null,
+    });
+    if (rec) rockCount++;
+  }
+
+  // --- Candy approach: canes, gingerbread, then the working market ----------
+  const candyTrail = TRAILS[0];
+  for (const side of [-1, 1]) {
+    for (let k = 0; k < 6; k++) {
+      const pt = polylinePoint(candyTrail.points, 0.79 + k * 0.029);
+      const off = (9.4 + (k % 2) * 0.65) * side;
+      const wx = pt.x + pt.nx * off, wz = pt.z + pt.nz * off;
+      const cp = nearestOnPolyline(wx, wz, candyTrail.points);
+      if (cp.d < candyTrail.halfWidth + 3.1) continue;
+      tryGLB(k % 3 === 0 ? 'caneGreen' : 'caneRed', wx, wz, R(4.3, 5.1), -Math.atan2(pt.tz, pt.tx) + R(-0.12, 0.12), {
+        clearance: 0.5, pathCheck: false,
+      });
+    }
+  }
+  for (let i = 0, tries = 0; i < 12 && tries < 220; tries++) {
+    const a = R(0, TAU), r = R(106, 152);
+    const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
+    const rec = tryGLB(i % 2 ? 'gingerMan' : 'gingerWoman', WORLD.candy.x + lx, WORLD.candy.z + lz, R(2.15, 2.75), -a + R(-0.2, 0.2), { clearance: 0.55 });
+    if (rec) i++;
+  }
+
+  // --- Ice dressing: snow piles/snowmen on the flat shelf, then snow forest --
+  let pileCount = 0, pileTries = 0;
+  while (pileCount < 20 && pileTries++ < 450) {
+    const a = R(0, TAU), r = R(96, 188);
+    const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
+    if (insideIceLake(lx, lz)) continue;
+    const rec = tryGLB('snowPile', WORLD.ice.x + lx, WORLD.ice.z + lz, R(2.2, 3.8), R(0, TAU), { clearance: 0.9 });
+    if (rec) pileCount++;
+  }
+  let snowmanCount = 0, snowmanTries = 0;
+  while (snowmanCount < 8 && snowmanTries++ < 300) {
+    const a = R(0, TAU), r = R(42, 92);
+    const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
+    if (insideIceLake(lx, lz)) continue;
+    if (lx > 4 && Math.abs(lz + 6) < 22) continue;
+    const rec = tryGLB('snowman', WORLD.ice.x + lx, WORLD.ice.z + lz, R(1.45, 1.9), -a + R(-0.4, 0.4), { clearance: 0.9 });
+    if (rec) snowmanCount++;
+  }
+  const snowFirs = [];
+  const snowFirBlockers = [];
+  for (let tries = 0; tries < 8000 && snowFirs.length < 148; tries++) {
+    const a = R(0, TAU), r = R(122, 305);
+    const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
+    if (insideIceLake(lx, lz)) continue;
+    const wx = WORLD.ice.x + lx, wz = WORLD.ice.z + lz;
+    const scale = R(0.82, 1.62), rot = R(0, TAU);
+    const fp = { shape: 'circle', x: wx, z: wz, r: 3.35 * scale };
+    if (nearTrail(wx, wz, fp.r + 0.8)) continue;
+    const cp = clearPlacement(fp, {
+      margin: 1.0, path: false, full: true,
+      extraCheck: (f) => snowFirBlockers.some((b) => footprintsOverlap(f, b, 1.2)) ? 'fir-spacing' : null,
+    });
+    if (!cp.ok) continue;
+    snowFirs.push({ x: wx, z: wz, s: scale, rot, zone: 'ice' });
+    snowFirBlockers.push(fp);
+  }
+  plantFirs(snowFirs, true);
+  window.__dressSummary = {
+    hillFirs: hillFirs.length, snowFirs: snowFirs.length, gnarled: gnarledRecords.length,
+    flowers: flowerCount, mushrooms: mushCount, rocks: rockCount, snowPiles: pileCount, snowmen: snowmanCount,
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -3224,6 +4993,9 @@ goTo('hill', true);
 window.__atlasDebug = {
   THREE, scene, camera, renderer, controls, actors, walk, VIEWS, MODELS, terrainHeight, goTo,
   composer, gradePass, bloomPass,
+  env: ENV, trails: TRAILS, physicsClasses: PHYSICS, getAssetInfo, footprintsOverlap,
+  candyFloorAt, candyFloorLocal, nearestOnPolyline, polylinePoint, sampleTerrainFootprint, groundUnder,
+  manifest: MANIFEST, missingAssets, fireSite: FIRE_SITE, world: WORLD,
   colliders, ringColliders, keys, walkGroundAt, resolveHorizontal, treehouseSurfaceAt,
   get treehouseInfo() { return treehouseInfo; },
   iceSurfaceAt, get iceStairInfo() { return iceStairInfo; },

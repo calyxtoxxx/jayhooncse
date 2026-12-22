@@ -1,0 +1,134 @@
+{
+  "generatedAt": "2026-12-22T01:35:54.158Z",
+  "url": "http://127.0.0.1:62568/index.html?chars=0",
+  "viewport": "1600x900",
+  "edge": "headless Microsoft Edge via CDP",
+  "passed": 22,
+  "total": 22,
+  "results": [
+    {
+      "name": "V enters walk mode",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "holding Space performs exactly one jump and lands",
+      "ok": true,
+      "detail": "jumps=1 peak=1.57 final=0"
+    },
+    {
+      "name": "running jump keeps horizontal momentum",
+      "ok": true,
+      "detail": "ground=6.20 air=6.20"
+    },
+    {
+      "name": "fir trunk blocks the visitor",
+      "ok": true,
+      "detail": "dist=1.18 min=1.18"
+    },
+    {
+      "name": "cottage wall blocks the visitor",
+      "ok": true,
+      "detail": "local z=3.75 expected=3.75 local x=-0.00"
+    },
+    {
+      "name": "Candy curtain wall (non-gate) blocks",
+      "ok": true,
+      "detail": "[365.07,30.12,-297.02]"
+    },
+    {
+      "name": "Candy gate and main street are passable",
+      "ok": true,
+      "detail": "[386.9,30.28,-325]"
+    },
+    {
+      "name": "Candy main street sits on the layered city floor",
+      "ok": true,
+      "detail": "y=30.28 (expected ~30.28 near x=386.9)"
+    },
+    {
+      "name": "Ice curtain wall (non-gate) blocks",
+      "ok": true,
+      "detail": "[-378.78,21,244.73]"
+    },
+    {
+      "name": "Ice gate and courtyard approach are passable",
+      "ok": true,
+      "detail": "[-378.12,21,190]"
+    },
+    {
+      "name": "frozen stair climbs to cave landing",
+      "ok": true,
+      "detail": "pos=[-450.42,61,184] onGround=true"
+    },
+    {
+      "name": "piled jetty is walkable above the lake sheet",
+      "ok": true,
+      "detail": "pos=[-360.95,21.52,128.31]"
+    },
+    {
+      "name": "Stair A climbs to landing 1",
+      "ok": true,
+      "detail": "[4.91,31.1,13.06]"
+    },
+    {
+      "name": "Stair B climbs to landing 2",
+      "ok": true,
+      "detail": "[-4.99,33.83,15.6]"
+    },
+    {
+      "name": "Stair C climbs to the top landing",
+      "ok": true,
+      "detail": "[3.36,36.55,13.46]"
+    },
+    {
+      "name": "top landing steps onto balcony",
+      "ok": true,
+      "detail": "[3.52,36.55,9.89]"
+    },
+    {
+      "name": "balcony walk reaches bridge start",
+      "ok": true,
+      "detail": "[11.95,36.55,9.54]"
+    },
+    {
+      "name": "bridge crossing stays on planks",
+      "ok": true,
+      "detail": "[16.24,37.62,-0.2]"
+    },
+    {
+      "name": "lookout deck reached",
+      "ok": true,
+      "detail": "[18.9,37.62,-1.61]"
+    },
+    {
+      "name": "V returns to orbit mode",
+      "ok": true,
+      "detail": "{\"walkOn\":false,\"controls\":true}"
+    },
+    {
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no console errors",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "pageExceptions": [],
+  "consoleErrors": [],
+  "canoeFootprint": {
+    "x": {
+      "shape": "obb",
+      "x": -291,
+      "z": 106,
+      "hx": 0.63,
+      "hz": 2.415,
+      "rot": 1.35,
+      "yMin": 21.14,
+      "yMax": 21.9065
+    }
+  }
+}

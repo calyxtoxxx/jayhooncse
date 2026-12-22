@@ -1,0 +1,2343 @@
+{
+  "generatedAt": "2026-12-22T01:33:42.274Z",
+  "sections": {
+    "models": {
+      "manifestCount": 48,
+      "loadedCount": 48,
+      "missing": [],
+      "reportedAssetFailures": [],
+      "unusedModels": [
+        "treehouse",
+        "bench",
+        "rockLarge",
+        "rockSmall",
+        "snowTreeA",
+        "snowTreeB",
+        "lanternHang",
+        "pine",
+        "pine1",
+        "pine2",
+        "pine3",
+        "pine2",
+        "pine3"
+      ],
+      "models": {
+        "treehouse": {
+          "localMin": [
+            -5.481,
+            -0.344,
+            -4.875
+          ],
+          "localMax": [
+            12.755,
+            16.038,
+            8.025
+          ],
+          "size": [
+            18.236,
+            16.381,
+            12.9
+          ],
+          "pivotToCenter": [
+            3.637,
+            7.847,
+            1.575
+          ],
+          "originAtBase": false,
+          "originAboveBase": true,
+          "meshes": 27,
+          "tris": 10421,
+          "verts": 13659
+        },
+        "jay": {
+          "localMin": [
+            -0.374,
+            -0.006,
+            -0.13
+          ],
+          "localMax": [
+            0.59,
+            1.798,
+            0.319
+          ],
+          "size": [
+            0.964,
+            1.804,
+            0.449
+          ],
+          "pivotToCenter": [
+            0.108,
+            0.896,
+            0.095
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 36,
+          "tris": 11390,
+          "verts": 7729
+        },
+        "sunghoon": {
+          "localMin": [
+            -0.352,
+            -0.006,
+            -0.188
+          ],
+          "localMax": [
+            0.492,
+            1.88,
+            0.28
+          ],
+          "size": [
+            0.844,
+            1.886,
+            0.468
+          ],
+          "pivotToCenter": [
+            0.07,
+            0.937,
+            0.046
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 41,
+          "tris": 13126,
+          "verts": 8710
+        },
+        "gnarled": {
+          "localMin": [
+            -1.977,
+            -0.288,
+            -1.852
+          ],
+          "localMax": [
+            3.019,
+            9.103,
+            2.292
+          ],
+          "size": [
+            4.996,
+            9.391,
+            4.144
+          ],
+          "pivotToCenter": [
+            0.521,
+            4.408,
+            0.22
+          ],
+          "originAtBase": false,
+          "originAboveBase": true,
+          "meshes": 5,
+          "tris": 2052,
+          "verts": 1490
+        },
+        "cart": {
+          "localMin": [
+            -0.447,
+            0,
+            -0.645
+          ],
+          "localMax": [
+            0.447,
+            0.536,
+            0.695
+          ],
+          "size": [
+            0.893,
+            0.536,
+            1.34
+          ],
+          "pivotToCenter": [
+            0,
+            0.268,
+            0.025
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 3,
+          "tris": 608,
+          "verts": 940
+        },
+        "cartHigh": {
+          "localMin": [
+            -0.447,
+            0,
+            -0.645
+          ],
+          "localMax": [
+            0.447,
+            0.861,
+            0.745
+          ],
+          "size": [
+            0.893,
+            0.861,
+            1.39
+          ],
+          "pivotToCenter": [
+            0,
+            0.43,
+            0.05
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 3,
+          "tris": 1028,
+          "verts": 1628
+        },
+        "stall": {
+          "localMin": [
+            -0.325,
+            0,
+            -0.5
+          ],
+          "localMax": [
+            0.325,
+            0.366,
+            0.5
+          ],
+          "size": [
+            0.65,
+            0.366,
+            1
+          ],
+          "pivotToCenter": [
+            0,
+            0.183,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 106,
+          "verts": 198
+        },
+        "stallRed": {
+          "localMin": [
+            -0.5,
+            0,
+            -0.5
+          ],
+          "localMax": [
+            0.5,
+            1.237,
+            0.5
+          ],
+          "size": [
+            1,
+            1.237,
+            1
+          ],
+          "pivotToCenter": [
+            0,
+            0.618,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 270,
+          "verts": 438
+        },
+        "stallGreen": {
+          "localMin": [
+            -0.5,
+            0,
+            -0.5
+          ],
+          "localMax": [
+            0.5,
+            1.237,
+            0.5
+          ],
+          "size": [
+            1,
+            1.237,
+            1
+          ],
+          "pivotToCenter": [
+            0,
+            0.618,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 322,
+          "verts": 490
+        },
+        "bench": {
+          "localMin": [
+            -0.527,
+            0,
+            -0.785
+          ],
+          "localMax": [
+            0.471,
+            1.02,
+            0.542
+          ],
+          "size": [
+            0.998,
+            1.02,
+            1.326
+          ],
+          "pivotToCenter": [
+            -0.028,
+            0.51,
+            -0.122
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 128,
+          "verts": 216
+        },
+        "lantern": {
+          "localMin": [
+            -0.108,
+            0,
+            -0.112
+          ],
+          "localMax": [
+            0.108,
+            1.556,
+            0.112
+          ],
+          "size": [
+            0.216,
+            1.556,
+            0.224
+          ],
+          "pivotToCenter": [
+            0,
+            0.778,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 158,
+          "verts": 256
+        },
+        "rockLarge": {
+          "localMin": [
+            -0.871,
+            0,
+            -0.725
+          ],
+          "localMax": [
+            0.799,
+            1.163,
+            0.824
+          ],
+          "size": [
+            1.67,
+            1.163,
+            1.549
+          ],
+          "pivotToCenter": [
+            -0.036,
+            0.581,
+            0.05
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 200,
+          "verts": 330
+        },
+        "rockSmall": {
+          "localMin": [
+            -0.527,
+            0,
+            -0.785
+          ],
+          "localMax": [
+            0.471,
+            1.02,
+            0.542
+          ],
+          "size": [
+            0.998,
+            1.02,
+            1.326
+          ],
+          "pivotToCenter": [
+            -0.028,
+            0.51,
+            -0.122
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 128,
+          "verts": 216
+        },
+        "cake": {
+          "localMin": [
+            -0.32,
+            0,
+            -0.32
+          ],
+          "localMax": [
+            0.32,
+            0.273,
+            0.32
+          ],
+          "size": [
+            0.639,
+            0.273,
+            0.639
+          ],
+          "pivotToCenter": [
+            0,
+            0.137,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 6,
+          "tris": 750,
+          "verts": 1296
+        },
+        "cupcake": {
+          "localMin": [
+            -0.178,
+            0,
+            -0.154
+          ],
+          "localMax": [
+            0.178,
+            0.424,
+            0.154
+          ],
+          "size": [
+            0.355,
+            0.424,
+            0.308
+          ],
+          "pivotToCenter": [
+            0,
+            0.212,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 3,
+          "tris": 204,
+          "verts": 366
+        },
+        "candyBar": {
+          "localMin": [
+            -0.146,
+            0,
+            -0.037
+          ],
+          "localMax": [
+            0.146,
+            0.065,
+            0.037
+          ],
+          "size": [
+            0.292,
+            0.065,
+            0.075
+          ],
+          "pivotToCenter": [
+            0,
+            0.033,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 72,
+          "verts": 115
+        },
+        "iceCream": {
+          "localMin": [
+            -0.118,
+            0,
+            -0.136
+          ],
+          "localMax": [
+            0.118,
+            0.463,
+            0.136
+          ],
+          "size": [
+            0.235,
+            0.463,
+            0.272
+          ],
+          "pivotToCenter": [
+            0,
+            0.232,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 2,
+          "tris": 80,
+          "verts": 140
+        },
+        "cookie": {
+          "localMin": [
+            -0.11,
+            0,
+            -0.095
+          ],
+          "localMax": [
+            0.11,
+            0.05,
+            0.095
+          ],
+          "size": [
+            0.22,
+            0.05,
+            0.19
+          ],
+          "pivotToCenter": [
+            0,
+            0.025,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 68,
+          "verts": 114
+        },
+        "pie": {
+          "localMin": [
+            -0.475,
+            0,
+            -0.475
+          ],
+          "localMax": [
+            0.475,
+            0.15,
+            0.475
+          ],
+          "size": [
+            0.95,
+            0.15,
+            0.95
+          ],
+          "pivotToCenter": [
+            0,
+            0.075,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 292,
+          "verts": 392
+        },
+        "pancakes": {
+          "localMin": [
+            -0.233,
+            0,
+            -0.252
+          ],
+          "localMax": [
+            0.203,
+            0.122,
+            0.252
+          ],
+          "size": [
+            0.436,
+            0.122,
+            0.504
+          ],
+          "pivotToCenter": [
+            -0.015,
+            0.061,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 5,
+          "tris": 512,
+          "verts": 712
+        },
+        "mug": {
+          "localMin": [
+            -0.123,
+            0,
+            -0.143
+          ],
+          "localMax": [
+            0.22,
+            0.273,
+            0.143
+          ],
+          "size": [
+            0.344,
+            0.273,
+            0.285
+          ],
+          "pivotToCenter": [
+            0.048,
+            0.137,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 232,
+          "verts": 356
+        },
+        "barrel": {
+          "localMin": [
+            -0.38,
+            0,
+            -0.339
+          ],
+          "localMax": [
+            0.38,
+            0.679,
+            0.339
+          ],
+          "size": [
+            0.76,
+            0.679,
+            0.679
+          ],
+          "pivotToCenter": [
+            0,
+            0.339,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 308,
+          "verts": 484
+        },
+        "apple": {
+          "localMin": [
+            -0.098,
+            0,
+            -0.098
+          ],
+          "localMax": [
+            0.098,
+            0.191,
+            0.098
+          ],
+          "size": [
+            0.196,
+            0.191,
+            0.196
+          ],
+          "pivotToCenter": [
+            0,
+            0.095,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 136,
+          "verts": 252
+        },
+        "caneRed": {
+          "localMin": [
+            -0.149,
+            0,
+            -0.05
+          ],
+          "localMax": [
+            0.149,
+            0.452,
+            0.05
+          ],
+          "size": [
+            0.298,
+            0.452,
+            0.1
+          ],
+          "pivotToCenter": [
+            0,
+            0.226,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 84,
+          "verts": 124
+        },
+        "caneGreen": {
+          "localMin": [
+            -0.249,
+            0,
+            -0.05
+          ],
+          "localMax": [
+            0.049,
+            0.452,
+            0.05
+          ],
+          "size": [
+            0.298,
+            0.452,
+            0.1
+          ],
+          "pivotToCenter": [
+            -0.1,
+            0.226,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 84,
+          "verts": 124
+        },
+        "gingerMan": {
+          "localMin": [
+            -0.17,
+            0,
+            -0.026
+          ],
+          "localMax": [
+            0.17,
+            0.376,
+            0.054
+          ],
+          "size": [
+            0.339,
+            0.376,
+            0.08
+          ],
+          "pivotToCenter": [
+            0,
+            0.188,
+            0.014
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 160,
+          "verts": 240
+        },
+        "gingerWoman": {
+          "localMin": [
+            -0.17,
+            0,
+            -0.055
+          ],
+          "localMax": [
+            0.17,
+            0.397,
+            0.069
+          ],
+          "size": [
+            0.339,
+            0.397,
+            0.124
+          ],
+          "pivotToCenter": [
+            0,
+            0.199,
+            0.007
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 2,
+          "tris": 220,
+          "verts": 358
+        },
+        "snowTreeA": {
+          "localMin": [
+            -0.595,
+            0,
+            -0.595
+          ],
+          "localMax": [
+            0.595,
+            1.92,
+            0.595
+          ],
+          "size": [
+            1.19,
+            1.92,
+            1.19
+          ],
+          "pivotToCenter": [
+            0,
+            0.96,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 378,
+          "verts": 632
+        },
+        "snowTreeB": {
+          "localMin": [
+            -0.625,
+            0,
+            -0.625
+          ],
+          "localMax": [
+            0.625,
+            1.97,
+            0.625
+          ],
+          "size": [
+            1.249,
+            1.97,
+            1.249
+          ],
+          "pivotToCenter": [
+            0,
+            0.985,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 374,
+          "verts": 712
+        },
+        "snowman": {
+          "localMin": [
+            -0.552,
+            0,
+            -0.344
+          ],
+          "localMax": [
+            0.552,
+            1.064,
+            0.344
+          ],
+          "size": [
+            1.103,
+            1.064,
+            0.688
+          ],
+          "pivotToCenter": [
+            0,
+            0.532,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 446,
+          "verts": 876
+        },
+        "snowPile": {
+          "localMin": [
+            -0.497,
+            0,
+            -0.557
+          ],
+          "localMax": [
+            0.497,
+            0.2,
+            0.557
+          ],
+          "size": [
+            0.993,
+            0.2,
+            1.114
+          ],
+          "pivotToCenter": [
+            0,
+            0.1,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 132,
+          "verts": 240
+        },
+        "hollyBench": {
+          "localMin": [
+            -0.561,
+            0,
+            -0.316
+          ],
+          "localMax": [
+            0.561,
+            0.731,
+            0.316
+          ],
+          "size": [
+            1.121,
+            0.731,
+            0.632
+          ],
+          "pivotToCenter": [
+            0,
+            0.365,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 160,
+          "verts": 276
+        },
+        "lanternHang": {
+          "localMin": [
+            -0.213,
+            -0.567,
+            0
+          ],
+          "localMax": [
+            0.213,
+            0.1,
+            0.416
+          ],
+          "size": [
+            0.425,
+            0.667,
+            0.416
+          ],
+          "pivotToCenter": [
+            0,
+            -0.234,
+            0.208
+          ],
+          "originAtBase": false,
+          "originAboveBase": true,
+          "meshes": 1,
+          "tris": 152,
+          "verts": 276
+        },
+        "pine": {
+          "localMin": [
+            -0.512,
+            0,
+            -0.512
+          ],
+          "localMax": [
+            0.512,
+            2.973,
+            0.512
+          ],
+          "size": [
+            1.023,
+            2.973,
+            1.023
+          ],
+          "pivotToCenter": [
+            0,
+            1.486,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 200,
+          "verts": 368
+        },
+        "pine1": {
+          "localMin": [
+            -0.512,
+            0,
+            -0.512
+          ],
+          "localMax": [
+            0.512,
+            2.413,
+            0.512
+          ],
+          "size": [
+            1.023,
+            2.413,
+            1.023
+          ],
+          "pivotToCenter": [
+            0,
+            1.206,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 168,
+          "verts": 320
+        },
+        "pine2": {
+          "localMin": [
+            -0.512,
+            0,
+            -0.512
+          ],
+          "localMax": [
+            0.512,
+            2.413,
+            0.512
+          ],
+          "size": [
+            1.023,
+            2.413,
+            1.023
+          ],
+          "pivotToCenter": [
+            0,
+            1.206,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 178,
+          "verts": 340
+        },
+        "pine3": {
+          "localMin": [
+            -0.509,
+            0,
+            -0.509
+          ],
+          "localMax": [
+            0.509,
+            2.751,
+            0.509
+          ],
+          "size": [
+            1.019,
+            2.751,
+            1.019
+          ],
+          "pivotToCenter": [
+            0,
+            1.375,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 126,
+          "verts": 228
+        },
+        "logStack": {
+          "localMin": [
+            -0.225,
+            -0.05,
+            -0.355
+          ],
+          "localMax": [
+            0.2,
+            0.296,
+            0.355
+          ],
+          "size": [
+            0.425,
+            0.346,
+            0.71
+          ],
+          "pivotToCenter": [
+            -0.012,
+            0.123,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 2,
+          "tris": 184,
+          "verts": 424
+        },
+        "logLarge": {
+          "localMin": [
+            -0.5,
+            -0.05,
+            -0.253
+          ],
+          "localMax": [
+            0.5,
+            0.367,
+            0.297
+          ],
+          "size": [
+            1,
+            0.417,
+            0.549
+          ],
+          "pivotToCenter": [
+            0,
+            0.158,
+            0.022
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 2,
+          "tris": 96,
+          "verts": 304
+        },
+        "mushRed": {
+          "localMin": [
+            -0.136,
+            -0.05,
+            -0.112
+          ],
+          "localMax": [
+            0.133,
+            0.2,
+            0.142
+          ],
+          "size": [
+            0.27,
+            0.25,
+            0.254
+          ],
+          "pivotToCenter": [
+            -0.002,
+            0.075,
+            0.015
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 2,
+          "tris": 144,
+          "verts": 708
+        },
+        "flowerRed": {
+          "localMin": [
+            -0.105,
+            -0.05,
+            -0.091
+          ],
+          "localMax": [
+            0.055,
+            0.242,
+            0.091
+          ],
+          "size": [
+            0.159,
+            0.292,
+            0.181
+          ],
+          "pivotToCenter": [
+            -0.025,
+            0.096,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 2,
+          "tris": 76,
+          "verts": 268
+        },
+        "flowerYel": {
+          "localMin": [
+            -0.105,
+            -0.05,
+            -0.091
+          ],
+          "localMax": [
+            0.055,
+            0.143,
+            0.091
+          ],
+          "size": [
+            0.159,
+            0.193,
+            0.181
+          ],
+          "pivotToCenter": [
+            -0.025,
+            0.046,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 2,
+          "tris": 76,
+          "verts": 268
+        },
+        "campfire": {
+          "localMin": [
+            -0.146,
+            -0.05,
+            -0.146
+          ],
+          "localMax": [
+            0.146,
+            0.013,
+            0.146
+          ],
+          "size": [
+            0.292,
+            0.063,
+            0.292
+          ],
+          "pivotToCenter": [
+            0,
+            -0.019,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 2,
+          "tris": 112,
+          "verts": 376
+        },
+        "canoe": {
+          "localMin": [
+            -0.15,
+            -0.05,
+            -0.575
+          ],
+          "localMax": [
+            0.15,
+            0.133,
+            0.575
+          ],
+          "size": [
+            0.3,
+            0.182,
+            1.15
+          ],
+          "pivotToCenter": [
+            0,
+            0.041,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 2,
+          "tris": 200,
+          "verts": 720
+        },
+        "flag": {
+          "localMin": [
+            -0.053,
+            0,
+            -0.379
+          ],
+          "localMax": [
+            0.053,
+            0.866,
+            0.053
+          ],
+          "size": [
+            0.106,
+            0.866,
+            0.432
+          ],
+          "pivotToCenter": [
+            0,
+            0.433,
+            -0.163
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 144,
+          "verts": 260
+        },
+        "rocksBig": {
+          "localMin": [
+            -0.6,
+            0,
+            -0.674
+          ],
+          "localMax": [
+            0.6,
+            0.5,
+            0.674
+          ],
+          "size": [
+            1.201,
+            0.5,
+            1.348
+          ],
+          "pivotToCenter": [
+            0,
+            0.25,
+            0
+          ],
+          "originAtBase": true,
+          "originAboveBase": false,
+          "meshes": 1,
+          "tris": 150,
+          "verts": 280
+        }
+      }
+    },
+    "inventory": {
+      "records": 804,
+      "classes": {
+        "static-solid": 632,
+        "decorative-non-solid": 168,
+        "walkable-surface": 4
+      },
+      "zones": {
+        "hill": 314,
+        "candy": 224,
+        "ice": 266
+      },
+      "kinds": {
+        "treehouse": 1,
+        "firepit": 1,
+        "campfire-logs": 1,
+        "logLarge": 1,
+        "logStack": 1,
+        "pancakes": 1,
+        "mug": 1,
+        "cottage": 9,
+        "candy-floor": 1,
+        "candy-wall": 1,
+        "candy-gate": 1,
+        "candy-castle": 1,
+        "candy-tower": 6,
+        "candy-fountain": 1,
+        "candy-house": 42,
+        "stallRed": 3,
+        "cake": 4,
+        "cupcake": 4,
+        "iceCream": 4,
+        "stallGreen": 3,
+        "pie": 4,
+        "cookie": 3,
+        "apple": 3,
+        "stall": 2,
+        "candyBar": 2,
+        "cartHigh": 3,
+        "cart": 3,
+        "barrel": 14,
+        "lantern": 12,
+        "hollyBench": 8,
+        "candy-lollipop": 11,
+        "cotton-tree": 28,
+        "candy-hamlet-house": 24,
+        "rock-candy": 12,
+        "ice-lake": 1,
+        "canoe": 1,
+        "ice-floes": 1,
+        "ice-jetty": 1,
+        "ice-mountain": 1,
+        "ice-stair": 1,
+        "ice-wall": 1,
+        "ice-gatehouse": 1,
+        "ice-spire": 13,
+        "penguin": 18,
+        "snow-golem": 8,
+        "igloo": 12,
+        "ice-lantern": 11,
+        "flag": 12,
+        "ice-hanging-lantern": 8,
+        "fir": 184,
+        "gnarled": 8,
+        "flowerYel": 23,
+        "flowerRed": 19,
+        "mushRed": 40,
+        "rocksBig": 24,
+        "caneGreen": 4,
+        "caneRed": 8,
+        "gingerWoman": 6,
+        "gingerMan": 6,
+        "snowPile": 20,
+        "snowman": 8,
+        "snow-fir": 148
+      },
+      "colliders": 638,
+      "ringColliders": 2,
+      "walkables": 11,
+      "assetSurfaces": 10,
+      "placementStats": {
+        "placed": 804,
+        "rejected": 363,
+        "overlapsRejected": 301,
+        "pathRejected": 7,
+        "slopeRejected": 0
+      },
+      "invalidClassifications": []
+    },
+    "transforms": {
+      "checkedObjects": 757,
+      "sceneMeshes": 2911,
+      "instancedMeshes": 19,
+      "sceneTriangles": 1972309,
+      "invalidCount": 0,
+      "invalidSample": []
+    },
+    "grounding": {
+      "terrainSeatedChecked": 699,
+      "terrainSeatedPassed": 699,
+      "terrainSeatedFailed": 0,
+      "groundFails": [],
+      "foundationsChecked": 9,
+      "foundationFails": [],
+      "assetSurfaceItemsChecked": 26,
+      "assetSurfaceFails": [],
+      "foodsPerStall": {
+        "hill:logLarge:4": 2,
+        "candy:stallRed:70": 3,
+        "candy:stallGreen:74": 3,
+        "candy:stall:78": 3,
+        "candy:stallRed:82": 3,
+        "candy:stallGreen:86": 3,
+        "candy:stall:90": 3,
+        "candy:stallRed:94": 3,
+        "candy:stallGreen:98": 3
+      },
+      "attachmentFails": []
+    },
+    "colliders": {
+      "checked": 638,
+      "invalidIssues": 0,
+      "issuesSample": [],
+      "staticSolidRecords": 632,
+      "staticSolidWithCollider": 630,
+      "missingCollider": [],
+      "horizontalOrVerticalMismatch": [],
+      "mismatchCount": 0
+    },
+    "intersections": {
+      "checkedPairs": 314821,
+      "solidOverlapCount": 0,
+      "solidOverlapSample": [],
+      "decorativeOverlapCount": 0,
+      "decorativeOverlapSample": []
+    },
+    "navigation": {
+      "trailSamples": 2703,
+      "trailBlocked": 0,
+      "trailChecks": [
+        {
+          "id": "hill-candy",
+          "label": "Hill to Candy gate",
+          "samples": 1557,
+          "blocked": 0,
+          "blockedSample": [],
+          "routeLength": 615.5
+        },
+        {
+          "id": "hill-ice",
+          "label": "Hill to Ice gate",
+          "samples": 1146,
+          "blocked": 0,
+          "blockedSample": [],
+          "routeLength": 450.2
+        }
+      ],
+      "gateAndStreetChecks": [
+        {
+          "name": "Candy gate opening",
+          "tested": 35,
+          "blocked": 0,
+          "blockedSample": [],
+          "samples": [
+            {
+              "x": 348,
+              "z": -329.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 348,
+              "z": -328,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 348,
+              "z": -326.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 348,
+              "z": -325,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 348,
+              "z": -323.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 348,
+              "z": -322,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 348,
+              "z": -320.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 351,
+              "z": -329.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 351,
+              "z": -328,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 351,
+              "z": -326.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 351,
+              "z": -325,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 351,
+              "z": -323.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 351,
+              "z": -322,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 351,
+              "z": -320.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 355,
+              "z": -329.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 355,
+              "z": -328,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 355,
+              "z": -326.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 355,
+              "z": -325,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 355,
+              "z": -323.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 355,
+              "z": -322,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 355,
+              "z": -320.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 359,
+              "z": -329.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 359,
+              "z": -328,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 359,
+              "z": -326.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 359,
+              "z": -325,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 359,
+              "z": -323.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 359,
+              "z": -322,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 359,
+              "z": -320.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 362,
+              "z": -329.5,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 362,
+              "z": -328,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 362,
+              "z": -326.5,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 362,
+              "z": -325,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 362,
+              "z": -323.5,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 362,
+              "z": -322,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 362,
+              "z": -320.5,
+              "wy": 30.12,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "name": "Ice gate opening",
+          "tested": 25,
+          "blocked": 0,
+          "blockedSample": [],
+          "samples": [
+            {
+              "x": -365,
+              "z": 187.4,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -365,
+              "z": 188.7,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -365,
+              "z": 190,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -365,
+              "z": 191.3,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -365,
+              "z": 192.6,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -362,
+              "z": 187.4,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -362,
+              "z": 188.7,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -362,
+              "z": 190,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -362,
+              "z": 191.3,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -362,
+              "z": 192.6,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -358,
+              "z": 187.4,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -358,
+              "z": 188.7,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -358,
+              "z": 190,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -358,
+              "z": 191.3,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -358,
+              "z": 192.6,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -354,
+              "z": 187.4,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -354,
+              "z": 188.7,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -354,
+              "z": 190,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -354,
+              "z": 191.3,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -354,
+              "z": 192.6,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -351,
+              "z": 187.4,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -351,
+              "z": 188.7,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -351,
+              "z": 190,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -351,
+              "z": 191.3,
+              "wy": 21,
+              "blocked": false
+            },
+            {
+              "x": -351,
+              "z": 192.6,
+              "wy": 21,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "name": "Candy main street (gate -> castle forecourt)",
+          "tested": 93,
+          "blocked": 0,
+          "blockedSample": [],
+          "samples": [
+            {
+              "x": 355,
+              "z": -326.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 355,
+              "z": -325,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 355,
+              "z": -323.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 357,
+              "z": -326.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 357,
+              "z": -325,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 357,
+              "z": -323.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 359,
+              "z": -326.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 359,
+              "z": -325,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 359,
+              "z": -323.5,
+              "wy": 30,
+              "blocked": false
+            },
+            {
+              "x": 361,
+              "z": -326.5,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 361,
+              "z": -325,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 361,
+              "z": -323.5,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 363,
+              "z": -326.5,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 363,
+              "z": -325,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 363,
+              "z": -323.5,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 365,
+              "z": -326.5,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 365,
+              "z": -325,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 365,
+              "z": -323.5,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 367,
+              "z": -326.5,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 367,
+              "z": -325,
+              "wy": 30.2,
+              "blocked": false
+            },
+            {
+              "x": 367,
+              "z": -323.5,
+              "wy": 30.12,
+              "blocked": false
+            },
+            {
+              "x": 369,
+              "z": -326.5,
+              "wy": 30.2,
+              "blocked": false
+            },
+            {
+              "x": 369,
+              "z": -325,
+              "wy": 30.2,
+              "blocked": false
+            },
+            {
+              "x": 369,
+              "z": -323.5,
+              "wy": 30.2,
+              "blocked": false
+            },
+            {
+              "x": 371,
+              "z": -326.5,
+              "wy": 30.2,
+              "blocked": false
+            },
+            {
+              "x": 371,
+              "z": -325,
+              "wy": 30.2,
+              "blocked": false
+            },
+            {
+              "x": 371,
+              "z": -323.5,
+              "wy": 30.2,
+              "blocked": false
+            },
+            {
+              "x": 373,
+              "z": -326.5,
+              "wy": 30.2,
+              "blocked": false
+            },
+            {
+              "x": 373,
+              "z": -325,
+              "wy": 30.2,
+              "blocked": false
+            },
+            {
+              "x": 373,
+              "z": -323.5,
+              "wy": 30.2,
+              "blocked": false
+            },
+            {
+              "x": 375,
+              "z": -326.5,
+              "wy": 30.2,
+              "blocked": false
+            },
+            {
+              "x": 375,
+              "z": -325,
+              "wy": 30.2,
+              "blocked": false
+            },
+            {
+              "x": 375,
+              "z": -323.5,
+              "wy": 30.2,
+              "blocked": false
+            },
+            {
+              "x": 377,
+              "z": -326.5,
+              "wy": 30.2,
+              "blocked": false
+            },
+            {
+              "x": 377,
+              "z": -325,
+              "wy": 30.28,
+              "blocked": false
+            },
+            {
+              "x": 377,
+              "z": -323.5,
+              "wy": 30.2,
+              "blocked": false
+            },
+            {
+              "x": 379,
+              "z": -326.5,
+              "wy": 30.28,
+              "blocked": false
+            },
+            {
+              "x": 379,
+              "z": -325,
+              "wy": 30.28,
+              "blocked": false
+            },
+            {
+              "x": 379,
+              "z": -323.5,
+              "wy": 30.28,
+              "blocked": false
+            },
+            {
+              "x": 381,
+              "z": -326.5,
+              "wy": 30.28,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "walkableChecks": [
+        {
+          "id": "treehouse:stair-A",
+          "kind": "ramp",
+          "samples": 7,
+          "failed": 0,
+          "sample": []
+        },
+        {
+          "id": "treehouse:stair-B",
+          "kind": "ramp",
+          "samples": 7,
+          "failed": 0,
+          "sample": []
+        },
+        {
+          "id": "treehouse:stair-C",
+          "kind": "ramp",
+          "samples": 7,
+          "failed": 0,
+          "sample": []
+        },
+        {
+          "id": "treehouse:balcony",
+          "kind": "platform",
+          "samples": 7,
+          "failed": 0,
+          "sample": []
+        },
+        {
+          "id": "treehouse:bridge",
+          "kind": "rope-bridge",
+          "samples": 7,
+          "failed": 0,
+          "sample": []
+        },
+        {
+          "id": "treehouse:lookout",
+          "kind": "platform",
+          "samples": 7,
+          "failed": 0,
+          "sample": []
+        },
+        {
+          "id": "candy:floor",
+          "kind": "tiered-floor",
+          "samples": 7,
+          "failed": 0,
+          "sample": []
+        },
+        {
+          "id": "ice:lake",
+          "kind": "frozen-ellipse",
+          "samples": 6,
+          "failed": 0,
+          "sample": []
+        },
+        {
+          "id": "ice:jetty",
+          "kind": "piled-jetty",
+          "samples": 5,
+          "failed": 0,
+          "sample": []
+        },
+        {
+          "id": "ice:stair-ramp",
+          "kind": "ramp",
+          "samples": 21,
+          "failed": 0,
+          "sample": []
+        },
+        {
+          "id": "ice:stair-landing",
+          "kind": "platform",
+          "samples": 5,
+          "failed": 0,
+          "sample": []
+        }
+      ],
+      "walkableFailed": 0
+    },
+    "heroGeometry": {
+      "treehouse": {
+        "count": 1,
+        "triangles": 10421,
+        "boundsMin": [
+          -11.5,
+          27.7,
+          -11.7
+        ],
+        "boundsMax": [
+          24.9,
+          58.9,
+          17.3
+        ]
+      },
+      "firepit": {
+        "count": 1,
+        "triangles": 8660,
+        "boundsMin": [
+          -19.4,
+          22.2,
+          -29.4
+        ],
+        "boundsMax": [
+          -12.6,
+          27.8,
+          -22.6
+        ]
+      },
+      "candy-castle": {
+        "count": 1,
+        "triangles": 99312,
+        "boundsMin": [
+          424,
+          30.3,
+          -356
+        ],
+        "boundsMax": [
+          486,
+          154.8,
+          -294
+        ]
+      },
+      "candy-tower": {
+        "count": 6,
+        "triangles": 81984,
+        "boundsMin": [
+          410.2,
+          30.3,
+          -354.4
+        ],
+        "boundsMax": [
+          442.9,
+          162,
+          -332.2
+        ]
+      },
+      "candy-wall": {
+        "count": 1,
+        "triangles": 80412,
+        "boundsMin": [
+          362.1,
+          30,
+          -423.2
+        ],
+        "boundsMax": [
+          553.2,
+          62.4,
+          -226.8
+        ]
+      },
+      "candy-floor": {
+        "count": 1,
+        "triangles": 288,
+        "boundsMin": [
+          359,
+          30,
+          -421
+        ],
+        "boundsMax": [
+          551,
+          30.3,
+          -229
+        ]
+      },
+      "ice-mountain": {
+        "count": 1,
+        "triangles": 4140,
+        "boundsMin": [
+          -528.5,
+          21,
+          136.1
+        ],
+        "boundsMax": [
+          -436.4,
+          118,
+          235.8
+        ]
+      },
+      "ice-stair": {
+        "count": 1,
+        "triangles": 27300,
+        "boundsMin": [
+          -458,
+          19.8,
+          179
+        ],
+        "boundsMax": [
+          -373.8,
+          62.6,
+          189
+        ]
+      },
+      "ice-lake": {
+        "count": 1,
+        "triangles": 192,
+        "boundsMin": [
+          -381,
+          19.1,
+          44
+        ],
+        "boundsMax": [
+          -249,
+          21.1,
+          152
+        ]
+      },
+      "ice-jetty": {
+        "count": 1,
+        "triangles": 4752,
+        "boundsMin": [
+          -377.8,
+          20.3,
+          127
+        ],
+        "boundsMax": [
+          -312.8,
+          21.7,
+          133
+        ]
+      },
+      "ice-wall": {
+        "count": 1,
+        "triangles": 24564,
+        "boundsMin": [
+          -578.9,
+          21,
+          80.9
+        ],
+        "boundsMax": [
+          -364.3,
+          53.5,
+          299.1
+        ]
+      },
+      "candy-gate": {
+        "count": 1,
+        "triangles": 17760,
+        "boundsMin": [
+          334,
+          30,
+          -353.4
+        ],
+        "boundsMax": [
+          357.6,
+          81.6,
+          -296.6
+        ]
+      },
+      "ice-gatehouse": {
+        "count": 1,
+        "triangles": 4740,
+        "boundsMin": [
+          -362.7,
+          21,
+          168.5
+        ],
+        "boundsMax": [
+          -352.7,
+          66,
+          211.4
+        ]
+      }
+    }
+  },
+  "failures": [],
+  "summary": {
+    "environmentObjects": 804,
+    "environmentObjectsPassed": 804,
+    "failureCount": 0,
+    "failureSections": [],
+    "recordsByClass": {
+      "static-solid": 632,
+      "decorative-non-solid": 168,
+      "walkable-surface": 4
+    },
+    "colliders": 638,
+    "ringColliders": 2,
+    "sceneMeshes": 2911,
+    "sceneTriangles": 1972309
+  },
+  "runtime": {
+    "url": "http://127.0.0.1:59679/index.html?chars=1",
+    "viewport": "1600x900",
+    "pageExceptions": [],
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "edge": "headless Microsoft Edge via CDP",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+  }
+}
