@@ -1,0 +1,492 @@
+{
+  "startedAt": "2026-12-22T08:23:26.999Z",
+  "url": "http://127.0.0.1:8791/",
+  "checks": [
+    {
+      "name": "page boots without fatal error",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "both GLBs load",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Jay exposes expected animation clips",
+      "pass": true,
+      "detail": "Guitar, Idle, Laugh, Nod, Point, Run, ShakeHead, Shrug, Sit, Surprise, Talk, Walk, Wave"
+    },
+    {
+      "name": "Sunghoon exposes expected animation clips",
+      "pass": true,
+      "detail": "Idle, Laugh, Nod, Point, Run, ShakeHead, Shrug, Sit, Surprise, Talk, Walk, Wave"
+    },
+    {
+      "name": "Jay has facial morph targets detected",
+      "pass": true,
+      "detail": "312 channels / 24 keys"
+    },
+    {
+      "name": "Sunghoon has facial morph targets detected",
+      "pass": true,
+      "detail": "264 channels / 24 keys"
+    },
+    {
+      "name": "viseme keys detected (AA/E/I/O/U)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rig bones discovered",
+      "pass": true,
+      "detail": "jay pelvis,spine,chest,upperArmL,forearmL,handL,upperArmR,forearmR,handR,neck,head,thighL,shinL,footL,thighR,shinR,footR; sunghoon pelvis,spine,chest,upperArmL,forearmL,handL,upperArmR,forearmR,handR,neck,head,thighL,shinL,footL,thighR,shinR,footR"
+    },
+    {
+      "name": "AnimationMixer time advances for both rigs",
+      "pass": true,
+      "detail": "{\"t0\":{\"j\":0.4803999999985099,\"s\":0.4803999999985099},\"t1\":{\"j\":1.04039999999851,\"s\":1.04039999999851}}"
+    },
+    {
+      "name": "cast cards show full names (not ellipsized)",
+      "pass": true,
+      "detail": "[\"01\\nJ\\nMarshall Lee Jay\\nTHE VELVET VAMP\\nMidnight Court frontman\\nSPOTLIGHT\",\"02\\nS\\nPrince Gumball Sunghoon\\nCROWN OF DAWN\\nPastel Kingdom heir\"]"
+    },
+    {
+      "name": "Jay portrait camera preset moves camera",
+      "pass": true,
+      "detail": "{\"pos\":[-0.6200000000000001,1.66,1.58],\"target\":[-1.06,1.56,0.060000000000000005],\"preset\":\"jay-portrait\"}"
+    },
+    {
+      "name": "portrait preset spotlights Jay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "expression \"happy\" changes real morph weights",
+      "pass": true,
+      "detail": "{\"happy\":\"0.64\",\"sad\":\"0.00\",\"angry\":\"0.00\",\"surprised\":\"0.00\",\"jawopen\":\"0.00\",\"smile\":\"0.58\"}"
+    },
+    {
+      "name": "expression \"happy\" becomes active UI state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "expression \"sad\" changes real morph weights",
+      "pass": true,
+      "detail": "{\"happy\":\"0.58\",\"sad\":\"0.37\",\"angry\":\"0.00\",\"surprised\":\"0.00\",\"jawopen\":\"0.00\",\"smile\":\"0.52\"}"
+    },
+    {
+      "name": "expression \"sad\" becomes active UI state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "expression \"angry\" changes real morph weights",
+      "pass": true,
+      "detail": "{\"happy\":\"0.00\",\"sad\":\"0.49\",\"angry\":\"0.46\",\"surprised\":\"0.00\",\"jawopen\":\"0.05\",\"smile\":\"0.00\"}"
+    },
+    {
+      "name": "expression \"angry\" becomes active UI state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "expression \"surprised\" changes real morph weights",
+      "pass": true,
+      "detail": "{\"happy\":\"0.00\",\"sad\":\"0.00\",\"angry\":\"0.58\",\"surprised\":\"0.37\",\"jawopen\":\"0.38\",\"smile\":\"0.00\"}"
+    },
+    {
+      "name": "expression \"surprised\" becomes active UI state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "expression \"playful\" changes real morph weights",
+      "pass": true,
+      "detail": "{\"happy\":\"0.44\",\"sad\":\"0.00\",\"angry\":\"0.00\",\"surprised\":\"0.31\",\"jawopen\":\"0.09\",\"smile\":\"0.37\"}"
+    },
+    {
+      "name": "expression \"playful\" becomes active UI state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Sunghoon portrait preset focuses Sunghoon",
+      "pass": true,
+      "detail": "{\"pos\":[0.5803200000000001,1.66,1.5800000000000003],\"active\":\"sunghoon\"}"
+    },
+    {
+      "name": "Sunghoon morphs respond to expression controls",
+      "pass": true,
+      "detail": "{\"happy\":0.8810966646018014,\"smile\":0.788349647275296}"
+    },
+    {
+      "name": "drag orbits the camera (OrbitControls)",
+      "pass": true,
+      "detail": "{\"before\":[0,1.3600000000000008,6.05],\"after\":[-1.8027387162372668,1.1418194736930913,5.784103049771626]}"
+    },
+    {
+      "name": "scroll wheel zooms the camera",
+      "pass": true,
+      "detail": "{\"distBefore\":6.04,\"distAfter\":5.08}"
+    },
+    {
+      "name": "Jay cast card takes spotlight",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Wave gesture triggers real GLB clip",
+      "pass": true,
+      "detail": "{\"action\":\"Wave\",\"source\":\"clip\",\"expression\":\"neutral\",\"speaking\":false,\"viseme\":null,\"seated\":false,\"position\":{\"x\":-1.06,\"z\":0.02},\"yaw\":0.2,\"traveling\":false,\"nativeAction\":\"Wave\",\"proceduralAction\":null}"
+    },
+    {
+      "name": "one-shot Wave returns to Idle",
+      "pass": true,
+      "detail": "{\"action\":\"Idle\",\"source\":\"clip\",\"expression\":\"neutral\",\"speaking\":false,\"viseme\":null,\"seated\":false,\"position\":{\"x\":-1.06,\"z\":0.02},\"yaw\":0.2,\"traveling\":false,\"nativeAction\":null,\"proceduralAction\":null}"
+    },
+    {
+      "name": "Cross arms (no GLB clip) uses procedural action",
+      "pass": true,
+      "detail": "{\"action\":\"CrossArms\",\"source\":\"procedural\",\"expression\":\"neutral\",\"speaking\":false,\"viseme\":null,\"seated\":false,\"position\":{\"x\":-1.06,\"z\":0.02},\"yaw\":0.2,\"traveling\":false,\"nativeAction\":null,\"proceduralAction\":\"CrossArms\"}"
+    },
+    {
+      "name": "Sunghoon Shrug triggers native clip",
+      "pass": true,
+      "detail": "{\"action\":\"Shrug\",\"source\":\"clip\",\"expression\":\"neutral\",\"speaking\":false,\"viseme\":null,\"seated\":false,\"position\":{\"x\":1.06,\"z\":0.02},\"yaw\":-0.2,\"traveling\":false,\"nativeAction\":\"Shrug\",\"proceduralAction\":null}"
+    },
+    {
+      "name": "Rock out plays Jay native Guitar clip",
+      "pass": true,
+      "detail": "{\"action\":\"Guitar\",\"source\":\"clip\",\"expression\":\"neutral\",\"speaking\":false,\"viseme\":null,\"seated\":false,\"position\":{\"x\":-1.06,\"z\":0.02},\"yaw\":0.2,\"traveling\":false,\"nativeAction\":\"Guitar\",\"proceduralAction\":null}"
+    },
+    {
+      "name": "Walk together: both rigs travelling with native Walk clip",
+      "pass": true,
+      "detail": "{\"jay\":{\"action\":\"Walk\",\"source\":\"clip\",\"expression\":\"neutral\",\"speaking\":false,\"viseme\":null,\"seated\":false,\"position\":{\"x\":-0.987,\"z\":0.02},\"yaw\":0.399,\"traveling\":true,\"nativeAction\":\"Walk\",\"proceduralAction\":null},\"sunghoon\":{\"action\":\"Walk\",\"source\":\"clip\",\"expression\":\"neutral\",\"speaking\":false,\"viseme\":null,\"seated\":false,\"position\":{\"x\":0.987,\"z\":0.02},\"yaw\":-0.399,\"traveling\":true,\"nativeAction\":\"Walk\",\"proceduralAction\":null}}"
+    },
+    {
+      "name": "Walk together: meet centre facing each other",
+      "pass": true,
+      "detail": "{\"jay\":{\"x\":-0.56,\"z\":0.02},\"yawJ\":1.571,\"sunghoon\":{\"x\":0.56,\"z\":0.02},\"yawS\":-1.571}"
+    },
+    {
+      "name": "Walk together: returns to Idle on arrival",
+      "pass": true,
+      "detail": "{\"j\":\"Idle\",\"s\":\"Idle\"}"
+    },
+    {
+      "name": "Step apart returns both to home marks and inward angles",
+      "pass": true,
+      "detail": "{\"j\":{\"x\":-1.06,\"z\":0.02},\"s\":{\"x\":1.06,\"z\":0.02}}"
+    },
+    {
+      "name": "Run together uses native Run clip",
+      "pass": true,
+      "detail": "{\"j\":\"Run\",\"s\":\"Run\"}"
+    },
+    {
+      "name": "Take a seat plays native Sit clip",
+      "pass": true,
+      "detail": "{\"action\":\"Sit\",\"source\":\"clip\",\"expression\":\"neutral\",\"speaking\":false,\"viseme\":null,\"seated\":true,\"position\":{\"x\":-1.06,\"z\":0.02},\"yaw\":0.2,\"traveling\":false,\"nativeAction\":\"Sit\",\"proceduralAction\":null}"
+    },
+    {
+      "name": "Clicking again stands up and returns to Idle",
+      "pass": true,
+      "detail": "{\"action\":\"Idle\",\"source\":\"clip\",\"expression\":\"neutral\",\"speaking\":false,\"viseme\":null,\"seated\":false,\"position\":{\"x\":-1.06,\"z\":0.02},\"yaw\":0.2,\"traveling\":false,\"nativeAction\":null,\"proceduralAction\":null}"
+    },
+    {
+      "name": "Turn (no clip) triggers procedural spin",
+      "pass": true,
+      "detail": "{\"action\":\"Turn\",\"source\":\"procedural\",\"expression\":\"neutral\",\"speaking\":false,\"viseme\":null,\"seated\":false,\"position\":{\"x\":-1.06,\"z\":0.02},\"yaw\":1.446,\"traveling\":true,\"nativeAction\":null,\"proceduralAction\":\"Turn\"}"
+    },
+    {
+      "name": "Turn spin completes and yaw is restored",
+      "pass": true,
+      "detail": "{\"action\":\"Idle\",\"source\":\"clip\",\"expression\":\"neutral\",\"speaking\":false,\"viseme\":null,\"seated\":false,\"position\":{\"x\":-1.06,\"z\":0.02},\"yaw\":0.2,\"traveling\":false,\"nativeAction\":null,\"proceduralAction\":null}"
+    },
+    {
+      "name": "Talk-to-Jay mode selected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reply generated (online provider or clearly-labelled offline)",
+      "pass": true,
+      "detail": "{\"provider\":\"offline-understudy\",\"online\":false,\"text\":\"Well, look who wandered into the velvet hour. I saved you the good seat, right by the amplifiers.\"}"
+    },
+    {
+      "name": "Offline fallback is labelled in UI",
+      "pass": true,
+      "detail": "Offline understudy"
+    },
+    {
+      "name": "TTS playback reaches the speaking pipeline",
+      "pass": true,
+      "detail": "{\"text\":\"Well, look who wandered into the velvet hour. I saved you the good seat, right by the amplifiers.\",\"provider\":\"offline-understudy\",\"online\":false,\"latencyMs\":3213,\"waitedMs\":3256}"
+    },
+    {
+      "name": "speech pipeline reports an engine (edge-tts or fallback)",
+      "pass": true,
+      "detail": "[\"edge-tts\"]"
+    },
+    {
+      "name": "lip sync drives visemes from spoken words",
+      "pass": true,
+      "detail": "{\"visemes\":[\"U\",\"DD\",\"AA\",\"RR\",\"I\",\"TH\",\"SS\"],\"maxJaw\":0.6788992861685226,\"maxAA\":0.9257264217856661,\"engines\":[\"edge-tts\"]}"
+    },
+    {
+      "name": "viseme morphs move the jaw / mouth (AA & jawOpen > 0.05)",
+      "pass": true,
+      "detail": "{\"maxJaw\":0.6788992861685226,\"maxAA\":0.9257264217856661}"
+    },
+    {
+      "name": "subtitle displays the spoken line",
+      "pass": false,
+      "detail": "Well, look who wandered into the velvet hour. I saved you the good seat, right by the amplifiers."
+    },
+    {
+      "name": "actors return to idle after speaking",
+      "pass": true,
+      "detail": "{\"action\":\"Idle\",\"source\":\"clip\",\"expression\":\"neutral\",\"speaking\":false,\"viseme\":null,\"seated\":false,\"position\":{\"x\":-1.06,\"z\":0.02},\"yaw\":0.2,\"traveling\":false,\"nativeAction\":null,\"proceduralAction\":null}"
+    },
+    {
+      "name": "Group director routes a named Sunghoon prompt to Sunghoon",
+      "pass": true,
+      "detail": "{\"speaker\":\"sunghoon\",\"text\":\"Hello, darling. Jay is already being dramatic, so you'll find the bar for decorum is pleasantly low tonight.\"}"
+    },
+    {
+      "name": "Let them talk queues an alternating two-line duet (Jay → Sunghoon)",
+      "pass": true,
+      "detail": "[\"jay\",\"sunghoon\"]"
+    },
+    {
+      "name": "Duet lines are distinct and non-empty",
+      "pass": true,
+      "detail": "[\"No contest: better hair is clearly a vampire's birthright. Though hair is a matter of taste, and mine is flawless.\",\"Let's be civilized: I have the better hair, and Jay has the better sound system. A fair division of assets, no?\"]"
+    },
+    {
+      "name": "Offline duet is labelled offline in transcript + banner",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Stop interrupts playback and cancels the queued duet",
+      "pass": true,
+      "detail": "{\"speakingBeforeStop\":{\"speaking\":null,\"speech\":\"idle\",\"busy\":true},\"afterStop1\":{\"speaking\":null,\"speech\":\"idle\",\"busy\":false,\"len\":8},\"afterStop2\":{\"speaking\":null,\"speech\":\"idle\",\"busy\":false,\"len\":8,\"action\":\"Idle\",\"speakingState\":false}}"
+    },
+    {
+      "name": "Diagnostics tab shows loaded clips, morph counts, provider health",
+      "pass": true,
+      "detail": "STAGE RUNTIME | 6 fps | Renderer | Three.js r180 · | GPU | WebGL | Actors on stage | 2/2 loaded | Camera | wide | Session | s-f76m42 | AI DIRECTOR | Offline understudy | Provider chain | pollinations → offline-understudy | Addressin"
+    },
+    {
+      "name": "no browser console errors during full QA",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "notes": [],
+  "metrics": {
+    "load": {
+      "jay": 275,
+      "sunghoon": 253
+    },
+    "expressions": {
+      "neutral": {
+        "happy": 0,
+        "sad": 0,
+        "angry": 0,
+        "surprised": 0,
+        "smile": 0,
+        "mouthsmile": 0,
+        "frown": 0,
+        "jawopen": 0,
+        "eyebrowsup": 0,
+        "eyebrowsdown": 0,
+        "mouthround": 0,
+        "mouthwide": 0,
+        "lookdown": 0,
+        "visemeaa": 0,
+        "visemee": 0,
+        "visemei": 0,
+        "visemeo": 0,
+        "visemeu": 0
+      },
+      "happy": {
+        "happy": 0.6437219011225394,
+        "sad": 0,
+        "angry": 0,
+        "surprised": 0,
+        "smile": 0.5759617010043774,
+        "mouthsmile": 0.5759617010043774,
+        "frown": 0,
+        "jawopen": 0,
+        "eyebrowsup": 0.1490724402599565,
+        "eyebrowsdown": 0,
+        "mouthround": 0,
+        "mouthwide": 0,
+        "lookdown": 0,
+        "visemeaa": 0,
+        "visemee": 0,
+        "visemei": 0,
+        "visemeo": 0,
+        "visemeu": 0
+      },
+      "sad": {
+        "happy": 0.5834794844671058,
+        "sad": 0.3664783295980212,
+        "angry": 0,
+        "surprised": 0,
+        "smile": 0.5220605913653051,
+        "mouthsmile": 0.5220605913653051,
+        "frown": 0.3471899964612833,
+        "jawopen": 0,
+        "eyebrowsup": 0.2244571906141852,
+        "eyebrowsdown": 0,
+        "mouthround": 0.11572999882042775,
+        "mouthwide": 0,
+        "lookdown": 0.28932499705106934,
+        "visemeaa": 0,
+        "visemee": 0,
+        "visemei": 0,
+        "visemeo": 0,
+        "visemeu": 0
+      },
+      "angry": {
+        "happy": 0,
+        "sad": 0.49230141681325323,
+        "angry": 0.4563982943539163,
+        "surprised": 0,
+        "smile": 0,
+        "mouthsmile": 0,
+        "frown": 0.6730522771492096,
+        "jawopen": 0.05441411904910992,
+        "eyebrowsup": 0.1817742001077648,
+        "eyebrowsdown": 0.43237733149318397,
+        "mouthround": 0.15580645723522696,
+        "mouthwide": 0,
+        "lookdown": 0.38865901327362107,
+        "visemeaa": 0,
+        "visemee": 0,
+        "visemei": 0,
+        "visemeo": 0,
+        "visemeu": 0
+      },
+      "surprised": {
+        "happy": 0,
+        "sad": 0,
+        "angry": 0.5834904417230615,
+        "surprised": 0.3664783295980212,
+        "smile": 0,
+        "mouthsmile": 0,
+        "frown": 0.5220703952258972,
+        "jawopen": 0.37904504516268417,
+        "eyebrowsup": 0.3471899964612833,
+        "eyebrowsdown": 0.5527804184744793,
+        "mouthround": 0.21217166450411756,
+        "mouthwide": 0.07715333254695182,
+        "lookdown": 0,
+        "visemeaa": 0,
+        "visemee": 0,
+        "visemei": 0,
+        "visemeo": 0,
+        "visemeu": 0
+      },
+      "playful": {
+        "happy": 0.4404413007680533,
+        "sad": 0,
+        "angry": 0,
+        "surprised": 0.3062393830386425,
+        "smile": 0.3726811006498913,
+        "mouthsmile": 0.5285295609216639,
+        "frown": 0,
+        "jawopen": 0.08861059947549191,
+        "eyebrowsup": 0.4226165367738428,
+        "eyebrowsdown": 0,
+        "mouthround": 0.17729648491710884,
+        "mouthwide": 0.06447144906076685,
+        "lookdown": 0,
+        "visemeaa": 0,
+        "visemee": 0,
+        "visemei": 0,
+        "visemeo": 0,
+        "visemeu": 0
+      }
+    },
+    "firstReply": {
+      "text": "Well, look who wandered into the velvet hour. I saved you the good seat, right by the amplifiers.",
+      "provider": "offline-understudy",
+      "online": false,
+      "latencyMs": 3213,
+      "waitedMs": 3256
+    },
+    "lipSync": {
+      "samples": 40,
+      "visemes": [
+        "U",
+        "DD",
+        "AA",
+        "RR",
+        "I",
+        "TH",
+        "SS"
+      ],
+      "maxJaw": 0.679,
+      "maxAA": 0.926,
+      "engines": [
+        "edge-tts"
+      ],
+      "timeline": null
+    },
+    "groupReply": {
+      "speaker": "sunghoon",
+      "provider": "offline-understudy",
+      "text": "Hello, darling. Jay is already being dramatic, so you'll find the bar for decorum is pleasantly low tonight."
+    },
+    "duet": [
+      {
+        "speaker": "jay",
+        "provider": "offline-understudy",
+        "online": false,
+        "text": "No contest: better hair is clearly a vampire's birthright. Though hair is a matter of taste, and mine is flawless."
+      },
+      {
+        "speaker": "sunghoon",
+        "provider": "offline-understudy",
+        "online": false,
+        "text": "Let's be civilized: I have the better hair, and Jay has the better sound system. A fair division of assets, no?"
+      }
+    ],
+    "interrupt": {
+      "speakingBeforeStop": {
+        "speaking": null,
+        "speech": "idle",
+        "busy": true
+      },
+      "afterStop1": {
+        "speaking": null,
+        "speech": "idle",
+        "busy": false,
+        "len": 8
+      },
+      "afterStop2": {
+        "speaking": null,
+        "speech": "idle",
+        "busy": false,
+        "len": 8,
+        "action": "Idle",
+        "speakingState": false
+      }
+    }
+  },
+  "finishedAt": "2026-12-22T08:25:55.968Z",
+  "passed": 56,
+  "failed": [
+    "subtitle displays the spoken line"
+  ]
+}

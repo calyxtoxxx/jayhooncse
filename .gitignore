@@ -34,3 +34,10 @@ adventure-time-3d/film/
 adventure-time-3d/renders/
 adventure-time-3d/flow-shots/
 adventure-time-3d/archive/
+
+# Character-production local-only state. Never commit browser profiles (session
+# cookies), installed third-party packages, virtual environments, or model weights.
+character-production/flow-worker/profile/
+character-production/runtime/server_lib/
+character-production/reconstruction/
+character-production/**/*.blend1

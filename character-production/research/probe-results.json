@@ -1,0 +1,157 @@
+{
+  "probe_date": "2026-12-22",
+  "agent": "pipeline-scout",
+  "host": {
+    "cwd": "F:\\jayhooncse",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti, 16311 MiB total, 4053 MiB used at probe time, driver 621.47",
+    "ram_gb": 31.85,
+    "os": "Windows",
+    "bundled_python": "C:\\Users\\ADMIN\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe (3.12, pip 26.2.1)",
+    "blender": "C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe",
+    "edge": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe present",
+    "env_credentials_found": "none (per lead; HF whoami-v2 unauthenticated -> 401 Invalid username or password)"
+  },
+  "google_flow": {
+    "reachable": true,
+    "http_status": 200,
+    "final_url": "https://flow.google.com/",
+    "redirect_from": ["https://labs.google/fx/tools/flow", "https://labs.google/fx/tools/flow/project"],
+    "title": "Google Flow - AI Creative Studio for Video, Images & Custom Tools",
+    "page_bytes": 205285,
+    "auth_state": "unauthenticated; page exposes an aria-label='Sign in' link to accounts.google.com/ServiceLogin?continue=https://flow.google.com/",
+    "usable_without_credentials": false,
+    "notes": "Only public marketing page could be fetched. Generating in Flow requires a signed-in Google account; no sign-in or access-control bypass was attempted. Not verified against a live UI session."
+  },
+  "pollinations": {
+    "image": {
+      "endpoint": "GET https://image.pollinations.ai/prompt/<urlencoded prompt>?width=768&height=768&seed=42&nologo=true&model=flux",
+      "success": true,
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "bytes": 46439,
+      "elapsed_sec": 0.82,
+      "file": "character-production/probes/pollinations_test_flux.jpg",
+      "dimensions": [768, 768],
+      "actual_model": "sana (EXIF Software/Artist field 'sana'), even though model=flux was requested",
+      "quality": "coherent stylized 3D-cartoon bust of a hooded explorer girl with round glasses; soft shading, small pollinations.ai watermark remains bottom-right despite nologo=true",
+      "models_endpoint": "GET https://image.pollinations.ai/models -> 200, [\"sana\"]",
+      "rate_limit": "second image request within 45 s -> HTTP 402 {\"code\":\"FREE_LIMIT\",\"message\":\"Free limit reached: 1 image every 45 seconds per network. Retry after 20s, or get unlimited ...\"}",
+      "prompt_used": "stylized 3d cartoon character portrait, original young explorer girl, big expressive eyes, teal hooded cloak, brass goggles, warm Pixar-like clay render, bust, neutral beige background, clean silhouette, game-ready concept art"
+    },
+    "text": {
+      "plain_get": {
+        "url": "GET https://text.pollinations.ai/Reply%20with%20exactly%20PONG?model=openai",
+        "success": true,
+        "http_status": 200,
+        "body": "PONG",
+        "bytes": 4,
+        "elapsed_sec": 0.52,
+        "file": "character-production/probes/pollinations_text_get.txt"
+      },
+      "models_endpoint": "GET https://text.pollinations.ai/models -> 200, only anonymous text model listed: openai-fast (aliases include openai, gpt-oss, gpt-oss-20b, ovh-reasoning); description 'GPT-6 Luna, no reasoning (Azure)'",
+      "openai_compatible_post": {
+        "url": "POST https://text.pollinations.ai/openai",
+        "success": false,
+        "model_openai": "HTTP 402 FREE_LIMIT (1 reply / 45 s per network)",
+        "model_openai_fast": "HTTP 400 BAD_REQUEST: Invalid model or alias: \"openai/gpt-6-luna:classic\"",
+        "model_omitted": "HTTP 402 FREE_LIMIT at test time",
+        "files": ["character-production/probes/pollinations_openai_post_openai-fast.json", "character-production/probes/pollinations_openai_post.json"]
+      },
+      "plain_get_with_model_openai_fast": "HTTP 400 same invalid alias error",
+      "conclusion": "Only the default plain GET worked reliably (one PONG). OpenAI-compatible POST route is broken for anonymous clients at probe time and anonymous allowance is 1 reply / 45 s. Not dependable as the conversational runtime without a paid Pollinations key; local Qwen via Basalt (port 9931 per README, currently down) or scripted dialogue is safer."
+    },
+    "cost": "$0 anonymous; paid API key advertised for unlimited use (https://enter.pollinations.ai/)",
+    "secrets_embedded": false
+  },
+  "huggingface_inference": {
+    "anonymous_token": "none; /api/whoami-v2 -> 401",
+    "legacy_inference_api": "https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-xl-base-1.0 -> DNS failure (getaddrinfo failed); legacy public inference host not usable here",
+    "router_models": "https://router.huggingface.co/v1/models -> 200 catalogue (315168 bytes); inference requires a token",
+    "discovery": "https://huggingface.co/api/spaces reachable without auth; full space listings saved in probes/hf_spaces_*.json"
+  },
+  "image_to_3d_public_spaces": {
+    "gradio_client_version": "2.7.2 (pip installed)",
+    "api_introspection_succeeded": {
+      "microsoft/TRELLIS.2": {"endpoints": ["/start_session", "/preprocess_image", "/start_generation", "/generate_glb", "/lambda"], "generate_glb_inputs": ["image", "seed", "resolution 512|1024|1536", "ss_guidance_strength", "ss_guidance_rescale", "ss_sampling_steps", "ss_rescale_t", "shape_slat_guidance_strength", "shape_slat_guidance_rescale", "shape_slat_sampling_steps", "shape_slat_rescale_t", "tex_slat_guidance_strength", "tex_slat_guidance_rescale", "tex_slat_sampling_steps", "tex_slat_rescale_t", "decimation_target (default 300000)", "texture_size (default 2048)"], "hardware": "zero-a10g", "stage": "RUNNING"},
+      "trellis-community/TRELLIS": {"endpoints": ["/start_session", "/preprocess_image", "/preprocess_images", "/generate_and_extract_glb", "/extract_gaussian"], "generate_and_extract_glb_returns": ["video-like dict", "filepath", "filepath"], "hardware": "zero-a10g", "stage": "RUNNING"},
+      "tencent/Hunyuan3D-2": {"endpoints": ["/shape_generation", "/generation_all", "/on_gen_mode_change", "/on_decode_mode_change", "/on_export_click"], "generation_all_inputs": ["caption", "image", "mv_image_front/back/left/right", "steps", "guidance_scale", "seed", "octree_resolution", "check_box_rembg", "num_chunks", "randomize_seed"], "hardware": "zero-a10g", "stage": "RUNNING"},
+      "tencent/Hunyuan3D-2.1": {"endpoints": ["/shape_generation", "/generation_all", "/on_gen_mode_change", "/on_decode_mode_change", "/on_export_click"], "hardware": "zero-a10g", "stage": "RUNNING"},
+      "dylanebert/Hunyuan3D-2.1": {"endpoints": ["/shape_generation", "/generation_all", "/on_export_click"], "hardware": "zero-a10g", "stage": "RUNNING"},
+      "gokaygokay/Flux-TRELLIS": {"endpoints": ["/generate_flux_image", "/image_to_3d", "/extract_glb"], "hardware": "zero-a10g", "stage": "RUNNING"},
+      "TencentARC/InstantMesh": {"endpoints": ["/check_input_image", "/preprocess", "/generate_mvs", "/make3d"], "hardware": "zero-a10g", "stage": "RUNNING"}
+    },
+    "api_unreachable_or_space_down": {
+      "microsoft/TRELLIS": "CONFIG_ERROR: torch version in requirements.txt not compatible with ZeroGPU",
+      "stabilityai/TripoSR": "RUNTIME_ERROR (pip build failure on Space)",
+      "VAST-AI/CharacterGen": "RUNTIME_ERROR (cas-bridge xet download error)",
+      "Human3DAIGC/Make-A-Character": "RUNNING but cpu-basic; not probed further",
+      "tencent/Hunyuan3D-2mini-Turbo": "space RUNNING but gradio_client could not fetch api info: Internal Server Error (500)",
+      "NicolasG2523/Hunyuan3D-2": "RUNTIME_ERROR", "mukaist/Hunyuan3D-2": "PAUSED", "Jbowyer/Hunyuan3D-2.1": "PAUSED",
+      "victor/Hunyuan3D-2.1": "BUILD_ERROR", "Bton/Hunyuan3D-2.1": "BUILD_ERROR", "theseanlavery/Hunyuan3D-2-Cyborg": "RUNTIME_ERROR", "hysts-mcp/TRELLIS": "CONFIG_ERROR",
+      "mubarak-alketbi/Hunyuan3D-2mini-Turbo": "RUNTIME_ERROR", "porova/Hunyuan3D-2mini-Turbo": "RUNTIME_ERROR",
+      "Nymbo/Character-Generator": "PAUSED",
+      "additional_scan": "168 search hits across 'image to 3d', 'image-to-3d', '3d generator', 'Hunyuan3D 2.1', 'TRELLIS.2', 'TripoSG', 'Step1X-3D', '3D asset'; the only RUNNING non-ZeroGPU image-to-3D Gradio spaces were cpu-basic toys (jk12p/imageto3d, all-in-ai/3D_Generator etc.) not using the named models; full list in probes/space_runtime_more.json"
+    },
+    "generation_attempts": [
+      {
+        "space": "microsoft/TRELLIS.2", "api": "/generate_glb", "input_image": "character-production/probes/pollinations_test_flux.jpg (768x768)",
+        "params": {"seed": 42, "resolution": "512", "decimation_target": 100000, "texture_size": 1024, "other": "defaults"},
+        "start_session": "ok (returned ())",
+        "result": "FAILED after 10.9 s: AppError 'The requested GPU duration (360s) is larger than the maximum allowed. Subscribe to Hugging Face PRO to allow GPU tasks up to 40 min'",
+        "output": "no GLB"
+      },
+      {
+        "space": "tencent/Hunyuan3D-2", "api": "/generation_all", "input_image": "same portrait",
+        "params": {"caption": "a stylized cartoon explorer girl bust", "steps": 5, "guidance_scale": 5, "seed": 42, "octree_resolution": 256, "check_box_rembg": true, "num_chunks": 8000, "randomize_seed": false},
+        "result": "FAILED after 7.8 s: AppError 'You have exceeded your ZeroGPU quota (135s requested vs. 104s left). Try again in 17:34:17. Authenticate with a Hugging Face token for more quota'",
+        "output": "no GLB"
+      },
+      {
+        "space": "TencentARC/InstantMesh", "api": "/preprocess -> /generate_mvs -> /make3d", "input_image": "same portrait",
+        "result": "/preprocess OK (processed image returned), /generate_mvs OK, /make3d FAILED twice: AppError 'You have exceeded your ZeroGPU quota (60s requested vs. 0s left). Try again in 0:00:00. Authenticate with a Hugging Face token for more quota' (elapsed 20.1 s then 12.6 s)",
+        "output": "no mesh; processed image copy saved as probes/instantmesh_processed.png"
+      }
+    ],
+    "glb_produced": false,
+    "conclusion": "Hosted no-key image-to-3D is reachable and API-compatible but NOT usable anonymously on this machine right now: ZeroGPU anonymous quota was 104 s and exhausted by the first probes; TRELLIS.2 asks 360 s (needs PRO), Hunyuan3D-2 asks 135 s, InstantMesh /make3d asks 60 s. An HF token raises quota; PRO enables long TRELLIS.2 jobs. No non-ZeroGPU public route with a real model was found."
+  },
+  "comfy_tatami": {
+    "port_8123": "NOT ComfyUI: PID 19904 = bundled python -m http.server 8123 --bind 127.0.0.1 serving the static Three.js remake ('The Hill Above', 200 on /, 404 on /docs)",
+    "port_8188_comfyui": "connection refused at probe time",
+    "port_9931_qwen4_basalt": "connection refused at probe time",
+    "installed": true,
+    "install_path": "F:\\AI\\ComfyUI\\ComfyUI_windows_portable",
+    "version": "ComfyUI 0.49.0 portable, frontend 1.61.21 (from README/log); log confirms torch 2.14.1+cu130, Total VRAM 16284 MB, RAM 31850 MB",
+    "embedded_python_tested": "F:\\AI\\ComfyUI\\ComfyUI_windows_portable\\python_embeded\\python.exe -> Python 3.13.14, torch 2.14.1+cu130, cuda True, RTX 5060 Ti; transformers 5.21.0, einops 0.8.2, safetensors 0.8.0, numpy 2.5.4, pillow 13.0.0; trimesh/torchgeometry not installed",
+    "custom_nodes": "none besides built-ins (example_node.py.example, websocket_image_save.py)",
+    "tatami_weights_verified_by_manifest": "12 files, 29.79 GB (27.74 GiB), SHA-256 listed in comfy-tatami/model-manifest.json: qwen_image_edit_2509_int8_convrot.safetensors (20,499,083,752 B), 5x comfy_tatami_* LoRA (1,703,764,632 B each), 3x marigold_v2_* VAE (253,806,278 B each), 3 conditioning embeddings (~2.5 MB each)",
+    "prior_measured_run": "README: official Image-to-Material workflow on 2048x2048 sample succeeded in 123.9 s, peak sampled VRAM 15,750 MiB, outputs 5 maps (basecolor, normal, height 16-bit, roughness, AO) in comfy-tatami/output; no metalness prediction",
+    "launcher": "F:\\AI\\ComfyUI\\start-comfyui.ps1 (pauses Qwen4 via POST http://127.0.0.1:9931/pause {\"unload\":true}, starts ComfyUI at 127.0.0.1:8188, wakes Qwen4 on exit); start-comfyui.cmd wrapper",
+    "api_workflow": "comfy-tatami/workflow/Comfy Tatami - Image to Material (API).json: 571-line prompt graph; LoadImage node 99 -> 3 SeamlessTilingVAE/VAEEncode branches -> UNETLoader(qwen_image_edit_2509_int8_convrot) -> SeamlessTiling -> ModelSamplingAuraFlow -> per-map LoraLoaderModelOnly + ConditioningLoader -> BasicGuider + DisableNoise + ManualSigmas('0.5, 0') + euler -> SamplerCustomAdvanced -> VAEDecode -> MarigoldV2PostProcess -> SaveImageAdvanced (tatami_basecolor/roughness/ao/height/normal). Usable via /prompt API once ComfyUI runs.",
+    "scope": "image-to-PBR-material, NOT image-to-mesh; text-to-material template not downloaded (~49 GB more)",
+    "license": "Comfy-Org/Comfy-Tatami model repo: apache-2.0 (HF API cardData); ComfyUI itself GPL-3.0",
+    "would_be_needed_to_run_today": "already installed; just launch start-comfyui.cmd (nothing else heavy running on GPU). No new downloads required."
+  },
+  "speech": {
+    "edge_tts": {"pip_install": "OK, 7.4.2", "synthesis_test": "OK: en-US-JennyNeural, text 'Hello! I am a free neural voice test.' -> character-production/probes/edge_tts_en_US_JennyNeural.mp3, 25,200 bytes", "voices_list": "OK (--list-voices returned full locale/voice table, e.g. af-ZA-AdriNeural)", "needs_key": false, "notes": "uses Microsoft Edge online read-aloud service; non-commercial/ToS caveat; network required"},
+    "other_pip": {"gradio_client": "2.7.2 installed", "requests": "2.34.2 installed", "websockets": "17.4 installed", "playwright": "not installed; pip --dry-run would install playwright 1.66.1 + greenlet 3.5.6 (wheels available)"},
+    "browser_web_speech": {"edge_installed": true, "route": "Edge/Chromium window.speechSynthesis (Web Speech API) for browser TTS, Web Speech Recognition for STT (Chromium routes recognition through online service; availability/permissions vary); Edge browser UI can be driven via bundled Edge + playwright or CUA. Not exercised in this probe."},
+    "alternatives_not_probed": "Windows SAPI via System.Speech (offline, distinct robotic voices) as fallback"
+  },
+  "local_image_to_3d_feasibility": {
+    "torch_wheels": "download.pytorch.org/whl/cu130 and cu128 both list cp312-cp312-win_amd64 wheels (e.g. torch-2.14.1+cu130); existing ComfyUI embedded python already runs torch 2.14.1+cu130 on the 5060 Ti, proving Blackwell works with cu130 build",
+    "model_licenses": {"stabilityai/TripoSR": "mit", "tencent/Hunyuan3D-2.1": "other (tencent-hunyuan-community)", "TencentARC/InstantMesh": "apache-2.0", "VAST-AI/TripoSG": "mit", "Comfy-Org/Comfy-Tatami": "apache-2.0"},
+    "not_downloaded": "No model weights were downloaded; only metadata and small API descriptors.",
+    "routes": {
+      "TripoSR": {"weights": "stabilityai/TripoSR (HF, ~1.6 GB total incl. transformer + ViT), MIT", "deps": "torch>=2.0, transformers (repo pins older versions; ComfyUI env has transformers 5.21.0 likely incompatible), trimesh, huggingface_hub, omegaconf, einops, onnxruntime; pypi 'triposr' does not exist (404) so must clone repo or pip install git+https://github.com/VAST-AI-Research/TripoSR", "vram": "~6 GB recommended, fits 16 GB", "speed": "seconds per image on GPU", "quality": "untextured-ish/vertex-color or baked colors, coarse; acceptable stylized props, weak for character likeness"},
+      "Hunyuan3D-2.1": {"weights": "shape (Hunyuan3D-2.1 ~3.4B) + paint (1.3B) + texture; ~15-30 GB total depending on variant; tencent-hunyuan-community license", "deps": "custom CUDA extensions (custom_rasterizer, differentiable renderer) need prebuilt Windows wheels or compile; torch cu128/cu130 for Blackwell", "vram": "community reports 12-24 GB; 16 GB feasible with mini/turbo variants + low-vram flags but tight", "speed": "minutes per asset", "quality": "best accessible single-image textured mesh for characters"},
+      "TRELLIS / TRELLIS.2": {"weights": "large; TRELLIS.2 4B reportedly needs >24 GB VRAM", "notes": "not practical on 16 GB locally; hosted needs HF PRO"},
+      "InstantMesh": {"weights": "Zero123++ + InstantMesh (~a few GB), Apache-2.0", "deps": "torch, diffusers, nvdiffrast (Windows build painful)", "vram": "~12 GB", "quality": "medium, often noisy geometry"}
+    }
+  },
+  "recommended_route": {
+    "for_2d_concept": "Pollinations image GET (Sana, 768-1024 px, 1 per 45 s, watermark) or existing atlas base images as references; no key needed.",
+    "for_3d_now": "Deterministic Blender 5.3 procedural/low-poly character modeled from references (full control, riggable, zero downloads, works now on CPU/GPU), with sculpted/attribute materials; optionally Tatami-generated PBR maps applied to cloth/metal panel materials.",
+    "for_3d_ai_if_approved": "Either (a) retry HF Spaces after anonymous ZeroGPU quota resets or with a free HF token (InstantMesh make3d needs 60 s; Hunyuan3D-2 135 s; TRELLIS.2 needs PRO), or (b) local TripoSR in a fresh venv (torch cu130 cp312 wheel + ~1.6 GB weights, MIT) for fast coarse textured mesh, or local Hunyuan3D-2.1 for higher quality with larger downloads/compile risk. No GLB was produced in this probe."
+  }
+}

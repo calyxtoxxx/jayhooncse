@@ -1,0 +1,24 @@
+{
+  "triangles_blender": 248262,
+  "raw_triangles_before_modifiers": 244446,
+  "vertices_blender": 130191,
+  "mesh_objects": 13,
+  "bones": 54,
+  "actions": [
+    "Idle",
+    "Regal",
+    "Talk",
+    "Nod",
+    "ShakeHead",
+    "Shrug",
+    "Laugh",
+    "Surprise",
+    "Wave",
+    "Point",
+    "Walk",
+    "Run",
+    "Sit"
+  ],
+  "glb_bytes": 14325852,
+  "seconds": 5.8
+}

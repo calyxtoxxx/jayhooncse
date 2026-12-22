@@ -1,0 +1,1106 @@
+{
+ "named_endpoints": {
+  "/start_session": {
+   "parameters": [],
+   "returns": []
+  },
+  "/generate_flux_image": {
+   "parameters": [
+    {
+     "label": "Prompt",
+     "parameter_name": "prompt",
+     "parameter_has_default": false,
+     "parameter_default": null,
+     "type": {
+      "type": "string"
+     },
+     "python_type": {
+      "type": "str",
+      "description": ""
+     },
+     "component": "Textbox",
+     "example_input": "Hello!!"
+    },
+    {
+     "label": "Seed",
+     "parameter_name": "seed",
+     "parameter_has_default": true,
+     "parameter_default": 42,
+     "type": {
+      "type": "number",
+      "description": "numeric value between 0 and 2147483647"
+     },
+     "python_type": {
+      "type": "float",
+      "description": "numeric value between 0 and 2147483647"
+     },
+     "component": "Slider",
+     "example_input": 0
+    },
+    {
+     "label": "Randomize Seed",
+     "parameter_name": "randomize_seed",
+     "parameter_has_default": true,
+     "parameter_default": true,
+     "type": {
+      "type": "boolean"
+     },
+     "python_type": {
+      "type": "bool",
+      "description": ""
+     },
+     "component": "Checkbox",
+     "example_input": true
+    },
+    {
+     "label": "Width",
+     "parameter_name": "width",
+     "parameter_has_default": true,
+     "parameter_default": 1024,
+     "type": {
+      "type": "number",
+      "description": "numeric value between 512 and 1024"
+     },
+     "python_type": {
+      "type": "float",
+      "description": "numeric value between 512 and 1024"
+     },
+     "component": "Slider",
+     "example_input": 512
+    },
+    {
+     "label": "Height",
+     "parameter_name": "height",
+     "parameter_has_default": true,
+     "parameter_default": 1024,
+     "type": {
+      "type": "number",
+      "description": "numeric value between 512 and 1024"
+     },
+     "python_type": {
+      "type": "float",
+      "description": "numeric value between 512 and 1024"
+     },
+     "component": "Slider",
+     "example_input": 512
+    },
+    {
+     "label": "Guidance Scale",
+     "parameter_name": "guidance_scale",
+     "parameter_has_default": true,
+     "parameter_default": 3.5,
+     "type": {
+      "type": "number",
+      "description": "numeric value between 0.0 and 10.0"
+     },
+     "python_type": {
+      "type": "float",
+      "description": "numeric value between 0.0 and 10.0"
+     },
+     "component": "Slider",
+     "example_input": 0.0
+    }
+   ],
+   "returns": [
+    {
+     "label": "Generated Asset",
+     "type": {
+      "properties": {
+       "path": {
+        "title": "Path",
+        "type": "string"
+       },
+       "url": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Url"
+       },
+       "size": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Size"
+       },
+       "orig_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Orig Name"
+       },
+       "mime_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Mime Type"
+       },
+       "is_stream": {
+        "default": false,
+        "title": "Is Stream",
+        "type": "boolean"
+       },
+       "meta": {
+        "default": {
+         "_type": "gradio.FileData"
+        },
+        "title": "Meta",
+        "type": "object"
+       }
+      },
+      "required": [
+       "path"
+      ],
+      "title": "FileData",
+      "type": "object"
+     },
+     "python_type": {
+      "type": "filepath",
+      "description": ""
+     },
+     "component": "Image"
+    }
+   ]
+  },
+  "/image_to_3d": {
+   "parameters": [
+    {
+     "label": "Generated Asset",
+     "parameter_name": "image",
+     "parameter_has_default": false,
+     "parameter_default": null,
+     "type": {
+      "properties": {
+       "path": {
+        "title": "Path",
+        "type": "string"
+       },
+       "url": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Url"
+       },
+       "size": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Size"
+       },
+       "orig_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Orig Name"
+       },
+       "mime_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Mime Type"
+       },
+       "is_stream": {
+        "default": false,
+        "title": "Is Stream",
+        "type": "boolean"
+       },
+       "meta": {
+        "default": {
+         "_type": "gradio.FileData"
+        },
+        "title": "Meta",
+        "type": "object"
+       }
+      },
+      "required": [
+       "path"
+      ],
+      "title": "FileData",
+      "type": "object"
+     },
+     "python_type": {
+      "type": "filepath",
+      "description": ""
+     },
+     "component": "Image",
+     "example_input": {
+      "path": "https://raw.githubusercontent.com/gradio-app/gradio/main/test/test_files/bus.png",
+      "meta": {
+       "_type": "gradio.FileData"
+      },
+      "orig_name": "bus.png",
+      "url": "https://raw.githubusercontent.com/gradio-app/gradio/main/test/test_files/bus.png"
+     }
+    },
+    {
+     "label": "Seed",
+     "parameter_name": "seed",
+     "parameter_has_default": true,
+     "parameter_default": 42,
+     "type": {
+      "type": "number",
+      "description": "numeric value between 0 and 2147483647"
+     },
+     "python_type": {
+      "type": "float",
+      "description": "numeric value between 0 and 2147483647"
+     },
+     "component": "Slider",
+     "example_input": 0
+    },
+    {
+     "label": "Guidance Strength",
+     "parameter_name": "ss_guidance_strength",
+     "parameter_has_default": true,
+     "parameter_default": 7.5,
+     "type": {
+      "type": "number",
+      "description": "numeric value between 0.0 and 10.0"
+     },
+     "python_type": {
+      "type": "float",
+      "description": "numeric value between 0.0 and 10.0"
+     },
+     "component": "Slider",
+     "example_input": 0.0
+    },
+    {
+     "label": "Sampling Steps",
+     "parameter_name": "ss_sampling_steps",
+     "parameter_has_default": true,
+     "parameter_default": 12,
+     "type": {
+      "type": "number",
+      "description": "numeric value between 1 and 50"
+     },
+     "python_type": {
+      "type": "float",
+      "description": "numeric value between 1 and 50"
+     },
+     "component": "Slider",
+     "example_input": 1
+    },
+    {
+     "label": "Guidance Strength",
+     "parameter_name": "slat_guidance_strength",
+     "parameter_has_default": true,
+     "parameter_default": 3.0,
+     "type": {
+      "type": "number",
+      "description": "numeric value between 0.0 and 10.0"
+     },
+     "python_type": {
+      "type": "float",
+      "description": "numeric value between 0.0 and 10.0"
+     },
+     "component": "Slider",
+     "example_input": 0.0
+    },
+    {
+     "label": "Sampling Steps",
+     "parameter_name": "slat_sampling_steps",
+     "parameter_has_default": true,
+     "parameter_default": 12,
+     "type": {
+      "type": "number",
+      "description": "numeric value between 1 and 50"
+     },
+     "python_type": {
+      "type": "float",
+      "description": "numeric value between 1 and 50"
+     },
+     "component": "Slider",
+     "example_input": 1
+    }
+   ],
+   "returns": [
+    {
+     "label": "Generated 3D Asset",
+     "type": {
+      "$defs": {
+       "FileData": {
+        "properties": {
+         "path": {
+          "title": "Path",
+          "type": "string"
+         },
+         "url": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Url"
+         },
+         "size": {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Size"
+         },
+         "orig_name": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Orig Name"
+         },
+         "mime_type": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Mime Type"
+         },
+         "is_stream": {
+          "default": false,
+          "title": "Is Stream",
+          "type": "boolean"
+         },
+         "meta": {
+          "default": {
+           "_type": "gradio.FileData"
+          },
+          "title": "Meta",
+          "type": "object"
+         }
+        },
+        "required": [
+         "path"
+        ],
+        "title": "FileData",
+        "type": "object"
+       }
+      },
+      "properties": {
+       "video": {
+        "$ref": "#/$defs/FileData"
+       },
+       "subtitles": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/FileData"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null
+       }
+      },
+      "required": [
+       "video"
+      ],
+      "title": "VideoData",
+      "type": "object"
+     },
+     "python_type": {
+      "type": "Dict(video: filepath, subtitles: filepath | None)",
+      "description": ""
+     },
+     "component": "Video"
+    }
+   ]
+  },
+  "/lambda": {
+   "parameters": [],
+   "returns": []
+  },
+  "/extract_glb": {
+   "parameters": [
+    {
+     "label": "Simplify",
+     "parameter_name": "mesh_simplify",
+     "parameter_has_default": true,
+     "parameter_default": 0.95,
+     "type": {
+      "type": "number",
+      "description": "numeric value between 0.9 and 0.98"
+     },
+     "python_type": {
+      "type": "float",
+      "description": "numeric value between 0.9 and 0.98"
+     },
+     "component": "Slider",
+     "example_input": 0.9
+    },
+    {
+     "label": "Texture Size",
+     "parameter_name": "texture_size",
+     "parameter_has_default": true,
+     "parameter_default": 1024,
+     "type": {
+      "type": "number",
+      "description": "numeric value between 512 and 2048"
+     },
+     "python_type": {
+      "type": "float",
+      "description": "numeric value between 512 and 2048"
+     },
+     "component": "Slider",
+     "example_input": 512
+    }
+   ],
+   "returns": [
+    {
+     "label": "Extracted GLB/Gaussian",
+     "type": {
+      "properties": {
+       "path": {
+        "title": "Path",
+        "type": "string"
+       },
+       "url": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Url"
+       },
+       "size": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Size"
+       },
+       "orig_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Orig Name"
+       },
+       "mime_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Mime Type"
+       },
+       "is_stream": {
+        "default": false,
+        "title": "Is Stream",
+        "type": "boolean"
+       },
+       "meta": {
+        "default": {
+         "_type": "gradio.FileData"
+        },
+        "title": "Meta",
+        "type": "object"
+       }
+      },
+      "required": [
+       "path"
+      ],
+      "title": "FileData",
+      "type": "object"
+     },
+     "python_type": {
+      "type": "filepath",
+      "description": ""
+     },
+     "component": "Litmodel3d"
+    },
+    {
+     "label": "Download GLB",
+     "type": {
+      "properties": {
+       "path": {
+        "title": "Path",
+        "type": "string"
+       },
+       "url": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Url"
+       },
+       "size": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Size"
+       },
+       "orig_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Orig Name"
+       },
+       "mime_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Mime Type"
+       },
+       "is_stream": {
+        "default": false,
+        "title": "Is Stream",
+        "type": "boolean"
+       },
+       "meta": {
+        "default": {
+         "_type": "gradio.FileData"
+        },
+        "title": "Meta",
+        "type": "object"
+       }
+      },
+      "required": [
+       "path"
+      ],
+      "title": "FileData",
+      "type": "object"
+     },
+     "python_type": {
+      "type": "filepath",
+      "description": ""
+     },
+     "component": "Downloadbutton"
+    }
+   ]
+  },
+  "/lambda_1": {
+   "parameters": [],
+   "returns": [
+    {
+     "label": "Download GLB",
+     "type": {
+      "properties": {
+       "path": {
+        "title": "Path",
+        "type": "string"
+       },
+       "url": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Url"
+       },
+       "size": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Size"
+       },
+       "orig_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Orig Name"
+       },
+       "mime_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Mime Type"
+       },
+       "is_stream": {
+        "default": false,
+        "title": "Is Stream",
+        "type": "boolean"
+       },
+       "meta": {
+        "default": {
+         "_type": "gradio.FileData"
+        },
+        "title": "Meta",
+        "type": "object"
+       }
+      },
+      "required": [
+       "path"
+      ],
+      "title": "FileData",
+      "type": "object"
+     },
+     "python_type": {
+      "type": "filepath",
+      "description": ""
+     },
+     "component": "Downloadbutton"
+    }
+   ]
+  },
+  "/extract_gaussian": {
+   "parameters": [],
+   "returns": [
+    {
+     "label": "Extracted GLB/Gaussian",
+     "type": {
+      "properties": {
+       "path": {
+        "title": "Path",
+        "type": "string"
+       },
+       "url": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Url"
+       },
+       "size": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Size"
+       },
+       "orig_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Orig Name"
+       },
+       "mime_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Mime Type"
+       },
+       "is_stream": {
+        "default": false,
+        "title": "Is Stream",
+        "type": "boolean"
+       },
+       "meta": {
+        "default": {
+         "_type": "gradio.FileData"
+        },
+        "title": "Meta",
+        "type": "object"
+       }
+      },
+      "required": [
+       "path"
+      ],
+      "title": "FileData",
+      "type": "object"
+     },
+     "python_type": {
+      "type": "filepath",
+      "description": ""
+     },
+     "component": "Litmodel3d"
+    },
+    {
+     "label": "Download Gaussian",
+     "type": {
+      "properties": {
+       "path": {
+        "title": "Path",
+        "type": "string"
+       },
+       "url": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Url"
+       },
+       "size": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Size"
+       },
+       "orig_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Orig Name"
+       },
+       "mime_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Mime Type"
+       },
+       "is_stream": {
+        "default": false,
+        "title": "Is Stream",
+        "type": "boolean"
+       },
+       "meta": {
+        "default": {
+         "_type": "gradio.FileData"
+        },
+        "title": "Meta",
+        "type": "object"
+       }
+      },
+      "required": [
+       "path"
+      ],
+      "title": "FileData",
+      "type": "object"
+     },
+     "python_type": {
+      "type": "filepath",
+      "description": ""
+     },
+     "component": "Downloadbutton"
+    }
+   ]
+  },
+  "/lambda_2": {
+   "parameters": [],
+   "returns": [
+    {
+     "label": "Download Gaussian",
+     "type": {
+      "properties": {
+       "path": {
+        "title": "Path",
+        "type": "string"
+       },
+       "url": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Url"
+       },
+       "size": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Size"
+       },
+       "orig_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Orig Name"
+       },
+       "mime_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Mime Type"
+       },
+       "is_stream": {
+        "default": false,
+        "title": "Is Stream",
+        "type": "boolean"
+       },
+       "meta": {
+        "default": {
+         "_type": "gradio.FileData"
+        },
+        "title": "Meta",
+        "type": "object"
+       }
+      },
+      "required": [
+       "path"
+      ],
+      "title": "FileData",
+      "type": "object"
+     },
+     "python_type": {
+      "type": "filepath",
+      "description": ""
+     },
+     "component": "Downloadbutton"
+    }
+   ]
+  },
+  "/lambda_3": {
+   "parameters": [],
+   "returns": [
+    {
+     "label": "Download GLB",
+     "type": {
+      "properties": {
+       "path": {
+        "title": "Path",
+        "type": "string"
+       },
+       "url": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Url"
+       },
+       "size": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Size"
+       },
+       "orig_name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Orig Name"
+       },
+       "mime_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Mime Type"
+       },
+       "is_stream": {
+        "default": false,
+        "title": "Is Stream",
+        "type": "boolean"
+       },
+       "meta": {
+        "default": {
+         "_type": "gradio.FileData"
+        },
+        "title": "Meta",
+        "type": "object"
+       }
+      },
+      "required": [
+       "path"
+      ],
+      "title": "FileData",
+      "type": "object"
+     },
+     "python_type": {
+      "type": "filepath",
+      "description": ""
+     },
+     "component": "Downloadbutton"
+    }
+   ]
+  }
+ },
+ "unnamed_endpoints": {},
+ "_probe": {
+  "elapsed": 3.6
+ }
+}

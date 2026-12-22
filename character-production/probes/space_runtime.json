@@ -1,0 +1,429 @@
+{
+ "microsoft/TRELLIS": {
+  "status": 200,
+  "stage": "CONFIG_ERROR",
+  "hardware": null,
+  "requested_hardware": {
+   "current": null,
+   "requested": "zero-a10g"
+  },
+  "sdk": "gradio",
+  "host": "https://microsoft-trellis.hf.space",
+  "subdomain": "microsoft-trellis",
+  "models": [
+   "microsoft/TRELLIS-image-large"
+  ],
+  "error": "torch version in requirements.txt is not compatible with ZeroGPU. Supported versions: 2.11.0, 2.10.0, 2.9.1, 2.8.0"
+ },
+ "microsoft/TRELLIS.2": {
+  "status": 200,
+  "stage": "RUNNING",
+  "hardware": "zero-a10g",
+  "requested_hardware": {
+   "current": "zero-a10g",
+   "requested": "zero-a10g"
+  },
+  "sdk": "gradio",
+  "host": "https://microsoft-trellis-2.hf.space",
+  "subdomain": "microsoft-trellis-2",
+  "models": [
+   "microsoft/TRELLIS.2-4B",
+   "ZhengPeng7/BiRefNet"
+  ],
+  "error": null
+ },
+ "trellis-community/TRELLIS": {
+  "status": 200,
+  "stage": "RUNNING",
+  "hardware": "zero-a10g",
+  "requested_hardware": {
+   "current": "zero-a10g",
+   "requested": "zero-a10g"
+  },
+  "sdk": "gradio",
+  "host": "https://trellis-community-trellis.hf.space",
+  "subdomain": "trellis-community-trellis",
+  "models": [
+   "microsoft/TRELLIS-image-large"
+  ],
+  "error": null
+ },
+ "tencent/Hunyuan3D-2": {
+  "status": 200,
+  "stage": "RUNNING",
+  "hardware": "zero-a10g",
+  "requested_hardware": {
+   "current": "zero-a10g",
+   "requested": "zero-a10g"
+  },
+  "sdk": "gradio",
+  "host": "https://tencent-hunyuan3d-2.hf.space",
+  "subdomain": "tencent-hunyuan3d-2",
+  "models": [
+   "tencent/Hunyuan3D-2"
+  ],
+  "error": null
+ },
+ "tencent/Hunyuan3D-2.1": {
+  "status": 200,
+  "stage": "RUNNING",
+  "hardware": "zero-a10g",
+  "requested_hardware": {
+   "current": "zero-a10g",
+   "requested": "zero-a10g"
+  },
+  "sdk": "gradio",
+  "host": "https://tencent-hunyuan3d-2-1.hf.space",
+  "subdomain": "tencent-hunyuan3d-2-1",
+  "models": [
+   "facebook/dinov2-giant",
+   "openai/shap-e",
+   "PixArt-alpha/PixArt-alpha",
+   "Tencent-Hunyuan/HunyuanDiT-v1.1-Diffusers-Distilled",
+   "tencent/Hunyuan3D-2",
+   "tencent/Hunyuan3D-2.1"
+  ],
+  "error": null
+ },
+ "tencent/Hunyuan3D-2mv": {
+  "status": 200,
+  "stage": "RUNNING",
+  "hardware": "zero-a10g",
+  "requested_hardware": {
+   "current": "zero-a10g",
+   "requested": "zero-a10g"
+  },
+  "sdk": "gradio",
+  "host": "https://tencent-hunyuan3d-2mv.hf.space",
+  "subdomain": "tencent-hunyuan3d-2mv",
+  "models": [
+   "diffusers/controlnet-depth-sdxl-1.0",
+   "h94/IP-Adapter",
+   "lllyasviel/control_v11f1p_sd15_depth",
+   "madebyollin/sdxl-vae-fp16-fix",
+   "PixArt-alpha/PixArt-alpha",
+   "runwayml/stable-diffusion-v1-5"
+  ],
+  "error": null
+ },
+ "tencent/Hunyuan3D-2mini-Turbo": {
+  "status": 200,
+  "stage": "RUNNING",
+  "hardware": "zero-a10g",
+  "requested_hardware": {
+   "current": "zero-a10g",
+   "requested": "zero-a10g"
+  },
+  "sdk": "gradio",
+  "host": "https://tencent-hunyuan3d-2mini-turbo.hf.space",
+  "subdomain": "tencent-hunyuan3d-2mini-turbo",
+  "models": [
+   "diffusers/controlnet-depth-sdxl-1.0",
+   "h94/IP-Adapter",
+   "lllyasviel/control_v11f1p_sd15_depth",
+   "madebyollin/sdxl-vae-fp16-fix",
+   "PixArt-alpha/PixArt-alpha",
+   "runwayml/stable-diffusion-v1-5"
+  ],
+  "error": null
+ },
+ "stabilityai/TripoSR": {
+  "status": 200,
+  "stage": "RUNTIME_ERROR",
+  "hardware": null,
+  "requested_hardware": {
+   "current": null,
+   "requested": "zero-a10g"
+  },
+  "sdk": "gradio",
+  "host": "https://stabilityai-triposr.hf.space",
+  "subdomain": "stabilityai-triposr",
+  "models": [
+   "facebook/dino-vitb16",
+   "stabilityai/stable-fast-3d",
+   "stabilityai/TripoSR"
+  ],
+  "error": "Exit code: 1. Reason:    File \"/usr/local/lib/python3.10/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py\", line 389, in <module>\n          main()\n        File \"/usr/local/lib/python3.10/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py\", line 373, in main\n          json_out[\"return_val\"] = hook(**hook_input[\"kwargs\"])\n        File \"/usr/local/lib/python3.10/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py\", line 175, in prepare_metadata_for_build_wheel\n          return hook(metadata_directory, config_settings)\n        File \"/usr/local/lib/python3.10/site-packages/scikit_build_core/build/__init__.py\", line 96, in prepare_metadata_for_build_wheel\n          return _build_wheel_impl(\n        File \"/usr/local/lib/python3.10/site-packages/scikit_build_core/build/wheel.py\", line 149, in _build_wheel_impl\n          settings_reader = SettingsReader(\n        File \"/usr/local/lib/python3.10/site-packages/scikit_build_core/settings/skbuild_read_settings.py\", line 274, in __init__\n          raise CMakeConfigError(msg)\n      scikit_build_core.errors.CMakeConfigError: scikit-build-core version 0.12.2 is too old. Minimum required version is 1.0.\n      [end of output]\n  \n  note: This error originates from a subprocess, and is likely not a problem with pip.\n\n[notice] A new release of pip is available: 26.1.1 -> 26.2.1\n[notice] To update, run: pip install --upgrade pip\nerror: metadata-generation-failed\n\n\u00d7 Encountered error while generating package metadata.\n\u2570\u2500> from git+https://github.com/tatsy/torchmcubes.git\n\nnote: This is an issue with the package mentioned above, not pip.\nhint: See above for details.\nTraceback (most recent call last):\n  File \"/home/user/app/app.py\", line 16, in <module>\n    subprocess.run(\n  File \"/usr/local/lib/python3.10/subprocess.py\", line 526, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['pip', 'install', '--no-build-isolation', 'git+https://github.com/tatsy/torchmcubes.git']' returned non-zero exit status 1.\n"
+ },
+ "TencentARC/InstantMesh": {
+  "status": 200,
+  "stage": "RUNNING",
+  "hardware": "zero-a10g",
+  "requested_hardware": {
+   "current": "zero-a10g",
+   "requested": "zero-a10g"
+  },
+  "sdk": "gradio",
+  "host": "https://tencentarc-instantmesh.hf.space",
+  "subdomain": "tencentarc-instantmesh",
+  "models": [
+   "facebook/dino-vitb16",
+   "sudo-ai/zero123plus-v1.2",
+   "TencentARC/InstantMesh"
+  ],
+  "error": null
+ },
+ "VAST-AI/CharacterGen": {
+  "status": 200,
+  "stage": "RUNTIME_ERROR",
+  "hardware": null,
+  "requested_hardware": {
+   "current": null,
+   "requested": "a10g-large"
+  },
+  "sdk": "gradio",
+  "host": "https://vast-ai-charactergen.hf.space",
+  "subdomain": "vast-ai-charactergen",
+  "models": [
+   "CompVis/stable-diffusion-v1-1",
+   "CompVis/stable-diffusion-v1-2",
+   "CompVis/stable-diffusion-v1-3",
+   "CompVis/stable-diffusion-v1-4",
+   "facebook/dinov2-base",
+   "google/ddpm-celebahq-256"
+  ],
+  "error": "Exit code: 1. Reason: quest: error sending request for url (https://cas-bridge-direct.xethub.hf.co/xet-bridge-us/6658796d862c56a5ae453973/7f4f485bc586db4b718603ccc6294d9505843b5317fe04ea1084bbd2353e18d9?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=cas%2F20260519%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260519T141015Z&X-Amz-Expires=3600&X-Amz-Signature=70b9f2479288cb843acc012f2dd3abc60f9db2d83156f094c8c8b406ba5bf198&X-Amz-SignedHeaders=host&X-Xet-Cas-Uid=public&response-content-disposition=inline%3B%20filename%2A%3DUTF-8%27%27pytorch_model.bin%3B%20filename%3D%22pytorch_model.bin%22%3B&response-content-type=application%2Foctet-stream&x-amz-checksum-mode=ENABLED&x-id=GetObject) (no permits available)\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/app/app.py\", line 64, in <module>\n    hf_hub_download(repo_id, file, local_dir=\".\")\n  File \"/root/.pyenv/versions/3.10.19/lib/python3.10/site-packages/huggingface_hub/utils/_deprecation.py\", line 101, in inner_f\n    return f(*args, **kwargs)\n  File \"/root/.pyenv/versions/3.10.19/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py\", line 114, in _inner_fn\n    return fn(*args, **kwargs)\n  File \"/root/.pyenv/versions/3.10.19/lib/python3.10/site-packages/huggingface_hub/file_download.py\", line 1212, in hf_hub_download\n    return _hf_hub_download_to_local_dir(\n  File \"/root/.pyenv/versions/3.10.19/lib/python3.10/site-packages/huggingface_hub/file_download.py\", line 1508, in _hf_hub_download_to_local_dir\n    _download_to_tmp_and_move(\n  File \"/root/.pyenv/versions/3.10.19/lib/python3.10/site-packages/huggingface_hub/file_download.py\", line 1915, in _download_to_tmp_and_move\n    http_get(\n  File \"/root/.pyenv/versions/3.10.19/lib/python3.10/site-packages/huggingface_hub/file_download.py\", line 526, in http_get\n    raise RuntimeError(\nRuntimeError: An error occurred while downloading using `hf_transfer`. Consider disabling HF_HUB_ENABLE_HF_TRANSFER for better error handling.\n"
+ },
+ "Human3DAIGC/Make-A-Character": {
+  "status": 200,
+  "stage": "RUNNING",
+  "hardware": "cpu-basic",
+  "requested_hardware": {
+   "current": "cpu-basic",
+   "requested": "cpu-basic"
+  },
+  "sdk": "gradio",
+  "host": "https://human3daigc-make-a-character.hf.space",
+  "subdomain": "human3daigc-make-a-character",
+  "models": [],
+  "error": null
+ },
+ "dylanebert/Hunyuan3D-2.1": {
+  "status": 200,
+  "stage": "RUNNING",
+  "hardware": "zero-a10g",
+  "requested_hardware": {
+   "current": "zero-a10g",
+   "requested": "zero-a10g"
+  },
+  "sdk": "gradio",
+  "host": "https://dylanebert-hunyuan3d-2-1.hf.space",
+  "subdomain": "dylanebert-hunyuan3d-2-1",
+  "models": [
+   "facebook/dinov2-giant",
+   "openai/shap-e",
+   "PixArt-alpha/PixArt-alpha",
+   "Tencent-Hunyuan/HunyuanDiT-v1.1-Diffusers-Distilled",
+   "tencent/Hunyuan3D-2",
+   "tencent/Hunyuan3D-2.1"
+  ],
+  "error": null
+ },
+ "victor/Hunyuan3D-2.1": {
+  "status": 200,
+  "stage": "BUILD_ERROR",
+  "hardware": null,
+  "requested_hardware": {
+   "current": null,
+   "requested": "cpu-basic"
+  },
+  "sdk": "gradio",
+  "host": "https://victor-hunyuan3d-2-1.hf.space",
+  "subdomain": "victor-hunyuan3d-2-1",
+  "models": [
+   "facebook/dinov2-giant",
+   "openai/shap-e",
+   "PixArt-alpha/PixArt-alpha",
+   "Tencent-Hunyuan/HunyuanDiT-v1.1-Diffusers-Distilled",
+   "tencent/Hunyuan3D-2",
+   "tencent/Hunyuan3D-2.1"
+  ],
+  "error": "Job failed with exit code: 1"
+ },
+ "Jbowyer/Hunyuan3D-2.1": {
+  "status": 200,
+  "stage": "PAUSED",
+  "hardware": null,
+  "requested_hardware": {
+   "current": null,
+   "requested": "l40sx1"
+  },
+  "sdk": "gradio",
+  "host": "https://jbowyer-hunyuan3d-2-1.hf.space",
+  "subdomain": "jbowyer-hunyuan3d-2-1",
+  "models": [
+   "facebook/dinov2-giant",
+   "openai/shap-e",
+   "PixArt-alpha/PixArt-alpha",
+   "Tencent-Hunyuan/HunyuanDiT-v1.1-Diffusers-Distilled",
+   "tencent/Hunyuan3D-2",
+   "tencent/Hunyuan3D-2.1"
+  ],
+  "error": null
+ },
+ "NicolasG2523/Hunyuan3D-2": {
+  "status": 200,
+  "stage": "RUNTIME_ERROR",
+  "hardware": null,
+  "requested_hardware": {
+   "current": null,
+   "requested": "cpu-basic"
+  },
+  "sdk": "gradio",
+  "host": "https://nicolasg2523-hunyuan3d-2.hf.space",
+  "subdomain": "nicolasg2523-hunyuan3d-2",
+  "models": [
+   "tencent/Hunyuan3D-2"
+  ],
+  "error": "Exit code: 1. Reason: Traceback (most recent call last):\n  File \"/usr/local/lib/python3.13/site-packages/pydub/utils.py\", line 14, in <module>\n    import audioop\nModuleNotFoundError: No module named 'audioop'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/gradio_app.py\", line 38, in <module>\n    import gradio as gr\n  File \"/usr/local/lib/python3.13/site-packages/gradio/__init__.py\", line 3, in <module>\n    import gradio._simple_templates\n  File \"/usr/local/lib/python3.13/site-packages/gradio/_simple_templates/__init__.py\", line 1, in <module>\n    from .simpledropdown import SimpleDropdown\n  File \"/usr/local/lib/python3.13/site-packages/gradio/_simple_templates/simpledropdown.py\", line 6, in <module>\n    from gradio.components.base import Component, FormComponent\n  File \"/usr/local/lib/python3.13/site-packages/gradio/components/__init__.py\", line 1, in <module>\n    from gradio.components.annotated_image import AnnotatedImage\n  File \"/usr/local/lib/python3.13/site-packages/gradio/components/annotated_image.py\", line 13, in <module>\n    from gradio import processing_utils, utils\n  File \"/usr/local/lib/python3.13/site-packages/gradio/processing_utils.py\", line 29, in <module>\n    from pydub import AudioSegment\n  File \"/usr/local/lib/python3.13/site-packages/pydub/__init__.py\", line 1, in <module>\n    from .audio_segment import AudioSegment\n  File \"/usr/local/lib/python3.13/site-packages/pydub/audio_segment.py\", line 11, in <module>\n    from .utils import mediainfo_json, fsdecode\n  File \"/usr/local/lib/python3.13/site-packages/pydub/utils.py\", line 16, in <module>\n    import pyaudioop as audioop\nModuleNotFoundError: No module named 'pyaudioop'\n"
+ },
+ "mukaist/Hunyuan3D-2": {
+  "status": 200,
+  "stage": "PAUSED",
+  "hardware": null,
+  "requested_hardware": {
+   "current": null,
+   "requested": "cpu-basic"
+  },
+  "sdk": "gradio",
+  "host": "https://mukaist-hunyuan3d-2.hf.space",
+  "subdomain": "mukaist-hunyuan3d-2",
+  "models": [
+   "tencent/Hunyuan3D-2"
+  ],
+  "error": "Quota exceeded for flavor cpu-basic (requested=1): current=8, limit=6"
+ },
+ "Bton/Hunyuan3D-2.1": {
+  "status": 200,
+  "stage": "BUILD_ERROR",
+  "hardware": null,
+  "requested_hardware": {
+   "current": null,
+   "requested": "zero-a10g"
+  },
+  "sdk": "gradio",
+  "host": "https://bton-hunyuan3d-2-1.hf.space",
+  "subdomain": "bton-hunyuan3d-2-1",
+  "models": [
+   "facebook/dinov2-giant",
+   "openai/shap-e",
+   "PixArt-alpha/PixArt-alpha",
+   "Tencent-Hunyuan/HunyuanDiT-v1.1-Diffusers-Distilled",
+   "tencent/Hunyuan3D-2",
+   "tencent/Hunyuan3D-2.1"
+  ],
+  "error": "Job failed with exit code: 1. Reason: cache miss: [run  7/10] RUN /opt/openvscode-server/bin/openvscode-server   --install-extension ms-python.python   --install-extension ms-python.debugpy\ncache miss: [run  3/10] RUN wget https://github.com/gitpod-io/openvscode-server/releases/download/openvscode-server-v1.101.2/openvscode-server-v1.101.2-linux-x64.tar.gz -O /tmp/openvscode-server.tar.gz &&     tar -xzf /tmp/openvscode-server.tar.gz -C /opt &&     rm /tmp/openvscode-server.tar.gz &&     mv /opt/openvscode-server-v1.101.2-linux-x64 /opt/openvscode-server &&     chown -R 1000:1000 /opt/openvscode-server\ncache miss: [run 10/10] LINK COPY --link --chown=1000 --from=huggingface/spaces-dev-init-process:sha-62d8158 /app/init-process /tmp/init-process\ncache miss: FROM docker.io/huggingface/spaces-dev-init-process:sha-62d8158@sha256:f8f97487c8027e7ffcf78dcb01e35917ae7a1717533c36706f8bd239dd64ecd4\ncache miss: [run  4/10] RUN apt-get update &&     apt-get install -y htop vim nano gdb &&     rm -rf /var/lib/apt/lists/*\ncache miss: [run  2/10] LINK COPY --from=pipfreeze --link --chown=1000 /tmp/freeze.txt /tmp/freeze.txt\ncache miss: [base 5/5] RUN --mount=target=/tmp/requirements.txt,source=requirements.txt     pip install --no-cache-dir -r /tmp/requirements.txt \"torch<=2.11.0\"         gradio[oauth]==4.44.0         \"uvicorn>=0.14.0\" \"websockets>=10.4\"         spaces==0.50.2\ncache miss: [pipfreeze 1/1] RUN pip freeze > /tmp/freeze.txt\ncache miss: [run  2/10] COPY --from=pipfreeze --link --chown=1000 /tmp/freeze.txt /tmp/freeze.txt\ncache miss: [run  6/10] RUN pip install --no-cache-dir \tIPython \twheel\ncache miss: [run  1/10] LINK COPY --link --chown=1000 ./ /home/user/app\ncache miss: [run  9/10] RUN git config --global user.name \"Bton\"\ncache miss: [run  5/10] RUN chsh -s /usr/bin/bash user\ncache miss: [run  8/10] RUN git config --global user.email \"Bton@users.noreply.huggingface.co\"\ncache miss: [run  1/10] COPY --link --chown=1000 ./ /home/user/app\n{\"total\":35,\"completed\":23,\"user_total\":22,\"user_cached\":6,\"user_completed\":10,\"user_cacheable\":21,\"from\":1,\"miss\":15,\"client_duration_ms\":83147}\n"
+ },
+ "theseanlavery/Hunyuan3D-2-Cyborg": {
+  "status": 200,
+  "stage": "RUNTIME_ERROR",
+  "hardware": null,
+  "requested_hardware": {
+   "current": null,
+   "requested": "zero-a10g"
+  },
+  "sdk": "gradio",
+  "host": "https://theseanlavery-hunyuan3d-2-cyborg.hf.space",
+  "subdomain": "theseanlavery-hunyuan3d-2-cyborg",
+  "models": [
+   "tencent/Hunyuan3D-2"
+  ],
+  "error": "No @spaces.GPU function detected during startup"
+ },
+ "hysts-mcp/TRELLIS": {
+  "status": 200,
+  "stage": "CONFIG_ERROR",
+  "hardware": null,
+  "requested_hardware": {
+   "current": null,
+   "requested": "zero-a10g"
+  },
+  "sdk": "gradio",
+  "host": "https://hysts-mcp-trellis.hf.space",
+  "subdomain": "hysts-mcp-trellis",
+  "models": [
+   "microsoft/TRELLIS-image-large"
+  ],
+  "error": "torch version in requirements.txt is not compatible with ZeroGPU. Supported versions: 2.11.0, 2.10.0, 2.9.1, 2.8.0"
+ },
+ "mubarak-alketbi/Hunyuan3D-2mini-Turbo": {
+  "status": 200,
+  "stage": "RUNTIME_ERROR",
+  "hardware": null,
+  "requested_hardware": {
+   "current": null,
+   "requested": "cpu-basic"
+  },
+  "sdk": "gradio",
+  "host": "https://mubarak-alketbi-hunyuan3d-2mini-turbo.hf.space",
+  "subdomain": "mubarak-alketbi-hunyuan3d-2mini-turbo",
+  "models": [
+   "diffusers/controlnet-depth-sdxl-1.0",
+   "h94/IP-Adapter",
+   "lllyasviel/control_v11f1p_sd15_depth",
+   "madebyollin/sdxl-vae-fp16-fix",
+   "PixArt-alpha/PixArt-alpha",
+   "runwayml/stable-diffusion-v1-5"
+  ],
+  "error": "Exit code: ?. Reason: "
+ },
+ "porova/Hunyuan3D-2mini-Turbo": {
+  "status": 200,
+  "stage": "RUNTIME_ERROR",
+  "hardware": null,
+  "requested_hardware": {
+   "current": null,
+   "requested": "zero-a10g"
+  },
+  "sdk": "gradio",
+  "host": "https://porova-hunyuan3d-2mini-turbo.hf.space",
+  "subdomain": "porova-hunyuan3d-2mini-turbo",
+  "models": [
+   "diffusers/controlnet-depth-sdxl-1.0",
+   "h94/IP-Adapter",
+   "lllyasviel/control_v11f1p_sd15_depth",
+   "madebyollin/sdxl-vae-fp16-fix",
+   "PixArt-alpha/PixArt-alpha",
+   "runwayml/stable-diffusion-v1-5"
+  ],
+  "error": "Exit code: 1. Reason: G [00:35<00:25, 82.5MB/s]\u001b[A\n\rZeroGPU tensors packing:  48%|\u2588\u2588\u2588\u2588\u258a     | 1.81G/3.80G [00:36<00:23, 86.3MB/s]\u001b[A\n\rZeroGPU tensors packing:  50%|\u2588\u2588\u2588\u2588\u2588     | 1.92G/3.80G [00:37<00:20, 91.5MB/s]\u001b[A\n\rZeroGPU tensors packing:  54%|\u2588\u2588\u2588\u2588\u2588\u258d    | 2.04G/3.80G [00:38<00:17, 98.5MB/s]\u001b[A\n\rZeroGPU tensors packing:  57%|\u2588\u2588\u2588\u2588\u2588\u258b    | 2.16G/3.80G [00:39<00:16, 99.8MB/s]\u001b[A\n\rZeroGPU tensors packing:  60%|\u2588\u2588\u2588\u2588\u2588\u2589    | 2.27G/3.80G [00:40<00:14, 104MB/s] \u001b[A\n\rZeroGPU tensors packing:  63%|\u2588\u2588\u2588\u2588\u2588\u2588\u258e   | 2.38G/3.80G [00:41<00:13, 106MB/s]\u001b[A\n\rZeroGPU tensors packing:  66%|\u2588\u2588\u2588\u2588\u2588\u2588\u258c   | 2.51G/3.80G [00:42<00:11, 109MB/s]\u001b[A\n\rZeroGPU tensors packing:  70%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588   | 2.66G/3.80G [00:43<00:09, 118MB/s]\u001b[A\n\rZeroGPU tensors packing:  74%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d  | 2.82G/3.80G [00:44<00:07, 129MB/s]\u001b[A\n\rZeroGPU tensors packing:  79%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589  | 3.02G/3.80G [00:45<00:05, 150MB/s]\u001b[A\n\rZeroGPU tensors packing:  86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 3.27G/3.80G [00:47<00:03, 175MB/s]\u001b[A\n\rZeroGPU tensors packing:  91%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 3.47G/3.80G [00:48<00:01, 177MB/s]\u001b[A\n\rZeroGPU tensors packing:  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 3.70G/3.80G [00:49<00:00, 191MB/s]\u001b[A\rZeroGPU tensors packing: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3.80G/3.80G [00:49<00:00, 76.7MB/s]\nTraceback (most recent call last):\n  File \"/home/user/app/gradio_app.py\", line 777, in <module>\n    demo.launch(server_name=\"0.0.0.0\", server_port=7860, show_api=False, allowed_paths=[str(static_dir)])\n  File \"/usr/local/lib/python3.10/site-packages/spaces/zero/gradio.py\", line 160, in launch\n    task(*task_args, **task_kwargs)\n  File \"/usr/local/lib/python3.10/site-packages/spaces/zero/__init__.py\", line 38, in startup\n    client.startup_report()\n  File \"/usr/local/lib/python3.10/site-packages/spaces/zero/client.py\", line 59, in startup_report\n    raise RuntimeError(\"Error while initializing ZeroGPU: Unknown\")\nRuntimeError: Error while initializing ZeroGPU: Unknown\n"
+ },
+ "Nymbo/Character-Generator": {
+  "status": 200,
+  "stage": "PAUSED",
+  "hardware": null,
+  "requested_hardware": {
+   "current": null,
+   "requested": "cpu-basic"
+  },
+  "sdk": "gradio",
+  "host": "https://nymbo-character-generator.hf.space",
+  "subdomain": "nymbo-character-generator",
+  "models": [
+   "black-forest-labs/FLUX.1-Krea-dev",
+   "Qwen/Qwen3-235B-A22B-Instruct-2507"
+  ],
+  "error": null
+ },
+ "gokaygokay/Flux-TRELLIS": {
+  "status": 200,
+  "stage": "RUNNING",
+  "hardware": "zero-a10g",
+  "requested_hardware": {
+   "current": "zero-a10g",
+   "requested": "zero-a10g"
+  },
+  "sdk": "gradio",
+  "host": "https://gokaygokay-flux-trellis.hf.space",
+  "subdomain": "gokaygokay-flux-trellis",
+  "models": [
+   "black-forest-labs/FLUX.1-dev",
+   "ByteDance/Hyper-SD",
+   "camenduru/FLUX.1-dev-diffusers",
+   "gokaygokay/flux-game",
+   "gokaygokay/Flux-Game-Assets-LoRA-v2",
+   "microsoft/TRELLIS-image-large"
+  ],
+  "error": null
+ }
+}

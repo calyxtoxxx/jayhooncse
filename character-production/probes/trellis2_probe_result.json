@@ -1,0 +1,9 @@
+{
+ "space": "microsoft/TRELLIS.2",
+ "image": "F:\\jayhooncse\\character-production\\probes\\pollinations_test_flux.jpg",
+ "t0": "15:51:52",
+ "start_session": "()",
+ "elapsed_sec": 10.9,
+ "ok": false,
+ "error": "AppError('The requested GPU duration (360s) is larger than the maximum allowed. Subscribe to Hugging Face PRO to allow GPU tasks up to 40 min - https://huggingface.co/subscribe/pro?from=ZeroGPU')"
+}

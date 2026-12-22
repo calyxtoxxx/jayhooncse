@@ -1,0 +1,82 @@
+{
+ "hf_whoami": {
+  "ok": false,
+  "status": 401,
+  "sec": 0.56,
+  "body_head": "{\"error\":\"Invalid username or password.\"}"
+ },
+ "hf_spaces_trellis": {
+  "ok": true,
+  "status": 200,
+  "final_url": "https://huggingface.co/api/spaces?search=TRELLIS&limit=15&sort=likes&direction=-1",
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 2718,
+  "sec": 0.47,
+  "saved": "hf_spaces_trellis.json",
+  "body_head": "[{\"_id\":\"674dde7a1fef7bf7f6aec6bc\",\"id\":\"microsoft/TRELLIS\",\"likes\":4771,\"private\":false,\"sdk\":\"gradio\",\"tags\":[\"gradio\",\"region:us\"],\"createdAt\":\"2024-12-02T16:21:14.000Z\"},{\"_id\":\"6938ee0113a75af5dff40c18\",\"id\":\"microsoft/TRELLIS.2\",\"likes\":2542,\"private\":false,\"sdk\":\"gradio\",\"tags\":[\"gradio\",\"region:us\"],\"createdAt\":\"2025-12-10T03:50:25.000Z\"},{\"_id\":\"684069c4f8ddaaabfb93b2f3\",\"id\":\"trellis-community/TRELLIS\",\"likes\":914,\"private\":false,\"sdk\":\"gradio\",\"tags\":[\"gradio\",\"mcp-server\",\"region:us\""
+ },
+ "hf_spaces_hunyuan3d": {
+  "ok": true,
+  "status": 200,
+  "final_url": "https://huggingface.co/api/spaces?search=Hunyuan3D&limit=20&sort=likes&direction=-1",
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 3578,
+  "sec": 0.47,
+  "saved": "hf_spaces_hunyuan3d.json",
+  "body_head": "[{\"_id\":\"678df43fef7630e73c445eea\",\"id\":\"tencent/Hunyuan3D-2\",\"likes\":3482,\"private\":false,\"sdk\":\"gradio\",\"tags\":[\"gradio\",\"region:us\"],\"createdAt\":\"2025-01-20T06:59:11.000Z\"},{\"_id\":\"684fd104752ada8d92f8aefc\",\"id\":\"tencent/Hunyuan3D-2.1\",\"likes\":2538,\"private\":false,\"sdk\":\"gradio\",\"tags\":[\"gradio\",\"region:us\"],\"createdAt\":\"2025-06-16T08:08:36.000Z\"},{\"_id\":\"67d39086687a7a8a495c438e\",\"id\":\"tencent/Hunyuan3D-2mv\",\"likes\":355,\"private\":false,\"sdk\":\"gradio\",\"tags\":[\"gradio\",\"region:us\"],\"createdAt\""
+ },
+ "hf_spaces_triposr": {
+  "ok": true,
+  "status": 200,
+  "final_url": "https://huggingface.co/api/spaces?search=TripoSR&limit=10&sort=likes&direction=-1",
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1829,
+  "sec": 0.47,
+  "saved": "hf_spaces_triposr.json",
+  "body_head": "[{\"_id\":\"65e279fdfc5722123f13cba8\",\"id\":\"stabilityai/TripoSR\",\"likes\":836,\"private\":false,\"sdk\":\"gradio\",\"tags\":[\"gradio\",\"region:us\"],\"createdAt\":\"2024-03-02T00:59:41.000Z\"},{\"_id\":\"65eab6f1c5edf8e4d5dcef0b\",\"id\":\"hansyan/perflow-triposr\",\"likes\":63,\"private\":false,\"sdk\":\"gradio\",\"tags\":[\"gradio\",\"region:us\"],\"createdAt\":\"2024-03-08T06:57:53.000Z\"},{\"_id\":\"65e653bea4128e66e285f6f2\",\"id\":\"cocktailpeanut/TripoSR\",\"likes\":7,\"private\":false,\"sdk\":\"docker\",\"tags\":[\"docker\",\"region:us\"],\"createdAt\":\""
+ },
+ "hf_spaces_charactergen": {
+  "ok": true,
+  "status": 200,
+  "final_url": "https://huggingface.co/api/spaces?search=CharacterGen&limit=10&sort=likes&direction=-1",
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1813,
+  "sec": 0.55,
+  "saved": "hf_spaces_charactergen.json",
+  "body_head": "[{\"_id\":\"668cd30cd141a8c855343469\",\"id\":\"VAST-AI/CharacterGen\",\"likes\":229,\"private\":false,\"sdk\":\"gradio\",\"tags\":[\"gradio\",\"region:us\"],\"createdAt\":\"2024-07-09T06:05:00.000Z\"},{\"_id\":\"67463a1d96a06635b9236386\",\"id\":\"Nymbo/Character-Generator\",\"likes\":65,\"private\":false,\"sdk\":\"gradio\",\"tags\":[\"gradio\",\"region:us\"],\"createdAt\":\"2024-11-26T21:14:05.000Z\"},{\"_id\":\"66ed547e4741237b003a7d28\",\"id\":\"MohamedRashad/Character-Generator\",\"likes\":59,\"private\":false,\"sdk\":\"gradio\",\"tags\":[\"gradio\",\"region:us\""
+ },
+ "hf_spaces_instantmesh": {
+  "ok": true,
+  "status": 200,
+  "final_url": "https://huggingface.co/api/spaces?search=InstantMesh&limit=10&sort=likes&direction=-1",
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 1757,
+  "sec": 0.48,
+  "saved": "hf_spaces_instantmesh.json",
+  "body_head": "[{\"_id\":\"6613ab1a174b378a7259b54a\",\"id\":\"TencentARC/InstantMesh\",\"likes\":1622,\"private\":false,\"sdk\":\"gradio\",\"tags\":[\"gradio\",\"region:us\"],\"createdAt\":\"2024-04-08T08:30:18.000Z\"},{\"_id\":\"663331f7d5b9bb6dd27ba00f\",\"id\":\"SIGMitch/InstantMesh\",\"likes\":13,\"private\":false,\"sdk\":\"gradio\",\"tags\":[\"gradio\",\"region:us\"],\"createdAt\":\"2024-05-02T06:25:59.000Z\"},{\"_id\":\"666fe27da6297f2b41223fbd\",\"id\":\"02alexander/InstantMeshRerun\",\"likes\":4,\"private\":false,\"sdk\":\"gradio\",\"tags\":[\"gradio\",\"region:us\"],\"creat"
+ },
+ "hf_spaces_makecharacter": {
+  "ok": true,
+  "status": 200,
+  "final_url": "https://huggingface.co/api/spaces?search=Make-A-Character&limit=10&sort=likes&direction=-1",
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 183,
+  "sec": 0.5,
+  "saved": "hf_spaces_makecharacter.json",
+  "body_head": "[{\"_id\":\"65917d13075245eadddb5e9c\",\"id\":\"Human3DAIGC/Make-A-Character\",\"likes\":51,\"private\":false,\"sdk\":\"gradio\",\"tags\":[\"gradio\",\"region:us\"],\"createdAt\":\"2023-12-31T14:39:15.000Z\"}]"
+ },
+ "hf_inference_public_sdxl": {
+  "ok": false,
+  "error": "URLError(gaierror(11001, 'getaddrinfo failed'))",
+  "sec": 0.07
+ },
+ "hf_router_models": {
+  "ok": true,
+  "status": 200,
+  "final_url": "https://router.huggingface.co/v1/models",
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 315168,
+  "sec": 1.02,
+  "body_head": "{\"object\":\"list\",\"data\":[{\"id\":\"mistralai/NemoChonk-Nano-95B-A7B-Preview\",\"object\":\"model\",\"created\":1797427759,\"owned_by\":\"mistralai\",\"architecture\":{\"input_modalities\":[\"text\",\"image\"],\"output_modalities\":[\"text\"]},\"reasoning\":{\"mandatory\":true,\"default_enabled\":true,\"supported_efforts\":[\"max\",\"high\",\"low\"],\"default_effort\":\"high\"},\"providers\":[{\"provider\":\"mistral\",\"status\":\"live\",\"context_length\":1048576,\"is_free\":false,\"supports_tools\":true,\"supports_structured_output\":true,\"first_token_lat"
+ }
+}

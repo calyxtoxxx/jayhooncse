@@ -1,0 +1,152 @@
+[
+  {
+    "tag": "jay_plaid",
+    "input": "F:\\jayhooncse\\character-production\\materials\\tatami\\inputs\\jay_scarlet_tartan_swatch.png",
+    "prompt_id": "48b3acab-11e2-4c1e-8858-85bdbc4998c5",
+    "started": 1797926043.5783951,
+    "elapsed_s": 66.5,
+    "status": {
+      "status_str": "success",
+      "completed": true,
+      "messages": [
+        [
+          "execution_start",
+          {
+            "prompt_id": "48b3acab-11e2-4c1e-8858-85bdbc4998c5",
+            "timestamp": 1797926043585
+          }
+        ],
+        [
+          "execution_cached",
+          {
+            "nodes": [],
+            "prompt_id": "48b3acab-11e2-4c1e-8858-85bdbc4998c5",
+            "timestamp": 1797926043605
+          }
+        ],
+        [
+          "execution_success",
+          {
+            "prompt_id": "48b3acab-11e2-4c1e-8858-85bdbc4998c5",
+            "timestamp": 1797926108914
+          }
+        ]
+      ]
+    },
+    "outputs": [
+      {
+        "file": "F:\\jayhooncse\\character-production\\materials\\tatami\\jay_plaid_basecolor_00001.png",
+        "bytes": 869833,
+        "source": "tatami_jay_plaid_basecolor_00001.png"
+      },
+      {
+        "file": "F:\\jayhooncse\\character-production\\materials\\tatami\\jay_plaid_roughness_00001.png",
+        "bytes": 182701,
+        "source": "tatami_jay_plaid_roughness_00001.png"
+      },
+      {
+        "file": "F:\\jayhooncse\\character-production\\materials\\tatami\\jay_plaid_normal_00001.png",
+        "bytes": 276379,
+        "source": "tatami_jay_plaid_normal_00001.png"
+      },
+      {
+        "file": "F:\\jayhooncse\\character-production\\materials\\tatami\\jay_plaid_height_00001.png",
+        "bytes": 1585825,
+        "source": "tatami_jay_plaid_height_00001.png"
+      },
+      {
+        "file": "F:\\jayhooncse\\character-production\\materials\\tatami\\jay_plaid_ao_00001.png",
+        "bytes": 250741,
+        "source": "tatami_jay_plaid_ao_00001.png"
+      }
+    ]
+  },
+  {
+    "tag": "sunghoon_brocade",
+    "input": "F:\\jayhooncse\\character-production\\materials\\tatami\\inputs\\sunghoon_raspberry_brocade_swatch.png",
+    "prompt_id": "f92962d1-4346-4f74-bff6-8dc163e8e760",
+    "started": 1797926110.167248,
+    "elapsed_s": 42.1,
+    "status": {
+      "status_str": "success",
+      "completed": true,
+      "messages": [
+        [
+          "execution_start",
+          {
+            "prompt_id": "f92962d1-4346-4f74-bff6-8dc163e8e760",
+            "timestamp": 1797926110189
+          }
+        ],
+        [
+          "execution_cached",
+          {
+            "nodes": [
+              "49",
+              "50",
+              "51",
+              "52",
+              "53",
+              "54",
+              "55",
+              "56",
+              "57",
+              "58",
+              "59",
+              "60",
+              "68",
+              "70",
+              "71",
+              "72",
+              "73",
+              "75",
+              "83",
+              "84",
+              "85",
+              "86",
+              "100",
+              "104",
+              "108"
+            ],
+            "prompt_id": "f92962d1-4346-4f74-bff6-8dc163e8e760",
+            "timestamp": 1797926110201
+          }
+        ],
+        [
+          "execution_success",
+          {
+            "prompt_id": "f92962d1-4346-4f74-bff6-8dc163e8e760",
+            "timestamp": 1797926150805
+          }
+        ]
+      ]
+    },
+    "outputs": [
+      {
+        "file": "F:\\jayhooncse\\character-production\\materials\\tatami\\sunghoon_brocade_roughness_00001.png",
+        "bytes": 245362,
+        "source": "tatami_sunghoon_brocade_roughness_00001.png"
+      },
+      {
+        "file": "F:\\jayhooncse\\character-production\\materials\\tatami\\sunghoon_brocade_basecolor_00001.png",
+        "bytes": 987631,
+        "source": "tatami_sunghoon_brocade_basecolor_00001.png"
+      },
+      {
+        "file": "F:\\jayhooncse\\character-production\\materials\\tatami\\sunghoon_brocade_normal_00001.png",
+        "bytes": 455245,
+        "source": "tatami_sunghoon_brocade_normal_00001.png"
+      },
+      {
+        "file": "F:\\jayhooncse\\character-production\\materials\\tatami\\sunghoon_brocade_ao_00001.png",
+        "bytes": 243661,
+        "source": "tatami_sunghoon_brocade_ao_00001.png"
+      },
+      {
+        "file": "F:\\jayhooncse\\character-production\\materials\\tatami\\sunghoon_brocade_height_00001.png",
+        "bytes": 1699679,
+        "source": "tatami_sunghoon_brocade_height_00001.png"
+      }
+    ]
+  }
+]

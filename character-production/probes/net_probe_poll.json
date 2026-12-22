@@ -1,0 +1,53 @@
+{
+ "pollinations_image_flux": {
+  "ok": true,
+  "status": 200,
+  "final_url": "https://image.pollinations.ai/prompt/stylized%203d%20cartoon%20character%20portrait%2C%20original%20young%20explorer%20girl%2C%20big%20expressive%20eyes%2C%20teal%20hooded%20cloak%2C%20brass%20goggles%2C%20warm%20Pixar-like%20clay%20render%2C%20bust%2C%20neutral%20beige%20background%2C%20clean%20silhouette%2C%20game-ready%20concept%20art?width=768&height=768&seed=42&nologo=true&model=flux",
+  "content_type": "image/jpeg",
+  "bytes": 46439,
+  "sec": 0.82,
+  "saved": "pollinations_test_flux.jpg",
+  "body_head": "\ufffd\ufffd\ufffd\ufffd\u0004\u0002Exif\u0000\u0000II*\u0000\b\u0000\u0000\u0000\b\u0000\u000f\u0001\u0002\u0000\u0005\u0000\u0000\u0000~\u0000\u0000\u0000\u0012\u0001\u0003\u0000\u0001\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u001a\u0001\u0005\u0000\u0001\u0000\u0000\u0000n\u0000\u0000\u0000\u001b\u0001\u0005\u0000\u0001\u0000\u0000\u0000v\u0000\u0000\u0000(\u0001\u0003\u0000\u0001\u0000\u0000\u0000\u0002\u0000\u0000\u0000\u0013\u0002\u0003\u0000\u0001\u0000\u0000\u0000\u0001\u0000\u0000\u0000i\ufffd\u0004\u0000\u0001\u0000\u0000\u0000\ufffd\u0003\u0000\u0000\ufffd\ufffd\u0007\u0000(\u0003\u0000\u0000\ufffd\u0000\u0000\u0000\u0000\u0000\u0000\u0000H\u0000\u0000\u0000\u0001\u0000\u0000\u0000H\u0000\u0000\u0000\u0001\u0000\u0000\u0000sana\u0000\u0000ASCII\u0000\u0000\u0000{\"prompt\":\"stylized 3d cartoon character portrait, original young explorer girl, big expressive eyes, teal hooded cloak, brass goggles, warm Pixar-like clay render, bust, neutral beige background, clean silhouette, game-ready concept art\",\"originalPrompt\":\"stylized 3d cartoon character portrait, original young explorer girl, big expressive eyes, "
+ },
+ "pollinations_image_default": {
+  "ok": false,
+  "status": 402,
+  "sec": 0.46,
+  "body_head": "{\"status\":402,\"success\":false,\"error\":{\"code\":\"FREE_LIMIT\",\"message\":\"Free limit reached: 1 image every 45 seconds per network. Retry after 20s, or get unlimited images with a Pollinations API key at https://enter.pollinations.ai/?ref=image\",\"timestamp\":\"2026-12-22T07:49:28.196Z\",\"fixUrl\":\"https://enter.pollinations.ai/?ref=image\"}}"
+ },
+ "pollinations_models": {
+  "ok": true,
+  "status": 200,
+  "final_url": "https://image.pollinations.ai/models",
+  "content_type": "application/json",
+  "bytes": 8,
+  "sec": 0.22,
+  "body_head": "[\"sana\"]"
+ },
+ "pollinations_text_openai": {
+  "ok": false,
+  "status": 402,
+  "sec": 0.47,
+  "body_head": "{\"status\":402,\"success\":false,\"error\":{\"code\":\"FREE_LIMIT\",\"message\":\"Free limit reached: 1 reply every 45 seconds per network. Retry after 41s, or get unlimited replies with a Pollinations API key at https://enter.pollinations.ai/?ref=text\",\"timestamp\":\"2026-12-22T07:49:28.889Z\",\"fixUrl\":\"https://enter.pollinations.ai/?ref=text\"}}"
+ },
+ "pollinations_text_get": {
+  "ok": true,
+  "status": 200,
+  "final_url": "https://text.pollinations.ai/Reply%20with%20exactly%20PONG?model=openai",
+  "content_type": "text/plain; charset=utf-8",
+  "bytes": 4,
+  "sec": 0.52,
+  "saved": "pollinations_text_get.txt",
+  "body_head": "PONG"
+ },
+ "pollinations_text_models": {
+  "ok": true,
+  "status": 200,
+  "final_url": "https://text.pollinations.ai/models",
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 287,
+  "sec": 0.2,
+  "saved": "pollinations_text_models.json",
+  "body_head": "[{\"name\":\"openai-fast\",\"description\":\"GPT-6 Luna, no reasoning (Azure)\",\"reasoning\":true,\"tier\":\"anonymous\",\"community\":false,\"input_modalities\":[\"text\"],\"output_modalities\":[\"text\"],\"tools\":true,\"aliases\":[\"openai\",\"gpt-oss\",\"gpt-oss-20b\",\"ovh-reasoning\"],\"vision\":false,\"audio\":false}]"
+ }
+}

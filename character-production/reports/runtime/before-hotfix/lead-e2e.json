@@ -1,0 +1,570 @@
+{
+  "when": "2026-12-22T08:20:12.067Z",
+  "checks": {
+    "boot": {
+      "ready": true,
+      "bootError": null,
+      "consoleErrors": [],
+      "jay": {
+        "clips": [
+          "Guitar",
+          "Idle",
+          "Laugh",
+          "Nod",
+          "Point",
+          "Run",
+          "ShakeHead",
+          "Shrug",
+          "Sit",
+          "Surprise",
+          "Talk",
+          "Walk",
+          "Wave"
+        ],
+        "morphs": 312,
+        "morphKeys": [
+          "angry",
+          "blink",
+          "eyebrowsdown",
+          "eyebrowsup",
+          "eyesleft",
+          "eyesright",
+          "frown",
+          "happy",
+          "jawopen",
+          "lookdown",
+          "lookup",
+          "mouthpucker",
+          "mouthround",
+          "mouthsmile",
+          "mouthwide",
+          "sad",
+          "smile",
+          "surprised",
+          "visemeaa",
+          "visemee",
+          "visemei",
+          "visemeo",
+          "visemerest",
+          "visemeu"
+        ],
+        "bones": 17,
+        "loadMs": 318,
+        "error": null
+      },
+      "sunghoon": {
+        "clips": [
+          "Idle",
+          "Laugh",
+          "Nod",
+          "Point",
+          "Run",
+          "ShakeHead",
+          "Shrug",
+          "Sit",
+          "Surprise",
+          "Talk",
+          "Walk",
+          "Wave"
+        ],
+        "rawClips": [
+          "Idle",
+          "Laugh",
+          "Nod",
+          "Point",
+          "Regal",
+          "Run",
+          "ShakeHead",
+          "Shrug",
+          "Sit",
+          "Surprise",
+          "Talk",
+          "Walk",
+          "Wave"
+        ],
+        "morphs": 264,
+        "morphKeys": [
+          "angry",
+          "blink",
+          "eyebrowsdown",
+          "eyebrowsup",
+          "eyesleft",
+          "eyesright",
+          "frown",
+          "happy",
+          "jawopen",
+          "lookdown",
+          "lookup",
+          "mouthpucker",
+          "mouthround",
+          "mouthsmile",
+          "mouthwide",
+          "sad",
+          "smile",
+          "surprised",
+          "visemeaa",
+          "visemee",
+          "visemei",
+          "visemeo",
+          "visemerest",
+          "visemeu"
+        ],
+        "bones": 17,
+        "loadMs": 294,
+        "error": null
+      }
+    },
+    "idleAdvancing": {
+      "before": {
+        "t": 0.3096000000014901,
+        "action": "Idle",
+        "source": "clip"
+      },
+      "after": {
+        "t": 0.3596000000014901,
+        "action": "Idle",
+        "source": "clip"
+      },
+      "advancing": true
+    },
+    "gestureWaveJay": {
+      "result": {
+        "ok": true,
+        "native": true,
+        "name": "Wave",
+        "loop": false
+      },
+      "during": {
+        "state": {
+          "action": "Wave",
+          "source": "clip",
+          "expression": "neutral",
+          "speaking": false,
+          "viseme": null,
+          "seated": false,
+          "position": {
+            "x": -1.06,
+            "z": 0.02
+          },
+          "yaw": 0.2,
+          "traveling": false,
+          "nativeAction": "Wave",
+          "proceduralAction": null
+        },
+        "expression": "neutral"
+      }
+    },
+    "expressionHappyJay": {
+      "ok": true,
+      "expression": "happy",
+      "active": [
+        "channels",
+        "rawNames",
+        "meshCount",
+        "current",
+        "expressionWeights",
+        "visemeWeights",
+        "autoBlink",
+        "blinkClock",
+        "nextBlinkAt",
+        "blinkValue",
+        "lastApplied",
+        "lastTargets",
+        "eyeSway"
+      ],
+      "morphState": null
+    },
+    "walkTogether": {
+      "result": {
+        "ok": true
+      },
+      "start": {
+        "jay": {
+          "x": -1.06,
+          "z": 0.02
+        },
+        "sun": {
+          "x": 1.06,
+          "z": 0.02
+        }
+      },
+      "mid": {
+        "jay": {
+          "x": -1.058798833819242,
+          "z": 0.02,
+          "action": "Walk",
+          "travel": true
+        },
+        "sun": {
+          "x": 1.058798833819242,
+          "z": 0.02,
+          "action": "Walk",
+          "travel": true
+        }
+      },
+      "end": {
+        "jay": {
+          "x": -0.9553665336747579,
+          "z": 0.02,
+          "yaw": 0.48686234259691913
+        },
+        "sun": {
+          "x": 0.9553665336747579,
+          "z": 0.02,
+          "yaw": -0.48686234259691913
+        }
+      }
+    },
+    "tts_jay": {
+      "samples": 52,
+      "states": [
+        "loading",
+        "speaking",
+        "idle"
+      ],
+      "speakingFrames": 51,
+      "visemeFrames": [
+        {
+          "viseme": "U",
+          "strength": 0.7477272727272744,
+          "wordIndex": 0,
+          "word": "Good",
+          "elapsedMs": 160.66666666666674
+        },
+        {
+          "viseme": "U",
+          "strength": 0.7477272727272744,
+          "wordIndex": 0,
+          "word": "Good",
+          "elapsedMs": 160.66666666666674
+        },
+        {
+          "viseme": "U",
+          "strength": 0.7477272727272744,
+          "wordIndex": 0,
+          "word": "Good",
+          "elapsedMs": 160.66666666666674
+        },
+        {
+          "viseme": "U",
+          "strength": 0.7477272727272744,
+          "wordIndex": 0,
+          "word": "Good",
+          "elapsedMs": 160.66666666666674
+        },
+        {
+          "viseme": "U",
+          "strength": 0.7477272727272744,
+          "wordIndex": 0,
+          "word": "Good",
+          "elapsedMs": 160.66666666666674
+        },
+        {
+          "viseme": "U",
+          "strength": 0.7477272727272744,
+          "wordIndex": 0,
+          "word": "Good",
+          "elapsedMs": 160.66666666666674
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.9384,
+          "wordIndex": 10,
+          "word": "velvet",
+          "elapsedMs": 3840.6666666666665
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.9384,
+          "wordIndex": 10,
+          "word": "velvet",
+          "elapsedMs": 3840.6666666666665
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.9384,
+          "wordIndex": 10,
+          "word": "velvet",
+          "elapsedMs": 3840.6666666666665
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.9384,
+          "wordIndex": 10,
+          "word": "velvet",
+          "elapsedMs": 3840.6666666666665
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.9384,
+          "wordIndex": 10,
+          "word": "velvet",
+          "elapsedMs": 3840.6666666666665
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.9384,
+          "wordIndex": 10,
+          "word": "velvet",
+          "elapsedMs": 3840.6666666666665
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.7927981326781642,
+          "wordIndex": 14,
+          "word": "tonight",
+          "elapsedMs": 4960.666666666668
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.7927981326781642,
+          "wordIndex": 14,
+          "word": "tonight",
+          "elapsedMs": 4960.666666666668
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.7927981326781642,
+          "wordIndex": 14,
+          "word": "tonight",
+          "elapsedMs": 4960.666666666668
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.7927981326781642,
+          "wordIndex": 14,
+          "word": "tonight",
+          "elapsedMs": 4960.666666666668
+        }
+      ],
+      "distinctVisemes": [
+        {
+          "viseme": "U",
+          "strength": 0.7477272727272744,
+          "wordIndex": 0,
+          "word": "Good",
+          "elapsedMs": 160.66666666666674
+        },
+        {
+          "viseme": "U",
+          "strength": 0.7477272727272744,
+          "wordIndex": 0,
+          "word": "Good",
+          "elapsedMs": 160.66666666666674
+        },
+        {
+          "viseme": "U",
+          "strength": 0.7477272727272744,
+          "wordIndex": 0,
+          "word": "Good",
+          "elapsedMs": 160.66666666666674
+        },
+        {
+          "viseme": "U",
+          "strength": 0.7477272727272744,
+          "wordIndex": 0,
+          "word": "Good",
+          "elapsedMs": 160.66666666666674
+        },
+        {
+          "viseme": "U",
+          "strength": 0.7477272727272744,
+          "wordIndex": 0,
+          "word": "Good",
+          "elapsedMs": 160.66666666666674
+        },
+        {
+          "viseme": "U",
+          "strength": 0.7477272727272744,
+          "wordIndex": 0,
+          "word": "Good",
+          "elapsedMs": 160.66666666666674
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.9384,
+          "wordIndex": 10,
+          "word": "velvet",
+          "elapsedMs": 3840.6666666666665
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.9384,
+          "wordIndex": 10,
+          "word": "velvet",
+          "elapsedMs": 3840.6666666666665
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.9384,
+          "wordIndex": 10,
+          "word": "velvet",
+          "elapsedMs": 3840.6666666666665
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.9384,
+          "wordIndex": 10,
+          "word": "velvet",
+          "elapsedMs": 3840.6666666666665
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.9384,
+          "wordIndex": 10,
+          "word": "velvet",
+          "elapsedMs": 3840.6666666666665
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.9384,
+          "wordIndex": 10,
+          "word": "velvet",
+          "elapsedMs": 3840.6666666666665
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.7927981326781642,
+          "wordIndex": 14,
+          "word": "tonight",
+          "elapsedMs": 4960.666666666668
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.7927981326781642,
+          "wordIndex": 14,
+          "word": "tonight",
+          "elapsedMs": 4960.666666666668
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.7927981326781642,
+          "wordIndex": 14,
+          "word": "tonight",
+          "elapsedMs": 4960.666666666668
+        },
+        {
+          "viseme": "DD",
+          "strength": 0.7927981326781642,
+          "wordIndex": 14,
+          "word": "tonight",
+          "elapsedMs": 4960.666666666668
+        }
+      ],
+      "done": true
+    },
+    "tts_sunghoon": {
+      "samples": 49,
+      "states": [
+        "loading",
+        "speaking",
+        "idle"
+      ],
+      "speakingFrames": 0,
+      "visemeFrames": [],
+      "distinctVisemes": [],
+      "done": true
+    },
+    "chatJay": {
+      "send": {
+        "ok": true
+      },
+      "transcript": [
+        {
+          "speaker": "user",
+          "text": "Jay, in one original sentence: what would you play on your axe-bass to impress Prince Gumball tonight?"
+        },
+        {
+          "speaker": "jay",
+          "text": "Finally, somebody with a sense of occasion. Let's make Jay and original the opening number and worry about consequences after the encore.",
+          "provider": "offline-understudy",
+          "online": false,
+          "mood": "playful",
+          "gesture": "talk"
+        }
+      ]
+    },
+    "duet": {
+      "beforeLen": 2,
+      "transcript": [
+        {
+          "speaker": "user",
+          "text": "Jay, in one original sentence: what would you play on your axe-bass to impress Prince Gumball tonight?"
+        },
+        {
+          "speaker": "jay",
+          "text": "Finally, somebody with a sense of occasion. Let's make Jay and original the opening number and worry about consequences after the encore.",
+          "provider": "offline-understudy",
+          "online": false,
+          "mood": "playful",
+          "gesture": "talk"
+        },
+        {
+          "speaker": "user",
+          "text": "Improvise a short friendly argument about who has better hair."
+        },
+        {
+          "speaker": "jay",
+          "text": "No contest: better hair is clearly a vampire's birthright. Though friendly is a matter of taste, and mine is flawless.",
+          "provider": "offline-understudy",
+          "online": false,
+          "mood": "playful",
+          "gesture": "talk"
+        },
+        {
+          "speaker": "sunghoon",
+          "text": "Let's be civilized: I have the better hair, and Jay has the better sound system. A fair division of assets, no?",
+          "provider": "offline-understudy",
+          "online": false,
+          "mood": "happy",
+          "gesture": "talk"
+        },
+        {
+          "speaker": "jay",
+          "text": "I'll settle it with one riff. If the chandelier shakes, I win. If it doesn't, Sunghoon can have this round.",
+          "provider": "offline-understudy",
+          "online": false,
+          "mood": "playful",
+          "gesture": "talk"
+        },
+        {
+          "speaker": "sunghoon",
+          "text": "Jay, i refuse to debate Improvise and friendly in a room with this many soft shadows. Though if pressed: poise wins, and I'm nothing if not composed.",
+          "provider": "offline-understudy",
+          "online": false,
+          "mood": "happy",
+          "gesture": "talk"
+        }
+      ]
+    }
+  },
+  "shots": [
+    "F:\\jayhooncse\\character-production\\reports\\runtime\\01-wide-initial.png",
+    "F:\\jayhooncse\\character-production\\reports\\runtime\\02-jay-portrait.png",
+    "F:\\jayhooncse\\character-production\\reports\\runtime\\03-sunghoon-portrait.png",
+    "F:\\jayhooncse\\character-production\\reports\\runtime\\04-jay-wave.png",
+    "F:\\jayhooncse\\character-production\\reports\\runtime\\05-jay-happy.png",
+    "F:\\jayhooncse\\character-production\\reports\\runtime\\06-walk-together-mid.png",
+    "F:\\jayhooncse\\character-production\\reports\\runtime\\07-walk-together-arrived.png",
+    "F:\\jayhooncse\\character-production\\reports\\runtime\\08-apart-reset.png",
+    "F:\\jayhooncse\\character-production\\reports\\runtime\\09-conversation-jay.png",
+    "F:\\jayhooncse\\character-production\\reports\\runtime\\10-duet.png"
+  ],
+  "consoleLogs": [
+    "[warning] [.WebGL-0x4b7400e7f000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[warning] [.WebGL-0x4b7400e7f000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[warning] [.WebGL-0x4b7400e7f000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[warning] [.WebGL-0x4b7400e7f000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "finalDiagState": {
+    "ready": true,
+    "activeId": "jay",
+    "target": "group",
+    "cameraPreset": "wide",
+    "lastProvider": "offline-understudy",
+    "speechState": "idle",
+    "speechEngine": "edge-tts",
+    "listening": false,
+    "consoleErrors": []
+  }
+}

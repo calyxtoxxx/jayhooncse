@@ -1,0 +1,113 @@
+{
+  "workflow": "official ComfyUI Image-to-Material",
+  "maps": [
+    {
+      "file": "materials/tatami/inputs/jay_scarlet_tartan_swatch.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 972132,
+      "sha256": "a14e4880f068d7eecd34f4ae708a1466c28c36c5c8d5a9b87613515aa9eb4345"
+    },
+    {
+      "file": "materials/tatami/jay_plaid_basecolor_00001.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 869833,
+      "sha256": "c6c88848632584975b7364d76e0d69c58d24e9711fd86f9a31548113184bce30"
+    },
+    {
+      "file": "materials/tatami/jay_plaid_normal_00001.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 276379,
+      "sha256": "7102b6157b4f063a409321c26f8fb4c95d0971bd66c702b370571dc2c41915b9"
+    },
+    {
+      "file": "materials/tatami/jay_plaid_roughness_00001.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 182701,
+      "sha256": "2ca940b30e86c056ade3b708e8ceb51b98053d540d7ab33c9eb263ef3abc0a55"
+    },
+    {
+      "file": "materials/tatami/jay_plaid_height_00001.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 1585825,
+      "sha256": "4382c5af2144a19a1ac98f51f16c3af04e53c51f9bc0f991326ed1b0de924c7e"
+    },
+    {
+      "file": "materials/tatami/jay_plaid_ao_00001.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 250741,
+      "sha256": "066c39d87d45bb15082c3ffd4625abef1621248ddbd1a711d7ca230dda73237b"
+    },
+    {
+      "file": "materials/tatami/inputs/sunghoon_raspberry_brocade_swatch.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 1139604,
+      "sha256": "27dc40a9feded1ccd0ee3e380755fd26428bd43e0f44955bbcc328f19b688700"
+    },
+    {
+      "file": "materials/tatami/sunghoon_brocade_basecolor_00001.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 987631,
+      "sha256": "e39761a892dd97885b96df45061dff597c1c97bccc039e70a88c99e54f8a6daf"
+    },
+    {
+      "file": "materials/tatami/sunghoon_brocade_normal_00001.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 455245,
+      "sha256": "af7bda680a5d4739f4fb7f514cdd85ff534a29afba31bcf1500e8e81abf2cbbe"
+    },
+    {
+      "file": "materials/tatami/sunghoon_brocade_roughness_00001.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 245362,
+      "sha256": "bbdc205af83b3efc074affef6c788eeb28a0601f9d5197d46d4366a201e9651a"
+    },
+    {
+      "file": "materials/tatami/sunghoon_brocade_height_00001.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 1699679,
+      "sha256": "194fa6054acea230abd61ebaf3715795b982c61ea1ab959e036512416ab8850d"
+    },
+    {
+      "file": "materials/tatami/sunghoon_brocade_ao_00001.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 243661,
+      "sha256": "6fc73ac16e28c352698b60a3122d88f0685a3d1ec12b3367ce60a391ce82b619"
+    }
+  ]
+}

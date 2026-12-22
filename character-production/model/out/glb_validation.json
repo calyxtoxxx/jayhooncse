@@ -1,0 +1,265 @@
+{
+  "file": "F:\\jayhooncse\\character-production\\model\\out\\sunghoon.glb",
+  "bytes": 14325852,
+  "MB": 13.66,
+  "glTF_version": "2.0",
+  "generator": "Khronos glTF Blender I/O v5.3.43",
+  "scenes": 1,
+  "nodes": 68,
+  "meshes": 13,
+  "primitives": 54,
+  "triangles": 248262,
+  "skins": 1,
+  "joints_per_skin": [
+    54
+  ],
+  "unique_joint_names": 54,
+  "materials": 27,
+  "images": 25,
+  "image_mime": [
+    "image/jpeg",
+    "image/png"
+  ],
+  "animations": [
+    "Idle",
+    "Laugh",
+    "Nod",
+    "Point",
+    "Regal",
+    "Run",
+    "ShakeHead",
+    "Shrug",
+    "Sit",
+    "Surprise",
+    "Talk",
+    "Walk",
+    "Wave"
+  ],
+  "morph_meshes": {
+    "Sunghoon_Face_Mesh": {
+      "count": 24,
+      "names": [
+        "blink",
+        "happy",
+        "sad",
+        "angry",
+        "surprised",
+        "smile",
+        "frown",
+        "jawOpen",
+        "mouthWide",
+        "mouthRound",
+        "mouthPucker",
+        "mouthSmile",
+        "eyebrowsUp",
+        "eyebrowsDown",
+        "eyesLeft",
+        "eyesRight",
+        "lookUp",
+        "lookDown",
+        "viseme_AA",
+        "viseme_E",
+        "viseme_I",
+        "viseme_O",
+        "viseme_U",
+        "viseme_rest"
+      ]
+    }
+  },
+  "missing_required_morphs": [],
+  "missing_optional_morphs": [],
+  "missing_required_bones": [],
+  "missing_required_actions": [],
+  "prop_bones_present": {
+    "prop_scepter": true,
+    "prop_crown": true
+  },
+  "finger_bones": [
+    "index.01.L",
+    "index.01.R",
+    "index.02.L",
+    "index.02.R",
+    "index.03.L",
+    "index.03.R",
+    "middle.01.L",
+    "middle.01.R",
+    "middle.02.L",
+    "middle.02.R",
+    "middle.03.L",
+    "middle.03.R",
+    "pinky.01.L",
+    "pinky.01.R",
+    "pinky.02.L",
+    "pinky.02.R",
+    "pinky.03.L",
+    "pinky.03.R",
+    "ring.01.L",
+    "ring.01.R",
+    "ring.02.L",
+    "ring.02.R",
+    "ring.03.L",
+    "ring.03.R",
+    "thumb.01.L",
+    "thumb.01.R",
+    "thumb.02.L",
+    "thumb.02.R",
+    "thumb.03.L",
+    "thumb.03.R"
+  ],
+  "mat_pbr_maps": {
+    "Jewel_Sapphire": [
+      "baseColorFactor",
+      "metallicFactor",
+      "roughnessFactor"
+    ],
+    "Jewel_AquaHighlight": [
+      "baseColorFactor",
+      "metallicFactor",
+      "roughnessFactor"
+    ],
+    "Gold_ChasedFiligree": [
+      "baseColorTexture",
+      "metallicRoughnessTexture",
+      "normalTexture"
+    ],
+    "Boot_HeelLacquered": [
+      "baseColorFactor",
+      "metallicFactor",
+      "roughnessFactor"
+    ],
+    "Leather_IndigoViolet": [
+      "baseColorTexture",
+      "metallicFactor",
+      "metallicRoughnessTexture",
+      "normalTexture"
+    ],
+    "Boot_SoleDarkPlum": [
+      "baseColorFactor",
+      "metallicFactor",
+      "roughnessFactor"
+    ],
+    "Lining_Raspberry": [
+      "baseColorFactor",
+      "metallicFactor",
+      "roughnessFactor"
+    ],
+    "Pearl_Freshwater": [
+      "baseColorFactor",
+      "metallicFactor",
+      "roughnessFactor"
+    ],
+    "Leather_Magenta": [
+      "baseColorTexture",
+      "metallicFactor",
+      "metallicRoughnessTexture",
+      "normalTexture"
+    ],
+    "Sleeves_PinkSatin": [
+      "baseColorTexture",
+      "metallicFactor",
+      "metallicRoughnessTexture",
+      "roughnessFactor",
+      "normalTexture"
+    ],
+    "Yoke_VioletBrocade": [
+      "baseColorTexture",
+      "metallicFactor",
+      "metallicRoughnessTexture",
+      "roughnessFactor",
+      "normalTexture"
+    ],
+    "Brows_Espresso": [
+      "baseColorFactor",
+      "metallicFactor",
+      "roughnessFactor"
+    ],
+    "Ear_InnerWarm": [
+      "baseColorFactor",
+      "metallicFactor",
+      "roughnessFactor"
+    ],
+    "Eyes_ScleraWarm": [
+      "baseColorFactor",
+      "metallicFactor",
+      "roughnessFactor"
+    ],
+    "Eyes_Catchlight": [
+      "baseColorFactor",
+      "metallicFactor",
+      "roughnessFactor"
+    ],
+    "Eyes_HazelBrownIris": [
+      "baseColorTexture",
+      "metallicFactor",
+      "roughnessFactor"
+    ],
+    "Lashes_Espresso": [
+      "baseColorFactor",
+      "metallicFactor",
+      "roughnessFactor"
+    ],
+    "Lips_SoftRose": [
+      "baseColorFactor",
+      "metallicFactor",
+      "roughnessFactor"
+    ],
+    "Mouth_Inner": [
+      "baseColorFactor",
+      "metallicFactor",
+      "roughnessFactor"
+    ],
+    "BeautyMarks_WarmBrown": [
+      "baseColorFactor",
+      "metallicFactor",
+      "roughnessFactor"
+    ],
+    "Eyes_Pupil": [
+      "baseColorFactor",
+      "metallicFactor",
+      "roughnessFactor"
+    ],
+    "Skin_Porcelain": [
+      "baseColorTexture",
+      "metallicFactor",
+      "metallicRoughnessTexture",
+      "roughnessFactor",
+      "normalTexture"
+    ],
+    "Hair_Espresso": [
+      "baseColorTexture",
+      "metallicFactor",
+      "metallicRoughnessTexture",
+      "roughnessFactor",
+      "normalTexture"
+    ],
+    "Nails_Natural": [
+      "baseColorFactor",
+      "metallicFactor",
+      "roughnessFactor"
+    ],
+    "Ribbon_MagentaGrosgrain": [
+      "baseColorTexture",
+      "metallicFactor",
+      "metallicRoughnessTexture",
+      "roughnessFactor",
+      "normalTexture"
+    ],
+    "Scepter_IndigoEnamel": [
+      "baseColorFactor",
+      "metallicFactor",
+      "roughnessFactor"
+    ],
+    "Tunic_RaspberryBrocade": [
+      "baseColorTexture",
+      "metallicFactor",
+      "metallicRoughnessTexture",
+      "roughnessFactor",
+      "normalTexture"
+    ]
+  },
+  "suspicious_morph_deltas": [],
+  "embedded_buffers": [
+    true
+  ],
+  "external_uris": []
+}

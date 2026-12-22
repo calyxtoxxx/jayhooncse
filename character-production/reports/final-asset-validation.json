@@ -1,0 +1,2703 @@
+[
+  {
+    "file": "character-production\\model\\out\\jay.glb",
+    "exists": true,
+    "errors": [],
+    "warnings": [],
+    "bytes": 16731616,
+    "sha256": "53300a4ba9e3d76e68048e49cbc3ed33dffacbaf8ce3ab19b301331bd17e0f87",
+    "generator": "Khronos glTF Blender I/O v5.3.43",
+    "counts": {
+      "nodes": 64,
+      "meshes": 10,
+      "materials": 47,
+      "skins": 1,
+      "animations": 13,
+      "images": 20,
+      "textures": 43
+    },
+    "images": [
+      {
+        "name": "skin_normal",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "skin_base",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "wood_normal",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "wood_base",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "wood_rough",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "pearl_base",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "pearl_rough",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "leather_normal",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "hair_normal",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "hair_base",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "hair_rough",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "denim_normal",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "denim_base",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "denim_rough",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "tatami_plaid_normal",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "tatami_plaid_base",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "tatami_plaid_rough",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "leather_rough",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "strap_normal",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "strap_base",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      }
+    ],
+    "geometry": {
+      "triangles": 182474,
+      "vertices": 138237,
+      "primitives": 57,
+      "primitives_with_normals": 57,
+      "primitives_with_uv": 57,
+      "primitives_with_tangents": 0,
+      "local_bounds_min": [
+        -0.5113255381584167,
+        0.004999999888241291,
+        -0.1380062848329544
+      ],
+      "local_bounds_max": [
+        0.5462404489517212,
+        1.859763264656067,
+        0.23600000143051147
+      ]
+    },
+    "morph_targets": [
+      "angry",
+      "blink",
+      "eyebrowsDown",
+      "eyebrowsUp",
+      "eyesLeft",
+      "eyesRight",
+      "frown",
+      "happy",
+      "jawOpen",
+      "lookDown",
+      "lookUp",
+      "mouthPucker",
+      "mouthRound",
+      "mouthSmile",
+      "mouthWide",
+      "sad",
+      "smile",
+      "surprised",
+      "viseme_AA",
+      "viseme_E",
+      "viseme_I",
+      "viseme_O",
+      "viseme_U",
+      "viseme_rest"
+    ],
+    "materials": [
+      {
+        "name": "Jay_Skin",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "skin_base"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "skin_normal"
+          }
+        ]
+      },
+      {
+        "name": "Jay_SkinEar",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "skin_base"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "skin_normal"
+          }
+        ]
+      },
+      {
+        "name": "Jay_Silver",
+        "tex": []
+      },
+      {
+        "name": "Jay_EyeWhite",
+        "tex": []
+      },
+      {
+        "name": "Jay_Iris",
+        "tex": []
+      },
+      {
+        "name": "Jay_IrisInner",
+        "tex": []
+      },
+      {
+        "name": "Jay_Pupil",
+        "tex": []
+      },
+      {
+        "name": "Jay_EyeHighlight",
+        "tex": []
+      },
+      {
+        "name": "Jay_Lash",
+        "tex": []
+      },
+      {
+        "name": "Jay_Brow",
+        "tex": []
+      },
+      {
+        "name": "Jay_LipLine",
+        "tex": []
+      },
+      {
+        "name": "Jay_Lips",
+        "tex": []
+      },
+      {
+        "name": "Jay_Fang",
+        "tex": []
+      },
+      {
+        "name": "Jay_CharcoalWood",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "wood_base"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "wood_normal"
+          }
+        ]
+      },
+      {
+        "name": "Jay_CrimsonWood",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "wood_base"
+          },
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "wood_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "wood_normal"
+          }
+        ]
+      },
+      {
+        "name": "Jay_CreamPlastic",
+        "tex": []
+      },
+      {
+        "name": "Jay_PearlPickguard",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "pearl_base"
+          },
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "pearl_rough"
+          }
+        ]
+      },
+      {
+        "name": "Jay_BlackNickel",
+        "tex": []
+      },
+      {
+        "name": "Jay_Chrome",
+        "tex": []
+      },
+      {
+        "name": "Jay_CrimsonPlastic",
+        "tex": []
+      },
+      {
+        "name": "Jay_NeckMahogany",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "wood_base"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "wood_normal"
+          }
+        ]
+      },
+      {
+        "name": "Jay_Ebony",
+        "tex": [
+          {
+            "slot": "normalTexture",
+            "image": "leather_normal"
+          }
+        ]
+      },
+      {
+        "name": "Jay_FretNickel",
+        "tex": []
+      },
+      {
+        "name": "Jay_StringBronze",
+        "tex": []
+      },
+      {
+        "name": "Jay_StringSteel",
+        "tex": []
+      },
+      {
+        "name": "Jay_HairC",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "hair_base"
+          },
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "hair_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "hair_normal"
+          }
+        ]
+      },
+      {
+        "name": "Jay_HairA",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "hair_base"
+          },
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "hair_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "hair_normal"
+          }
+        ]
+      },
+      {
+        "name": "Jay_HairB",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "hair_base"
+          },
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "hair_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "hair_normal"
+          }
+        ]
+      },
+      {
+        "name": "Jay_Nail",
+        "tex": []
+      },
+      {
+        "name": "Jay_FadedDenim",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "denim_base"
+          },
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "denim_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "denim_normal"
+          }
+        ]
+      },
+      {
+        "name": "Jay_BeltLeather",
+        "tex": [
+          {
+            "slot": "normalTexture",
+            "image": "leather_normal"
+          }
+        ]
+      },
+      {
+        "name": "Jay_ButtonThread",
+        "tex": []
+      },
+      {
+        "name": "Jay_StitchOchre",
+        "tex": []
+      },
+      {
+        "name": "Jay_DenimDark",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "denim_base"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "denim_normal"
+          }
+        ]
+      },
+      {
+        "name": "Jay_Rivet",
+        "tex": []
+      },
+      {
+        "name": "Jay_PlaidTwill",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "tatami_plaid_base"
+          },
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "tatami_plaid_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "tatami_plaid_normal"
+          }
+        ]
+      },
+      {
+        "name": "Jay_PlaidSeam",
+        "tex": []
+      },
+      {
+        "name": "Jay_Button",
+        "tex": []
+      },
+      {
+        "name": "Jay_SoleGum",
+        "tex": []
+      },
+      {
+        "name": "Jay_LeatherCharcoal",
+        "tex": [
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "leather_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "leather_normal"
+          }
+        ]
+      },
+      {
+        "name": "Jay_SoleRubber",
+        "tex": [
+          {
+            "slot": "normalTexture",
+            "image": "leather_normal"
+          }
+        ]
+      },
+      {
+        "name": "Jay_LeatherRed",
+        "tex": [
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "leather_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "leather_normal"
+          }
+        ]
+      },
+      {
+        "name": "Jay_LeatherWhite",
+        "tex": [
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "leather_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "leather_normal"
+          }
+        ]
+      },
+      {
+        "name": "Jay_LeatherGrey",
+        "tex": [
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "leather_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "leather_normal"
+          }
+        ]
+      },
+      {
+        "name": "Jay_Sock",
+        "tex": []
+      },
+      {
+        "name": "Jay_Lace",
+        "tex": []
+      },
+      {
+        "name": "Jay_WovenStrap",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "strap_base"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "strap_normal"
+          }
+        ]
+      }
+    ],
+    "skins": [
+      {
+        "name": "Jay_Armature",
+        "joints": 53,
+        "hasInverseBind": true
+      }
+    ],
+    "animations": [
+      {
+        "name": "Guitar",
+        "channels": 159,
+        "duration": 4.0,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_guitar",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Idle",
+        "channels": 159,
+        "duration": 3.0,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_guitar",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Laugh",
+        "channels": 159,
+        "duration": 1.667,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_guitar",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Nod",
+        "channels": 159,
+        "duration": 1.333,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_guitar",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Point",
+        "channels": 159,
+        "duration": 2.0,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_guitar",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Run",
+        "channels": 159,
+        "duration": 1.0,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_guitar",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "ShakeHead",
+        "channels": 159,
+        "duration": 1.333,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_guitar",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Shrug",
+        "channels": 159,
+        "duration": 1.667,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_guitar",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Sit",
+        "channels": 159,
+        "duration": 4.0,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_guitar",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Surprise",
+        "channels": 159,
+        "duration": 1.5,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_guitar",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Talk",
+        "channels": 159,
+        "duration": 2.0,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_guitar",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Walk",
+        "channels": 159,
+        "duration": 1.333,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_guitar",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Wave",
+        "channels": 159,
+        "duration": 2.0,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_guitar",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      }
+    ],
+    "bone_names": [
+      "chest",
+      "clavicle.L",
+      "clavicle.R",
+      "foot.L",
+      "foot.R",
+      "forearm.L",
+      "forearm.R",
+      "hand.L",
+      "hand.R",
+      "head",
+      "index.01.L",
+      "index.01.R",
+      "index.02.L",
+      "index.02.R",
+      "index.03.L",
+      "index.03.R",
+      "middle.01.L",
+      "middle.01.R",
+      "middle.02.L",
+      "middle.02.R",
+      "middle.03.L",
+      "middle.03.R",
+      "neck",
+      "pelvis",
+      "pinky.01.L",
+      "pinky.01.R",
+      "pinky.02.L",
+      "pinky.02.R",
+      "pinky.03.L",
+      "pinky.03.R",
+      "prop_guitar",
+      "ring.01.L",
+      "ring.01.R",
+      "ring.02.L",
+      "ring.02.R",
+      "ring.03.L",
+      "ring.03.R",
+      "root",
+      "shin.L",
+      "shin.R",
+      "spine",
+      "thigh.L",
+      "thigh.R",
+      "thumb.01.L",
+      "thumb.01.R",
+      "thumb.02.L",
+      "thumb.02.R",
+      "thumb.03.L",
+      "thumb.03.R",
+      "toe.L",
+      "toe.R",
+      "upper_arm.L",
+      "upper_arm.R"
+    ],
+    "missing_required_morphs": [],
+    "clips": [
+      "Guitar",
+      "Idle",
+      "Laugh",
+      "Nod",
+      "Point",
+      "Run",
+      "ShakeHead",
+      "Shrug",
+      "Sit",
+      "Surprise",
+      "Talk",
+      "Walk",
+      "Wave"
+    ]
+  },
+  {
+    "file": "character-production\\model\\out\\sunghoon.glb",
+    "exists": true,
+    "errors": [],
+    "warnings": [],
+    "bytes": 14325852,
+    "sha256": "33f6640868151158dabcd19ce12abae4b5247cbd9f94e0df3f6e879930b122fa",
+    "generator": "Khronos glTF Blender I/O v5.3.43",
+    "counts": {
+      "nodes": 68,
+      "meshes": 13,
+      "materials": 27,
+      "skins": 1,
+      "animations": 13,
+      "images": 25,
+      "textures": 28
+    },
+    "images": [
+      {
+        "name": "gold_normal",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "gold_base",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "gold_rough",
+        "mimeType": "image/png",
+        "embedded": true
+      },
+      {
+        "name": "indigo_leather_normal",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "indigo_leather_base",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "indigo_leather_rough",
+        "mimeType": "image/png",
+        "embedded": true
+      },
+      {
+        "name": "magenta_leather_normal",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "magenta_leather_base",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "magenta_leather_rough",
+        "mimeType": "image/png",
+        "embedded": true
+      },
+      {
+        "name": "puff_satin_normal",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "puff_satin_base",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "puff_satin_rough",
+        "mimeType": "image/png",
+        "embedded": true
+      },
+      {
+        "name": "yoke_tatami_normal",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "yoke_tatami_base",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "yoke_tatami_rough",
+        "mimeType": "image/png",
+        "embedded": true
+      },
+      {
+        "name": "iris_base",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "skin_normal",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "skin_base",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "skin_rough",
+        "mimeType": "image/png",
+        "embedded": true
+      },
+      {
+        "name": "hair_normal",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "hair_base",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "hair_rough",
+        "mimeType": "image/png",
+        "embedded": true
+      },
+      {
+        "name": "tunic_tatami_normal",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "tunic_tatami_base",
+        "mimeType": "image/jpeg",
+        "embedded": true
+      },
+      {
+        "name": "tunic_tatami_rough",
+        "mimeType": "image/png",
+        "embedded": true
+      }
+    ],
+    "geometry": {
+      "triangles": 248262,
+      "vertices": 150014,
+      "primitives": 54,
+      "primitives_with_normals": 54,
+      "primitives_with_uv": 54,
+      "primitives_with_tangents": 21,
+      "local_bounds_min": [
+        -0.60099196434021,
+        0,
+        -0.19921472668647766
+      ],
+      "local_bounds_max": [
+        0.530206561088562,
+        2.2119998931884766,
+        0.24966683983802795
+      ]
+    },
+    "morph_targets": [
+      "angry",
+      "blink",
+      "eyebrowsDown",
+      "eyebrowsUp",
+      "eyesLeft",
+      "eyesRight",
+      "frown",
+      "happy",
+      "jawOpen",
+      "lookDown",
+      "lookUp",
+      "mouthPucker",
+      "mouthRound",
+      "mouthSmile",
+      "mouthWide",
+      "sad",
+      "smile",
+      "surprised",
+      "viseme_AA",
+      "viseme_E",
+      "viseme_I",
+      "viseme_O",
+      "viseme_U",
+      "viseme_rest"
+    ],
+    "materials": [
+      {
+        "name": "Jewel_Sapphire",
+        "tex": []
+      },
+      {
+        "name": "Jewel_AquaHighlight",
+        "tex": []
+      },
+      {
+        "name": "Gold_ChasedFiligree",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "gold_base"
+          },
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "gold_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "gold_normal"
+          }
+        ]
+      },
+      {
+        "name": "Boot_HeelLacquered",
+        "tex": []
+      },
+      {
+        "name": "Leather_IndigoViolet",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "indigo_leather_base"
+          },
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "indigo_leather_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "indigo_leather_normal"
+          }
+        ]
+      },
+      {
+        "name": "Boot_SoleDarkPlum",
+        "tex": []
+      },
+      {
+        "name": "Lining_Raspberry",
+        "tex": []
+      },
+      {
+        "name": "Pearl_Freshwater",
+        "tex": []
+      },
+      {
+        "name": "Leather_Magenta",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "magenta_leather_base"
+          },
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "magenta_leather_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "magenta_leather_normal"
+          }
+        ]
+      },
+      {
+        "name": "Sleeves_PinkSatin",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "puff_satin_base"
+          },
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "puff_satin_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "puff_satin_normal"
+          }
+        ]
+      },
+      {
+        "name": "Yoke_VioletBrocade",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "yoke_tatami_base"
+          },
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "yoke_tatami_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "yoke_tatami_normal"
+          }
+        ]
+      },
+      {
+        "name": "Brows_Espresso",
+        "tex": []
+      },
+      {
+        "name": "Ear_InnerWarm",
+        "tex": []
+      },
+      {
+        "name": "Eyes_ScleraWarm",
+        "tex": []
+      },
+      {
+        "name": "Eyes_Catchlight",
+        "tex": []
+      },
+      {
+        "name": "Eyes_HazelBrownIris",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "iris_base"
+          }
+        ]
+      },
+      {
+        "name": "Lashes_Espresso",
+        "tex": []
+      },
+      {
+        "name": "Lips_SoftRose",
+        "tex": []
+      },
+      {
+        "name": "Mouth_Inner",
+        "tex": []
+      },
+      {
+        "name": "BeautyMarks_WarmBrown",
+        "tex": []
+      },
+      {
+        "name": "Eyes_Pupil",
+        "tex": []
+      },
+      {
+        "name": "Skin_Porcelain",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "skin_base"
+          },
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "skin_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "skin_normal"
+          }
+        ]
+      },
+      {
+        "name": "Hair_Espresso",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "hair_base"
+          },
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "hair_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "hair_normal"
+          }
+        ]
+      },
+      {
+        "name": "Nails_Natural",
+        "tex": []
+      },
+      {
+        "name": "Ribbon_MagentaGrosgrain",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "magenta_leather_base"
+          },
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "magenta_leather_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "magenta_leather_normal"
+          }
+        ]
+      },
+      {
+        "name": "Scepter_IndigoEnamel",
+        "tex": []
+      },
+      {
+        "name": "Tunic_RaspberryBrocade",
+        "tex": [
+          {
+            "slot": "baseColorTexture",
+            "image": "tunic_tatami_base"
+          },
+          {
+            "slot": "metallicRoughnessTexture",
+            "image": "tunic_tatami_rough"
+          },
+          {
+            "slot": "normalTexture",
+            "image": "tunic_tatami_normal"
+          }
+        ]
+      }
+    ],
+    "skins": [
+      {
+        "name": "Sunghoon_Rig",
+        "joints": 54,
+        "hasInverseBind": true
+      }
+    ],
+    "animations": [
+      {
+        "name": "Idle",
+        "channels": 162,
+        "duration": 2.042,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_crown",
+          "prop_scepter",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Laugh",
+        "channels": 162,
+        "duration": 1.042,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_crown",
+          "prop_scepter",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Nod",
+        "channels": 162,
+        "duration": 1.292,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_crown",
+          "prop_scepter",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Point",
+        "channels": 162,
+        "duration": 1.958,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_crown",
+          "prop_scepter",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Regal",
+        "channels": 162,
+        "duration": 3.042,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_crown",
+          "prop_scepter",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Run",
+        "channels": 162,
+        "duration": 0.708,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_crown",
+          "prop_scepter",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "ShakeHead",
+        "channels": 162,
+        "duration": 1.458,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_crown",
+          "prop_scepter",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Shrug",
+        "channels": 162,
+        "duration": 1.167,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_crown",
+          "prop_scepter",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Sit",
+        "channels": 162,
+        "duration": 3.833,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_crown",
+          "prop_scepter",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Surprise",
+        "channels": 162,
+        "duration": 1.292,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_crown",
+          "prop_scepter",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Talk",
+        "channels": 162,
+        "duration": 2.042,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_crown",
+          "prop_scepter",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Walk",
+        "channels": 162,
+        "duration": 1.042,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_crown",
+          "prop_scepter",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      },
+      {
+        "name": "Wave",
+        "channels": 162,
+        "duration": 2.208,
+        "targets": [
+          "chest",
+          "clavicle.L",
+          "clavicle.R",
+          "foot.L",
+          "foot.R",
+          "forearm.L",
+          "forearm.R",
+          "hand.L",
+          "hand.R",
+          "head",
+          "index.01.L",
+          "index.01.R",
+          "index.02.L",
+          "index.02.R",
+          "index.03.L",
+          "index.03.R",
+          "middle.01.L",
+          "middle.01.R",
+          "middle.02.L",
+          "middle.02.R",
+          "middle.03.L",
+          "middle.03.R",
+          "neck",
+          "pelvis",
+          "pinky.01.L",
+          "pinky.01.R",
+          "pinky.02.L",
+          "pinky.02.R",
+          "pinky.03.L",
+          "pinky.03.R",
+          "prop_crown",
+          "prop_scepter",
+          "ring.01.L",
+          "ring.01.R",
+          "ring.02.L",
+          "ring.02.R",
+          "ring.03.L",
+          "ring.03.R",
+          "root",
+          "shin.L",
+          "shin.R",
+          "spine",
+          "thigh.L",
+          "thigh.R",
+          "thumb.01.L",
+          "thumb.01.R",
+          "thumb.02.L",
+          "thumb.02.R",
+          "thumb.03.L",
+          "thumb.03.R",
+          "toe.L",
+          "toe.R",
+          "upper_arm.L",
+          "upper_arm.R"
+        ]
+      }
+    ],
+    "bone_names": [
+      "chest",
+      "clavicle.L",
+      "clavicle.R",
+      "foot.L",
+      "foot.R",
+      "forearm.L",
+      "forearm.R",
+      "hand.L",
+      "hand.R",
+      "head",
+      "index.01.L",
+      "index.01.R",
+      "index.02.L",
+      "index.02.R",
+      "index.03.L",
+      "index.03.R",
+      "middle.01.L",
+      "middle.01.R",
+      "middle.02.L",
+      "middle.02.R",
+      "middle.03.L",
+      "middle.03.R",
+      "neck",
+      "pelvis",
+      "pinky.01.L",
+      "pinky.01.R",
+      "pinky.02.L",
+      "pinky.02.R",
+      "pinky.03.L",
+      "pinky.03.R",
+      "prop_crown",
+      "prop_scepter",
+      "ring.01.L",
+      "ring.01.R",
+      "ring.02.L",
+      "ring.02.R",
+      "ring.03.L",
+      "ring.03.R",
+      "root",
+      "shin.L",
+      "shin.R",
+      "spine",
+      "thigh.L",
+      "thigh.R",
+      "thumb.01.L",
+      "thumb.01.R",
+      "thumb.02.L",
+      "thumb.02.R",
+      "thumb.03.L",
+      "thumb.03.R",
+      "toe.L",
+      "toe.R",
+      "upper_arm.L",
+      "upper_arm.R"
+    ],
+    "missing_required_morphs": [],
+    "clips": [
+      "Idle",
+      "Laugh",
+      "Nod",
+      "Point",
+      "Regal",
+      "Run",
+      "ShakeHead",
+      "Shrug",
+      "Sit",
+      "Surprise",
+      "Talk",
+      "Walk",
+      "Wave"
+    ]
+  }
+]

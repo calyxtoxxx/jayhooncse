@@ -1,0 +1,317 @@
+[
+ {
+  "id": "microsoft/TRELLIS.2",
+  "likes": 2542,
+  "stage": "RUNNING",
+  "hw": "zero-a10g",
+  "sdk": "gradio"
+ },
+ {
+  "id": "tencent/Hunyuan3D-2.1",
+  "likes": 2538,
+  "stage": "RUNNING",
+  "hw": "zero-a10g",
+  "sdk": "gradio"
+ },
+ {
+  "id": "VAST-AI/TripoSG",
+  "likes": 893,
+  "stage": "RUNNING",
+  "hw": "zero-a10g",
+  "sdk": "gradio"
+ },
+ {
+  "id": "frogleo/Image-to-3D",
+  "likes": 285,
+  "stage": "RUNNING",
+  "hw": "zero-a10g",
+  "sdk": "gradio"
+ },
+ {
+  "id": "stepfun-ai/Step1X-3D",
+  "likes": 244,
+  "stage": "PAUSED",
+  "hw": null,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ThomasSimonini/Roblox-3D-Assets-Generator-v1",
+  "likes": 187,
+  "stage": "RUNNING",
+  "hw": "zero-a10g",
+  "sdk": "gradio"
+ },
+ {
+  "id": "gagndeep/Apple-Sharp-Image-to-3D-View-Synthesis",
+  "likes": 135,
+  "stage": "RUNNING",
+  "hw": "zero-a10g",
+  "sdk": "gradio"
+ },
+ {
+  "id": "seawolf2357/3D-Avatar-Generator",
+  "likes": 118,
+  "stage": "RUNNING",
+  "hw": null,
+  "sdk": "static"
+ },
+ {
+  "id": "prithivMLmods/TRELLIS.2-Text-to-3D",
+  "likes": 70,
+  "stage": "RUNNING",
+  "hw": "zero-a10g",
+  "sdk": "gradio"
+ },
+ {
+  "id": "Jbowyer/Hunyuan3D-2.1",
+  "likes": 62,
+  "stage": "PAUSED",
+  "hw": null,
+  "sdk": "gradio"
+ },
+ {
+  "id": "gdTharusha/3D-Modle-Generator",
+  "likes": 61,
+  "stage": "RUNNING",
+  "hw": "cpu-basic",
+  "sdk": "docker"
+ },
+ {
+  "id": "HorizonRobotics/EmbodiedGen-Image-to-3D",
+  "likes": 48,
+  "stage": "RUNTIME_ERROR",
+  "hw": null,
+  "sdk": "gradio"
+ },
+ {
+  "id": "mehdizz/Image-to-3D-Object-Generator",
+  "likes": 44,
+  "stage": "RUNTIME_ERROR",
+  "hw": null,
+  "sdk": "gradio"
+ },
+ {
+  "id": "toshas/repainting_3d_assets",
+  "likes": 33,
+  "stage": "SLEEPING",
+  "hw": null,
+  "sdk": "docker"
+ },
+ {
+  "id": "fffiloni/3D-Anaglyph-Image-Generator",
+  "likes": 25,
+  "stage": "RUNNING",
+  "hw": "cpu-basic",
+  "sdk": "gradio"
+ },
+ {
+  "id": "themanfrom/image-to-3d",
+  "likes": 24,
+  "stage": "RUNTIME_ERROR",
+  "hw": null,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Saadtoughal/my-3d-generator",
+  "likes": 24,
+  "stage": "RUNTIME_ERROR",
+  "hw": null,
+  "sdk": "gradio"
+ },
+ {
+  "id": "VAST-AI/TripoSG-scribble",
+  "likes": 21,
+  "stage": "RUNNING",
+  "hw": "zero-a10g",
+  "sdk": "gradio"
+ },
+ {
+  "id": "hideosnes/Image-To-3D-Depth",
+  "likes": 20,
+  "stage": "RUNNING",
+  "hw": null,
+  "sdk": "static"
+ },
+ {
+  "id": "merve/daggr-image-to-3d",
+  "likes": 20,
+  "stage": "RUNTIME_ERROR",
+  "hw": null,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Smalleast23/AI_GameScene_3D_Asset_Splitting_Tool",
+  "likes": 15,
+  "stage": "RUNNING",
+  "hw": null,
+  "sdk": "static"
+ },
+ {
+  "id": "Rojastopher/Image-to-3D",
+  "likes": 14,
+  "stage": "RUNTIME_ERROR",
+  "hw": null,
+  "sdk": "gradio"
+ },
+ {
+  "id": "jk12p/imageto3d",
+  "likes": 12,
+  "stage": "RUNNING",
+  "hw": "cpu-basic",
+  "sdk": "gradio"
+ },
+ {
+  "id": "opsiclear-admin/Trellis.2.multiview",
+  "likes": 12,
+  "stage": "CONFIG_ERROR",
+  "hw": null,
+  "sdk": "gradio"
+ },
+ {
+  "id": "kirikir13/image-to-rigged-3d",
+  "likes": 11,
+  "stage": "RUNNING",
+  "hw": "zero-a10g",
+  "sdk": "gradio"
+ },
+ {
+  "id": "Bton/Hunyuan3D-2.1",
+  "likes": 11,
+  "stage": "BUILD_ERROR",
+  "hw": null,
+  "sdk": "gradio"
+ },
+ {
+  "id": "prithivMLmods/Image-to-3D-Video-Asset-Generator",
+  "likes": 10,
+  "stage": "RUNNING",
+  "hw": "zero-a10g",
+  "sdk": "gradio"
+ },
+ {
+  "id": "phenixrhyder/3D-Minecraft-Skin-Generator",
+  "likes": 10,
+  "stage": "RUNTIME_ERROR",
+  "hw": null,
+  "sdk": "gradio"
+ },
+ {
+  "id": "all-in-ai/3D_Generator",
+  "likes": 10,
+  "stage": "RUNNING",
+  "hw": "cpu-basic",
+  "sdk": "gradio"
+ },
+ {
+  "id": "dylanebert/Hunyuan3D-2.1",
+  "likes": 10,
+  "stage": "RUNNING",
+  "hw": "zero-a10g",
+  "sdk": "gradio"
+ },
+ {
+  "id": "imagine-io-webinar/image-to-3d",
+  "likes": 9,
+  "stage": "RUNNING",
+  "hw": "zero-a10g",
+  "sdk": "gradio"
+ },
+ {
+  "id": "Rapidata/image-to-3d-leaderboard",
+  "likes": 9,
+  "stage": "RUNNING",
+  "hw": null,
+  "sdk": "static"
+ },
+ {
+  "id": "hugging-apps/dust-image-to-3d",
+  "likes": 8,
+  "stage": "RUNNING",
+  "hw": "zero-a10g",
+  "sdk": "gradio"
+ },
+ {
+  "id": "KarthickAdopleAI/3D_Model_Generator",
+  "likes": 8,
+  "stage": "RUNTIME_ERROR",
+  "hw": null,
+  "sdk": "gradio"
+ },
+ {
+  "id": "victor/Hunyuan3D-2.1",
+  "likes": 8,
+  "stage": "BUILD_ERROR",
+  "hw": null,
+  "sdk": "gradio"
+ },
+ {
+  "id": "dkatz2391/TRELLIS_TextTo3D_Try2",
+  "likes": 8,
+  "stage": "CONFIG_ERROR",
+  "hw": null,
+  "sdk": "gradio"
+ },
+ {
+  "id": "microjet378/prism-image-to-3d",
+  "likes": 7,
+  "stage": "RUNNING",
+  "hw": "zero-a10g",
+  "sdk": "gradio"
+ },
+ {
+  "id": "Felguk/Simple-image-to-3d",
+  "likes": 6,
+  "stage": "RUNTIME_ERROR",
+  "hw": null,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "ReallyFloppyPenguin/3D-World-Generator-WebGPU",
+  "likes": 6,
+  "stage": "RUNNING",
+  "hw": "zero-a10g",
+  "sdk": "gradio"
+ },
+ {
+  "id": "asaasaasaa/image-to-3d-relief",
+  "likes": 5,
+  "stage": "RUNNING",
+  "hw": "cpu-basic",
+  "sdk": "gradio"
+ },
+ {
+  "id": "chengzhigang/Hunyuan3D-2.1-2025-12-11",
+  "likes": 5,
+  "stage": "PAUSED",
+  "hw": null,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Karan236/Image_to_3d",
+  "likes": 4,
+  "stage": "RUNTIME_ERROR",
+  "hw": null,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "John6666/image-to-3d-test2",
+  "likes": 4,
+  "stage": "PAUSED",
+  "hw": null,
+  "sdk": "gradio"
+ },
+ {
+  "id": "proking20059/3d_model_generator",
+  "likes": 4,
+  "stage": "RUNTIME_ERROR",
+  "hw": null,
+  "sdk": "gradio"
+ },
+ {
+  "id": "hilol67/Hunyuan3D-2.1-Demo",
+  "likes": 4,
+  "stage": "RUNNING",
+  "hw": null,
+  "sdk": "static"
+ }
+]

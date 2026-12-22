@@ -1,0 +1,210 @@
+{
+  "title": "Comfy Tatami — Image to Material, first local 16 GB run",
+  "tested_at_local": "2026-12-21T12:44:33.238000+08:00",
+  "comfyui": {
+    "version": "0.49.0",
+    "install": "F:\\AI\\ComfyUI\\ComfyUI_windows_portable",
+    "url": "http://127.0.0.1:8188",
+    "torch": "2.14.1+cu130",
+    "python": "3.13.14",
+    "frontend": "1.61.21",
+    "templates": "0.11.135"
+  },
+  "workflow": {
+    "name": "Comfy Tatami: Image to Material",
+    "source": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_tatami_i2mat.json",
+    "prompt_id": "95b8376f-26cd-48f6-8913-7020eb08b53f",
+    "status": "success",
+    "completed": true,
+    "prompt": null,
+    "notes": "No text prompt or seed input; one fixed sampler step per map."
+  },
+  "input": {
+    "filename": "stratified_sandstone.png",
+    "source": "official workflow_templates input",
+    "width": 2048,
+    "height": 2048,
+    "bytes": 9514996,
+    "sha256": "0b537e5b7c731698407dc2ca0187f75d9ffc9ec6d310883f7c11b9fc35a9a5c4"
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5060 Ti",
+    "vram_total_mib": 16311,
+    "driver": "621.47",
+    "compute_cap": "12.0",
+    "run_start_epoch_ms": 1797828273238,
+    "run_end_epoch_ms": 1797828397137,
+    "elapsed_ms": 123899,
+    "elapsed_seconds": 123.9,
+    "peak_used_mib_sampled_2s": 15750.0,
+    "peak_used_at_local": "2026-12-21T12:46:10.821000",
+    "free_mib_at_peak": 301.0,
+    "gpu_util_at_peak_pct": 99.0,
+    "samples": 77,
+    "samples_during_run": 56,
+    "avg_used_mib_sampled_during_run": 11869,
+    "max_gpu_util_pct_sampled": 100.0,
+    "sampling": "nvidia-smi -l 2 (approximate; not an internal ComfyUI counter)"
+  },
+  "outputs": [
+    {
+      "filename": "tatami_basecolor_00001.png",
+      "width": 2048,
+      "height": 2048,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 5384976,
+      "sha256": "a77b1921e5cc3648d9726550d8f646e52d4a9a0db641dea9d0eb633b129caca5",
+      "map": "basecolor",
+      "label": "Basecolor (sRGB)",
+      "node_id": 69,
+      "history_filename": "tatami_basecolor_00001.png"
+    },
+    {
+      "filename": "tatami_normal_00001.png",
+      "width": 2048,
+      "height": 2048,
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 4125271,
+      "sha256": "73242d34aa41532dad9b283ee694affee3bc738e08b83357841c0132d379e14b",
+      "map": "normal",
+      "label": "Normal (DirectX, Y-up)",
+      "node_id": 91,
+      "history_filename": "tatami_normal_00001.png"
+    },
+    {
+      "filename": "tatami_height_00001.png",
+      "width": 2048,
+      "height": 2048,
+      "mode": "I;16",
+      "format": "PNG",
+      "bytes": 4901715,
+      "sha256": "088061f62e2f25e3ae7cf94d15f27698440792b0e42c997412bcfa135c70b7d5",
+      "map": "height",
+      "label": "Height (16-bit)",
+      "node_id": 82,
+      "history_filename": "tatami_height_00001.png"
+    },
+    {
+      "filename": "tatami_roughness_00001.png",
+      "width": 2048,
+      "height": 2048,
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 1011536,
+      "sha256": "e291163477aa6627643f1557081124e041850e4b178ab820fc6ca7a41a2520c8",
+      "map": "roughness",
+      "label": "Roughness",
+      "node_id": 66,
+      "history_filename": "tatami_roughness_00001.png"
+    },
+    {
+      "filename": "tatami_ao_00001.png",
+      "width": 2048,
+      "height": 2048,
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 1331139,
+      "sha256": "2d9b3e88f31cd51fdfd826e89dd5a6b22fcac3236f135da6995baf2f61532691",
+      "map": "ao",
+      "label": "Ambient occlusion",
+      "node_id": 79,
+      "history_filename": "tatami_ao_00001.png"
+    }
+  ],
+  "model_files": [
+    {
+      "path": "diffusion_models/qwen_image_edit_2509_int8_convrot.safetensors",
+      "bytes": 20499083752,
+      "sha256_expected": "638402843782296122f42f2ff557a63a9535c4fbc3f6978308042c8d0f4012b4",
+      "installed": true,
+      "installed_bytes": 20499083752
+    },
+    {
+      "path": "loras/comfy_tatami_ao.safetensors",
+      "bytes": 1703764632,
+      "sha256_expected": "42da1fdc5b1a8532a60c9558a0e2276f78362e2576257588ea64e30f27b98b5c",
+      "installed": true,
+      "installed_bytes": 1703764632
+    },
+    {
+      "path": "loras/comfy_tatami_basecolor.safetensors",
+      "bytes": 1703764632,
+      "sha256_expected": "fb97e312b490a2e073da00caaa06e5d188870d07ca9525c8b793ffd75b84696b",
+      "installed": true,
+      "installed_bytes": 1703764632
+    },
+    {
+      "path": "loras/comfy_tatami_height.safetensors",
+      "bytes": 1703764632,
+      "sha256_expected": "f609663cd0172cd1a3afdaa8298edde8880d8eaad81603a9cf468bc917a3005d",
+      "installed": true,
+      "installed_bytes": 1703764632
+    },
+    {
+      "path": "loras/comfy_tatami_normal.safetensors",
+      "bytes": 1703764632,
+      "sha256_expected": "abf70eb210157341aa0fb68da64f84e589fa51c8a7b2e23bab519998f5e60a67",
+      "installed": true,
+      "installed_bytes": 1703764632
+    },
+    {
+      "path": "loras/comfy_tatami_roughness.safetensors",
+      "bytes": 1703764632,
+      "sha256_expected": "f77284ce4e47e8c75f8514667d76ff1974cde3435673188e3930834587c0beaa",
+      "installed": true,
+      "installed_bytes": 1703764632
+    },
+    {
+      "path": "vae/marigold_v2_albedo_vae.safetensors",
+      "bytes": 253806278,
+      "sha256_expected": "91524d3ecafcbb25ceea3d7a76b09581eb27664fb1ba09996db3da2b1f91563f",
+      "installed": true,
+      "installed_bytes": 253806278
+    },
+    {
+      "path": "vae/marigold_v2_depth_log_stage2_vae.safetensors",
+      "bytes": 253806278,
+      "sha256_expected": "0c1a95f7410678a93b59ba42b3a069f50b54ff9f6e35525699eb8fcd63ce332c",
+      "installed": true,
+      "installed_bytes": 253806278
+    },
+    {
+      "path": "vae/marigold_v2_normals_vae.safetensors",
+      "bytes": 253806278,
+      "sha256_expected": "66db6213a47b53e8835df48c9977f06cd74c9a973c6f0ac4d65a725de03add71",
+      "installed": true,
+      "installed_bytes": 253806278
+    },
+    {
+      "path": "embeddings/marigold_v2_albedo_conditioning.safetensors",
+      "bytes": 2573432,
+      "sha256_expected": "f3d70cc7d4d37743e3f4da197b97a2d2847a8a172a50f86112642ecfa99834fd",
+      "installed": true,
+      "installed_bytes": 2573432
+    },
+    {
+      "path": "embeddings/marigold_v2_depth_conditioning.safetensors",
+      "bytes": 2422904,
+      "sha256_expected": "9f5c00a2df993136c541cdbc37bcfb81ab1ba81adaec25bfb9cbfff81edd7c9c",
+      "installed": true,
+      "installed_bytes": 2422904
+    },
+    {
+      "path": "embeddings/marigold_v2_normals_conditioning.safetensors",
+      "bytes": 2537592,
+      "sha256_expected": "a0f82526b471482dfb2c2403aa63582f7732241d706f1f5b0daeda88762eeb5f",
+      "installed": true,
+      "installed_bytes": 2537592
+    }
+  ],
+  "model_download_bytes": 29786859674,
+  "model_download_gib": 27.74,
+  "verified": {
+    "five_maps_written": true,
+    "all_outputs_2048x2048": true,
+    "all_12_model_files_size_match": true,
+    "workflow_status_success": true
+  }
+}
