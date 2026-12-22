@@ -7,10 +7,12 @@ Run from `atlas/web`:
 ```powershell
 node qa/run-world-audit.mjs        # static runtime audit of every env record
 node qa/run-traversal-audit.mjs    # real keyboard-input traversal / physics
-node qa/capture-inspection.mjs     # 33 multi-angle inspection plates (JPEG)
+node qa/run-phase2-audit.mjs       # Phase 2 asset groups + real keyboard bridge crossings
+node qa/capture-inspection.mjs     # 53 multi-angle inspection plates (JPEG)
 node qa/run-all.mjs                # all three (or --no-shots for audit only)
 python qa/make-inspection-sheet.py # optional: Pillow contact sheet from the plates
 python qa/make-benchmark-sheet.py  # optional: 12-plate authored-asset contact sheet
+python qa/make-phase2-sheet.py     # optional: Phase 2 district contact sheet
 ```
 
 Edge defaults to `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`; override with `EDGE_PATH`. Each runner binds an ephemeral `127.0.0.1` port, so it never collides with a preview server. Reports and plates are written to `qa/reports/current/`.
@@ -64,5 +66,26 @@ Drives actual `KeyboardEvent` inputs after pressing `V`, measuring real walk sta
   `atlas/benchmark/validation_report.json`. World/traversal audits still cover
   placement, grounding, colliders, routes and interactions; the new plates are
   evidence for visual review, not a substitute for it.
+
+## Phase 2 full world asset production (22 Dec 2026)
+
+- `run-phase2-audit.mjs` checks that every required Phase 2 asset group is
+  loaded, the Grass/Candy/Ice compositions exist, the eight primitive hamlet
+  cottages were replaced, and both authored arch bridges can be crossed with
+  real `W` keyboard input, measuring the climb to the crown
+  (Grass peak 21.55 m; Ice peak 25.82 m) and the descent to the far side.
+- `capture-inspection.mjs` now emits **53 plates**: the original 21, 12 Phase 1
+  benchmark plates, and 20 Phase 2 plates (`34-…53-phase2-*`).
+  `make-phase2-sheet.py` builds `phase2-contact-sheet.jpg` from those plates.
+- The manifest now has 85 entries; 36 of them are Phase 2 authored assets
+  (12 required production deliverables, including multi-GLB collections, plus
+  four Grass cottage variants, four Candy townhouses and the Ice pavilion).
+- World-audit coverage automatically includes every new record, collider,
+  footprint, ground-contact check, walkable ramp strip (26 bridge strips) and
+  navigation probe. `validate_assets.py` checks all 39 GLBs (3 benchmark + 36
+  Phase 2) for container/accessor/material/image integrity and web-copy sync.
+- Phase 2 GLBs are texture-budgeted by `atlas/benchmark/phase2/optimize_glb.py`
+  (512 px detail cap, 768 px hero cap, JPEG recompression with compacted binary
+  chunks); `.blend` sources retain the full original textures.
 
 Evidence is in [`reports/current/`](reports/current/): `world-audit.json/.md`, `traversal-audit.json/.md`, `inspection-shots.json`, `inspection-contact-sheet.jpg`, `shots/`.

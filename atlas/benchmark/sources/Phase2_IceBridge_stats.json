@@ -1,0 +1,73 @@
+{
+  "asset": "Phase2_IceBridge",
+  "objects": 11,
+  "vertices": 46755,
+  "triangles": 86454,
+  "materials": [
+    "bridge_ancient_ashlar",
+    "bridge_borealis_ice",
+    "bridge_deep_ice_core",
+    "bridge_frozen_bronze",
+    "bridge_heart_crystal",
+    "bridge_lantern_amber",
+    "bridge_niche_dark",
+    "bridge_niche_glow",
+    "bridge_rime_snow",
+    "bridge_rune_amber",
+    "bridge_rune_cyan"
+  ],
+  "bounds_blender_min": [
+    -8.122,
+    -2.595,
+    0.0
+  ],
+  "bounds_blender_max": [
+    8.152,
+    2.602,
+    8.519
+  ],
+  "size_xyz": [
+    16.274,
+    5.197,
+    8.519
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 7589160,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_IceBridge.glb",
+  "export_meshes": 11,
+  "source_stats": {
+    "asset": "Phase2_IceBridge",
+    "objects": 1555,
+    "vertices": 46755,
+    "triangles": 86454,
+    "materials": [
+      "bridge_ancient_ashlar",
+      "bridge_borealis_ice",
+      "bridge_deep_ice_core",
+      "bridge_frozen_bronze",
+      "bridge_heart_crystal",
+      "bridge_lantern_amber",
+      "bridge_niche_dark",
+      "bridge_niche_glow",
+      "bridge_rime_snow",
+      "bridge_rune_amber",
+      "bridge_rune_cyan"
+    ],
+    "bounds_blender_min": [
+      -8.122,
+      -2.595,
+      0.0
+    ],
+    "bounds_blender_max": [
+      8.152,
+      2.602,
+      8.519
+    ],
+    "size_xyz": [
+      16.274,
+      5.197,
+      8.519
+    ],
+    "blender": "5.3.1"
+  }
+}

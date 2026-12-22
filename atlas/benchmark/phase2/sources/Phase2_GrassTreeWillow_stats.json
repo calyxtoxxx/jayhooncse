@@ -1,0 +1,59 @@
+{
+  "asset": "Phase2_GrassTreeWillow",
+  "objects": 4,
+  "vertices": 29566,
+  "triangles": 28268,
+  "materials": [
+    "grass_tree_willow_bark",
+    "grass_tree_willow_leaf",
+    "grass_tree_willow_leaf_young",
+    "grass_tree_willow_twig"
+  ],
+  "bounds_blender_min": [
+    -3.626,
+    -5.791,
+    -0.259
+  ],
+  "bounds_blender_max": [
+    9.479,
+    6.961,
+    11.269
+  ],
+  "size_xyz": [
+    13.105,
+    12.753,
+    11.528
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 3146988,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_GrassTreeWillow.glb",
+  "export_meshes": 4,
+  "source_stats": {
+    "asset": "Phase2_GrassTreeWillow",
+    "objects": 310,
+    "vertices": 29566,
+    "triangles": 28268,
+    "materials": [
+      "grass_tree_willow_bark",
+      "grass_tree_willow_leaf",
+      "grass_tree_willow_leaf_young",
+      "grass_tree_willow_twig"
+    ],
+    "bounds_blender_min": [
+      -3.626,
+      -5.791,
+      -0.259
+    ],
+    "bounds_blender_max": [
+      9.479,
+      6.961,
+      11.269
+    ],
+    "size_xyz": [
+      13.105,
+      12.753,
+      11.528
+    ],
+    "blender": "5.3.1"
+  }
+}

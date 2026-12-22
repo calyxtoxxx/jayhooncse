@@ -1,0 +1,97 @@
+{
+  "asset": "Phase2_CandyDisplayCart",
+  "objects": 23,
+  "vertices": 9626,
+  "triangles": 17916,
+  "materials": [
+    "candy_biscuit_crumb",
+    "candy_brass",
+    "candy_cherry_blush",
+    "candy_cherry_glaze",
+    "candy_clear_glass",
+    "candy_cocoa_ink",
+    "candy_dark_chocolate",
+    "candy_gold_leaf",
+    "candy_gold_polished",
+    "candy_licorice_strap",
+    "candy_lilac_icing",
+    "candy_milk_chocolate",
+    "candy_mint_enamel",
+    "candy_mint_gloss",
+    "candy_peppermint_cane",
+    "candy_porcelain",
+    "candy_pulled_sugar",
+    "candy_rose_enamel",
+    "candy_rose_gloss",
+    "candy_stripe_cloth",
+    "candy_swirl_glaze",
+    "candy_vanilla_icing",
+    "candy_wrought_iron"
+  ],
+  "bounds_blender_min": [
+    -0.793,
+    -0.663,
+    0.007
+  ],
+  "bounds_blender_max": [
+    0.793,
+    0.643,
+    2.123
+  ],
+  "size_xyz": [
+    1.585,
+    1.306,
+    2.117
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 2495992,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_CandyDisplayCart.glb",
+  "export_meshes": 23,
+  "source_stats": {
+    "asset": "Phase2_CandyDisplayCart",
+    "objects": 200,
+    "vertices": 9626,
+    "triangles": 17916,
+    "materials": [
+      "candy_biscuit_crumb",
+      "candy_brass",
+      "candy_cherry_blush",
+      "candy_cherry_glaze",
+      "candy_clear_glass",
+      "candy_cocoa_ink",
+      "candy_dark_chocolate",
+      "candy_gold_leaf",
+      "candy_gold_polished",
+      "candy_licorice_strap",
+      "candy_lilac_icing",
+      "candy_milk_chocolate",
+      "candy_mint_enamel",
+      "candy_mint_gloss",
+      "candy_peppermint_cane",
+      "candy_porcelain",
+      "candy_pulled_sugar",
+      "candy_rose_enamel",
+      "candy_rose_gloss",
+      "candy_stripe_cloth",
+      "candy_swirl_glaze",
+      "candy_vanilla_icing",
+      "candy_wrought_iron"
+    ],
+    "bounds_blender_min": [
+      -0.793,
+      -0.663,
+      0.007
+    ],
+    "bounds_blender_max": [
+      0.793,
+      0.643,
+      2.123
+    ],
+    "size_xyz": [
+      1.585,
+      1.306,
+      2.117
+    ],
+    "blender": "5.3.1"
+  }
+}

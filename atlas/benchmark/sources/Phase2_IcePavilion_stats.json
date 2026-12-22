@@ -1,0 +1,71 @@
+{
+  "asset": "Phase2_IcePavilion",
+  "objects": 10,
+  "vertices": 18965,
+  "triangles": 35640,
+  "materials": [
+    "pav_ancient_ashlar",
+    "pav_borealis_ice",
+    "pav_frozen_bronze",
+    "pav_glacier_ice",
+    "pav_heart_crystal",
+    "pav_lantern_amber",
+    "pav_rime_snow",
+    "pav_rune_amber",
+    "pav_rune_cyan",
+    "pav_silver_thread"
+  ],
+  "bounds_blender_min": [
+    -2.374,
+    -2.315,
+    0.0
+  ],
+  "bounds_blender_max": [
+    2.353,
+    2.56,
+    5.67
+  ],
+  "size_xyz": [
+    4.727,
+    4.875,
+    5.67
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 4168132,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_IcePavilion.glb",
+  "export_meshes": 10,
+  "source_stats": {
+    "asset": "Phase2_IcePavilion",
+    "objects": 491,
+    "vertices": 18965,
+    "triangles": 35640,
+    "materials": [
+      "pav_ancient_ashlar",
+      "pav_borealis_ice",
+      "pav_frozen_bronze",
+      "pav_glacier_ice",
+      "pav_heart_crystal",
+      "pav_lantern_amber",
+      "pav_rime_snow",
+      "pav_rune_amber",
+      "pav_rune_cyan",
+      "pav_silver_thread"
+    ],
+    "bounds_blender_min": [
+      -2.374,
+      -2.315,
+      0.0
+    ],
+    "bounds_blender_max": [
+      2.353,
+      2.56,
+      5.67
+    ],
+    "size_xyz": [
+      4.727,
+      4.875,
+      5.67
+    ],
+    "blender": "5.3.1"
+  }
+}

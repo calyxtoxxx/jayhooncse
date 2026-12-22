@@ -268,15 +268,19 @@ def frosting(folder="candy", stem="frosting_cream", tint="#f3e6d1", shade="#d9b8
     pipe = 0.5 + 0.5 * np.cos(swirl_phase)
     mid = spectral_noise(SIZE, 520, 2.0)
     fine = spectral_noise(SIZE, 521, 0.9)
-    # Soft, hand-piped meringue: the relief lives mainly in the normal map and
-    # modelled piping; albedo only whispers the ridges instead of turning every
-    # surface into a hard zebra stripe.
-    h = 0.34 + 0.34 * pipe ** 1.15 + 0.20 * mid + 0.07 * fine
-    base = mix(solid(shade), solid(tint), smoothstep(0.16, 0.88, 0.72 * pipe + 0.28 * mid + 0.08)[..., None])
-    base = mix(base, solid(highlight), (smoothstep(0.74, 0.98, pipe) * 0.26)[..., None])
-    base *= (0.96 + 0.07 * fine[..., None])
+    # Phase-2 correction: hand-piped meringue should read as a soft, slightly
+    # uneven sugar shell, not a hard wavy stripe.  The modelled ropes, beads,
+    # ribs and geometry supply the primary relief; albedo stays nearly uniform
+    # and the normal map carries only gentle hand-worked undulation.
+    h = 0.44 + 0.14 * pipe ** 1.3 + 0.28 * mid + 0.08 * fine
+    # Keep albedo almost pattern-free: soft handmade mottling only.  Piping,
+    # ribs, swags and beads are modelled; the normal map gives only gentle
+    # undulation so there is no zebra/wave pattern in the surface colour.
+    base = mix(solid(shade), solid(tint), smoothstep(0.20, 0.86, 0.82 * mid + 0.18 * fine + 0.04)[..., None])
+    base = mix(base, solid(highlight), (smoothstep(0.86, 0.995, pipe) * 0.055)[..., None])
+    base *= (0.985 + 0.03 * fine[..., None])
     r = clamp01(0.34 + 0.22 * (sf := spectral_noise(SIZE, 522, 1.8)) + 0.06 * (fine - 0.5))
-    write_maps(folder, stem, base, h, r, strength=3.8)
+    write_maps(folder, stem, base, h, r, strength=1.8)
 
 
 def candy_thread():

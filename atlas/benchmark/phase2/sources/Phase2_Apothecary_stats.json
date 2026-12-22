@@ -1,0 +1,111 @@
+{
+  "asset": "Phase2_Apothecary",
+  "objects": 26,
+  "vertices": 70897,
+  "triangles": 128436,
+  "materials": [
+    "p2g_apoth_bloom_gold",
+    "p2g_apoth_bloom_white",
+    "p2g_apoth_brass",
+    "p2g_apoth_ceramic",
+    "p2g_apoth_copper",
+    "p2g_apoth_cork",
+    "p2g_apoth_door_teal",
+    "p2g_apoth_embers",
+    "p2g_apoth_fieldstone",
+    "p2g_apoth_forged_iron",
+    "p2g_apoth_glass_amber",
+    "p2g_apoth_glass_green",
+    "p2g_apoth_herb_green",
+    "p2g_apoth_herb_light",
+    "p2g_apoth_honey_glass",
+    "p2g_apoth_interior_plaster",
+    "p2g_apoth_lantern_flame",
+    "p2g_apoth_lavender",
+    "p2g_apoth_oak_sage",
+    "p2g_apoth_plaster_lime",
+    "p2g_apoth_quench_water",
+    "p2g_apoth_slate_blue",
+    "p2g_apoth_slate_green",
+    "p2g_apoth_soot_dark",
+    "p2g_apoth_terracotta",
+    "p2g_apoth_verdigris"
+  ],
+  "bounds_blender_min": [
+    -3.963,
+    -3.812,
+    -0.18
+  ],
+  "bounds_blender_max": [
+    3.854,
+    5.104,
+    10.099
+  ],
+  "size_xyz": [
+    7.817,
+    8.917,
+    10.279
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 10049848,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_Apothecary.glb",
+  "export_meshes": 26,
+  "source_stats": {
+    "asset": "Phase2_Apothecary",
+    "objects": 2496,
+    "vertices": 70897,
+    "triangles": 128436,
+    "materials": [
+      "p2g_apoth_bloom_gold",
+      "p2g_apoth_bloom_white",
+      "p2g_apoth_brass",
+      "p2g_apoth_ceramic",
+      "p2g_apoth_copper",
+      "p2g_apoth_cork",
+      "p2g_apoth_door_teal",
+      "p2g_apoth_embers",
+      "p2g_apoth_fieldstone",
+      "p2g_apoth_forged_iron",
+      "p2g_apoth_glass_amber",
+      "p2g_apoth_glass_green",
+      "p2g_apoth_herb_green",
+      "p2g_apoth_herb_light",
+      "p2g_apoth_honey_glass",
+      "p2g_apoth_interior_plaster",
+      "p2g_apoth_lantern_flame",
+      "p2g_apoth_lavender",
+      "p2g_apoth_oak_sage",
+      "p2g_apoth_plaster_lime",
+      "p2g_apoth_quench_water",
+      "p2g_apoth_slate_blue",
+      "p2g_apoth_slate_green",
+      "p2g_apoth_soot_dark",
+      "p2g_apoth_terracotta",
+      "p2g_apoth_verdigris"
+    ],
+    "bounds_blender_min": [
+      -3.963,
+      -3.812,
+      -0.18
+    ],
+    "bounds_blender_max": [
+      3.854,
+      5.104,
+      10.099
+    ],
+    "size_xyz": [
+      7.817,
+      8.917,
+      10.279
+    ],
+    "blender": "5.3.1"
+  },
+  "texture_sets": [
+    "phase2_grass_build/plaster_apoth",
+    "oak_sage",
+    "slate_green",
+    "slate_blue",
+    "stone_cool"
+  ],
+  "build_seconds": 38.8
+}

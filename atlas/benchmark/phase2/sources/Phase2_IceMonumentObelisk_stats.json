@@ -1,0 +1,69 @@
+{
+  "asset": "Phase2_IceMonumentObelisk",
+  "objects": 9,
+  "vertices": 5759,
+  "triangles": 10670,
+  "materials": [
+    "relic_aurora_cyan",
+    "relic_carved_ice",
+    "relic_deep_void",
+    "relic_frost_bronze",
+    "relic_glacier_blue",
+    "relic_glow_crystal",
+    "relic_packed_snow",
+    "relic_rime_stone",
+    "relic_rune_cyan"
+  ],
+  "bounds_blender_min": [
+    -1.658,
+    -1.714,
+    -0.05
+  ],
+  "bounds_blender_max": [
+    1.658,
+    1.701,
+    5.394
+  ],
+  "size_xyz": [
+    3.316,
+    3.415,
+    5.444
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 3034476,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_IceMonumentObelisk.glb",
+  "export_meshes": 9,
+  "source_stats": {
+    "asset": "Phase2_IceMonumentObelisk",
+    "objects": 210,
+    "vertices": 5759,
+    "triangles": 10670,
+    "materials": [
+      "relic_aurora_cyan",
+      "relic_carved_ice",
+      "relic_deep_void",
+      "relic_frost_bronze",
+      "relic_glacier_blue",
+      "relic_glow_crystal",
+      "relic_packed_snow",
+      "relic_rime_stone",
+      "relic_rune_cyan"
+    ],
+    "bounds_blender_min": [
+      -1.658,
+      -1.714,
+      -0.05
+    ],
+    "bounds_blender_max": [
+      1.658,
+      1.701,
+      5.394
+    ],
+    "size_xyz": [
+      3.316,
+      3.415,
+      5.444
+    ],
+    "blender": "5.3.1"
+  }
+}

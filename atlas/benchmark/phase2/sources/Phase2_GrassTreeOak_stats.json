@@ -1,0 +1,59 @@
+{
+  "asset": "Phase2_GrassTreeOak",
+  "objects": 4,
+  "vertices": 45085,
+  "triangles": 34702,
+  "materials": [
+    "grass_tree_oak_bark",
+    "grass_tree_oak_leaf",
+    "grass_tree_oak_leaf_young",
+    "grass_tree_oak_twig"
+  ],
+  "bounds_blender_min": [
+    -9.058,
+    -9.11,
+    -0.239
+  ],
+  "bounds_blender_max": [
+    7.866,
+    6.909,
+    12.152
+  ],
+  "size_xyz": [
+    16.923,
+    16.02,
+    12.391
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 3561152,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_GrassTreeOak.glb",
+  "export_meshes": 4,
+  "source_stats": {
+    "asset": "Phase2_GrassTreeOak",
+    "objects": 293,
+    "vertices": 45085,
+    "triangles": 34702,
+    "materials": [
+      "grass_tree_oak_bark",
+      "grass_tree_oak_leaf",
+      "grass_tree_oak_leaf_young",
+      "grass_tree_oak_twig"
+    ],
+    "bounds_blender_min": [
+      -9.058,
+      -9.11,
+      -0.239
+    ],
+    "bounds_blender_max": [
+      7.866,
+      6.909,
+      12.152
+    ],
+    "size_xyz": [
+      16.923,
+      16.02,
+      12.391
+    ],
+    "blender": "5.3.1"
+  }
+}

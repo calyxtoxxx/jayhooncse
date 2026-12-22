@@ -1,0 +1,85 @@
+{
+  "asset": "Phase2_GrassCottageB",
+  "objects": 16,
+  "vertices": 28407,
+  "triangles": 51716,
+  "materials": [
+    "gvb_bloom_cream",
+    "gvb_bloom_gold",
+    "gvb_bloom_lilac",
+    "gvb_brass",
+    "gvb_copper",
+    "gvb_cream_plaster",
+    "gvb_fieldstone",
+    "gvb_forged_iron",
+    "gvb_leaf",
+    "gvb_oak",
+    "gvb_potting_soil",
+    "gvb_slate_blue",
+    "gvb_slate_moss",
+    "gvb_stem",
+    "gvb_terracotta",
+    "gvb_window_glow"
+  ],
+  "bounds_blender_min": [
+    -4.393,
+    -3.09,
+    -4.35
+  ],
+  "bounds_blender_max": [
+    3.741,
+    4.967,
+    8.368
+  ],
+  "size_xyz": [
+    8.134,
+    8.057,
+    12.718
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 6207796,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_GrassCottageB.glb",
+  "export_meshes": 16,
+  "source_stats": {
+    "asset": "Phase2_GrassCottageB",
+    "objects": 914,
+    "vertices": 28407,
+    "triangles": 51716,
+    "materials": [
+      "gvb_bloom_cream",
+      "gvb_bloom_gold",
+      "gvb_bloom_lilac",
+      "gvb_brass",
+      "gvb_copper",
+      "gvb_cream_plaster",
+      "gvb_fieldstone",
+      "gvb_forged_iron",
+      "gvb_leaf",
+      "gvb_oak",
+      "gvb_potting_soil",
+      "gvb_slate_blue",
+      "gvb_slate_moss",
+      "gvb_stem",
+      "gvb_terracotta",
+      "gvb_window_glow"
+    ],
+    "bounds_blender_min": [
+      -4.393,
+      -3.09,
+      -4.35
+    ],
+    "bounds_blender_max": [
+      3.741,
+      4.967,
+      8.368
+    ],
+    "size_xyz": [
+      8.134,
+      8.057,
+      12.718
+    ],
+    "blender": "5.3.1"
+  },
+  "glb_mb": 5.92,
+  "phase": "phase2_grass_variants"
+}

@@ -1,0 +1,85 @@
+{
+  "asset": "Phase2_CandyPlanter",
+  "objects": 17,
+  "vertices": 9071,
+  "triangles": 17610,
+  "materials": [
+    "candy_cherry_blush",
+    "candy_cherry_glaze",
+    "candy_gingerbread_dark",
+    "candy_gold_leaf",
+    "candy_gold_polished",
+    "candy_icing_mint",
+    "candy_icing_rose",
+    "candy_lilac_icing",
+    "candy_mint_gloss",
+    "candy_mint_leaf",
+    "candy_peppermint_cane",
+    "candy_pistachio_macaron",
+    "candy_porcelain",
+    "candy_rose_gloss",
+    "candy_strawberry_macaron",
+    "candy_swirl_glaze",
+    "candy_vanilla_icing"
+  ],
+  "bounds_blender_min": [
+    -0.433,
+    -0.416,
+    0.009
+  ],
+  "bounds_blender_max": [
+    0.421,
+    0.436,
+    1.965
+  ],
+  "size_xyz": [
+    0.855,
+    0.851,
+    1.957
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 2946264,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_CandyPlanter.glb",
+  "export_meshes": 17,
+  "source_stats": {
+    "asset": "Phase2_CandyPlanter",
+    "objects": 141,
+    "vertices": 9071,
+    "triangles": 17610,
+    "materials": [
+      "candy_cherry_blush",
+      "candy_cherry_glaze",
+      "candy_gingerbread_dark",
+      "candy_gold_leaf",
+      "candy_gold_polished",
+      "candy_icing_mint",
+      "candy_icing_rose",
+      "candy_lilac_icing",
+      "candy_mint_gloss",
+      "candy_mint_leaf",
+      "candy_peppermint_cane",
+      "candy_pistachio_macaron",
+      "candy_porcelain",
+      "candy_rose_gloss",
+      "candy_strawberry_macaron",
+      "candy_swirl_glaze",
+      "candy_vanilla_icing"
+    ],
+    "bounds_blender_min": [
+      -0.433,
+      -0.416,
+      0.009
+    ],
+    "bounds_blender_max": [
+      0.421,
+      0.436,
+      1.965
+    ],
+    "size_xyz": [
+      0.855,
+      0.851,
+      1.957
+    ],
+    "blender": "5.3.1"
+  }
+}

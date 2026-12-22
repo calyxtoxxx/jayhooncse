@@ -1,0 +1,87 @@
+{
+  "asset": "Phase2_CandyTownhouseD",
+  "objects": 18,
+  "vertices": 36055,
+  "triangles": 68843,
+  "materials": [
+    "ct_d_berry_window",
+    "ct_d_brass",
+    "ct_d_buttercream_yellow",
+    "ct_d_chocolate_timber",
+    "ct_d_clear_glass",
+    "ct_d_dark_chocolate",
+    "ct_d_gingerbread_cookie",
+    "ct_d_gingerbread_roof",
+    "ct_d_gold_leaf",
+    "ct_d_honey_window",
+    "ct_d_mint_icing",
+    "ct_d_mint_leaf",
+    "ct_d_oven_lamp",
+    "ct_d_peppermint_red",
+    "ct_d_pink_icing",
+    "ct_d_rose_frosting",
+    "ct_d_royal_icing",
+    "ct_d_wafer_wall"
+  ],
+  "bounds_blender_min": [
+    -3.97,
+    -3.57,
+    -0.27
+  ],
+  "bounds_blender_max": [
+    3.97,
+    4.175,
+    10.84
+  ],
+  "size_xyz": [
+    7.94,
+    7.745,
+    11.11
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 6749912,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_CandyTownhouseD.glb",
+  "export_meshes": 18,
+  "source_stats": {
+    "asset": "Phase2_CandyTownhouseD",
+    "objects": 825,
+    "vertices": 36055,
+    "triangles": 68843,
+    "materials": [
+      "ct_d_berry_window",
+      "ct_d_brass",
+      "ct_d_buttercream_yellow",
+      "ct_d_chocolate_timber",
+      "ct_d_clear_glass",
+      "ct_d_dark_chocolate",
+      "ct_d_gingerbread_cookie",
+      "ct_d_gingerbread_roof",
+      "ct_d_gold_leaf",
+      "ct_d_honey_window",
+      "ct_d_mint_icing",
+      "ct_d_mint_leaf",
+      "ct_d_oven_lamp",
+      "ct_d_peppermint_red",
+      "ct_d_pink_icing",
+      "ct_d_rose_frosting",
+      "ct_d_royal_icing",
+      "ct_d_wafer_wall"
+    ],
+    "bounds_blender_min": [
+      -3.97,
+      -3.57,
+      -0.27
+    ],
+    "bounds_blender_max": [
+      3.97,
+      4.175,
+      10.84
+    ],
+    "size_xyz": [
+      7.94,
+      7.745,
+      11.11
+    ],
+    "blender": "5.3.1"
+  }
+}

@@ -25,6 +25,11 @@ try {
     heroCottage: __atlasDebug.env.records.filter(r=>r.assetKey==='heroCottage').map(r=>({x:r.footprint.x,z:r.footprint.z,y:r.support.supportY,rot:r.footprint.rot})),
     heroShop: __atlasDebug.env.records.filter(r=>r.assetKey==='heroCandyShop').map(r=>({x:r.footprint.x,z:r.footprint.z,y:r.support.supportY})),
     heroGate: __atlasDebug.env.records.filter(r=>r.assetKey==='heroIceGate').map(r=>({x:r.footprint.x,z:r.footprint.z,y:r.support.supportY})),
+    p2: (()=>{
+      const S=(r)=>r?({x:r.footprint.x,z:r.footprint.z,y:+(r.support?.supportY??r.root?.position.y??0),rot:r.footprint.rot??r.root?.rotation.y??0,hx:r.footprint.hx,hz:r.footprint.hz,r:r.footprint.r,kind:r.kind,key:r.assetKey}):null;
+      const g=window.__phase2GrassSummary||{}, c=window.__phase2CandySummary||{}, i=window.__phase2IceSummary||{};
+      return { g:{inn:S(g.inn),apo:S(g.apothecary),bridge:S(g.bridge),trees:__atlasDebug.env.records.filter(r=>r.phase2?.tag==='Authored village tree').slice(0,10).map(S)}, c:{fountain:S(c.fountain),clock:S(c.clocktower),car:(c.carriages||[]).map(S),furn:(c.furniture||[]).map(S)}, i:{palace:S(i.palace),bridge:S(i.bridge),pavilion:S(i.pavilion),statues:(i.statues||[]).map(S),lanterns:(i.lanterns||[]).map(S),crystals:(i.crystals||[]).map(S)} };
+    })(),
   })`));
   const W = { candy: [455, 30, -325], ice: [-470, 21, 190] };
   const shots = [];
@@ -92,6 +97,78 @@ try {
     add('32-benchmark-gate-crown', [hgate.x + 36, hgate.y + 40, hgate.z + 24], [hgate.x, hgate.y + 37, hgate.z + 11], 48);
     add('33-benchmark-gate-materials', [hgate.x + 11.0, hgate.y + 5.0, hgate.z - 8.0], [hgate.x + 2.0, hgate.y + 7.2, hgate.z - 8.2], 42);
   }
+
+  // Phase 2 authored district assets + new village/plaza/palace compositions.
+  const p2 = layout.p2 || {};
+  const p2fwd = (rec, dist, side, lift, targetLift, fov, name, tFwd = 0, camLift = lift) => {
+    const dx = 44.07 - rec.x, dz = -24.08 - rec.z, l = Math.hypot(dx, dz) || 1, fx = dx / l, fz = dz / l, rx = -fz, rz = fx;
+    add(name, [rec.x + fx * dist + rx * side, rec.y + camLift, rec.z + fz * dist + rz * side], [rec.x + fx * tFwd, rec.y + targetLift, rec.z + fz * tFwd], fov);
+  };
+  if (p2.g?.inn) {
+    const n = p2.g.inn;
+    add('34-phase2-grass-inn-full', [n.x + 10.0, n.y + 6.0, n.z - 15.5], [n.x, n.y + 4.9, n.z - 0.5], 46);
+    add('35-phase2-grass-inn-bakery-detail', [n.x + 7.5, n.y + 3.2, n.z - 11.5], [n.x + 1.5, n.y + 3.0, n.z - 2.0], 42);
+  }
+  if (p2.g?.apo) p2fwd(p2.g.apo, 12.8, 4.6, 4.6, 4.6, 46, '36-phase2-grass-apothecary-full', 0.3, 4.9);
+  if (p2.g?.bridge) {
+    const b = p2.g.bridge, rot = b.rot || 0;
+    let px = Math.sin(rot), pz = Math.cos(rot);
+    if (px * (44.07 - b.x) + pz * (-24.08 - b.z) < 0) { px = -px; pz = -pz; }
+    add('37-phase2-grass-bridge-brook', [b.x + px * 9.5 + Math.cos(rot) * 6.0, b.y + 7.2, b.z + pz * 9.5 - Math.sin(rot) * 6.0], [b.x, b.y + 1.0, b.z], 46);
+  }
+  add('38-phase2-grass-village-wide', [68, 45, -64], [33, 27, -24], 55);
+  if (p2.g?.trees?.length) {
+    const tr = p2.g.trees[0];
+    add('39-phase2-grass-tree-close', [tr.x + 6.5, tr.y + 4.2, tr.z + 7.5], [tr.x, tr.y + 4.4, tr.z], 46);
+  }
+  const baseCandy = await th(W.candy[0], W.candy[2]);
+  const baseIce = await th(W.ice[0], W.ice[2]);
+  if (p2.c?.fountain) {
+    const f = p2.c.fountain, fx = f.x - W.candy[0], fz = f.z - W.candy[2];
+    add('40-phase2-candy-fountain-full', [f.x, baseCandy + 12.4, f.z + 7.8], [f.x, f.y + 3.3, f.z], 50);
+    add('41-phase2-candy-fountain-plaza', [W.candy[0] - 36, baseCandy + 18.0, W.candy[2] + 25], [W.candy[0] - 43, baseCandy + 4.2, W.candy[2] + 33], 58);
+  }
+  if (p2.c?.clock) {
+    const k = p2.c.clock;
+    add('42-phase2-candy-clocktower', [W.candy[0] - 45, baseCandy + 7.5, W.candy[2] + 48], [k.x, k.y + 10.4, k.z], 55);
+  }
+  add('43-phase2-candy-market-street', [W.candy[0] - 87, baseCandy + 3.2, W.candy[2] - 0.4], [W.candy[0] - 58, baseCandy + 4.0, W.candy[2] - 0.8], 58);
+  if (p2.c?.car?.length) {
+    const ca = p2.c.car[0], rr = ca.rot || 0;
+    const fx = -Math.sin(rr), fz = -Math.cos(rr), rx = Math.cos(rr), rz = -Math.sin(rr);
+    add('44-phase2-candy-carriage-close', [ca.x + fx * 7.0 + rx * 4.2, ca.y + 2.4, ca.z + fz * 7.0 + rz * 4.2], [ca.x, ca.y + 1.75, ca.z], 42);
+  }
+  const p2cart = (p2.c?.furn || []).find((q) => q.key === 'Phase2_CandyDisplayCart');
+  if (p2cart) {
+    const fx = Math.sin(p2cart.rot || 0), fz = Math.cos(p2cart.rot || 0);
+    add('45-phase2-candy-display-cart', [p2cart.x - fx * 4.8 + 2.6, p2cart.y + 2.3, p2cart.z - fz * 4.8 + 1.2], [p2cart.x, p2cart.y + 1.15, p2cart.z], 43);
+  }
+  if (p2.i?.palace) {
+    const p = p2.i.palace;
+    let dx = (W.ice[0] + 112) - p.x, dz = W.ice[2] - p.z; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+    const rx = -dz, rz = dx;
+    add('46-phase2-ice-palace-full', [p.x + dx * 31 + rx * 22, baseIce + 16.5, p.z + dz * 31 + rz * 22], [p.x, p.y + 17.2, p.z], 50);
+    add('47-phase2-ice-palace-gameplay', [p.x + dx * 19.0 + rx * 2.5, baseIce + 2.3, p.z + dz * 19.0 + rz * 2.5], [p.x, p.y + 14.0, p.z], 58);
+    add('48-phase2-ice-palace-portal', [p.x + dx * 13.2 + rx * 1.4, baseIce + 3.3, p.z + dz * 13.2 + rz * 1.4], [p.x, p.y + 6.8, p.z], 48);
+  }
+  if (p2.i?.bridge) {
+    const b = p2.i.bridge, rr = b.rot || 0;
+    const px = Math.sin(rr), pz = Math.cos(rr); // local +Y side of the bridge
+    let dx = (W.ice[0] + 112) - b.x, dz = W.ice[2] - b.z; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+    add('49-phase2-ice-bridge-approach', [b.x + px * 12.5 - dx * 1.2, b.y + 8.2, b.z + pz * 12.5 - dz * 1.2], [b.x, b.y + 3.9, b.z], 48);
+    add('50-phase2-ice-bridge-landing', [b.x - dx * 11.2 + px * 4.4, baseIce + 3.5, b.z - dz * 11.2 + pz * 4.4], [b.x - dx * 1.0, b.y + 5.0, b.z - dz * 1.0], 47);
+  }
+  if (p2.i?.crystals?.length) {
+    const c = p2.i.crystals[0], p = p2.i.palace || c;
+    let dx = p.x - c.x, dz = p.z - c.z; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+    add('51-phase2-ice-crystal-garden', [c.x + dx * 9.5 + (-dz) * 4.2, baseIce + 4.9, c.z + dz * 9.5 + dx * 4.2], [c.x, baseIce + 3.2, c.z], 46);
+  }
+  if (p2.i?.statues?.length) {
+    const st = p2.i.statues[0], target = p2.i.bridge || p2.i.palace || st;
+    let dx = target.x - st.x, dz = target.z - st.z; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+    add('52-phase2-ice-sentinel-statue', [st.x + dx * 8.5 + (-dz) * 3.0, baseIce + 3.6, st.z + dz * 8.5 + dx * 3.0], [st.x, st.y + 3.4, st.z], 44);
+  }
+  add('53-phase2-ice-skyline-crystals', [W.ice[0] + 28, baseIce + 48, W.ice[2] + 22], [W.ice[0] + 76, baseIce + 28, W.ice[2] - 24], 56);
 
   const manifest = { generatedAt: new Date().toISOString(), url: server.url + '/index.html?chars=1', viewport: '1600x900', shots: [] };
   for (const s of shots) {

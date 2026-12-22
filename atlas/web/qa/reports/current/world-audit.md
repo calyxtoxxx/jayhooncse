@@ -1,18 +1,18 @@
 # World geometry, placement, collision & navigation audit
 
-Generated: 2026-12-22T02:58:31.613Z
-URL: `http://127.0.0.1:63602/index.html?chars=1` at 1600x900 · headless Microsoft Edge via CDP
+Generated: 2026-12-22T04:21:46.217Z
+URL: `http://127.0.0.1:61151/index.html?chars=1` at 1600x900 · headless Microsoft Edge via CDP
 
 ## Result
 
-- **Environment records inspected:** 807
-- **Asset manifest:** 49/49 loaded; missing: none
+- **Environment records inspected:** 905
+- **Asset manifest:** 85/85 loaded; missing: none
 - **Runtime:** page exceptions 0, console errors 0
-- **Colliders:** 639 player colliders + 2 curtain rings
-- **Scene:** 3082 meshes, 2,782,117 triangles
+- **Colliders:** 725 player colliders + 2 curtain rings
+- **Scene:** 3980 meshes, 7,355,209 triangles
 - **Failure groups:** none
 
-Physical classes: static-solid 632 · interactive 1 · decorative-non-solid 168 · walkable-surface 4 · dynamic 2
+Physical classes: static-solid 716 · interactive 1 · decorative-non-solid 182 · walkable-surface 4 · dynamic 2
 
 ## 1. Asset bounds, pivots and missing assets
 
@@ -25,6 +25,42 @@ Physical classes: static-solid 632 · interactive 1 · decorative-non-solid 168 
 | heroCottage | -4.25 | 10.33 | 8.737 × 14.58 × 9.913 | -0.027 / 3.04 / -0.547 | 24 | 150673 | above base (hanging/pivot) |
 | heroCandyShop | -0.25 | 18.62 | 9.156 × 18.87 × 8.02 | -0.301 / 9.185 / -0.125 | 23 | 380995 | above base (hanging/pivot) |
 | heroIceGate | -1.725 | 53.01 | 17.505 × 54.735 × 49.451 | -0.74 / 25.643 / -0.774 | 13 | 206964 | above base (hanging/pivot) |
+| Phase2_GrassInn | -0.17 | 11.47 | 10.11 × 11.64 × 10.274 | 0 / 5.65 / -0.938 | 24 | 129042 | above base (hanging/pivot) |
+| Phase2_Apothecary | -0.18 | 10.099 | 7.817 × 10.279 × 8.917 | -0.054 / 4.959 / -0.646 | 26 | 128436 | above base (hanging/pivot) |
+| Phase2_GrassBridge | -0.189 | 2.411 | 16.82 × 2.6 × 4.13 | 0 / 1.111 / 0 | 11 | 74708 | above base (hanging/pivot) |
+| Phase2_GrassTreeOak | -0.239 | 12.152 | 16.923 × 12.391 × 16.02 | -0.596 / 5.956 / 1.101 | 4 | 34702 | above base (hanging/pivot) |
+| Phase2_GrassTreeBirch | -0.215 | 12.838 | 9.867 × 13.053 × 8.913 | 0.544 / 6.312 / -0.146 | 4 | 28152 | above base (hanging/pivot) |
+| Phase2_GrassTreePine | -0.238 | 16.092 | 8.477 × 16.33 × 8.999 | 0.3 / 7.927 / -0.565 | 3 | 34348 | above base (hanging/pivot) |
+| Phase2_GrassTreeWillow | -0.259 | 11.269 | 13.105 × 11.528 × 12.753 | 2.927 / 5.505 / -0.585 | 4 | 28268 | above base (hanging/pivot) |
+| Phase2_GrassCottageA | -4.35 | 8.936 | 7.826 × 13.286 × 8.949 | -0.158 / 2.293 / -0.958 | 17 | 50348 | above base (hanging/pivot) |
+| Phase2_GrassCottageB | -4.35 | 8.368 | 8.134 × 12.718 × 8.057 | -0.326 / 2.009 / -0.939 | 16 | 51716 | above base (hanging/pivot) |
+| Phase2_GrassCottageC | -4.35 | 9.502 | 8.696 × 13.852 × 8.696 | 0.198 / 2.576 / -1.023 | 15 | 54794 | above base (hanging/pivot) |
+| Phase2_GrassCottageD | -4.35 | 8.311 | 7.085 × 12.661 × 8.172 | 0.04 / 1.98 / -1.02 | 16 | 49348 | above base (hanging/pivot) |
+| Phase2_CandyFountain | 0 | 7.575 | 6.481 × 7.575 × 6.481 | 0 / 3.787 / 0 | 26 | 150888 | at base |
+| Phase2_CandyClocktower | 0 | 23.675 | 10.016 × 23.675 × 9.15 | -0.045 / 11.837 / -1.035 | 35 | 219638 | at base |
+| Phase2_CandyCarriage | -0.021 | 3.335 | 2.488 × 3.356 × 4.891 | 0 / 1.657 / -0.142 | 29 | 115500 | at base |
+| Phase2_CandyLamp | 0 | 5.12 | 1.039 × 5.12 × 1.039 | 0 / 2.56 / 0 | 14 | 16984 | at base |
+| Phase2_CandySignpost | 0 | 3.166 | 1.18 × 3.166 × 0.677 | 0 / 1.583 / 0 | 16 | 17440 | at base |
+| Phase2_CandyBench | 0.009 | 1.399 | 1.763 × 1.39 × 0.854 | 0 / 0.704 / 0.022 | 11 | 17610 | at base |
+| Phase2_CandyDisplayCart | 0.007 | 2.123 | 1.585 × 2.117 × 1.306 | 0 / 1.065 / 0.01 | 23 | 17916 | at base |
+| Phase2_CandyBollard | 0 | 1.222 | 0.52 × 1.222 × 0.501 | 0 / 0.611 / 0 | 9 | 7732 | at base |
+| Phase2_CandyPlanter | 0.009 | 1.965 | 0.855 × 1.957 × 0.851 | -0.006 / 0.987 / -0.01 | 17 | 17610 | at base |
+| Phase2_CandyTownhouseA | -0.27 | 11.68 | 7.42 × 11.95 × 7.845 | 0 / 5.705 / -0.35 | 16 | 60684 | above base (hanging/pivot) |
+| Phase2_CandyTownhouseB | -0.27 | 12.12 | 7.807 × 12.39 × 8.145 | 0.033 / 5.925 / -0.493 | 12 | 68099 | above base (hanging/pivot) |
+| Phase2_CandyTownhouseC | -0.27 | 12.453 | 7.82 × 12.723 × 7.954 | 0.039 / 6.092 / -0.178 | 17 | 67178 | above base (hanging/pivot) |
+| Phase2_CandyTownhouseD | -0.27 | 10.84 | 7.94 × 11.11 × 7.745 | 0 / 5.285 / -0.303 | 18 | 68843 | above base (hanging/pivot) |
+| Phase2_IcePalace | 0 | 35.889 | 21.16 × 35.889 × 14.995 | -0.48 / 17.945 / -1.372 | 16 | 201808 | at base |
+| Phase2_IceBridge | 0 | 8.519 | 16.274 × 8.519 × 5.197 | 0.015 / 4.259 / -0.004 | 11 | 86454 | at base |
+| Phase2_IcePavilion | 0 | 5.67 | 4.727 × 5.67 × 4.875 | -0.011 / 2.835 / -0.123 | 10 | 35640 | at base |
+| Phase2_IceLantern | -0.05 | 4.311 | 2.213 × 4.361 × 2.182 | -0.005 / 2.131 / -0.018 | 10 | 11776 | at base |
+| Phase2_IceMonumentObelisk | -0.05 | 5.394 | 3.316 × 5.444 × 3.415 | 0 / 2.672 / 0.006 | 9 | 10670 | at base |
+| Phase2_IceStatueOwl | -0.001 | 3.636 | 3.963 × 3.637 × 3.521 | 0.026 / 1.817 / 0.04 | 9 | 13936 | at base |
+| Phase2_IceStatueSentinel | -0.05 | 6.867 | 6.037 × 6.917 × 6.037 | 0 / 3.409 / 0 | 11 | 11068 | at base |
+| Phase2_IceCrystalArch | -0.129 | 8.19 | 12.437 × 8.319 × 3.993 | -0.01 / 4.031 / -0.111 | 6 | 9438 | above base (hanging/pivot) |
+| Phase2_IceCrystalCluster | -0.153 | 3.17 | 4.116 × 3.323 × 3.749 | 0.001 / 1.509 / -0.085 | 6 | 7568 | above base (hanging/pivot) |
+| Phase2_IceCrystalSpireA | -0.124 | 10.897 | 8.325 × 11.021 × 6.006 | 0.209 / 5.386 / 0.501 | 7 | 7812 | above base (hanging/pivot) |
+| Phase2_IceCrystalSpireB | -0.075 | 6.257 | 11.629 × 6.332 × 3.847 | -0.081 / 3.091 / 0.069 | 6 | 5519 | above base (hanging/pivot) |
+| Phase2_IceGeode | -0.156 | 3.505 | 4.535 × 3.661 × 3.786 | 0 / 1.675 / -0.163 | 6 | 12400 | above base (hanging/pivot) |
 | cart | 0 | 0.536 | 0.893 × 0.536 × 1.34 | 0 / 0.268 / 0.025 | 3 | 608 | at base |
 | cartHigh | 0 | 0.861 | 0.893 × 0.861 × 1.39 | 0 / 0.43 / 0.05 | 3 | 1028 | at base |
 | stall | 0 | 0.366 | 0.65 × 0.366 × 1 | 0 / 0.183 / 0 | 1 | 106 | at base |
@@ -68,18 +104,18 @@ Physical classes: static-solid 632 · interactive 1 · decorative-non-solid 168 
 | flag | 0 | 0.866 | 0.106 × 0.866 × 0.432 | 0 / 0.433 / -0.163 | 1 | 144 | at base |
 | rocksBig | 0 | 0.5 | 1.201 × 0.5 × 1.348 | 0 / 0.25 / 0 | 1 | 150 | at base |
 
-Legacy manifest models not instantiated in this build: bench, rockLarge, rockSmall, snowTreeA, snowTreeB, pine, pine1, pine2, pine3.
+Legacy manifest models not instantiated in this build: Phase2_CandyPlanter, bench, rockLarge, rockSmall, snowTreeA, snowTreeB, pine, pine1, pine2, pine3.
 
 ## 2. Grounding and support
 
-- Terrain-seated records checked with dense footprint sampling: **702** (702 pass / 0 fail).
+- Terrain-seated records checked with dense footprint sampling: **796** (796 pass / 0 fail).
 - Cottage foundations checked: **9** — failures: 0.
 - Asset-surface items (market food / log-top breakfast): **26** checked — failures: 0.
 - Wall-mounted hanging lanterns: failures: 0.
 
 ## 3. Collider integrity
 
-- Collider issues: 0; static solids with a collider: 630/632; interactive with a collider: 1/1; missing: 0; footprint/height mismatches: 0.
+- Collider issues: 0; static solids with a collider: 714/716; interactive with a collider: 1/1; missing: 0; footprint/height mismatches: 0.
 
 ## 4. Unintended object intersections
 
@@ -93,18 +129,44 @@ Legacy manifest models not instantiated in this build: bench, rockLarge, rockSma
 - Candy gate opening: 35 probes, blocked 0
 - Ice gate opening: 25 probes, blocked 0
 - Candy main street (gate -> castle forecourt): 93 probes, blocked 0
-- Registered walkable surfaces: 11; failed samples: 0.
+- Registered walkable surfaces: 37; failed samples: 0.
   - treehouse:stair-A (ramp): 7 samples, failed 0
   - treehouse:stair-B (ramp): 7 samples, failed 0
   - treehouse:stair-C (ramp): 7 samples, failed 0
   - treehouse:balcony (platform): 7 samples, failed 0
   - treehouse:bridge (rope-bridge): 7 samples, failed 0
   - treehouse:lookout (platform): 7 samples, failed 0
+  - phase2:Phase2_GrassBridge:seg0 (ramp): 7 samples, failed 0
+  - phase2:Phase2_GrassBridge:seg1 (ramp): 7 samples, failed 0
+  - phase2:Phase2_GrassBridge:seg2 (ramp): 7 samples, failed 0
+  - phase2:Phase2_GrassBridge:seg3 (ramp): 7 samples, failed 0
+  - phase2:Phase2_GrassBridge:seg4 (ramp): 7 samples, failed 0
+  - phase2:Phase2_GrassBridge:seg5 (ramp): 7 samples, failed 0
+  - phase2:Phase2_GrassBridge:seg6 (ramp): 7 samples, failed 0
+  - phase2:Phase2_GrassBridge:seg7 (ramp): 7 samples, failed 0
+  - phase2:Phase2_GrassBridge:seg8 (ramp): 7 samples, failed 0
+  - phase2:Phase2_GrassBridge:seg9 (ramp): 7 samples, failed 0
   - candy:floor (tiered-floor): 7 samples, failed 0
   - ice:lake (frozen-ellipse): 6 samples, failed 0
   - ice:jetty (piled-jetty): 5 samples, failed 0
   - ice:stair-ramp (ramp): 21 samples, failed 0
   - ice:stair-landing (platform): 5 samples, failed 0
+  - phase2:Phase2_IceBridge:seg0 (ramp): 7 samples, failed 0
+  - phase2:Phase2_IceBridge:seg1 (ramp): 7 samples, failed 0
+  - phase2:Phase2_IceBridge:seg2 (ramp): 7 samples, failed 0
+  - phase2:Phase2_IceBridge:seg3 (ramp): 7 samples, failed 0
+  - phase2:Phase2_IceBridge:seg4 (ramp): 7 samples, failed 0
+  - phase2:Phase2_IceBridge:seg5 (ramp): 7 samples, failed 0
+  - phase2:Phase2_IceBridge:seg6 (ramp): 7 samples, failed 0
+  - phase2:Phase2_IceBridge:seg7 (ramp): 7 samples, failed 0
+  - phase2:Phase2_IceBridge:seg8 (ramp): 7 samples, failed 0
+  - phase2:Phase2_IceBridge:seg9 (ramp): 7 samples, failed 0
+  - phase2:Phase2_IceBridge:seg10 (ramp): 7 samples, failed 0
+  - phase2:Phase2_IceBridge:seg11 (ramp): 7 samples, failed 0
+  - phase2:Phase2_IceBridge:seg12 (ramp): 7 samples, failed 0
+  - phase2:Phase2_IceBridge:seg13 (ramp): 7 samples, failed 0
+  - phase2:Phase2_IceBridge:seg14 (ramp): 7 samples, failed 0
+  - phase2:Phase2_IceBridge:seg15 (ramp): 7 samples, failed 0
 
 ## 6. Hero geometry presence
 

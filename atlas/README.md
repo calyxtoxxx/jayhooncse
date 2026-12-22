@@ -4,6 +4,46 @@ A small, walkable 3D prebuild of the Adventure Time world in Rust/Bevy, now on i
 
 The old `jayhoon-atlas` Ashidori/Woodsboro research scenes remain as a second binary. This README covers the Hill build.
 
+## Phase 2 — full world asset production (22 Dec 2026)
+
+Phase 2 extends the three-asset benchmark into every district with **36
+additional original GLBs**, each with an editable `.blend` source and build
+script under [`benchmark/phase2/`](benchmark/phase2/README.md):
+
+- **Grass Lands:** Hearth & Crumb jettied inn/bakery with a modelled interior;
+  The Stillroom apothecary + open forge; a detailed timber-and-stone arch
+  bridge over a new brook; and four original trees (oak, birch, pine, willow).
+  All eight remaining hamlet cottages were replaced by four authored cottage
+  variants with deep stone retaining skirts, and 34 authored trees now frame
+  the village green and 4 cobbled links.
+- **Candy Kingdom:** an elaborate multi-tier candy fountain replacing the old
+  cylinder fountain, a 24-sector pastel fountain plaza, a 23.7 m civic clock
+  tower/town hall, a coachbuilt Sugarplum delivery carriage, and six authored
+  street-furniture types (lamp, signpost, bench, display cart, planter,
+  bollard). Eighteen primitive town houses were replaced by four authored
+  townhouse variants.
+- **Ice Kingdom:** the 35.9 m Rimecourt Palace on the outer shelf, a walkable
+  16 m Palace Way skybridge with a 5.22 m crown, a companion ice pavilion,
+  five crystal formation types, a carved sentinel, a frost owl, a rune
+  obelisk and an ornate ice lantern. 18 formations dress palace gardens and
+  courtyard groves; 12 skyline spires and 10 trail lanterns were replaced by
+  authored assets.
+
+The Sugarplum Confectionery frosting was explicitly corrected in this pass:
+pattern-free pastel mottling and gentler normals replace the striped albedo,
+and the shop was rebuilt. New Phase 2 GLBs are texture-budgeted
+(512 px detail / 768 px hero cap, JPEG-recompressed, binary-compacted) from
+197.6 MB measured pre-optimizer to **122.5 MB** total. Reused trees/townhouses/relics share
+prepared geometry/material templates.
+
+Final verification: **39/39 GLB assets valid**; world audit **905 records,
+0 failure groups, 85/85 manifest assets loaded**; traversal audit **23/23**;
+Phase 2 acceptance **12/12**, including real keyboard crossings of both
+bridges (Grass crown 21.54 m, Ice crown 25.82 m); **53 live in-world plates**
+including 20 Phase 2 plates. Evidence: `web/qa/reports/current/phase2-contact-sheet.jpg`,
+`phase2-audit.md`, `world-audit.md`, `traversal-audit.md`, and
+`benchmark/validation_report.json`.
+
 ## Asset craftsmanship benchmark (22 Dec 2026)
 
 The Three.js world now has three authored heroine assets built with the installed

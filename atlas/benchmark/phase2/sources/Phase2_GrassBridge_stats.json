@@ -1,0 +1,73 @@
+{
+  "asset": "Phase2_GrassBridge",
+  "objects": 11,
+  "vertices": 41318,
+  "triangles": 74708,
+  "materials": [
+    "grass_bridge_aged_brass",
+    "grass_bridge_fieldstone",
+    "grass_bridge_fieldstone_cool",
+    "grass_bridge_forged_iron",
+    "grass_bridge_ivy_leaf",
+    "grass_bridge_ivy_stem",
+    "grass_bridge_lantern_glow",
+    "grass_bridge_moss",
+    "grass_bridge_moss_young",
+    "grass_bridge_oak_heartwood",
+    "grass_bridge_oak_weathered"
+  ],
+  "bounds_blender_min": [
+    -8.41,
+    -2.065,
+    -0.189
+  ],
+  "bounds_blender_max": [
+    8.41,
+    2.065,
+    2.411
+  ],
+  "size_xyz": [
+    16.82,
+    4.13,
+    2.6
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 9468544,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_GrassBridge.glb",
+  "export_meshes": 11,
+  "source_stats": {
+    "asset": "Phase2_GrassBridge",
+    "objects": 1311,
+    "vertices": 41318,
+    "triangles": 74708,
+    "materials": [
+      "grass_bridge_aged_brass",
+      "grass_bridge_fieldstone",
+      "grass_bridge_fieldstone_cool",
+      "grass_bridge_forged_iron",
+      "grass_bridge_ivy_leaf",
+      "grass_bridge_ivy_stem",
+      "grass_bridge_lantern_glow",
+      "grass_bridge_moss",
+      "grass_bridge_moss_young",
+      "grass_bridge_oak_heartwood",
+      "grass_bridge_oak_weathered"
+    ],
+    "bounds_blender_min": [
+      -8.41,
+      -2.065,
+      -0.189
+    ],
+    "bounds_blender_max": [
+      8.41,
+      2.065,
+      2.411
+    ],
+    "size_xyz": [
+      16.82,
+      4.13,
+      2.6
+    ],
+    "blender": "5.3.1"
+  }
+}

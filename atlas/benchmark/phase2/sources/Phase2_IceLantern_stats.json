@@ -1,0 +1,71 @@
+{
+  "asset": "Phase2_IceLantern",
+  "objects": 10,
+  "vertices": 6135,
+  "triangles": 11776,
+  "materials": [
+    "relic_aurora_cyan",
+    "relic_carved_ice",
+    "relic_core_ember",
+    "relic_frost_bronze",
+    "relic_glacier_blue",
+    "relic_glow_crystal",
+    "relic_glow_soft",
+    "relic_ice_glass",
+    "relic_packed_snow",
+    "relic_rime_stone"
+  ],
+  "bounds_blender_min": [
+    -1.111,
+    -1.073,
+    -0.05
+  ],
+  "bounds_blender_max": [
+    1.102,
+    1.11,
+    4.311
+  ],
+  "size_xyz": [
+    2.213,
+    2.182,
+    4.361
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 2936896,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_IceLantern.glb",
+  "export_meshes": 10,
+  "source_stats": {
+    "asset": "Phase2_IceLantern",
+    "objects": 122,
+    "vertices": 6135,
+    "triangles": 11776,
+    "materials": [
+      "relic_aurora_cyan",
+      "relic_carved_ice",
+      "relic_core_ember",
+      "relic_frost_bronze",
+      "relic_glacier_blue",
+      "relic_glow_crystal",
+      "relic_glow_soft",
+      "relic_ice_glass",
+      "relic_packed_snow",
+      "relic_rime_stone"
+    ],
+    "bounds_blender_min": [
+      -1.111,
+      -1.073,
+      -0.05
+    ],
+    "bounds_blender_max": [
+      1.102,
+      1.11,
+      4.311
+    ],
+    "size_xyz": [
+      2.213,
+      2.182,
+      4.361
+    ],
+    "blender": "5.3.1"
+  }
+}

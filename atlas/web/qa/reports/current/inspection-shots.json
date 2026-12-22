@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22T02:59:31.287Z",
-  "url": "http://127.0.0.1:53125/index.html?chars=1",
+  "generatedAt": "2026-12-22T04:23:06.406Z",
+  "url": "http://127.0.0.1:60409/index.html?chars=1",
   "viewport": "1600x900",
   "shots": [
     {
@@ -172,14 +172,14 @@
       "name": "12-candy-market-closeup",
       "file": "shots/12-candy-market-closeup.jpg",
       "pos": [
-        381.6,
+        376,
         32.05,
-        -318
+        -345.3
       ],
       "target": [
-        381.2,
+        375.6,
         31.25,
-        -313.2
+        -340.5
       ],
       "fov": 42
     },
@@ -497,6 +497,306 @@
         181.8
       ],
       "fov": 42
+    },
+    {
+      "name": "34-phase2-grass-inn-full",
+      "file": "shots/34-phase2-grass-inn-full.jpg",
+      "pos": [
+        33,
+        34.47,
+        -29.5
+      ],
+      "target": [
+        23,
+        33.37,
+        -14.5
+      ],
+      "fov": 46
+    },
+    {
+      "name": "35-phase2-grass-inn-bakery-detail",
+      "file": "shots/35-phase2-grass-inn-bakery-detail.jpg",
+      "pos": [
+        30.5,
+        31.67,
+        -25.5
+      ],
+      "target": [
+        24.5,
+        31.47,
+        -16
+      ],
+      "fov": 42
+    },
+    {
+      "name": "36-phase2-grass-apothecary-full",
+      "file": "shots/36-phase2-grass-apothecary-full.jpg",
+      "pos": [
+        48.12,
+        31.99,
+        -21.84
+      ],
+      "target": [
+        37.17,
+        31.69,
+        -14.25
+      ],
+      "fov": 46
+    },
+    {
+      "name": "37-phase2-grass-bridge-brook",
+      "file": "shots/37-phase2-grass-bridge-brook.jpg",
+      "pos": [
+        32.82,
+        27.61,
+        -37.52
+      ],
+      "target": [
+        42,
+        21.41,
+        -44
+      ],
+      "fov": 46
+    },
+    {
+      "name": "38-phase2-grass-village-wide",
+      "file": "shots/38-phase2-grass-village-wide.jpg",
+      "pos": [
+        68,
+        45,
+        -64
+      ],
+      "target": [
+        33,
+        27,
+        -24
+      ],
+      "fov": 55
+    },
+    {
+      "name": "39-phase2-grass-tree-close",
+      "file": "shots/39-phase2-grass-tree-close.jpg",
+      "pos": [
+        82.97,
+        16.36,
+        18.93
+      ],
+      "target": [
+        76.47,
+        16.56,
+        11.43
+      ],
+      "fov": 46
+    },
+    {
+      "name": "40-phase2-candy-fountain-full",
+      "file": "shots/40-phase2-candy-fountain-full.jpg",
+      "pos": [
+        409,
+        42.4,
+        -283.2
+      ],
+      "target": [
+        409,
+        33.58,
+        -291
+      ],
+      "fov": 50
+    },
+    {
+      "name": "41-phase2-candy-fountain-plaza",
+      "file": "shots/41-phase2-candy-fountain-plaza.jpg",
+      "pos": [
+        419,
+        48,
+        -300
+      ],
+      "target": [
+        412,
+        34.2,
+        -292
+      ],
+      "fov": 58
+    },
+    {
+      "name": "42-phase2-candy-clocktower",
+      "file": "shots/42-phase2-candy-clocktower.jpg",
+      "pos": [
+        410,
+        37.5,
+        -277
+      ],
+      "target": [
+        436.91,
+        40.68,
+        -282.63
+      ],
+      "fov": 55
+    },
+    {
+      "name": "43-phase2-candy-market-street",
+      "file": "shots/43-phase2-candy-market-street.jpg",
+      "pos": [
+        368,
+        33.2,
+        -325.4
+      ],
+      "target": [
+        397,
+        34,
+        -325.8
+      ],
+      "fov": 58
+    },
+    {
+      "name": "44-phase2-candy-carriage-close",
+      "file": "shots/44-phase2-candy-carriage-close.jpg",
+      "pos": [
+        368.85,
+        32.6,
+        -323.2
+      ],
+      "target": [
+        375.85,
+        31.95,
+        -319
+      ],
+      "fov": 42
+    },
+    {
+      "name": "45-phase2-candy-display-cart",
+      "file": "shots/45-phase2-candy-display-cart.jpg",
+      "pos": [
+        398.3,
+        32.58,
+        -327.42
+      ],
+      "target": [
+        395.7,
+        31.43,
+        -333.42
+      ],
+      "fov": 43
+    },
+    {
+      "name": "46-phase2-ice-palace-full",
+      "file": "shots/46-phase2-ice-palace-full.jpg",
+      "pos": [
+        -333.75,
+        37.5,
+        190.89
+      ],
+      "target": [
+        -342,
+        38.2,
+        228
+      ],
+      "fov": 50
+    },
+    {
+      "name": "47-phase2-ice-palace-gameplay",
+      "file": "shots/47-phase2-ice-palace-gameplay.jpg",
+      "pos": [
+        -347.07,
+        23.3,
+        209.52
+      ],
+      "target": [
+        -342,
+        35,
+        228
+      ],
+      "fov": 58
+    },
+    {
+      "name": "48-phase2-ice-palace-portal",
+      "file": "shots/48-phase2-ice-palace-portal.jpg",
+      "pos": [
+        -345.83,
+        24.3,
+        215.29
+      ],
+      "target": [
+        -342,
+        27.8,
+        228
+      ],
+      "fov": 48
+    },
+    {
+      "name": "49-phase2-ice-bridge-approach",
+      "file": "shots/49-phase2-ice-bridge-approach.jpg",
+      "pos": [
+        -337.01,
+        29.22,
+        207.25
+      ],
+      "target": [
+        -349,
+        24.92,
+        211
+      ],
+      "fov": 48
+    },
+    {
+      "name": "50-phase2-ice-bridge-landing",
+      "file": "shots/50-phase2-ice-bridge-landing.jpg",
+      "pos": [
+        -340.53,
+        24.5,
+        219.59
+      ],
+      "target": [
+        -348.61,
+        26.02,
+        211.92
+      ],
+      "fov": 47
+    },
+    {
+      "name": "51-phase2-ice-crystal-garden",
+      "file": "shots/51-phase2-ice-crystal-garden.jpg",
+      "pos": [
+        -343.54,
+        25.9,
+        252.5
+      ],
+      "target": [
+        -349.83,
+        24.2,
+        260.76
+      ],
+      "fov": 46
+    },
+    {
+      "name": "52-phase2-ice-sentinel-statue",
+      "file": "shots/52-phase2-ice-sentinel-statue.jpg",
+      "pos": [
+        -346.21,
+        24.6,
+        209.2
+      ],
+      "target": [
+        -340.56,
+        24.4,
+        216.22
+      ],
+      "fov": 44
+    },
+    {
+      "name": "53-phase2-ice-skyline-crystals",
+      "file": "shots/53-phase2-ice-skyline-crystals.jpg",
+      "pos": [
+        -442,
+        69,
+        212
+      ],
+      "target": [
+        -394,
+        49,
+        166
+      ],
+      "fov": 56
     }
   ],
   "pageExceptions": [],

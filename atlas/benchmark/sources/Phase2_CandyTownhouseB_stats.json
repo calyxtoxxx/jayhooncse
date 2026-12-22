@@ -1,0 +1,75 @@
+{
+  "asset": "Phase2_CandyTownhouseB",
+  "objects": 12,
+  "vertices": 35794,
+  "triangles": 68099,
+  "materials": [
+    "ct_b_blueberry_lilac",
+    "ct_b_brass",
+    "ct_b_chocolate_column",
+    "ct_b_cream_shell",
+    "ct_b_dark_couverture",
+    "ct_b_gold_leaf",
+    "ct_b_honey_window",
+    "ct_b_macaron_rose",
+    "ct_b_pistachio_icing",
+    "ct_b_raspberry_icing",
+    "ct_b_rose_window",
+    "ct_b_vanilla_cream"
+  ],
+  "bounds_blender_min": [
+    -3.87,
+    -3.58,
+    -0.27
+  ],
+  "bounds_blender_max": [
+    3.937,
+    4.565,
+    12.12
+  ],
+  "size_xyz": [
+    7.807,
+    8.145,
+    12.39
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 5562552,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_CandyTownhouseB.glb",
+  "export_meshes": 12,
+  "source_stats": {
+    "asset": "Phase2_CandyTownhouseB",
+    "objects": 764,
+    "vertices": 35794,
+    "triangles": 68099,
+    "materials": [
+      "ct_b_blueberry_lilac",
+      "ct_b_brass",
+      "ct_b_chocolate_column",
+      "ct_b_cream_shell",
+      "ct_b_dark_couverture",
+      "ct_b_gold_leaf",
+      "ct_b_honey_window",
+      "ct_b_macaron_rose",
+      "ct_b_pistachio_icing",
+      "ct_b_raspberry_icing",
+      "ct_b_rose_window",
+      "ct_b_vanilla_cream"
+    ],
+    "bounds_blender_min": [
+      -3.87,
+      -3.58,
+      -0.27
+    ],
+    "bounds_blender_max": [
+      3.937,
+      4.565,
+      12.12
+    ],
+    "size_xyz": [
+      7.807,
+      8.145,
+      12.39
+    ],
+    "blender": "5.3.1"
+  }
+}

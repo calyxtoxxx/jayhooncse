@@ -1,0 +1,108 @@
+{
+  "asset": "Phase2_GrassInn",
+  "objects": 24,
+  "vertices": 69519,
+  "triangles": 129042,
+  "materials": [
+    "p2g_inn_aged_copper",
+    "p2g_inn_bloom_cream",
+    "p2g_inn_bloom_red",
+    "p2g_inn_brass",
+    "p2g_inn_bread_crust",
+    "p2g_inn_bread_pale",
+    "p2g_inn_ceramic_blue",
+    "p2g_inn_cheese_gold",
+    "p2g_inn_fieldstone",
+    "p2g_inn_forged_iron",
+    "p2g_inn_hearth_plaster",
+    "p2g_inn_herb_green",
+    "p2g_inn_herb_light",
+    "p2g_inn_honey_glass",
+    "p2g_inn_lantern_flame",
+    "p2g_inn_oak_dark",
+    "p2g_inn_plaster_warm",
+    "p2g_inn_ruby_door",
+    "p2g_inn_sausage",
+    "p2g_inn_slate_blue",
+    "p2g_inn_slate_green",
+    "p2g_inn_soil",
+    "p2g_inn_soot_dark",
+    "p2g_inn_terracotta"
+  ],
+  "bounds_blender_min": [
+    -5.055,
+    -4.199,
+    -0.17
+  ],
+  "bounds_blender_max": [
+    5.055,
+    6.075,
+    11.47
+  ],
+  "size_xyz": [
+    10.11,
+    10.274,
+    11.64
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 10563652,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_GrassInn.glb",
+  "export_meshes": 24,
+  "source_stats": {
+    "asset": "Phase2_GrassInn",
+    "objects": 1508,
+    "vertices": 69519,
+    "triangles": 129042,
+    "materials": [
+      "p2g_inn_aged_copper",
+      "p2g_inn_bloom_cream",
+      "p2g_inn_bloom_red",
+      "p2g_inn_brass",
+      "p2g_inn_bread_crust",
+      "p2g_inn_bread_pale",
+      "p2g_inn_ceramic_blue",
+      "p2g_inn_cheese_gold",
+      "p2g_inn_fieldstone",
+      "p2g_inn_forged_iron",
+      "p2g_inn_hearth_plaster",
+      "p2g_inn_herb_green",
+      "p2g_inn_herb_light",
+      "p2g_inn_honey_glass",
+      "p2g_inn_lantern_flame",
+      "p2g_inn_oak_dark",
+      "p2g_inn_plaster_warm",
+      "p2g_inn_ruby_door",
+      "p2g_inn_sausage",
+      "p2g_inn_slate_blue",
+      "p2g_inn_slate_green",
+      "p2g_inn_soil",
+      "p2g_inn_soot_dark",
+      "p2g_inn_terracotta"
+    ],
+    "bounds_blender_min": [
+      -5.055,
+      -4.199,
+      -0.17
+    ],
+    "bounds_blender_max": [
+      5.055,
+      6.075,
+      11.47
+    ],
+    "size_xyz": [
+      10.11,
+      10.274,
+      11.64
+    ],
+    "blender": "5.3.1"
+  },
+  "texture_sets": [
+    "phase2_grass_build/plaster_warm",
+    "oak_dark",
+    "slate_blue",
+    "slate_green",
+    "stone_cool",
+    "door_ruby"
+  ],
+  "build_seconds": 33.5
+}

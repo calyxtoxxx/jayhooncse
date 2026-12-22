@@ -1,0 +1,63 @@
+{
+  "asset": "Phase2_IceCrystalSpireB",
+  "objects": 6,
+  "vertices": 2900,
+  "triangles": 5519,
+  "materials": [
+    "relic_aurora_cyan",
+    "relic_carved_ice",
+    "relic_glacier_blue",
+    "relic_glow_crystal",
+    "relic_packed_snow",
+    "relic_rime_stone"
+  ],
+  "bounds_blender_min": [
+    -5.896,
+    -1.992,
+    -0.075
+  ],
+  "bounds_blender_max": [
+    5.734,
+    1.855,
+    6.257
+  ],
+  "size_xyz": [
+    11.629,
+    3.847,
+    6.332
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 2284852,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_IceCrystalSpireB.glb",
+  "export_meshes": 6,
+  "source_stats": {
+    "asset": "Phase2_IceCrystalSpireB",
+    "objects": 59,
+    "vertices": 2900,
+    "triangles": 5519,
+    "materials": [
+      "relic_aurora_cyan",
+      "relic_carved_ice",
+      "relic_glacier_blue",
+      "relic_glow_crystal",
+      "relic_packed_snow",
+      "relic_rime_stone"
+    ],
+    "bounds_blender_min": [
+      -5.896,
+      -1.992,
+      -0.075
+    ],
+    "bounds_blender_max": [
+      5.734,
+      1.855,
+      6.257
+    ],
+    "size_xyz": [
+      11.629,
+      3.847,
+      6.332
+    ],
+    "blender": "5.3.1"
+  }
+}

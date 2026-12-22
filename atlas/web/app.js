@@ -126,6 +126,9 @@ const TRAILS = [
     points: [[0, 50], [-38, 50], [-78, 45], [-120, 28], [-168, 23], [-218, 44], [-262, 84], [-300, 126], [-335, 165], [-357, 190], [-372, 190], [-375, 186], [-374, 184]],
   },
 ];
+// Phase 2 authored bridges register their deck profile here. iceSurfaceAt()
+// and walkGroundAt() honour these along with the existing stair/lake surfaces.
+const PHASE2_BRIDGES = [];
 
 function segDist2D(px, pz, ax, az, bx, bz) {
   const vx = bx - ax, vz = bz - az;
@@ -1119,26 +1122,36 @@ function walkGroundAt(x, z, maxY) {
 // The rebuilt frozen stair on the east face of the Ice mountain: a landing
 // across the cave mouth and a long stair down to the courtyard, both walkable.
 function iceSurfaceAt(x, z, maxY) {
-  if (!iceStairInfo) return null;
-  const info = iceStairInfo;
-  const lx = x - info.x, lz = z - info.z;
   let best = null;
-  const consider = (localY) => {
-    const wy = info.baseY + localY;
+  const considerWorld = (wy) => {
     if (wy <= maxY && (best === null || wy > best)) best = wy;
   };
-  if (lx >= 12 && lx <= 28.2 && lz >= -11 && lz <= -1) consider(40);
-  if (lx > 28 && lx <= 96 && Math.abs(lz + 6) <= 4.2) {
-    consider(0.15 + ((96 - lx) / 68) * 39.85);
-  }
-  // frozen lake: flush with the snow shelf and walkable as ice
-  {
+  if (iceStairInfo) {
+    const info = iceStairInfo;
+    const lx = x - info.x, lz = z - info.z;
+    const consider = (localY) => considerWorld(info.baseY + localY);
+    if (lx >= 12 && lx <= 28.2 && lz >= -11 && lz <= -1) consider(40);
+    if (lx > 28 && lx <= 96 && Math.abs(lz + 6) <= 4.2) {
+      consider(0.15 + ((96 - lx) / 68) * 39.85);
+    }
+    // frozen lake: flush with the snow shelf and walkable as ice
     const ex = (lx - 155) / 60, ez = (lz + 92) / 48;
     if (ex * ex + ez * ez <= 1) consider(0.14);
+    // Planked jetty: top at localY .515, with visible piles beneath. It takes
+    // precedence over the lake sheet so the visitor walks ON the boards.
+    if (lx >= 92.2 && lx <= 157.2 && Math.abs(lz + 60) <= 3.0) consider(0.515);
   }
-  // Planked jetty: top at localY .515, with visible piles beneath. It takes
-  // precedence over the lake sheet so the visitor walks ON the boards.
-  if (lx >= 92.2 && lx <= 157.2 && Math.abs(lz + 60) <= 3.0) consider(0.515);
+  // Authored Phase 2 bridges: two shallow ramps meeting at the crown. The deck
+  // is walkable across its full clear width; raised side rails are colliders.
+  for (const b of PHASE2_BRIDGES) {
+    const dx = x - b.x, dz = z - b.z;
+    const c = Math.cos(b.rot), s = Math.sin(b.rot);
+    const lx = c * dx - s * dz, lz = s * dx + c * dz;
+    if (Math.abs(lx) <= b.halfLen && Math.abs(lz) <= b.halfWidth) {
+      const prof = b.heightAt(lx);
+      if (prof !== null && prof !== undefined) considerWorld(b.baseY + prof);
+    }
+  }
   return best;
 }
 
@@ -2745,6 +2758,43 @@ const MANIFEST = [
   ['heroCottage', 'assets/models/benchmarks/Hearthglow_Cottage.glb'],
   ['heroCandyShop', 'assets/models/benchmarks/Sugarplum_Confectionery.glb'],
   ['heroIceGate', 'assets/models/benchmarks/Frostgate_Gatehouse.glb'],
+  // Phase 2 authored district assets (see atlas/benchmark/phase2)
+  ['Phase2_GrassInn', 'assets/models/benchmarks/Phase2_GrassInn.glb'],
+  ['Phase2_Apothecary', 'assets/models/benchmarks/Phase2_Apothecary.glb'],
+  ['Phase2_GrassBridge', 'assets/models/benchmarks/Phase2_GrassBridge.glb'],
+  ['Phase2_GrassTreeOak', 'assets/models/benchmarks/Phase2_GrassTreeOak.glb'],
+  ['Phase2_GrassTreeBirch', 'assets/models/benchmarks/Phase2_GrassTreeBirch.glb'],
+  ['Phase2_GrassTreePine', 'assets/models/benchmarks/Phase2_GrassTreePine.glb'],
+  ['Phase2_GrassTreeWillow', 'assets/models/benchmarks/Phase2_GrassTreeWillow.glb'],
+  ['Phase2_GrassCottageA', 'assets/models/benchmarks/Phase2_GrassCottageA.glb'],
+  ['Phase2_GrassCottageB', 'assets/models/benchmarks/Phase2_GrassCottageB.glb'],
+  ['Phase2_GrassCottageC', 'assets/models/benchmarks/Phase2_GrassCottageC.glb'],
+  ['Phase2_GrassCottageD', 'assets/models/benchmarks/Phase2_GrassCottageD.glb'],
+  ['Phase2_CandyFountain', 'assets/models/benchmarks/Phase2_CandyFountain.glb'],
+  ['Phase2_CandyClocktower', 'assets/models/benchmarks/Phase2_CandyClocktower.glb'],
+  ['Phase2_CandyCarriage', 'assets/models/benchmarks/Phase2_CandyCarriage.glb'],
+  ['Phase2_CandyLamp', 'assets/models/benchmarks/Phase2_CandyLamp.glb'],
+  ['Phase2_CandySignpost', 'assets/models/benchmarks/Phase2_CandySignpost.glb'],
+  ['Phase2_CandyBench', 'assets/models/benchmarks/Phase2_CandyBench.glb'],
+  ['Phase2_CandyDisplayCart', 'assets/models/benchmarks/Phase2_CandyDisplayCart.glb'],
+  ['Phase2_CandyBollard', 'assets/models/benchmarks/Phase2_CandyBollard.glb'],
+  ['Phase2_CandyPlanter', 'assets/models/benchmarks/Phase2_CandyPlanter.glb'],
+  ['Phase2_CandyTownhouseA', 'assets/models/benchmarks/Phase2_CandyTownhouseA.glb'],
+  ['Phase2_CandyTownhouseB', 'assets/models/benchmarks/Phase2_CandyTownhouseB.glb'],
+  ['Phase2_CandyTownhouseC', 'assets/models/benchmarks/Phase2_CandyTownhouseC.glb'],
+  ['Phase2_CandyTownhouseD', 'assets/models/benchmarks/Phase2_CandyTownhouseD.glb'],
+  ['Phase2_IcePalace', 'assets/models/benchmarks/Phase2_IcePalace.glb'],
+  ['Phase2_IceBridge', 'assets/models/benchmarks/Phase2_IceBridge.glb'],
+  ['Phase2_IcePavilion', 'assets/models/benchmarks/Phase2_IcePavilion.glb'],
+  ['Phase2_IceLantern', 'assets/models/benchmarks/Phase2_IceLantern.glb'],
+  ['Phase2_IceMonumentObelisk', 'assets/models/benchmarks/Phase2_IceMonumentObelisk.glb'],
+  ['Phase2_IceStatueOwl', 'assets/models/benchmarks/Phase2_IceStatueOwl.glb'],
+  ['Phase2_IceStatueSentinel', 'assets/models/benchmarks/Phase2_IceStatueSentinel.glb'],
+  ['Phase2_IceCrystalArch', 'assets/models/benchmarks/Phase2_IceCrystalArch.glb'],
+  ['Phase2_IceCrystalCluster', 'assets/models/benchmarks/Phase2_IceCrystalCluster.glb'],
+  ['Phase2_IceCrystalSpireA', 'assets/models/benchmarks/Phase2_IceCrystalSpireA.glb'],
+  ['Phase2_IceCrystalSpireB', 'assets/models/benchmarks/Phase2_IceCrystalSpireB.glb'],
+  ['Phase2_IceGeode', 'assets/models/benchmarks/Phase2_IceGeode.glb'],
   // fantasy town
   ['cart', 'assets/kenney/fantasy-town-kit/cart.glb'],
   ['cartHigh', 'assets/kenney/fantasy-town-kit/cart-high.glb'],
@@ -3127,6 +3177,276 @@ function getAssetStats(key) {
 }
 
 // ---------------------------------------------------------------------------
+// Phase 2 authored-asset helpers: terrain-conforming ground ribbons, landmarks,
+// scatter items and walkable authored bridges. These are production helpers
+// used by the district builders below; they do not change existing placement
+// rules or bypass ENV clearance/collider registration.
+// ---------------------------------------------------------------------------
+const PHASE2_GROUND_TEX = {};
+function phase2GroundTexture(kind = 'cobble') {
+  if (PHASE2_GROUND_TEX[kind]) return PHASE2_GROUND_TEX[kind];
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = 256;
+  const ctx = cv.getContext('2d');
+  const R = mulberry32(kind === 'frost' ? 0xF2057 : kind === 'candy' ? 0xCA4D1 : kind === 'water' ? 0xB100C : 0xC0BB1E);
+  if (kind === 'water') {
+    const g = ctx.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0, '#12344c'); g.addColorStop(0.5, '#285f78'); g.addColorStop(1, '#0d283d');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 90; i++) {
+      ctx.strokeStyle = `rgba(${170 + Math.floor(R() * 60)},${210 + Math.floor(R() * 35)},255,${0.06 + R() * 0.13})`;
+      ctx.lineWidth = 1 + R() * 2.2; ctx.beginPath();
+      const yy = R() * 256, xx = R() * 256, ww = 18 + R() * 70;
+      ctx.moveTo(xx, yy); ctx.bezierCurveTo(xx + ww * 0.3, yy - 5, xx + ww * 0.7, yy + 5, xx + ww, yy);
+      ctx.stroke();
+    }
+  } else if (kind === 'candy') {
+    const cols = ['#e8b7c7', '#f3ddc2', '#a8d9c5', '#d9bfe9', '#f4c6a3'];
+    ctx.fillStyle = '#b78b86'; ctx.fillRect(0, 0, 256, 256);
+    for (let gy = 0; gy < 8; gy++) for (let gx = 0; gx < 8; gx++) {
+      ctx.save();
+      ctx.translate(gx * 32 + 16 + (gy % 2 ? 16 : 0), gy * 32 + 16);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = cols[(gx + gy * 2) % cols.length];
+      ctx.fillRect(-19, -19, 38, 38);
+      ctx.strokeStyle = 'rgba(105,60,70,.34)'; ctx.lineWidth = 2; ctx.strokeRect(-19, -19, 38, 38);
+      ctx.restore();
+    }
+  } else if (kind === 'frost') {
+    ctx.fillStyle = '#7892ae'; ctx.fillRect(0, 0, 256, 256);
+    for (let gy = 0; gy < 6; gy++) for (let gx = 0; gx < 6; gx++) {
+      const x = gx * 46 + (gy % 2 ? -21 : 0) + R() * 5, y = gy * 44 + R() * 4;
+      const v = 145 + Math.floor(R() * 55);
+      ctx.fillStyle = `rgb(${v - 30},${v},${v + 30})`;
+      ctx.beginPath(); ctx.roundRect(x + 2, y + 2, 43, 40, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(25,50,75,.62)'; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.strokeStyle = 'rgba(235,250,255,.42)'; ctx.lineWidth = 1.6; ctx.beginPath();
+      ctx.moveTo(x + 7, y + 9); ctx.lineTo(x + 22, y + 4); ctx.lineTo(x + 38, y + 12); ctx.stroke();
+      if (R() > 0.62) { ctx.beginPath(); ctx.moveTo(x + 9, y + 31); ctx.lineTo(x + 18, y + 23); ctx.lineTo(x + 27, y + 33); ctx.lineTo(x + 38, y + 24); ctx.strokeStyle = 'rgba(215,240,250,.55)'; ctx.stroke(); }
+    }
+    for (let i = 0; i < 160; i++) { ctx.fillStyle = `rgba(255,255,255,${0.1 + R() * 0.3})`; ctx.fillRect(R() * 256, R() * 256, 1 + R() * 2, 1 + R() * 2); }
+  } else {
+    ctx.fillStyle = '#5c554b'; ctx.fillRect(0, 0, 256, 256);
+    for (let gy = 0; gy < 9; gy++) for (let gx = 0; gx < 8; gx++) {
+      const x = gx * 35 + (gy % 2 ? 17 : 0) + R() * 4, y = gy * 29 + R() * 3;
+      const w = 27 + R() * 7, h = 22 + R() * 5, v = 105 + Math.floor(R() * 50);
+      ctx.fillStyle = `rgb(${v + 10},${v + 3},${v - 8})`;
+      ctx.beginPath(); ctx.roundRect(x, y, w, h, 6 + R() * 3); ctx.fill();
+      ctx.strokeStyle = 'rgba(36,32,27,.7)'; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.strokeStyle = 'rgba(230,214,185,.25)'; ctx.lineWidth = 1.2; ctx.beginPath();
+      ctx.moveTo(x + 5, y + 5); ctx.quadraticCurveTo(x + w * 0.5, y + 2, x + w - 5, y + 6); ctx.stroke();
+    }
+  }
+  const tex = new THREE.CanvasTexture(cv);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  PHASE2_GROUND_TEX[kind] = tex;
+  return tex;
+}
+
+function addTerrainRibbon(name, points, width, opts = {}) {
+  // A conforming mesh strip: used for village cobble links, the brook under the
+  // Grass bridge, Candy plaza inlays and the ice causeway to the palace.
+  const curve = new THREE.CatmullRomCurve3(points.map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'catmullrom', 0.35);
+  const len = curve.getLength();
+  if (len < 0.5) return null;
+  const n = Math.max(8, Math.ceil(len / (opts.step || 0.9)));
+  const pos = [], uv = [], idx = [];
+  const sampler = opts.sampler || terrainHeight;
+  const tile = opts.tile || 2.0, off = opts.offset ?? 0.055;
+  let walked = 0, prev = null;
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const p = curve.getPoint(t), tan = curve.getTangent(t);
+    const nx = -tan.z, nz = tan.x;
+    if (prev) walked += p.distanceTo(prev);
+    prev = p.clone();
+    for (const side of [-1, 1]) {
+      const px = p.x + nx * side * width * 0.5, pz = p.z + nz * side * width * 0.5;
+      const py = (opts.flatY !== undefined ? opts.flatY : sampler(px, pz)) + off;
+      pos.push(px, py, pz);
+      uv.push(side < 0 ? 0 : 1, walked / tile);
+    }
+    if (i < n) {
+      const a = i * 2;
+      idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  const mat = new THREE.MeshStandardMaterial({
+    map: phase2GroundTexture(opts.kind || 'cobble'), roughness: opts.roughness ?? 0.9, metalness: opts.metalness ?? 0.0,
+    color: opts.color ?? 0xffffff, transparent: opts.opacity !== undefined && opts.opacity < 1, opacity: opts.opacity ?? 1,
+    depthWrite: !opts.opacity || opts.opacity >= 1, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+    side: THREE.DoubleSide,
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.name = name; mesh.receiveShadow = true;
+  scene.add(mesh);
+  return mesh;
+}
+
+function registerPhase2GLB(key, x, z, ry, opts = {}) {
+  const src = MODELS[key];
+  const info = getAssetInfo(key);
+  if (!src || !info) return null;
+  const scale = opts.scale ?? 1;
+  const shape = opts.shape || 'circle';
+  const sampler = opts.sampler || terrainHeight;
+  const st = sampleTerrainFootprint(x, z, ry, info, shape, scale, sampler);
+  const mode = opts.mode || 'foundation';
+  const supportY = opts.supportY !== undefined ? opts.supportY : (mode === 'center' ? st.center : st.max);
+  const embed = opts.embed ?? 0;
+  const anchorPivot = opts.anchorPivot === true;
+  const baseY = opts.baseY !== undefined ? opts.baseY : supportY - (anchorPivot ? 0 : info.min.y * scale) - embed;
+  const contactPlaneY = opts.contactPlaneY !== undefined ? opts.contactPlaneY : (anchorPivot ? supportY - embed : supportY - embed);
+  let fp;
+  if (opts.footprint) fp = { ...opts.footprint, x, z };
+  else if (shape === 'obb') fp = { shape: 'obb', x, z, hx: opts.hx ?? info.hx * scale * 0.95, hz: opts.hz ?? info.hz * scale * 0.95, rot: ry };
+  else fp = { shape: 'circle', x, z, r: opts.radius ?? Math.max(info.hx, info.hz) * scale * 0.90, rot: ry };
+  const root = src.clone(true);
+  root.position.set(x, baseY, z); root.rotation.y = ry; root.scale.setScalar(scale);
+  celify(root); root.name = `phase2:${key}:${x.toFixed(1)},${z.toFixed(1)}`;
+  scene.add(root);
+  root.updateWorldMatrix(true, true);
+  const bounds = computeWorldBounds(root);
+  const physics = opts.physics || 'static-solid';
+  const rec = envRegister({
+    root, kind: opts.kind || key, assetKey: key, zone: opts.zone || zoneAt(x, z), physics,
+    bounds, footprint: fp,
+    support: {
+      type: opts.supportType || (opts.sampler ? 'district-floor' : 'terrain'), mode, supportY,
+      terrainMin: +st.min.toFixed(3), terrainMax: +st.max.toFixed(3), relief: +st.relief.toFixed(3), sampleCount: st.count,
+    },
+    placement: { x, z, ry, scale, baseY, phase2: true, ...(opts.placement || {}) },
+  });
+  if (physics === 'static-solid' && opts.collider !== 'none') {
+    let col;
+    if (shape === 'obb') col = addBoxCollider(x, z, fp.hx * (opts.colliderFactor ?? 0.92), fp.hz * (opts.colliderFactor ?? 0.92), ry, bounds.min.y - 0.3, bounds.max.y + 0.15, opts.label || ('phase2:' + (opts.kind || key)));
+    else col = addCircleCollider(fp.x, fp.z, fp.r * (opts.colliderFactor ?? 0.90), bounds.min.y - 0.3, bounds.max.y + 0.15, opts.label || ('phase2:' + (opts.kind || key)));
+    if (col) { col.envId = rec.id; rec.colliderIds.push(col.id); }
+  }
+  const allowedGap = opts.allowedGap !== undefined ? opts.allowedGap : Math.min(st.relief, opts.maxAllowedGap ?? 0.35);
+  const gapMax = Math.max(0, contactPlaneY - st.min), penMax = Math.max(0, st.max - contactPlaneY);
+  rec.qa.ground = {
+    contactKind: opts.contactKind || 'foundation', contactPlaneY, gapMax, penetrationMax: penMax, relief: st.relief, sampleCount: st.count,
+    allowedGap, allowedPenetration: opts.allowedPenetration ?? Math.max(0.1, embed + 0.12),
+    ...(opts.sampleRadius ? { sampleRadius: opts.sampleRadius } : {}),
+  };
+  rec.phase2 = { key, tag: opts.tag || '', authored: true, triangles: getAssetStats(key) };
+  return rec;
+}
+
+function registerPhase2Bridge(key, x, z, ry, opts = {}) {
+  // Authored arch bridge: walk support follows the actual modelled deck height
+  // curve, sampled into linked ramp strips for QA/gameplay, with raised side
+  // rails as colliders. `heightAt(localX)` is relative to the asset origin.
+  const src = MODELS[key], info = getAssetInfo(key);
+  if (!src || !info) return null;
+  const scale = opts.scale ?? 1;
+  const baseY = opts.baseY ?? terrainHeight(x, z) - info.min.y * scale - (opts.embed ?? 0.05);
+  const root = src.clone(true);
+  root.position.set(x, baseY, z); root.rotation.y = ry; root.scale.setScalar(scale);
+  celify(root); root.name = `phase2:${key}:${x.toFixed(1)},${z.toFixed(1)}`;
+  scene.add(root); root.updateWorldMatrix(true, true);
+  const bounds = computeWorldBounds(root);
+  const halfLen = opts.halfLen, halfWidth = opts.halfWidth;
+  const walkHalfLen = opts.walkHalfLen ?? halfLen, railHalfLen = opts.railHalfLen ?? halfLen;
+  const heightAt = opts.heightAt || ((lx) => {
+    const t = Math.max(0, Math.min(1, 1 - Math.abs(lx) / halfLen));
+    return (opts.yEnd ?? 0.3) + ((opts.yCrown ?? 1.3) - (opts.yEnd ?? 0.3)) * t;
+  });
+  const endH = heightAt(-walkHalfLen), crownH = heightAt(0);
+  const c = Math.cos(ry), s = Math.sin(ry);
+  const rails = [];
+  for (const side of [-1, 1]) {
+    const lz = side * (halfWidth + (opts.railOffset ?? 0.20));
+    const col = addBoxCollider(x + s * lz, z + c * lz, railHalfLen, opts.railThickness ?? 0.18, ry, baseY - 1.2, bounds.max.y + 0.2, 'phase2 bridge rail');
+    if (col) rails.push(col.id);
+  }
+  const rec = envRegister({
+    root, kind: opts.kind || key, assetKey: key, zone: opts.zone || zoneAt(x, z), physics: 'static-solid', complex: true,
+    bounds, footprint: { shape: 'obb', x, z, hx: opts.footprintHalfLen ?? (walkHalfLen + 0.45), hz: Math.max(halfWidth + 0.45, info.hz * scale * 0.86), rot: ry },
+    colliderIds: rails, support: { type: opts.supportType || 'authored-bridge', mode: 'ramp-arch', supportY: baseY + endH, baseY },
+    placement: { x, z, ry, scale, baseY, halfLen, walkHalfLen, railHalfLen, halfWidth, heightProfile: opts.profile || 'custom', phase2: true, ...(opts.placement || {}) },
+  });
+  for (const id of rails) { const col = colliders.find((cc) => cc.id === id); if (col) col.envId = rec.id; }
+  PHASE2_BRIDGES.push({ id: rec.id, x, z, rot: ry, halfLen: walkHalfLen, halfWidth, baseY, heightAt });
+  const nSeg = opts.rampSegments ?? 10, step = (2 * walkHalfLen) / nSeg;
+  for (let k = 0; k < nSeg; k++) {
+    const lx0 = -walkHalfLen + k * step, lx1 = lx0 + step;
+    registerWalkableSurface('phase2:' + key + ':seg' + k, 'phase2-bridge', rec.id,
+      [x + c * lx0, z - s * lx0], [x + c * lx1, z - s * lx1], halfWidth, 'ramp', baseY + heightAt(lx0), baseY + heightAt(lx1));
+  }
+  rec.phase2 = { key, tag: opts.tag || 'authored bridge', authored: true, triangles: getAssetStats(key) };
+  rec.qa.bridge = {
+    profile: opts.profile || 'custom', clearWidth: halfWidth * 2, walkRun: walkHalfLen * 2, railRun: railHalfLen * 2,
+    endY: baseY + endH, crownY: baseY + crownH, rampSegments: nSeg,
+  };
+  return rec;
+}
+
+const PHASE2_COTTAGE_KEYS = ['Phase2_GrassCottageA', 'Phase2_GrassCottageB', 'Phase2_GrassCottageC', 'Phase2_GrassCottageD'];
+const PHASE2_CANDY_TOWNHOUSES = ['Phase2_CandyTownhouseA', 'Phase2_CandyTownhouseB', 'Phase2_CandyTownhouseC', 'Phase2_CandyTownhouseD'];
+const PHASE2_TEMPLATES = {};
+function phase2TemplateClone(key) {
+  // Repeated scatter (trees, crystals, lamps) shares one prepared geometry +
+  // material set per asset; clones share those GPU objects, while placement
+  // transforms stay independent.
+  if (!PHASE2_TEMPLATES[key]) {
+    const t = MODELS[key].clone(true);
+    t.position.set(0, 0, 0); t.rotation.set(0, 0, 0); t.scale.setScalar(1);
+    celify(t);
+    PHASE2_TEMPLATES[key] = t;
+  }
+  return PHASE2_TEMPLATES[key];
+}
+
+// Replace the generic hamlet cottages with authored Phase 2 variants wherever
+// the authored foundation is deep enough for the site's terrain relief and the
+// exact variant footprint is clear of every previously registered object.
+function phase2CottageAt(key, x, z, ry, w, d, h) {
+  const src = MODELS[key], info = getAssetInfo(key);
+  if (!src || !info) return null;
+  const hx = Math.max(w * 0.5 + 0.25, info.hx * 0.78), hz = Math.max(d * 0.5 + 0.25, info.hz * 0.78);
+  const fp = { shape: 'obb', x, z, hx, hz, rot: ry };
+  if (!clearPlacement(fp, { margin: 0.03, path: false, full: true }).ok) return null;
+  const fpInfo = { min: { x: -hx, z: -hz }, max: { x: hx, z: hz }, cx: 0, cz: 0, hx, hz };
+  const tStats = sampleTerrainFootprint(x, z, ry, fpInfo, 'rect', 1);
+  const supportY = tStats.max;
+  const skirt = -info.min.y;
+  if (supportY - skirt > tStats.min + 0.05) return null;
+  rnd(); rnd(); // match the two palette draws made by the generated cottage path
+  const g = new THREE.Group();
+  g.position.set(x, supportY, z); g.rotation.y = ry;
+  const model = celify(src.clone(true)); model.name = key + '_root';
+  g.add(model); scene.add(g);
+  const rec = envRegister({
+    kind: 'cottage', zone: zoneAt(x, z), root: g, physics: 'static-solid', assetKey: key,
+    footprint: fp, bounds: computeWorldBounds(g),
+    support: {
+      type: 'terrain', mode: 'foundation', supportY,
+      terrainMin: +tStats.min.toFixed(3), terrainMax: +tStats.max.toFixed(3), terrainMedian: +tStats.median.toFixed(3),
+      relief: +tStats.relief.toFixed(3), sampleCount: tStats.count,
+    },
+    placement: { x, z, ry, w, d, h, originY: supportY, phase2: true, asset: key + '.glb' },
+  });
+  rec.qa.foundation = {
+    wallBaseY: supportY, footingTopY: supportY, footingBottomY: supportY + info.min.y,
+    terrainMin: tStats.min, terrainMax: tStats.max, terrainMedian: tStats.median, relief: tStats.relief,
+    terrainSamples: tStats.count, authoredSkirtDepth: skirt,
+  };
+  const c = addBoxCollider(x, z, hx, hz, ry, supportY - 1.5, rec.bounds.max.y + 0.2, 'cottage');
+  if (c) { c.envId = rec.id; rec.colliderIds.push(c.id); }
+  rec.phase2 = { key, tag: 'village cottage replacement', authored: true, triangles: getAssetStats(key) };
+  return g;
+}
+
+// ---------------------------------------------------------------------------
 // The hill, built around the real Baku treehouse model
 // ---------------------------------------------------------------------------
 function buildTreehouseReal() {
@@ -3280,7 +3600,14 @@ function buildTreehouseReal() {
     // authored Hearthglow Cottage benchmark; the other eight remain the
     // lightweight generated houses until their assets are rebuilt in turn.
     if (hamletPlaced === 5) heroCottage(x, z, -a + Math.PI, w, d, h);
-    else cottage(x, z, -a + Math.PI, w, d, h);
+    else {
+      let variant = null;
+      for (let vi = 0; vi < PHASE2_COTTAGE_KEYS.length && !variant; vi++) {
+        const variantKey = PHASE2_COTTAGE_KEYS[(hamletPlaced + 1 + vi) % PHASE2_COTTAGE_KEYS.length];
+        if (MODELS[variantKey]) variant = phase2CottageAt(variantKey, x, z, -a + Math.PI, w, d, h);
+      }
+      if (!variant) cottage(x, z, -a + Math.PI, w, d, h);
+    }
     hamletPlaced++;
   }
 
@@ -3368,6 +3695,391 @@ function buildTreehouseReal() {
     };
   }
   window.__hamletSummary = { cottages: hamletPlaced, well: wellRecord ? [+wellRecord.placement.x.toFixed(2), +wellRecord.placement.z.toFixed(2)] : null };
+}
+
+// ---------------------------------------------------------------------------
+// PHASE 2 · GRASS LANDS VILLAGE GREEN
+// Places the authored inn/bakery, apothecary, arched bridge, brook, cobbled
+// links and the varied tree collection as one coherent village composition.
+// ---------------------------------------------------------------------------
+function buildPhase2Grass() {
+  const summary = { inn: null, apothecary: null, bridge: null, trees: 0, paths: 0, brook: false };
+  window.__phase2GrassSummary = summary;
+  const well = window.__hamletSummary?.well || [44.07, -24.08];
+  const R2 = mulberry32(0x9A55E2);
+  const r2 = (a, b) => a + (b - a) * R2();
+  const p2 = (k) => (MODELS[k] ? k : null);
+  const facePoint = (x, z, tx, tz) => Math.atan2(-(tx - x), -(tz - z));
+
+  function tryBuilding(key, candidates, footFrac, tag) {
+    const k = p2(key), info = k ? getAssetInfo(k) : null;
+    if (!k || !info) return null;
+    for (const [x, z] of candidates) {
+      const ry = facePoint(x, z, well[0], well[1]);
+      const fp = { shape: 'obb', x, z, hx: info.hx * footFrac, hz: info.hz * footFrac, rot: ry };
+      if (!clearPlacement(fp, { margin: 0.5, path: false, full: true }).ok) continue;
+      // Building skirts may be shallow; keep the site off the steepest scarps.
+      let mn = 1e9, mx = -1e9;
+      for (const [ox, oz] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+        const hh = terrainHeight(x + ox * fp.hx * 0.85, z + oz * fp.hz * 0.85);
+        mn = Math.min(mn, hh); mx = Math.max(mx, hh);
+      }
+      if (mx - mn > 2.6) continue;
+      const rec = registerPhase2GLB(k, x, z, ry, {
+        shape: 'obb', hx: info.hx * footFrac, hz: info.hz * footFrac, colliderFactor: 0.94,
+        mode: 'foundation', embed: 0.16, maxAllowedGap: 2.4, allowedPenetration: 0.32,
+        contactKind: 'foundation', tag, placement: { role: tag },
+      });
+      if (rec) return rec;
+    }
+    return null;
+  }
+
+  // The inn anchors the green north-west of the well; the apothecary sits on
+  // its east flank, both facing the well/plaza.
+  summary.inn = tryBuilding('Phase2_GrassInn', [[23, -14], [25, -12], [23, -16], [21, -14], [25, -14], [27, -16]], 0.80, 'Village Inn & Bakery');
+  summary.apothecary = tryBuilding('Phase2_Apothecary', [[37, -14], [35, -16], [39, -11], [42, -11], [36, -18], [40, -14]], 0.84, 'Apothecary & Workshop');
+
+  // Find a bridge site with clear approaches and the least cross-slope relief.
+  const bridgeKey = p2('Phase2_GrassBridge');
+  const bInfo = bridgeKey ? getAssetInfo(bridgeKey) : null;
+  if (bridgeKey && bInfo) {
+    // Exact authored profiles (metres, relative to the GLB ground origin):
+    // deck z = 1.16 - 0.70*(x/6.5)^2 for |x|<=6.5, aprons 6.5..8.15 fall from
+    // 0.46 to 0.02; rails sit at y=±1.50, clear walking width 2.84 m.
+    const deckHalfLen = 6.5, approachHalfLen = 8.15, halfWidth = 1.42, railHalfLen = 6.5;
+    const heightAt = (lx) => {
+      const ax = Math.abs(lx);
+      if (ax > approachHalfLen) return null;
+      if (ax <= deckHalfLen) return 1.16 - 0.70 * Math.pow(ax / deckHalfLen, 2);
+      return 0.46 + (0.02 - 0.46) * (ax - deckHalfLen) / (approachHalfLen - deckHalfLen);
+    };
+    const footprintHalfLen = approachHalfLen + 0.15;
+    let best = null;
+    for (let x = 10; x <= 92; x += 4) {
+      for (let z = -92; z <= 38; z += 4) {
+        const wd = Math.hypot(x - well[0], z - well[1]);
+        if (wd < 11 || wd > 46) continue;
+        for (let ai = 0; ai < 8; ai++) {
+          const ang = ai * Math.PI / 8;
+          const fp = { shape: 'obb', x, z, hx: footprintHalfLen, hz: Math.max(halfWidth + 0.25, bInfo.hz * 0.86), rot: ang };
+          if (!clearPlacement(fp, { margin: 0.25, path: false, full: true }).ok) continue;
+          // Do not lay the bridge across either canonical trail.
+          let pathClear = true;
+          for (let s = -1; s <= 1.001; s += 0.25) {
+            const px = x + Math.cos(ang) * approachHalfLen * s, pz = z - Math.sin(ang) * approachHalfLen * s;
+            if (TRAILS.some((tr) => nearestOnPolyline(px, pz, tr.points).d < 5.2)) { pathClear = false; break; }
+          }
+          if (!pathClear) continue;
+          const ex1 = x + Math.cos(ang) * approachHalfLen, ez1 = z - Math.sin(ang) * approachHalfLen;
+          const ex2 = x - Math.cos(ang) * approachHalfLen, ez2 = z + Math.sin(ang) * approachHalfLen;
+          const e1 = terrainHeight(ex1, ez1), e2 = terrainHeight(ex2, ez2);
+          const diff = Math.abs(e1 - e2);
+          if (diff > 1.05) continue;
+          const score = diff + Math.abs(wd - 22) * 0.018;
+          if (!best || score < best.score) best = { x, z, ang, e1, e2, score, ex1, ez1, ex2, ez2 };
+        }
+      }
+    }
+    if (best) {
+      const baseY = (best.e1 + best.e2) * 0.5 - 0.02; // apron ends (z=0.02 local) land on grade
+      summary.bridge = registerPhase2Bridge(bridgeKey, best.x, best.z, best.ang, {
+        halfLen: deckHalfLen, walkHalfLen: approachHalfLen, railHalfLen, footprintHalfLen, halfWidth, heightAt,
+        profile: 'parabolic-deck+linear-aprons', rampSegments: 10, baseY,
+        embed: 0, railOffset: 0.08, railThickness: 0.15, tag: 'Arched village bridge', zone: 'hill',
+      });
+      if (summary.bridge) {
+        const bx = best.x, bz = best.z, c = Math.cos(best.ang), s = Math.sin(best.ang);
+        // Brook flows beneath the arch along the local Y direction.
+        const across = (t, along = 0) => [bx + s * t + c * along, bz + c * t - s * along];
+        const waterPts = [-13, -9, -5, -1.5, 1.5, 5, 9, 13].map((t) => across(t));
+        addTerrainRibbon('phase2_grass_brook', waterPts, 2.35, { kind: 'water', offset: 0.07, opacity: 0.92, tile: 2.6, roughness: 0.24, metalness: 0.05 });
+        for (const side of [-1, 1]) {
+          addTerrainRibbon('phase2_grass_brook_bank_' + side, [-13, -8, -4, 0, 4, 8, 13].map((t) => across(t, side * 1.52)), 0.62, { kind: 'cobble', offset: 0.075, tile: 1.4 });
+        }
+        // A few boulders and reeds dress the banks, kept off the walking line.
+        for (let i = 0; i < 8; i++) {
+          const t = -10.5 + i * 3.0, side = i % 2 ? 1 : -1, along = side * (1.85 + (i % 3) * 0.28);
+          const [rx, rz] = across(t, along);
+          if (nearestOnPolyline(rx, rz, TRAILS[0].points).d < 6 || nearestOnPolyline(rx, rz, TRAILS[1].points).d < 6) continue;
+          placeGLB('rocksBig', rx, rz, r2(0.62, 1.05), r2(0, Math.PI * 2), { zone: 'hill', kind: 'phase2-brook-stone', profile: { physics: 'decorative-non-solid', collider: 'none', shape: 'circle', mode: 'rigid', embed: 0.46, contactKind: 'base', maxGapFactor: 0.03 }, placement: { phase2: true } });
+        }
+        summary.brook = true;
+        // Cobbled village links: inn → well, apothecary → well, bridge ends → well.
+        const innRec = summary.inn, apoRec = summary.apothecary;
+        const links = [];
+        if (innRec) links.push([[innRec.footprint.x + 2.8, innRec.footprint.z + 4.7], [33, -21], [39.5, -24.1], [well[0] - 2.9, well[1] + 1.2]]);
+        if (apoRec) links.push([[apoRec.footprint.x - 1.5, apoRec.footprint.z - 3.2], [42, -20.5], [well[0] - 1.5, well[1] + 2.5]]);
+        links.push([[best.ex1, best.ez1], [best.x * 0.55 + well[0] * 0.45, best.z * 0.45 + well[1] * 0.55], [well[0] + 1.8, well[1] - 2.6]]);
+        links.push([[best.ex2, best.ez2], [41, -32], [45, -28]]);
+        for (const pts of links) {
+          if (addTerrainRibbon('phase2_village_link', pts, 1.8, { kind: 'cobble', offset: 0.065, tile: 1.9 })) summary.paths++;
+        }
+      }
+    }
+  }
+
+  // Original tree collection scattered around the green and outer meadow.
+  const treeKeys = ['Phase2_GrassTreeOak', 'Phase2_GrassTreeBirch', 'Phase2_GrassTreePine', 'Phase2_GrassTreeWillow'].filter((k) => MODELS[k]);
+  if (treeKeys.length) {
+    let tries = 0;
+    while (summary.trees < 34 && tries++ < 1200) {
+      const a = r2(0, Math.PI * 2), rad = r2(18, 116);
+      const x = Math.cos(a) * rad, z = Math.sin(a) * rad;
+      if (Math.hypot(x - FIRE_SITE.x, z - FIRE_SITE.z) < 16.5) continue;
+      if (Math.hypot(x, z) < 22) continue;
+      // Preserve the open south-east foreground of the hill hero camera.
+      if (x > 12 && z > 10 && Math.hypot(x, z) < 72) continue;
+      const key = treeKeys[(summary.trees + tries) % treeKeys.length];
+      const info = getAssetInfo(key);
+      const scale = r2(0.86, 1.24);
+      const canopyR = Math.max(info.hx, info.hz) * scale * 0.66;
+      const fp = { shape: 'circle', x, z, r: canopyR };
+      if (!clearPlacement(fp, { margin: 1.1, path: true, full: true }).ok) continue;
+      // Root disk relief check (keeps the root flare in contact with slopes).
+      let mn = 1e9, mx = -1e9;
+      for (let k = 0; k < 8; k++) {
+        const aa = k * Math.PI / 4, rr = 0.5 * scale;
+        const hh = terrainHeight(x + Math.cos(aa) * rr, z + Math.sin(aa) * rr);
+        mn = Math.min(mn, hh); mx = Math.max(mx, hh);
+      }
+      if (mx - mn > 0.52) continue;
+      const rec = registerPhase2GLB(key, x, z, r2(0, Math.PI * 2), {
+        scale, physics: 'static-solid', collider: 'none', mode: 'center', embed: 0.05,
+        radius: canopyR, allowedGap: 0.30, allowedPenetration: 0.42, contactKind: 'root',
+        sampleRadius: Math.max(0.45, 0.58 * scale), tag: 'Authored village tree', placement: { species: key.replace('Phase2_GrassTree', '') },
+      });
+      if (!rec) continue;
+      const trunk = addCircleCollider(x, z, Math.max(0.32, 0.42 * scale), rec.bounds.min.y - 0.25, rec.bounds.max.y + 0.1, 'phase2 tree trunk');
+      if (trunk) { trunk.envId = rec.id; rec.colliderIds.push(trunk.id); }
+      summary.trees++;
+    }
+  }
+  return summary;
+}
+
+// ---------------------------------------------------------------------------
+// PHASE 2 · ICE KINGDOM OUTER COURT & PALACE WAY
+// Runs inside buildIce before spires/igloos/dressing are scattered, so those
+// finders automatically respect the new palace, bridge, statues and crystals.
+// ---------------------------------------------------------------------------
+function buildPhase2Ice(p, baseY) {
+  const summary = { palace: null, bridge: null, pavilion: null, statues: [], lanterns: [], crystals: [], obelisks: [] };
+  window.__phase2IceSummary = summary;
+  const R2 = mulberry32(0x1CEF2026);
+  const r2 = (a, b) => a + (b - a) * R2();
+  const p2 = (k) => (MODELS[k] ? k : null);
+  const W = (lx, lz) => [p.x + lx, p.z + lz];
+  const trailDist = (wx, wz) => Math.min(...TRAILS.map((tr) => nearestOnPolyline(wx, wz, tr.points).d));
+
+  function icePlace(key, lx, lz, ry, opts = {}) {
+    const k = p2(key);
+    if (!k) return null;
+    const info = getAssetInfo(k);
+    const scale = opts.scale ?? 1, foot = opts.footFrac ?? 0.82;
+    const [x, z] = W(lx, lz);
+    const shape = opts.shape || 'circle';
+    const radius = opts.radius ?? Math.max(info.hx, info.hz) * scale * foot;
+    const hx = opts.hx ?? info.hx * scale * foot, hz = opts.hz ?? info.hz * scale * foot;
+    const fp = shape === 'obb' ? { shape: 'obb', x, z, hx, hz, rot: ry } : { shape: 'circle', x, z, r: radius };
+    if (!clearPlacement(fp, { margin: opts.margin ?? 0.5, path: false, full: true }).ok) return null;
+    const rec = registerPhase2GLB(k, x, z, ry, {
+      zone: 'ice', shape, hx, hz, radius, colliderFactor: opts.colliderFactor ?? 0.9,
+      mode: opts.mode || 'foundation', embed: opts.embed ?? 0.14,
+      allowedGap: opts.allowedGap ?? 0.30, maxAllowedGap: opts.maxAllowedGap ?? 0.8,
+      allowedPenetration: opts.allowedPenetration ?? 0.36, contactKind: opts.contactKind || 'foundation',
+      sampleRadius: opts.sampleRadius, tag: opts.tag || '', scale,
+    });
+    if (rec) {
+      rec.placement.localX = lx; rec.placement.localZ = lz; rec.placement.role = opts.role || '';
+      rec.phase2.tag = opts.tag || rec.phase2.tag;
+    }
+    return rec;
+  }
+
+  // 1. Frozen palace: outer south-east shelf on the approach side of Frostgate.
+  const palaceCands = [[128, 38], [128, 55], [118, 42], [135, 45], [140, 30]];
+  let px = 128, pz = 38;
+  for (const [lx, lz] of palaceCands) {
+    const dx = 112 - lx, dz = 0 - lz, ry = Math.atan2(-dx, -(dz));
+    const rec = icePlace('Phase2_IcePalace', lx, lz, ry, {
+      shape: 'obb', footFrac: 0.82, colliderFactor: 0.93, mode: 'foundation', embed: 0.12,
+      allowedGap: 0.36, maxAllowedGap: 0.9, allowedPenetration: 0.36, margin: 0.65,
+      tag: 'The Rimecourt Palace', role: 'palace',
+    });
+    if (rec) { summary.palace = rec; px = lx; pz = lz; break; }
+  }
+
+  // 2. Ceremonial bridge and frost causeway from the gate forecourt to the palace.
+  const gateLx = 112, gateLz = 0;
+  let dirx = gateLx - px, dirz = gateLz - pz;
+  let dl = Math.hypot(dirx, dirz) || 1; dirx /= dl; dirz /= dl;
+  const perpx = -dirz, perpz = dirx;
+  const bridgeKey = p2('Phase2_IceBridge'), bInfo = bridgeKey ? getAssetInfo(bridgeKey) : null;
+  let bridgeGateEnd = null, bridgePalEnd = null;
+  if (bridgeKey && bInfo) {
+    // Authored deck top z(x) = 0.42 + 4.80*cos(pi*|x|/16)^1.55 for |x|<=8.0;
+    // flags span y=±1.52, rails at y=±1.40, clear walking half-width 1.18 m.
+    const halfLen = 8.0, halfWidth = 1.18, ry = Math.atan2(-dirz, dirx);
+    const heightAt = (lx) => {
+      const ax = Math.abs(lx);
+      if (ax > halfLen) return null;
+      return 0.42 + 4.80 * Math.pow(Math.max(0, Math.cos(Math.PI * ax / 16)), 1.55);
+    };
+    let chosen = null;
+    for (const [lx, lz] of [[121, 21], [119, 20], [123, 23], [120, 18], [118, 24]]) {
+      const [x, z] = W(lx, lz);
+      const fp = { shape: 'obb', x, z, hx: halfLen + 0.25, hz: Math.max(halfWidth + 0.4, bInfo.hz * 0.84), rot: ry };
+      if (!clearPlacement(fp, { margin: 0.25, path: false, full: true }).ok) continue;
+      let trailOk = true;
+      for (let s = -1; s <= 1.001; s += 0.2) {
+        const wx = x + dirx * halfLen * s, wz = z + dirz * halfLen * s;
+        if (trailDist(wx, wz) < 5.4) { trailOk = false; break; }
+      }
+      if (!trailOk) continue;
+      chosen = { lx, lz, x, z }; break;
+    }
+    if (chosen) {
+      const e1 = terrainHeight(chosen.x - dirx * halfLen, chosen.z - dirz * halfLen);
+      const e2 = terrainHeight(chosen.x + dirx * halfLen, chosen.z + dirz * halfLen);
+      const baseY = (e1 + e2) * 0.5 - 0.42 + 0.02; // deck ends (local z=0.42) land flush with the shelf
+      const rec = registerPhase2Bridge(bridgeKey, chosen.x, chosen.z, ry, {
+        halfLen, walkHalfLen: halfLen, railHalfLen: halfLen, footprintHalfLen: halfLen + 0.2, halfWidth, heightAt,
+        profile: 'cosine-crystal-arch', rampSegments: 16, baseY, embed: 0, railOffset: 0.22, railThickness: 0.16,
+        tag: 'Palace Way skybridge', zone: 'ice', kind: 'phase2-ice-bridge',
+      });
+      if (rec) {
+        summary.bridge = rec; rec.placement.localX = chosen.lx; rec.placement.localZ = chosen.lz;
+        const palEnd = [chosen.lx - dirx * halfLen, chosen.lz - dirz * halfLen];
+        const gateEnd = [chosen.lx + dirx * halfLen, chosen.lz + dirz * halfLen];
+        bridgeGateEnd = gateEnd; bridgePalEnd = palEnd;
+        const palFront = [px - dirx * 7.4, pz - dirz * 7.4];
+        const nearGate = [gateLx + 3.8, gateLz + 0.6];
+        const mid1 = [palEnd[0] - dirx * 2.6, palEnd[1] - dirz * 2.6];
+        const mid2 = [gateEnd[0] + dirx * 2.8, gateEnd[1] + dirz * 2.8];
+        const linkA = [[palFront], [mid1], [palEnd]].map(([q]) => W(q[0], q[1]));
+        const linkB = [[gateEnd], [mid2], [[gateEnd[0] * 0.35 + nearGate[0] * 0.65, gateEnd[1] * 0.35 + nearGate[1] * 0.65]], [nearGate]].map(([q]) => W(q[0], q[1]));
+        addTerrainRibbon('phase2_ice_causeway_palace', linkA, 2.35, { kind: 'frost', offset: 0.065, tile: 2.4 });
+        addTerrainRibbon('phase2_ice_causeway_gate', linkB, 2.35, { kind: 'frost', offset: 0.065, tile: 2.4 });
+        // A frozen meltwater runnel passes beneath the high arch.
+        const runnel = [-12, -8, -4, 0, 4, 8, 12].map((t) => W(chosen.lx + perpx * t, chosen.lz + perpz * t));
+        addTerrainRibbon('phase2_ice_runnel', runnel, 2.9, { kind: 'water', offset: 0.05, opacity: 0.88, tile: 3.0, roughness: 0.24, metalness: 0.08 });
+        // Four ice lanterns flank the bridge landings.
+        for (const [end, sign, tagname] of [[palEnd, -1, 'palace-side lantern'], [gateEnd, 1, 'gate-side lantern']]) {
+          for (const side of [-1, 1]) {
+            const lx = end[0] + perpx * side * (halfWidth + 2.15) + dirx * sign * 0.65;
+            const lz = end[1] + perpz * side * (halfWidth + 2.15) + dirz * sign * 0.65;
+            const lr = icePlace('Phase2_IceLantern', lx, lz, 0, {
+              scale: 1.06, footFrac: 0.52, colliderFactor: 0.82, mode: 'foundation', embed: 0.10,
+              allowedGap: 0.26, maxAllowedGap: 0.42, allowedPenetration: 0.28, margin: 0.25,
+              tag: tagname, role: 'bridge-lantern',
+            });
+            if (lr) summary.lanterns.push(lr);
+          }
+        }
+      }
+    }
+  }
+
+  // 3. Palace forecourt statues flanking the approach and obelisks at the gate way.
+  const court = (fwd, side) => [px + dirx * fwd + perpx * side, pz + dirz * fwd + perpz * side];
+  for (const [key, fwd, side, scale, tag] of [
+    ['Phase2_IceStatueSentinel', 10.3, -5.9, 0.94, 'Sentinel of the Rimecourt'],
+    ['Phase2_IceStatueOwl', 10.3, 5.9, 1.02, 'Frost Owl of the Gate'],
+    ['Phase2_IceStatueSentinel', 23.5, -7.8, 0.72, 'Way-Warden Sentinel'],
+    ['Phase2_IceStatueOwl', 23.5, 7.8, 0.78, 'Way-Watcher Owl'],
+  ]) {
+    const [lx, lz] = court(fwd, side);
+    const dx = 112 - lx, dz = 0 - lz;
+    const rec = icePlace(key, lx, lz, Math.atan2(-dx, -dz), {
+      scale, footFrac: 0.72, colliderFactor: 0.88, mode: 'foundation', embed: 0.12,
+      allowedGap: 0.30, maxAllowedGap: 0.5, allowedPenetration: 0.30, margin: 0.4,
+      tag, role: 'forecourt-statue',
+    });
+    if (rec) summary.statues.push(rec);
+  }
+  // two obelisks on the gate-side causeway shoulders
+  for (const side of [-1, 1]) {
+    // Flank the gate-side bridge landing, well clear of the gate passage and
+    // the canonical approach trail probes.
+    const baseEnd = bridgeGateEnd || [gateLx + 8.2, gateLz + 11.0];
+    let rec = null;
+    for (const [fwd, off, sc] of [[6.0, 6.3, 1.04], [8.2, 6.0, 1.0], [4.5, 8.6, 0.96]]) {
+      const lx = baseEnd[0] + dirx * fwd + perpx * side * off, lz = baseEnd[1] + dirz * fwd + perpz * side * off;
+      const dx = gateLx - lx, dz = gateLz - lz;
+      rec = icePlace('Phase2_IceMonumentObelisk', lx, lz, Math.atan2(-dx, -dz), {
+        scale: sc, footFrac: 0.72, colliderFactor: 0.88, mode: 'foundation', embed: 0.12,
+        allowedGap: 0.28, maxAllowedGap: 0.45, allowedPenetration: 0.28, margin: 0.35,
+        tag: 'Causeway rune obelisk', role: 'causeway-obelisk',
+      });
+      if (rec) break;
+    }
+    if (rec) summary.obelisks.push(rec);
+  }
+  // Optional garden pavilion on the palace flank.
+  if (p2('Phase2_IcePavilion')) {
+    const [lx, lz] = court(3.0, -13.5);
+    const dx = px - lx, dz = pz - lz;
+    summary.pavilion = icePlace('Phase2_IcePavilion', lx, lz, Math.atan2(-dx, -dz), {
+      footFrac: 0.8, colliderFactor: 0.88, mode: 'foundation', embed: 0.12, allowedGap: 0.3, maxAllowedGap: 0.6,
+      margin: 0.5, tag: 'Palace garden pavilion', role: 'pavilion',
+    });
+  }
+
+  // 4. Original crystal formation collection: a palace garden ring plus inner-courtyard outcrops.
+  const crystalKeys = ['Phase2_IceCrystalSpireA', 'Phase2_IceCrystalSpireB', 'Phase2_IceCrystalArch', 'Phase2_IceCrystalCluster', 'Phase2_IceGeode'].filter((k) => MODELS[k]);
+  if (crystalKeys.length) {
+    let made = 0;
+    for (let tries = 0; made < 11 && tries < 220; tries++) {
+      const a = r2(0, Math.PI * 2), rad = r2(17.5, 35);
+      const lx = px + Math.cos(a) * rad, lz = pz + Math.sin(a) * rad;
+      const [wx, wz] = W(lx, lz);
+      if (trailDist(wx, wz) < 9.5) continue;
+      // Keep the ceremonial approach corridor and the immediate flanking
+      // statues/parapet line open; crystals frame the way instead of blocking it.
+      {
+        const rxv = lx - px, rzv = lz - pz;
+        const along = rxv * dirx + rzv * dirz, side = rxv * perpx + rzv * perpz;
+        if (along > -3 && along < 42 && Math.abs(side) < 9.2) continue;
+        let nearStatue = false;
+        for (const sr of [...summary.statues, ...summary.obelisks]) {
+          if (Math.hypot(wx - sr.footprint.x, wz - sr.footprint.z) < 5.4) { nearStatue = true; break; }
+        }
+        if (nearStatue) continue;
+      }
+      const key = crystalKeys[(made + tries) % crystalKeys.length];
+      const info = getAssetInfo(key), nm = key.replace('Phase2_IceCrystal', '');
+      const sc = nm === 'Geode' ? r2(1.05, 1.45) : nm === 'Cluster' ? r2(1.0, 1.38) : nm === 'Arch' ? r2(0.78, 0.98) : nm === 'SpireA' ? r2(0.82, 1.08) : r2(0.85, 1.12);
+      const radius = Math.max(info.hx, info.hz) * sc * 0.68;
+      const rec = icePlace(key, lx, lz, r2(0, Math.PI * 2), {
+        scale: sc, shape: 'circle', radius, colliderFactor: 0.88, mode: 'foundation', embed: 0.16,
+        allowedGap: 0.30, maxAllowedGap: 0.55, allowedPenetration: 0.36, margin: 0.85,
+        tag: 'Palace crystal garden', role: 'crystal-garden',
+      });
+      if (rec) { summary.crystals.push(rec); made++; }
+    }
+    // Inner-courtyard crystal groves (placed before spires/igloos so those scatterers avoid them).
+    let inner = 0;
+    for (let tries = 0; inner < 7 && tries < 260; tries++) {
+      const a = r2(0, Math.PI * 2), rad = r2(38, 92);
+      const lx = Math.cos(a) * rad, lz = Math.sin(a) * rad;
+      const [wx, wz] = W(lx, lz);
+      if (Math.hypot(lx - 155, lz + 92) < 64) continue;
+      if (trailDist(wx, wz) < 10.5) continue;
+      if (lx > 4 && Math.abs(lz + 6) < 19) continue; // keep the frozen stair corridor clear
+      const key = crystalKeys[(inner + tries + 2) % crystalKeys.length];
+      const info = getAssetInfo(key), nm = key.replace('Phase2_IceCrystal', '');
+      const sc = nm === 'Geode' ? r2(1.1, 1.5) : nm === 'Cluster' ? r2(0.9, 1.3) : nm === 'Arch' ? r2(0.7, 0.9) : r2(0.66, 0.9);
+      const radius = Math.max(info.hx, info.hz) * sc * 0.64;
+      const rec = icePlace(key, lx, lz, r2(0, Math.PI * 2), {
+        scale: sc, shape: 'circle', radius, colliderFactor: 0.88, mode: 'foundation', embed: 0.18,
+        allowedGap: 0.32, maxAllowedGap: 0.6, allowedPenetration: 0.4, margin: 0.9,
+        tag: 'Courtyard crystal grove', role: 'crystal-courtyard',
+      });
+      if (rec) { summary.crystals.push(rec); inner++; }
+    }
+  }
+  return summary;
 }
 
 // ---------------------------------------------------------------------------
@@ -3702,6 +4414,8 @@ function buildCandy() {
       zone: 'candy', placement: { ...(opts.placement || {}), localX: lx, localZ: lz },
     });
   };
+  const phase2Candy = { fountain: null, clocktower: null, variants: 0, furniture: [], carriages: [] };
+  window.__phase2CandySummary = phase2Candy;
 
   // --- walkable city floor: three shallow tiers (no more 1.05 m cliff) -----
   const floorGroup = new THREE.Group();
@@ -3906,23 +4620,98 @@ function buildCandy() {
 
   // --- juice fountain, inside the plaza ------------------------------------
   const fx = -46, fz = 34, ff = candyFloorLocal(fx, fz);
+  // Phase 2 public plaza landmark: replace the former three-cylinder fountain
+  // with the authored Candy Fountain and surround it with a 24-sector inlaid
+  // macaron paving ring (merged into four draw calls by colour).
+  const plazaMats = [
+    new THREE.MeshStandardMaterial({ color: 0xf1b9c6, roughness: 0.46, metalness: 0.0 }),
+    new THREE.MeshStandardMaterial({ color: 0xf3e0c5, roughness: 0.50, metalness: 0.0 }),
+    new THREE.MeshStandardMaterial({ color: 0xa7dbc7, roughness: 0.44, metalness: 0.0 }),
+    new THREE.MeshStandardMaterial({ color: 0xd2b5eb, roughness: 0.46, metalness: 0.0 }),
+  ];
+  for (let k = 0; k < 24; k++) {
+    const geo = new THREE.RingGeometry(k % 2 ? 4.72 : 4.46, 8.65, 3, 2, k * Math.PI * 2 / 24 + 0.008, Math.PI * 2 / 24 - 0.016);
+    geo.rotateX(-Math.PI / 2);
+    geo.translate(fx, ff + 0.018 + (k % 3) * 0.0007, fz);
+    plazaMats[k % 4]._sectors = plazaMats[k % 4]._sectors || [];
+    plazaMats[k % 4]._sectors.push(geo);
+  }
+  for (const mat of plazaMats) {
+    const geos = mat._sectors || [];
+    delete mat._sectors;
+    if (!geos.length) continue;
+    const merged = mergeGeometries(geos);
+    const mesh = new THREE.Mesh(merged, mat);
+    mesh.receiveShadow = true; mesh.name = 'candy-fountain-plaza-paving'; g.add(mesh);
+  }
+  for (const [r0, r1, mat, name] of [[8.70, 9.05, plazaMats[1], 'outer cream rim'], [3.22, 3.52, rose, 'inner rose rim'], [3.52, 3.72, plazaMats[1], 'inner cream rim']]) {
+    const geo = new THREE.RingGeometry(r0, r1, 48, 1); geo.rotateX(-Math.PI / 2); geo.translate(fx, ff + 0.024, fz);
+    const mesh = new THREE.Mesh(geo, mat); mesh.receiveShadow = true; mesh.name = 'candy-fountain-plaza-' + name; g.add(mesh);
+  }
+  const fountainKey = MODELS.Phase2_CandyFountain ? 'Phase2_CandyFountain' : null;
   const fountainGroup = new THREE.Group();
   fountainGroup.position.set(fx, ff, fz);
   g.add(fountainGroup);
-  add(fountainGroup, G.cyl, rose, 0, 1.4, 0, 8.0, 2.8, 8.0);
-  add(fountainGroup, G.cyl, icing, 0, 3.0, 0, 9.0, 0.6, 9.0);
-  add(fountainGroup, G.sphere, orbMat, 0, 6.4, 0, 3.0, 3.0, 3.0);
-  const fCol = addCircleCollider(c.x + fx, c.z + fz, 9.3, baseY + ff - 1, baseY + ff + 10, 'candy fountain');
-  const fountainRec = registerDistrictGroup(fountainGroup, 'candy-fountain', {
-    footprint: { shape: 'circle', x: c.x + fx, z: c.z + fz, r: 9.3 }, colliderIds: [fCol.id],
-    floor: ff, overlapGroup: 'candy-castle-complex', placement: { localX: fx, localZ: fz },
-  });
+  let fountainRec, fCol;
+  if (fountainKey) {
+    const fm = phase2TemplateClone(fountainKey).clone(true);
+    fm.name = 'Candy_Fountain_Plaza';
+    fountainGroup.add(fm);
+    fCol = addCircleCollider(c.x + fx, c.z + fz, 3.35, baseY + ff - 0.5, baseY + ff + 8.0, 'candy fountain');
+    fountainRec = registerDistrictGroup(fountainGroup, 'candy-fountain', {
+      footprint: { shape: 'circle', x: c.x + fx, z: c.z + fz, r: 3.62 }, colliderIds: [fCol.id],
+      floor: ff, overlapGroup: 'candy-castle-complex', placement: { localX: fx, localZ: fz, phase2: true, asset: fountainKey + '.glb' },
+    });
+    fountainRec.assetKey = fountainKey;
+    fountainRec.phase2 = { key: fountainKey, tag: 'Candy Fountain public plaza', authored: true, triangles: getAssetStats(fountainKey) };
+  } else {
+    add(fountainGroup, G.cyl, rose, 0, 1.4, 0, 8.0, 2.8, 8.0);
+    add(fountainGroup, G.cyl, icing, 0, 3.0, 0, 9.0, 0.6, 9.0);
+    fCol = addCircleCollider(c.x + fx, c.z + fz, 3.35, baseY + ff - 0.5, baseY + ff + 8.0, 'candy fountain');
+    fountainRec = registerDistrictGroup(fountainGroup, 'candy-fountain', {
+      footprint: { shape: 'circle', x: c.x + fx, z: c.z + fz, r: 3.62 }, colliderIds: [fCol.id], floor: ff,
+      overlapGroup: 'candy-castle-complex', placement: { localX: fx, localZ: fz },
+    });
+  }
   fCol.envId = fountainRec.id;
+  phase2Candy.fountain = fountainRec;
 
   // --- town houses: deterministic, collision-checked, stacked from floor ---
   const houseKinds = ['dome', 'mint', 'wafer'];
   const houseRecords = [];
   let heroShopPlaced = false;
+  let clocktowerPlaced = false;
+  let phase2VariantHouses = 0;
+  const PHASE2_HOUSE_BUDGET = 18;
+  // Sugarplum Confectionery has a reserved site independent of the deterministic
+  // candidate stream. Registering it before the generic house loop guarantees
+  // the benchmark shop is never displaced when newer authored variants or the
+  // smaller Phase 2 fountain footprint free additional lots elsewhere.
+  if (MODELS.heroCandyShop) {
+    const hsx = -60.493386635779196, hsz = -16.845428211134006;
+    const hsFloor = candyFloorLocal(hsx, hsz), hswx = c.x + hsx, hswz = c.z + hsz;
+    const hsR = 4.422048472166061;
+    const hs = celify(MODELS.heroCandyShop.clone(true));
+    hs.name = 'Sugarplum_Confectionery_benchmark';
+    hs.position.set(hsx, hsFloor, hsz); hs.rotation.y = Math.PI; g.add(hs);
+    const hb = computeWorldBounds(hs);
+    const hcol = addCircleCollider(hswx, hswz, hsR + 0.25, hb.min.y - 0.2, hb.max.y + 0.2, 'candy house');
+    const hrec = registerDistrictGroup(hs, 'candy-house', {
+      footprint: { shape: 'circle', x: hswx, z: hswz, r: hsR + 0.3 },
+      colliderIds: [hcol.id], floor: hsFloor,
+      support: { type: 'district-floor', mode: 'flat', supportY: baseY + hsFloor },
+      placement: {
+        localX: hsx, localZ: hsz, houseKind: 'sugarplum-confectionery', width: 8.0, houseR: hsR,
+        ring: 1, benchmark: true, asset: 'Sugarplum_Confectionery.glb', facing: '+Z local (main street)',
+      },
+    });
+    hcol.envId = hrec.id; hrec.assetKey = 'heroCandyShop';
+    hrec.benchmark = {
+      asset: 'Sugarplum_Confectionery', tier: 'Candy Kingdom heroine shop',
+      source: 'atlas/benchmark/sources/Sugarplum_Confectionery.blend', triangles: getAssetStats('heroCandyShop'),
+    };
+    houseRecords.push(hrec); heroShopPlaced = true;
+  }
   for (let ringI = 0; ringI < 3; ringI++) {
     const radius = 44 + ringI * 15, count = 11 + ringI * 5;
     for (let i = 0; i < count; i++) {
@@ -3972,6 +4761,54 @@ function buildCandy() {
           heroShopPlaced = true;
           break;
         }
+        // Civic landmark: replace the existing north-plaza house at
+        // (-18.09, 42.37) with the authored Candy Clocktower / Town Hall. It
+        // turns toward the fountain plaza while keeping the candidate footprint.
+        if (!clocktowerPlaced && MODELS.Phase2_CandyClocktower
+            && Math.abs(x + 18.093064844492606) < 0.18
+            && Math.abs(z - 42.36839091345566) < 0.18) {
+          const key = 'Phase2_CandyClocktower';
+          const cit = getAssetInfo(key);
+          const rot = Math.atan2(-(-46 - x), -(34 - z));
+          const ct = phase2TemplateClone(key).clone(true);
+          ct.name = 'Candy_Clocktower_TownHall';
+          ct.position.set(x, floor, z); ct.rotation.y = rot; g.add(ct);
+          const ctb = computeWorldBounds(ct);
+          const fpR = Math.max(houseR + 0.3, Math.max(cit.hx, cit.hz) * 0.93);
+          const col = addCircleCollider(wx, wz, fpR * 0.93, ctb.min.y - 0.2, ctb.max.y + 0.2, 'candy house');
+          const rec = registerDistrictGroup(ct, 'candy-house', {
+            footprint: { shape: 'circle', x: wx, z: wz, r: fpR }, colliderIds: [col.id], floor,
+            support: { type: 'district-floor', mode: 'flat', supportY: baseY + floor },
+            placement: { localX: x, localZ: z, houseKind: 'candy-clocktower-town-hall', width: 10.0, houseR, ring: ringI, phase2: true, asset: key + '.glb' },
+          });
+          col.envId = rec.id; rec.assetKey = key;
+          rec.phase2 = { key, tag: 'Candy civic clocktower & town hall', authored: true, triangles: getAssetStats(key) };
+          houseRecords.push(rec); clocktowerPlaced = true; break;
+        }
+        // Progressive replacement of the primitive round houses with authored
+        // frosting townhouse variants, using the exact measured footprint.
+        if (phase2VariantHouses < PHASE2_HOUSE_BUDGET) {
+          const vkey = PHASE2_CANDY_TOWNHOUSES[phase2VariantHouses % PHASE2_CANDY_TOWNHOUSES.length];
+          if (MODELS[vkey]) {
+            const vi = getAssetInfo(vkey);
+            const vr = Math.max(houseR + 0.3, Math.max(vi.hx, vi.hz) * 0.97);
+            const vfp = { shape: 'circle', x: wx, z: wz, r: vr };
+            if (clearPlacement(vfp, { margin: 0.42, path: false, full: true }).ok) {
+              const vh = phase2TemplateClone(vkey).clone(true);
+              vh.position.set(x, floor, z); vh.rotation.y = Math.atan2(x, z); g.add(vh);
+              const vhb = computeWorldBounds(vh);
+              const vcol = addCircleCollider(wx, wz, vr * 0.95, vhb.min.y - 0.2, vhb.max.y + 0.2, 'candy house');
+              const vrec = registerDistrictGroup(vh, 'candy-house', {
+                footprint: vfp, colliderIds: [vcol.id], floor,
+                support: { type: 'district-floor', mode: 'flat', supportY: baseY + floor },
+                placement: { localX: x, localZ: z, houseKind: 'phase2-' + vkey.replace('Phase2_CandyTownhouse', 'townhouse-'), width: 7.4, houseR, ring: ringI, phase2: true, asset: vkey + '.glb' },
+              });
+              vcol.envId = vrec.id; vrec.assetKey = vkey;
+              vrec.phase2 = { key: vkey, tag: 'authored townhouse replacement', authored: true, triangles: getAssetStats(vkey) };
+              houseRecords.push(vrec); phase2VariantHouses++; break;
+            }
+          }
+        }
         const hg = new THREE.Group();
         hg.position.set(x, floor, z);
         g.add(hg);
@@ -4005,6 +4842,85 @@ function buildCandy() {
         col.envId = rec.id;
         houseRecords.push(rec);
         break;
+      }
+    }
+  }
+  phase2Candy.variants = phase2VariantHouses;
+  phase2Candy.clocktower = houseRecords.find((r) => r.assetKey === 'Phase2_CandyClocktower') || null;
+
+  // --- Phase 2 authored street life: carriage, display cart, lamps, signpost,
+  // benches and decorative fixtures placed before market stalls so those later
+  // deterministic finders naturally keep clear of them.
+  {
+    const addP2Prop = (key, lx, lz, scale, rot, profile, tag, extra = {}) => {
+      if (!MODELS[key]) return null;
+      const rec = placeProp(key, lx, lz, scale, rot, {
+        ...extra, profile, kind: key, label: 'phase2:' + key,
+        placement: { ...(extra.placement || {}), phase2: true, role: tag },
+      });
+      if (rec) rec.phase2 = { key, tag, authored: true, triangles: getAssetStats(key) };
+      return rec;
+    };
+    const tryProp = (key, cands, scale, profile, tag, opts = {}) => {
+      for (const [lx, lz, rot] of cands) {
+        const rec = addP2Prop(key, lx, lz, scale, lz === null ? 0 : rot, profile, tag, opts);
+        if (rec) return rec;
+      }
+      return null;
+    };
+    const P_lamp = { shape: 'circle', mode: 'rigid', embed: 0.025, contactKind: 'base', maxGapFactor: 0.03, physics: 'static-solid', collider: { type: 'circle', factor: 0.70 } };
+    const P_sign = { shape: 'circle', mode: 'rigid', embed: 0.025, contactKind: 'base', maxGapFactor: 0.03, physics: 'static-solid', collider: { type: 'circle', factor: 0.68 } };
+    const P_bench = { shape: 'obb', mode: 'rigid', embed: 0.02, contactKind: 'base', maxGapFactor: 0.025, physics: 'static-solid', collider: { type: 'obb', factor: 0.9 } };
+    const P_cart = { shape: 'obb', mode: 'rigid', embed: 0.025, contactKind: 'base', maxGapFactor: 0.03, physics: 'static-solid', collider: { type: 'obb', factor: 0.86 } };
+    const P_car = { shape: 'obb', mode: 'rigid', embed: 0.035, contactKind: 'base', maxGapFactor: 0.035, physics: 'static-solid', collider: { type: 'obb', factor: 0.88 } };
+    const z=undefined; // (keeps local coordinates explicit in the candidate tables below)
+    // Four lamps around the fountain plaza rim.
+    for (const [ang, fallback] of [[0.12, 9.5], [1.65, 9.5], [3.28, 9.5], [4.93, 9.5]]) {
+      const lx = fx + Math.cos(ang) * fallback, lz = fz + Math.sin(ang) * fallback;
+      const rec = tryProp('Phase2_CandyLamp', [[lx, lz, ang + Math.PI], [fx + Math.cos(ang + 0.25) * 9.2, fz + Math.sin(ang + 0.25) * 9.2, ang]], 1.02, P_lamp, 'Fountain plaza lamp', { clearance: 0.45, pathCheck: false });
+      if (rec) phase2Candy.furniture.push(rec);
+    }
+    // Main-street lamps between the stalls and shopfronts (outside the walk lane).
+    for (const [lx, lz, rot] of [[-91.0, 5.45, Math.PI], [-79.0, -5.45, 0], [-67.0, 5.45, Math.PI], [-55.0, -5.45, 0], [-43.6, 5.45, Math.PI]]) {
+      const rec = tryProp('Phase2_CandyLamp', [[lx, lz, rot], [lx + 1.2, lz + (lz > 0 ? 0.45 : -0.45), rot]], 1.0, P_lamp, 'Main-street lamp', { clearance: 0.38, pathCheck: false });
+      if (rec) phase2Candy.furniture.push(rec);
+    }
+    // Swirled signpost at the street mouth to the plaza.
+    const sign = tryProp('Phase2_CandySignpost', [[-38.2, 25.8, -0.76], [-36.3, 23.6, -0.65], [-39.6, 22.4, -0.95], [-34.2, 28.0, -0.6]], 1.32, P_sign, 'Plaza signpost', { clearance: 0.45, pathCheck: false });
+    if (sign) phase2Candy.furniture.push(sign);
+    // Curl-backed benches ringing the fountain paving, facing inward.
+    for (const ang of [0.35, 0.93, 2.45, 3.12, 4.10, 5.12, 5.82]) {
+      const rr = 10.9, lx = fx + Math.cos(ang) * rr, lz = fz + Math.sin(ang) * rr;
+      const rot = Math.atan2(Math.cos(ang), Math.sin(ang));
+      const rec = tryProp('Phase2_CandyBench', [[lx, lz, rot], [fx + Math.cos(ang + 0.16) * 11.4, fz + Math.sin(ang + 0.16) * 11.4, rot + 0.16]], 1.16, P_bench, 'Fountain promenade bench', { clearance: 0.5, pathCheck: false });
+      if (rec) phase2Candy.furniture.push(rec);
+    }
+    // Two additional benches along the market street, turned toward the lane.
+    for (const [lx, lz, rot] of [[-72.0, 5.6, 0], [-60.0, -5.7, Math.PI], [-84.0, -5.7, Math.PI]]) {
+      const rec = tryProp('Phase2_CandyBench', [[lx, lz, rot], [lx + 1.4, lz + 0.3, rot]], 1.08, P_bench, 'Market-street bench', { clearance: 0.45, pathCheck: false });
+      if (rec) phase2Candy.furniture.push(rec);
+    }
+    // Confectionery display cart outside Sugarplum and one on the plaza.
+    for (const cands of [[[-59.3, -8.4, Math.PI], [-61.3, -8.0, Math.PI], [-57.4, -8.7, Math.PI]], [[-38.9, 29.2, -0.8], [-37.2, 27.2, -0.7], [-40.0, 26.8, -1.0]]]) {
+      const rec = tryProp('Phase2_CandyDisplayCart', cands, 1.55, P_cart, 'Confectionery display cart', { clearance: 0.55, pathCheck: false });
+      if (rec) phase2Candy.furniture.push(rec);
+    }
+    // Authored delivery carriages on the main street and at the plaza approach.
+    const carCands = [
+      [-76.2, -6.0, -Math.PI / 2], [-79.0, 6.0, Math.PI / 2], [-67.0, -6.3, -Math.PI / 2],
+      [-52.0, 6.0, Math.PI / 2], [-54.5, 19.5, -0.52], [-37.2, 18.2, -0.82], [-70.0, 18.8, -0.3],
+    ];
+    for (let ci = 0; ci < carCands.length && phase2Candy.carriages.length < 2; ci++) {
+      const [lx, lz, rot] = carCands[ci];
+      const rec = addP2Prop('Phase2_CandyCarriage', lx, lz, 1.06, rot, P_car, 'Sugarplum delivery carriage', { clearance: 0.65, pathCheck: false });
+      if (rec) phase2Candy.carriages.push(rec);
+    }
+    // Optional bollards / planters if the furniture team exported them.
+    for (const key of ['Phase2_CandyBollard', 'Phase2_CandyPlanter']) {
+      if (!MODELS[key]) continue;
+      for (const [lx, lz] of [[-92.0, 3.8], [-92.0, -3.8], [-88.6, 3.9], [-88.6, -3.9], [-42.0, 22.5], [-42.0, 45.5]]) {
+        const rec = tryProp(key, [[lx, lz, 0], [lx + 0.5, lz + (lz > 0 ? 0.4 : -0.4), 0]], 1.05, P_lamp, 'Market bollard / planter', { clearance: 0.35, pathCheck: false });
+        if (rec) phase2Candy.furniture.push(rec);
       }
     }
   }
@@ -4139,6 +5055,10 @@ function buildCandy() {
       placement: { localX: lx, localZ: lz, scale: s },
     });
     col.envId = rec.id;
+    // Keep the trunk collider's vertical extent matched to the authored canopy
+    // bounds (orbiting QA rejects stale 14*s collider caps above the branches).
+    col.yMin = rec.bounds.min.y - 0.3;
+    col.yMax = rec.bounds.max.y + 0.25;
     rec.qa.ground = { contactKind: 'trunk', contactPlaneY: baseY, gapMax: 0, penetrationMax: 0.15, relief: 0, sampleCount: 9, allowedGap: .08, allowedPenetration: .6 };
     cottonBlockers.push(fp);
     cottonRecords.push(rec);
@@ -4477,9 +5397,14 @@ function buildIce() {
   };
   for (const c of gateCols) c.envId = gateRec.id;
 
+  // Phase 2: palace way, ceremonial bridge, statues and authored crystal groves.
+  // Runs before spire/igloo/lantern scatter so every later finder avoids them.
+  buildPhase2Ice(p, baseY);
+
   // --- spires: inside courtyard + outside wall skyline ----------------------
   const spireRecords = [];
   const spireSpecs = [];
+  const phase2SpireKeys = ['Phase2_IceCrystalSpireA', 'Phase2_IceCrystalSpireB', 'Phase2_IceCrystalArch', 'Phase2_IceCrystalCluster'].filter((k) => MODELS[k]);
   for (let i = 0; i < 8; i++) spireSpecs.push({ angle: 1.28 + i * 0.65, rMin: 64, rMax: 82, zone: 'inner' });
   for (let i = 0; i < 5; i++) spireSpecs.push({ angle: 1.45 + i * 1.05, rMin: 132, rMax: 148, zone: 'outer' });
   for (let si = 0; si < spireSpecs.length; si++) {
@@ -4494,16 +5419,36 @@ function buildIce() {
       if (!cp.ok) continue;
       const sg = new THREE.Group();
       g.add(sg);
-      add(sg, crags[si % 3], ice, x, h * 0.5, z, sr, h, sr, a);
-      add(sg, snowCrags[si % 2], snow, x, h - h * 0.2, z, sr * 0.72, h * 0.34, sr * 0.72, a);
+      let spireKey = null;
+      if (phase2SpireKeys.length) {
+        spireKey = phase2SpireKeys[si % phase2SpireKeys.length];
+        const siInfo = getAssetInfo(spireKey);
+        const siScale = Math.min((h * 0.94) / siInfo.size.y, (sr * 1.52) / Math.max(siInfo.size.x, siInfo.size.z));
+        const sm = phase2TemplateClone(spireKey).clone(true);
+        sm.position.set(x, -siInfo.min.y * siScale - 0.12, z);
+        sm.rotation.y = si * 1.713 + 0.31;
+        sm.scale.setScalar(siScale);
+        sg.add(sm);
+        sg.userData.assetKey = spireKey;
+      } else {
+        add(sg, crags[si % 3], ice, x, h * 0.5, z, sr, h, sr, a);
+        add(sg, snowCrags[si % 2], snow, x, h - h * 0.2, z, sr * 0.72, h * 0.34, sr * 0.72, a);
+      }
       const ccol = addCircleCollider(p.x + x, p.z + z, sr * 0.82, baseY - 2, baseY + h, 'ice spire');
       const rec = reg(sg, 'ice-spire', {
         footprint: fp, colliderIds: [ccol.id],
         support: { type: 'ice-shelf', mode: 'natural', supportY: baseY, datum: baseY },
-        placement: { localX: x, localZ: z, radius: sr, height: h, band: spec.zone },
+        placement: { localX: x, localZ: z, radius: sr, height: h, band: spec.zone, phase2: !!spireKey, asset: spireKey || 'procedural-crag' },
       });
       ccol.envId = rec.id;
+      if (spireKey) {
+        // Authored crystal clusters can be shorter than the procedural spire
+        // height budget; trim the collider to the rendered asset bounds.
+        ccol.yMin = rec.bounds.min.y - 0.3;
+        ccol.yMax = rec.bounds.max.y + 0.25;
+      }
       rec.qa.ground = { contactKind: 'crag', contactPlaneY: baseY - 0.12 * h, gapMax: 0, penetrationMax: .12 * h, relief: 0, sampleCount: 9, allowedGap: .02, allowedPenetration: .3 * h };
+      if (spireKey) { rec.assetKey = spireKey; rec.phase2 = { key: spireKey, tag: 'authored ice-spire replacement', authored: true, triangles: getAssetStats(spireKey) }; }
       spireRecords.push(rec);
       break;
     }
@@ -4624,19 +5569,38 @@ function buildIce() {
       if (!clearPlacement(fp, { margin: 0.5, path: false, full: true }).ok) continue;
       const h = 6.2 + R(-.6, .8);
       const lg = new THREE.Group();
-      lg.position.set(lx, -0.12, lz);
+      lg.position.set(lx, -0.10, lz);
       g.add(lg);
-      add(lg, G.cyl, ice, 0, h * 0.5, 0, 0.34, h, 0.34);
-      add(lg, G.cyl, ice, 0, h + .14, 0, 0.65, 0.28, 0.65);
-      add(lg, G.sphere, eyeMat, 0, h + .58, 0, 1.05, 1.32, 1.05);
-      add(lg, G.cone, ice, 0, h + 1.95, 0, 0.72, 0.42, 0.72, 0, Math.PI, 0);
-      const col = addCircleCollider(wx, wz, .42, baseY - .3, baseY + h + 2.4, 'ice lantern');
+      const lanternKey = MODELS.Phase2_IceLantern ? 'Phase2_IceLantern' : null;
+      let lanternScale = 1, colR = 0.42, topAdd = 2.4;
+      if (lanternKey) {
+        const li = getAssetInfo(lanternKey);
+        lanternScale = h / li.size.y;
+        const lm = phase2TemplateClone(lanternKey).clone(true);
+        lm.scale.setScalar(lanternScale);
+        lm.position.y = -li.min.y * lanternScale - 0.02;
+        lg.add(lm);
+        colR = Math.max(0.46, 0.50 * lanternScale);
+        fp.r = colR + 0.02;
+        topAdd = 1.15 * lanternScale;
+      } else {
+        add(lg, G.cyl, ice, 0, h * 0.5, 0, 0.34, h, 0.34);
+        add(lg, G.cyl, ice, 0, h + .14, 0, 0.65, 0.28, 0.65);
+        add(lg, G.sphere, eyeMat, 0, h + .58, 0, 1.05, 1.32, 1.05);
+        add(lg, G.cone, ice, 0, h + 1.95, 0, 0.72, 0.42, 0.72, 0, Math.PI, 0);
+      }
+      const col = addCircleCollider(wx, wz, colR, baseY - .3, baseY + h + topAdd, 'ice lantern');
       const rec = reg(lg, 'ice-lantern', {
         footprint: fp, colliderIds: [col.id], support: { type: 'ice-shelf', mode: 'pole', supportY: baseY, datum: baseY },
-        placement: { localX: lx, localZ: lz, height: h },
+        placement: { localX: lx, localZ: lz, height: h, phase2: !!lanternKey, asset: lanternKey || 'procedural-lantern', scale: lanternScale },
       });
       col.envId = rec.id;
+      if (lanternKey) {
+        col.yMin = rec.bounds.min.y - 0.3;
+        col.yMax = rec.bounds.max.y + 0.25;
+      }
       rec.qa.ground = { contactKind: 'pole', contactPlaneY: baseY - .12, gapMax: 0, penetrationMax: .12, relief: 0, sampleCount: 9, allowedGap: .04, allowedPenetration: .4 };
+      if (lanternKey) { rec.assetKey = lanternKey; rec.phase2 = { key: lanternKey, tag: 'authored approach lantern replacement', authored: true, triangles: getAssetStats(lanternKey) }; }
       lanternRecords.push(rec);
     }
   }
@@ -4856,6 +5820,7 @@ await loadModels();
 await buildTerrain();
 scatterGrass();
 buildTreehouseReal();
+buildPhase2Grass();
 buildCandy();
 buildIce();
 buildHorizon();

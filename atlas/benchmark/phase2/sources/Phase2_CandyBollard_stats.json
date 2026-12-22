@@ -1,0 +1,69 @@
+{
+  "asset": "Phase2_CandyBollard",
+  "objects": 9,
+  "vertices": 4026,
+  "triangles": 7732,
+  "materials": [
+    "candy_cherry_glaze",
+    "candy_gold_leaf",
+    "candy_gold_polished",
+    "candy_mint_enamel",
+    "candy_moulded_chocolate",
+    "candy_peppermint_red",
+    "candy_pulled_sugar",
+    "candy_rose_enamel",
+    "candy_vanilla_icing"
+  ],
+  "bounds_blender_min": [
+    -0.26,
+    -0.251,
+    0.0
+  ],
+  "bounds_blender_max": [
+    0.26,
+    0.251,
+    1.222
+  ],
+  "size_xyz": [
+    0.52,
+    0.501,
+    1.222
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 289084,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_CandyBollard.glb",
+  "export_meshes": 9,
+  "source_stats": {
+    "asset": "Phase2_CandyBollard",
+    "objects": 58,
+    "vertices": 4026,
+    "triangles": 7732,
+    "materials": [
+      "candy_cherry_glaze",
+      "candy_gold_leaf",
+      "candy_gold_polished",
+      "candy_mint_enamel",
+      "candy_moulded_chocolate",
+      "candy_peppermint_red",
+      "candy_pulled_sugar",
+      "candy_rose_enamel",
+      "candy_vanilla_icing"
+    ],
+    "bounds_blender_min": [
+      -0.26,
+      -0.251,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.26,
+      0.251,
+      1.222
+    ],
+    "size_xyz": [
+      0.52,
+      0.501,
+      1.222
+    ],
+    "blender": "5.3.1"
+  }
+}

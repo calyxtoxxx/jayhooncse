@@ -408,6 +408,17 @@
         const t = k / 8;
         const x = w.a[0] + (w.b[0] - w.a[0]) * t, z = w.a[1] + (w.b[1] - w.a[1]) * t;
         const expected = w.yStart + (w.yEnd - w.yStart) * t;
+        if (w.family === 'phase2-bridge') {
+          // Phase 2 authored arch bridges use the general ice/walk surface
+          // service (cosine crystal arch / parabolic timber deck), not the
+          // treehouse-only support lookup below.
+          const actual = d.iceSurfaceAt(x, z, expected + 0.35);
+          const feet = d.walkGroundAt(x, z, expected + 0.45);
+          const blocked = blockedPoint(x, z, feet);
+          const tolerance = 0.12;
+          samples.push({ x: round(x, 1), z: round(z, 1), expected: round(expected), actual: round(actual), feet: round(feet), blocked, pass: actual !== null && Math.abs(actual - expected) <= tolerance && Math.abs(feet - expected) <= tolerance && !blocked });
+          continue;
+        }
         const surfaceMaxY = expected + (w.kind === 'rope-bridge' ? 0.85 : 0.45);
         const surf = d.treehouseSurfaceAt(x, z, surfaceMaxY);
         const blocked = surf !== null && blockedPoint(x, z, surf + 0.02);

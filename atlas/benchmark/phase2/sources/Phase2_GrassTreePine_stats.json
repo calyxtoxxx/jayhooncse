@@ -1,0 +1,57 @@
+{
+  "asset": "Phase2_GrassTreePine",
+  "objects": 3,
+  "vertices": 54490,
+  "triangles": 34348,
+  "materials": [
+    "grass_tree_pine_bark",
+    "grass_tree_pine_leaf",
+    "grass_tree_pine_leaf_young"
+  ],
+  "bounds_blender_min": [
+    -3.938,
+    -3.934,
+    -0.238
+  ],
+  "bounds_blender_max": [
+    4.539,
+    5.065,
+    16.092
+  ],
+  "size_xyz": [
+    8.477,
+    8.999,
+    16.33
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 3674960,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_GrassTreePine.glb",
+  "export_meshes": 3,
+  "source_stats": {
+    "asset": "Phase2_GrassTreePine",
+    "objects": 231,
+    "vertices": 54490,
+    "triangles": 34348,
+    "materials": [
+      "grass_tree_pine_bark",
+      "grass_tree_pine_leaf",
+      "grass_tree_pine_leaf_young"
+    ],
+    "bounds_blender_min": [
+      -3.938,
+      -3.934,
+      -0.238
+    ],
+    "bounds_blender_max": [
+      4.539,
+      5.065,
+      16.092
+    ],
+    "size_xyz": [
+      8.477,
+      8.999,
+      16.33
+    ],
+    "blender": "5.3.1"
+  }
+}

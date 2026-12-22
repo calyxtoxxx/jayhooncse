@@ -1,0 +1,73 @@
+{
+  "asset": "Phase2_CandyBench",
+  "objects": 11,
+  "vertices": 8991,
+  "triangles": 17610,
+  "materials": [
+    "candy_cherry_glaze",
+    "candy_gold_leaf",
+    "candy_gold_polished",
+    "candy_mint_gloss",
+    "candy_porcelain",
+    "candy_rose_gloss",
+    "candy_stripe_cloth",
+    "candy_swirl_glaze",
+    "candy_wrought_icing_ivory",
+    "candy_wrought_icing_mint",
+    "candy_wrought_icing_rose"
+  ],
+  "bounds_blender_min": [
+    -0.881,
+    -0.449,
+    0.009
+  ],
+  "bounds_blender_max": [
+    0.881,
+    0.405,
+    1.399
+  ],
+  "size_xyz": [
+    1.763,
+    0.854,
+    1.39
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 2030308,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_CandyBench.glb",
+  "export_meshes": 11,
+  "source_stats": {
+    "asset": "Phase2_CandyBench",
+    "objects": 95,
+    "vertices": 8991,
+    "triangles": 17610,
+    "materials": [
+      "candy_cherry_glaze",
+      "candy_gold_leaf",
+      "candy_gold_polished",
+      "candy_mint_gloss",
+      "candy_porcelain",
+      "candy_rose_gloss",
+      "candy_stripe_cloth",
+      "candy_swirl_glaze",
+      "candy_wrought_icing_ivory",
+      "candy_wrought_icing_mint",
+      "candy_wrought_icing_rose"
+    ],
+    "bounds_blender_min": [
+      -0.881,
+      -0.449,
+      0.009
+    ],
+    "bounds_blender_max": [
+      0.881,
+      0.405,
+      1.399
+    ],
+    "size_xyz": [
+      1.763,
+      0.854,
+      1.39
+    ],
+    "blender": "5.3.1"
+  }
+}

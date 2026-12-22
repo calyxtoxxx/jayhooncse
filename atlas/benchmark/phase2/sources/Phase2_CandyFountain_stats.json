@@ -1,0 +1,106 @@
+﻿{
+    "asset":  "Phase2_CandyFountain",
+    "objects":  26,
+    "vertices":  77130,
+    "triangles":  150888,
+    "materials":  [
+                      "bench_p2f_berry_gumdrop",
+                      "bench_p2f_brass",
+                      "bench_p2f_cherry_blush",
+                      "bench_p2f_cherry_orb_glow",
+                      "bench_p2f_chocolate",
+                      "bench_p2f_cocoa",
+                      "bench_p2f_frosting_cream",
+                      "bench_p2f_frosting_lilac",
+                      "bench_p2f_frosting_mint",
+                      "bench_p2f_frosting_rose",
+                      "bench_p2f_gold",
+                      "bench_p2f_lantern_honey",
+                      "bench_p2f_lantern_rose",
+                      "bench_p2f_lemon_gumdrop",
+                      "bench_p2f_mint_gumdrop",
+                      "bench_p2f_orange_gumdrop",
+                      "bench_p2f_peppermint_cream",
+                      "bench_p2f_peppermint_lilac",
+                      "bench_p2f_peppermint_mint",
+                      "bench_p2f_peppermint_red",
+                      "bench_p2f_porcelain",
+                      "bench_p2f_soda_foam",
+                      "bench_p2f_soda_lilac",
+                      "bench_p2f_soda_rose",
+                      "bench_p2f_sugar_marble",
+                      "bench_p2f_wafer"
+                  ],
+    "bounds_blender_min":  [
+                               -3.24,
+                               -3.24,
+                               0.0
+                           ],
+    "bounds_blender_max":  [
+                               3.24,
+                               3.24,
+                               7.575
+                           ],
+    "size_xyz":  [
+                     6.481,
+                     6.481,
+                     7.575
+                 ],
+    "blender":  "5.3.1",
+    "glb_bytes":  10928032,
+    "glb":  "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_CandyFountain.glb",
+    "export_meshes":  26,
+    "source_stats":  {
+                         "asset":  "Phase2_CandyFountain",
+                         "objects":  764,
+                         "vertices":  77130,
+                         "triangles":  150888,
+                         "materials":  [
+                                           "bench_p2f_berry_gumdrop",
+                                           "bench_p2f_brass",
+                                           "bench_p2f_cherry_blush",
+                                           "bench_p2f_cherry_orb_glow",
+                                           "bench_p2f_chocolate",
+                                           "bench_p2f_cocoa",
+                                           "bench_p2f_frosting_cream",
+                                           "bench_p2f_frosting_lilac",
+                                           "bench_p2f_frosting_mint",
+                                           "bench_p2f_frosting_rose",
+                                           "bench_p2f_gold",
+                                           "bench_p2f_lantern_honey",
+                                           "bench_p2f_lantern_rose",
+                                           "bench_p2f_lemon_gumdrop",
+                                           "bench_p2f_mint_gumdrop",
+                                           "bench_p2f_orange_gumdrop",
+                                           "bench_p2f_peppermint_cream",
+                                           "bench_p2f_peppermint_lilac",
+                                           "bench_p2f_peppermint_mint",
+                                           "bench_p2f_peppermint_red",
+                                           "bench_p2f_porcelain",
+                                           "bench_p2f_soda_foam",
+                                           "bench_p2f_soda_lilac",
+                                           "bench_p2f_soda_rose",
+                                           "bench_p2f_sugar_marble",
+                                           "bench_p2f_wafer"
+                                       ],
+                         "bounds_blender_min":  [
+                                                    -3.24,
+                                                    -3.24,
+                                                    0.0
+                                                ],
+                         "bounds_blender_max":  [
+                                                    3.24,
+                                                    3.24,
+                                                    7.575
+                                                ],
+                         "size_xyz":  [
+                                          6.481,
+                                          6.481,
+                                          7.575
+                                      ],
+                         "blender":  "5.3.1"
+                     },
+    "glb_mb":  10.42,
+    "texture_encoding":  "Embedded PNG maps transcoded to JPEG via candy_glb_optimize.py to meet GLB byte budget",
+    "glb_mb_decimal":  10.928
+}

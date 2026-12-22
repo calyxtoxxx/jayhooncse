@@ -1,0 +1,85 @@
+{
+  "asset": "Phase2_GrassCottageD",
+  "objects": 16,
+  "vertices": 27412,
+  "triangles": 49348,
+  "materials": [
+    "gvd_bloom_cream",
+    "gvd_bloom_marigold",
+    "gvd_bloom_vermilion",
+    "gvd_brass",
+    "gvd_fieldstone",
+    "gvd_forged_iron",
+    "gvd_leaf",
+    "gvd_oak",
+    "gvd_plaster",
+    "gvd_potting_soil",
+    "gvd_slate_blue",
+    "gvd_slate_moss",
+    "gvd_stem",
+    "gvd_tarred_boards",
+    "gvd_terracotta",
+    "gvd_window_glow"
+  ],
+  "bounds_blender_min": [
+    -3.502,
+    -3.066,
+    -4.35
+  ],
+  "bounds_blender_max": [
+    3.583,
+    5.106,
+    8.311
+  ],
+  "size_xyz": [
+    7.085,
+    8.172,
+    12.661
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 6624828,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_GrassCottageD.glb",
+  "export_meshes": 16,
+  "source_stats": {
+    "asset": "Phase2_GrassCottageD",
+    "objects": 1069,
+    "vertices": 27412,
+    "triangles": 49348,
+    "materials": [
+      "gvd_bloom_cream",
+      "gvd_bloom_marigold",
+      "gvd_bloom_vermilion",
+      "gvd_brass",
+      "gvd_fieldstone",
+      "gvd_forged_iron",
+      "gvd_leaf",
+      "gvd_oak",
+      "gvd_plaster",
+      "gvd_potting_soil",
+      "gvd_slate_blue",
+      "gvd_slate_moss",
+      "gvd_stem",
+      "gvd_tarred_boards",
+      "gvd_terracotta",
+      "gvd_window_glow"
+    ],
+    "bounds_blender_min": [
+      -3.502,
+      -3.066,
+      -4.35
+    ],
+    "bounds_blender_max": [
+      3.583,
+      5.106,
+      8.311
+    ],
+    "size_xyz": [
+      7.085,
+      8.172,
+      12.661
+    ],
+    "blender": "5.3.1"
+  },
+  "glb_mb": 6.318,
+  "phase": "phase2_grass_variants"
+}

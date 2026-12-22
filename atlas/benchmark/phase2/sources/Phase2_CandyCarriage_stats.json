@@ -1,0 +1,109 @@
+{
+  "asset": "Phase2_CandyCarriage",
+  "objects": 29,
+  "vertices": 59586,
+  "triangles": 115500,
+  "materials": [
+    "candy_biscuit_crumb",
+    "candy_brass",
+    "candy_burnished_steel",
+    "candy_cherry_blush",
+    "candy_cherry_glaze",
+    "candy_chocolate_wood",
+    "candy_clear_glass",
+    "candy_ginger_wafer",
+    "candy_gingerbread",
+    "candy_gold_leaf",
+    "candy_gold_polished",
+    "candy_icing_cream",
+    "candy_icing_lilac",
+    "candy_icing_mint",
+    "candy_icing_rose",
+    "candy_lantern_bulb",
+    "candy_lantern_glass",
+    "candy_licorice_strap",
+    "candy_mint_gloss",
+    "candy_peppermint_cane",
+    "candy_peppermint_red",
+    "candy_porcelain",
+    "candy_pulled_sugar",
+    "candy_rose_gloss",
+    "candy_stripe_cloth",
+    "candy_swirl_glaze",
+    "candy_window_honey",
+    "candy_window_rose",
+    "candy_wrought_iron"
+  ],
+  "bounds_blender_min": [
+    -1.244,
+    -2.304,
+    -0.021
+  ],
+  "bounds_blender_max": [
+    1.244,
+    2.588,
+    3.335
+  ],
+  "size_xyz": [
+    2.488,
+    4.891,
+    3.356
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 11652296,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_CandyCarriage.glb",
+  "export_meshes": 29,
+  "source_stats": {
+    "asset": "Phase2_CandyCarriage",
+    "objects": 824,
+    "vertices": 59586,
+    "triangles": 115500,
+    "materials": [
+      "candy_biscuit_crumb",
+      "candy_brass",
+      "candy_burnished_steel",
+      "candy_cherry_blush",
+      "candy_cherry_glaze",
+      "candy_chocolate_wood",
+      "candy_clear_glass",
+      "candy_ginger_wafer",
+      "candy_gingerbread",
+      "candy_gold_leaf",
+      "candy_gold_polished",
+      "candy_icing_cream",
+      "candy_icing_lilac",
+      "candy_icing_mint",
+      "candy_icing_rose",
+      "candy_lantern_bulb",
+      "candy_lantern_glass",
+      "candy_licorice_strap",
+      "candy_mint_gloss",
+      "candy_peppermint_cane",
+      "candy_peppermint_red",
+      "candy_porcelain",
+      "candy_pulled_sugar",
+      "candy_rose_gloss",
+      "candy_stripe_cloth",
+      "candy_swirl_glaze",
+      "candy_window_honey",
+      "candy_window_rose",
+      "candy_wrought_iron"
+    ],
+    "bounds_blender_min": [
+      -1.244,
+      -2.304,
+      -0.021
+    ],
+    "bounds_blender_max": [
+      1.244,
+      2.588,
+      3.335
+    ],
+    "size_xyz": [
+      2.488,
+      4.891,
+      3.356
+    ],
+    "blender": "5.3.1"
+  }
+}

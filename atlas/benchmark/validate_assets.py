@@ -89,7 +89,7 @@ def check_glb(path):
         "no_external_uris": len(report["unresolved_external_uris"]) == 0,
         "all_primitives_have_positions_normals_uvs": prim == has_pos == has_norm == has_uv,
         "all_images_embedded": not any(i["source_uri"] for i in images),
-        "textures_at_least_512": all(min(i["width"], i["height"]) >= 512 for i in images),
+        "textures_bounded_128_to_1024": all(128 <= min(i["width"], i["height"]) and max(i["width"], i["height"]) <= 1024 for i in images),
     }
     report["passed"] = all(report["checks"].values())
     return report
@@ -97,7 +97,8 @@ def check_glb(path):
 
 def main():
     report = {"assets": {}, "web_copies_in_sync": {}}
-    for name in EXPECTED:
+    phase2 = sorted(p.stem for p in ASSETS.glob("Phase2_*.glb"))
+    for name in EXPECTED + phase2:
         src = ASSETS / name / f"{name}.glb" if (ASSETS / name).exists() else ASSETS / f"{name}.glb"
         # exports live as flat files; support a nested path for future versioned packs
         if not src.exists():

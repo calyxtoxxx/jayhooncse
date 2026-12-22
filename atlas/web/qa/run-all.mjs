@@ -10,6 +10,7 @@ const node = process.execPath;
 const steps = [
   ['world-audit', 'run-world-audit.mjs'],
   ['traversal-audit', 'run-traversal-audit.mjs'],
+  ['phase2-audit', 'run-phase2-audit.mjs'],
 ];
 if (!process.argv.includes('--no-shots')) steps.push(['inspection-capture', 'capture-inspection.mjs']);
 let failed = false;

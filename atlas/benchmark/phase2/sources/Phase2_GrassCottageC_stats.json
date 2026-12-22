@@ -1,0 +1,83 @@
+{
+  "asset": "Phase2_GrassCottageC",
+  "objects": 15,
+  "vertices": 29816,
+  "triangles": 54794,
+  "materials": [
+    "gvc_bloom_cream",
+    "gvc_bloom_poppy",
+    "gvc_bloom_violet",
+    "gvc_brass",
+    "gvc_copper",
+    "gvc_fieldstone",
+    "gvc_forged_iron",
+    "gvc_golden_thatch",
+    "gvc_leaf",
+    "gvc_oak",
+    "gvc_potting_soil",
+    "gvc_stem",
+    "gvc_terracotta",
+    "gvc_warm_plaster",
+    "gvc_window_glow"
+  ],
+  "bounds_blender_min": [
+    -4.15,
+    -3.325,
+    -4.35
+  ],
+  "bounds_blender_max": [
+    4.546,
+    5.371,
+    9.502
+  ],
+  "size_xyz": [
+    8.696,
+    8.696,
+    13.852
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 6719704,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_GrassCottageC.glb",
+  "export_meshes": 15,
+  "source_stats": {
+    "asset": "Phase2_GrassCottageC",
+    "objects": 1053,
+    "vertices": 29816,
+    "triangles": 54794,
+    "materials": [
+      "gvc_bloom_cream",
+      "gvc_bloom_poppy",
+      "gvc_bloom_violet",
+      "gvc_brass",
+      "gvc_copper",
+      "gvc_fieldstone",
+      "gvc_forged_iron",
+      "gvc_golden_thatch",
+      "gvc_leaf",
+      "gvc_oak",
+      "gvc_potting_soil",
+      "gvc_stem",
+      "gvc_terracotta",
+      "gvc_warm_plaster",
+      "gvc_window_glow"
+    ],
+    "bounds_blender_min": [
+      -4.15,
+      -3.325,
+      -4.35
+    ],
+    "bounds_blender_max": [
+      4.546,
+      5.371,
+      9.502
+    ],
+    "size_xyz": [
+      8.696,
+      8.696,
+      13.852
+    ],
+    "blender": "5.3.1"
+  },
+  "glb_mb": 6.408,
+  "phase": "phase2_grass_variants"
+}

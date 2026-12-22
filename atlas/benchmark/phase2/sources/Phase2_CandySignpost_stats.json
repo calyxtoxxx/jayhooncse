@@ -1,0 +1,83 @@
+{
+  "asset": "Phase2_CandySignpost",
+  "objects": 16,
+  "vertices": 8976,
+  "triangles": 17440,
+  "materials": [
+    "candy_cherry_glaze",
+    "candy_cocoa_ink",
+    "candy_enamel_mint",
+    "candy_enamel_rose",
+    "candy_enamel_vanilla",
+    "candy_gold_leaf",
+    "candy_gold_polished",
+    "candy_icing_rose",
+    "candy_mint_gloss",
+    "candy_mint_leaf",
+    "candy_moulded_chocolate",
+    "candy_peppermint_cane",
+    "candy_peppermint_red",
+    "candy_porcelain",
+    "candy_pulled_sugar",
+    "candy_swirl_glaze"
+  ],
+  "bounds_blender_min": [
+    -0.59,
+    -0.338,
+    0.0
+  ],
+  "bounds_blender_max": [
+    0.59,
+    0.338,
+    3.166
+  ],
+  "size_xyz": [
+    1.18,
+    0.677,
+    3.166
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 2381228,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_CandySignpost.glb",
+  "export_meshes": 16,
+  "source_stats": {
+    "asset": "Phase2_CandySignpost",
+    "objects": 88,
+    "vertices": 8976,
+    "triangles": 17440,
+    "materials": [
+      "candy_cherry_glaze",
+      "candy_cocoa_ink",
+      "candy_enamel_mint",
+      "candy_enamel_rose",
+      "candy_enamel_vanilla",
+      "candy_gold_leaf",
+      "candy_gold_polished",
+      "candy_icing_rose",
+      "candy_mint_gloss",
+      "candy_mint_leaf",
+      "candy_moulded_chocolate",
+      "candy_peppermint_cane",
+      "candy_peppermint_red",
+      "candy_porcelain",
+      "candy_pulled_sugar",
+      "candy_swirl_glaze"
+    ],
+    "bounds_blender_min": [
+      -0.59,
+      -0.338,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.59,
+      0.338,
+      3.166
+    ],
+    "size_xyz": [
+      1.18,
+      0.677,
+      3.166
+    ],
+    "blender": "5.3.1"
+  }
+}

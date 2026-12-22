@@ -1,0 +1,59 @@
+{
+  "asset": "Phase2_GrassTreeBirch",
+  "objects": 4,
+  "vertices": 35640,
+  "triangles": 28152,
+  "materials": [
+    "grass_tree_birch_bark",
+    "grass_tree_birch_leaf",
+    "grass_tree_birch_leaf_young",
+    "grass_tree_birch_twig"
+  ],
+  "bounds_blender_min": [
+    -4.39,
+    -4.31,
+    -0.215
+  ],
+  "bounds_blender_max": [
+    5.477,
+    4.603,
+    12.838
+  ],
+  "size_xyz": [
+    9.867,
+    8.913,
+    13.053
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 2736800,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_GrassTreeBirch.glb",
+  "export_meshes": 4,
+  "source_stats": {
+    "asset": "Phase2_GrassTreeBirch",
+    "objects": 198,
+    "vertices": 35640,
+    "triangles": 28152,
+    "materials": [
+      "grass_tree_birch_bark",
+      "grass_tree_birch_leaf",
+      "grass_tree_birch_leaf_young",
+      "grass_tree_birch_twig"
+    ],
+    "bounds_blender_min": [
+      -4.39,
+      -4.31,
+      -0.215
+    ],
+    "bounds_blender_max": [
+      5.477,
+      4.603,
+      12.838
+    ],
+    "size_xyz": [
+      9.867,
+      8.913,
+      13.053
+    ],
+    "blender": "5.3.1"
+  }
+}

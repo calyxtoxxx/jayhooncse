@@ -1,0 +1,300 @@
+{
+  "generatedAt": "2026-12-22T04:22:55.750Z",
+  "url": "http://127.0.0.1:55637/index.html?chars=0",
+  "passed": 12,
+  "total": 12,
+  "results": [
+    {
+      "name": "all required Phase 2 asset groups are loaded",
+      "ok": true,
+      "detail": "{\"grass.inn\":true,\"grass.apothecary\":true,\"grass.bridge\":true,\"grass.trees\":true,\"grass.cottages\":true,\"candy.fountain\":true,\"candy.clocktower\":true,\"candy.carriage\":true,\"candy.furniture\":true,\"candy.townhouses\":true,\"ice.palace\":true,\"ice.bridge\":true,\"ice.crystals\":true,\"ice.monuments\":true,\"ice.pavilion\":true}"
+    },
+    {
+      "name": "no missing/failed manifest assets",
+      "ok": true,
+      "detail": "manifest=85 missing=0 failed=0"
+    },
+    {
+      "name": "Grass Lands village composition present",
+      "ok": true,
+      "detail": "{\"inn\":true,\"apothecary\":true,\"bridge\":true,\"trees\":34,\"paths\":4,\"brook\":true,\"variantCottages\":8}"
+    },
+    {
+      "name": "all 8 hamlet cottages replaced by authored variants",
+      "ok": true,
+      "detail": "variantCottages=8"
+    },
+    {
+      "name": "Candy public realm and commercial street present",
+      "ok": true,
+      "detail": "{\"fountain\":true,\"clocktower\":true,\"variants\":18,\"carriages\":2,\"furniture\":21,\"carriageKind\":\"Phase2_CandyCarriage\"}"
+    },
+    {
+      "name": "Ice palace, bridge, relics and authored replacements present",
+      "ok": true,
+      "detail": "{\"palace\":true,\"bridge\":true,\"pavilion\":true,\"statues\":3,\"obelisks\":2,\"lanterns\":4,\"crystals\":18,\"spireReplacements\":12,\"lanternReplacements\":10}"
+    },
+    {
+      "name": "Phase 2 bridge ramp strips registered",
+      "ok": true,
+      "detail": "strips=26"
+    },
+    {
+      "name": "walk mode enters for bridge traversal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Grass bridge keyboard crossing climbs and clears the far end",
+      "ok": true,
+      "detail": "startY=20.21 peakY=21.54 maxLocalX=14.63 end=(28.2,19.73,-49.7) localZ=-0.00 onGround=true"
+    },
+    {
+      "name": "Ice bridge keyboard crossing climbs and clears the far end",
+      "ok": true,
+      "detail": "startY=21.00 peakY=25.82 maxLocalX=15.09 end=(-354.4,21.00,196.6) localZ=0.62 onGround=true"
+    },
+    {
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no console errors",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "groups": {
+    "loaded": {
+      "grass.inn": true,
+      "grass.apothecary": true,
+      "grass.bridge": true,
+      "grass.trees": true,
+      "grass.cottages": true,
+      "candy.fountain": true,
+      "candy.clocktower": true,
+      "candy.carriage": true,
+      "candy.furniture": true,
+      "candy.townhouses": true,
+      "ice.palace": true,
+      "ice.bridge": true,
+      "ice.crystals": true,
+      "ice.monuments": true,
+      "ice.pavilion": true
+    },
+    "manifest": 85,
+    "missing": [],
+    "assetFailures": [],
+    "phase2Records": 140,
+    "grass": {
+      "inn": true,
+      "apothecary": true,
+      "bridge": true,
+      "trees": 34,
+      "paths": 4,
+      "brook": true,
+      "variantCottages": 8
+    },
+    "candy": {
+      "fountain": true,
+      "clocktower": true,
+      "variants": 18,
+      "carriages": 2,
+      "furniture": 21,
+      "carriageKind": "Phase2_CandyCarriage"
+    },
+    "ice": {
+      "palace": true,
+      "bridge": true,
+      "pavilion": true,
+      "statues": 3,
+      "obelisks": 2,
+      "lanterns": 4,
+      "crystals": 18,
+      "spireReplacements": 12,
+      "lanternReplacements": 10
+    },
+    "bridges": 26,
+    "grassBridge": {
+      "id": "hill:Phase2_GrassBridge:20",
+      "kind": "Phase2_GrassBridge",
+      "x": 42,
+      "z": -44,
+      "rot": 2.748893571891069,
+      "half": 8.15,
+      "yEnd": 20.406335973324396,
+      "yCrown": 21.546335973324396
+    },
+    "iceBridge": {
+      "id": "ice:phase2-ice-bridge:297",
+      "kind": "phase2-ice-bridge",
+      "x": -349,
+      "z": 211,
+      "rot": 1.9693187724613168,
+      "half": 8,
+      "yEnd": 21.02,
+      "yCrown": 25.819999999999997
+    },
+    "bridgeRamps": [
+      {
+        "id": "phase2:Phase2_GrassBridge:seg0",
+        "kind": "ramp",
+        "y0": 20.41,
+        "y1": 20.84
+      },
+      {
+        "id": "phase2:Phase2_GrassBridge:seg1",
+        "kind": "ramp",
+        "y0": 20.84,
+        "y1": 21.15
+      },
+      {
+        "id": "phase2:Phase2_GrassBridge:seg2",
+        "kind": "ramp",
+        "y0": 21.15,
+        "y1": 21.37
+      },
+      {
+        "id": "phase2:Phase2_GrassBridge:seg3",
+        "kind": "ramp",
+        "y0": 21.37,
+        "y1": 21.5
+      },
+      {
+        "id": "phase2:Phase2_GrassBridge:seg4",
+        "kind": "ramp",
+        "y0": 21.5,
+        "y1": 21.55
+      },
+      {
+        "id": "phase2:Phase2_GrassBridge:seg5",
+        "kind": "ramp",
+        "y0": 21.55,
+        "y1": 21.5
+      },
+      {
+        "id": "phase2:Phase2_GrassBridge:seg6",
+        "kind": "ramp",
+        "y0": 21.5,
+        "y1": 21.37
+      },
+      {
+        "id": "phase2:Phase2_GrassBridge:seg7",
+        "kind": "ramp",
+        "y0": 21.37,
+        "y1": 21.15
+      },
+      {
+        "id": "phase2:Phase2_GrassBridge:seg8",
+        "kind": "ramp",
+        "y0": 21.15,
+        "y1": 20.84
+      },
+      {
+        "id": "phase2:Phase2_GrassBridge:seg9",
+        "kind": "ramp",
+        "y0": 20.84,
+        "y1": 20.39
+      },
+      {
+        "id": "phase2:Phase2_IceBridge:seg0",
+        "kind": "ramp",
+        "y0": 21.02,
+        "y1": 21.4
+      },
+      {
+        "id": "phase2:Phase2_IceBridge:seg1",
+        "kind": "ramp",
+        "y0": 21.4,
+        "y1": 22.1
+      },
+      {
+        "id": "phase2:Phase2_IceBridge:seg2",
+        "kind": "ramp",
+        "y0": 22.1,
+        "y1": 22.95
+      },
+      {
+        "id": "phase2:Phase2_IceBridge:seg3",
+        "kind": "ramp",
+        "y0": 22.95,
+        "y1": 23.83
+      },
+      {
+        "id": "phase2:Phase2_IceBridge:seg4",
+        "kind": "ramp",
+        "y0": 23.83,
+        "y1": 24.63
+      },
+      {
+        "id": "phase2:Phase2_IceBridge:seg5",
+        "kind": "ramp",
+        "y0": 24.63,
+        "y1": 25.27
+      },
+      {
+        "id": "phase2:Phase2_IceBridge:seg6",
+        "kind": "ramp",
+        "y0": 25.27,
+        "y1": 25.68
+      },
+      {
+        "id": "phase2:Phase2_IceBridge:seg7",
+        "kind": "ramp",
+        "y0": 25.68,
+        "y1": 25.82
+      },
+      {
+        "id": "phase2:Phase2_IceBridge:seg8",
+        "kind": "ramp",
+        "y0": 25.82,
+        "y1": 25.68
+      },
+      {
+        "id": "phase2:Phase2_IceBridge:seg9",
+        "kind": "ramp",
+        "y0": 25.68,
+        "y1": 25.27
+      },
+      {
+        "id": "phase2:Phase2_IceBridge:seg10",
+        "kind": "ramp",
+        "y0": 25.27,
+        "y1": 24.63
+      },
+      {
+        "id": "phase2:Phase2_IceBridge:seg11",
+        "kind": "ramp",
+        "y0": 24.63,
+        "y1": 23.83
+      },
+      {
+        "id": "phase2:Phase2_IceBridge:seg12",
+        "kind": "ramp",
+        "y0": 23.83,
+        "y1": 22.95
+      },
+      {
+        "id": "phase2:Phase2_IceBridge:seg13",
+        "kind": "ramp",
+        "y0": 22.95,
+        "y1": 22.1
+      },
+      {
+        "id": "phase2:Phase2_IceBridge:seg14",
+        "kind": "ramp",
+        "y0": 22.1,
+        "y1": 21.4
+      },
+      {
+        "id": "phase2:Phase2_IceBridge:seg15",
+        "kind": "ramp",
+        "y0": 21.4,
+        "y1": 21.02
+      }
+    ]
+  },
+  "pageExceptions": [],
+  "consoleErrors": []
+}

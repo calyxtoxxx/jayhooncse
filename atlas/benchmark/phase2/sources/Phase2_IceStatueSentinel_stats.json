@@ -1,0 +1,73 @@
+{
+  "asset": "Phase2_IceStatueSentinel",
+  "objects": 11,
+  "vertices": 5845,
+  "triangles": 11068,
+  "materials": [
+    "relic_aurora_cyan",
+    "relic_carved_ice",
+    "relic_deep_void",
+    "relic_frost_bronze",
+    "relic_frost_silver",
+    "relic_glacier_blue",
+    "relic_glow_crystal",
+    "relic_orb_teal",
+    "relic_packed_snow",
+    "relic_rime_stone",
+    "relic_rune_cyan"
+  ],
+  "bounds_blender_min": [
+    -3.019,
+    -3.019,
+    -0.05
+  ],
+  "bounds_blender_max": [
+    3.019,
+    3.019,
+    6.867
+  ],
+  "size_xyz": [
+    6.037,
+    6.037,
+    6.917
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 3043392,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_IceStatueSentinel.glb",
+  "export_meshes": 11,
+  "source_stats": {
+    "asset": "Phase2_IceStatueSentinel",
+    "objects": 154,
+    "vertices": 5845,
+    "triangles": 11068,
+    "materials": [
+      "relic_aurora_cyan",
+      "relic_carved_ice",
+      "relic_deep_void",
+      "relic_frost_bronze",
+      "relic_frost_silver",
+      "relic_glacier_blue",
+      "relic_glow_crystal",
+      "relic_orb_teal",
+      "relic_packed_snow",
+      "relic_rime_stone",
+      "relic_rune_cyan"
+    ],
+    "bounds_blender_min": [
+      -3.019,
+      -3.019,
+      -0.05
+    ],
+    "bounds_blender_max": [
+      3.019,
+      3.019,
+      6.867
+    ],
+    "size_xyz": [
+      6.037,
+      6.037,
+      6.917
+    ],
+    "blender": "5.3.1"
+  }
+}

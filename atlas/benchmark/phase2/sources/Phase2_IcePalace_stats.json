@@ -1,0 +1,83 @@
+{
+  "asset": "Phase2_IcePalace",
+  "objects": 16,
+  "vertices": 110745,
+  "triangles": 201808,
+  "materials": [
+    "palace_ancient_ashlar",
+    "palace_banner_midnight",
+    "palace_borealis_ice",
+    "palace_dark_iron",
+    "palace_dark_stone",
+    "palace_frozen_bronze",
+    "palace_glacier_roof_ice",
+    "palace_heart_crystal",
+    "palace_rime_snow",
+    "palace_rune_amber",
+    "palace_rune_cyan",
+    "palace_shadow_core",
+    "palace_silver_thread",
+    "palace_window_amber",
+    "palace_window_cyan",
+    "palace_window_dark"
+  ],
+  "bounds_blender_min": [
+    -11.06,
+    -6.125,
+    0.0
+  ],
+  "bounds_blender_max": [
+    10.1,
+    8.87,
+    35.889
+  ],
+  "size_xyz": [
+    21.16,
+    14.995,
+    35.889
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 16593812,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Phase2_IcePalace.glb",
+  "export_meshes": 16,
+  "source_stats": {
+    "asset": "Phase2_IcePalace",
+    "objects": 4728,
+    "vertices": 110745,
+    "triangles": 201808,
+    "materials": [
+      "palace_ancient_ashlar",
+      "palace_banner_midnight",
+      "palace_borealis_ice",
+      "palace_dark_iron",
+      "palace_dark_stone",
+      "palace_frozen_bronze",
+      "palace_glacier_roof_ice",
+      "palace_heart_crystal",
+      "palace_rime_snow",
+      "palace_rune_amber",
+      "palace_rune_cyan",
+      "palace_shadow_core",
+      "palace_silver_thread",
+      "palace_window_amber",
+      "palace_window_cyan",
+      "palace_window_dark"
+    ],
+    "bounds_blender_min": [
+      -11.06,
+      -6.125,
+      0.0
+    ],
+    "bounds_blender_max": [
+      10.1,
+      8.87,
+      35.889
+    ],
+    "size_xyz": [
+      21.16,
+      14.995,
+      35.889
+    ],
+    "blender": "5.3.1"
+  }
+}
