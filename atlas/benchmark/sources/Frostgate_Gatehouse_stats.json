@@ -1,0 +1,77 @@
+{
+  "asset": "Frostgate_Gatehouse",
+  "objects": 13,
+  "vertices": 108088,
+  "triangles": 206964,
+  "materials": [
+    "bench_gate_ancient_ashlar",
+    "bench_gate_banner_midnight",
+    "bench_gate_dark_iron",
+    "bench_gate_deep_ice",
+    "bench_gate_frozen_bronze",
+    "bench_gate_glacial_ice_ai",
+    "bench_gate_heart_crystal",
+    "bench_gate_rime_snow",
+    "bench_gate_rune_glow",
+    "bench_gate_silver_thread",
+    "bench_gate_window_amber",
+    "bench_gate_window_cyan",
+    "bench_gate_window_dark"
+  ],
+  "bounds_blender_min": [
+    -9.493,
+    -23.952,
+    -1.725
+  ],
+  "bounds_blender_max": [
+    8.012,
+    25.5,
+    53.01
+  ],
+  "size_xyz": [
+    17.505,
+    49.451,
+    54.735
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 28234696,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Frostgate_Gatehouse.glb",
+  "export_meshes": 13,
+  "source_stats": {
+    "asset": "Frostgate_Gatehouse",
+    "objects": 2244,
+    "vertices": 108088,
+    "triangles": 206964,
+    "materials": [
+      "bench_gate_ancient_ashlar",
+      "bench_gate_banner_midnight",
+      "bench_gate_dark_iron",
+      "bench_gate_deep_ice",
+      "bench_gate_frozen_bronze",
+      "bench_gate_glacial_ice_ai",
+      "bench_gate_heart_crystal",
+      "bench_gate_rime_snow",
+      "bench_gate_rune_glow",
+      "bench_gate_silver_thread",
+      "bench_gate_window_amber",
+      "bench_gate_window_cyan",
+      "bench_gate_window_dark"
+    ],
+    "bounds_blender_min": [
+      -9.493,
+      -23.952,
+      -1.725
+    ],
+    "bounds_blender_max": [
+      8.012,
+      25.5,
+      53.01
+    ],
+    "size_xyz": [
+      17.505,
+      49.451,
+      54.735
+    ],
+    "blender": "5.3.1"
+  }
+}

@@ -4,6 +4,43 @@ A small, walkable 3D prebuild of the Adventure Time world in Rust/Bevy, now on i
 
 The old `jayhoon-atlas` Ashidori/Woodsboro research scenes remain as a second binary. This README covers the Hill build.
 
+## Asset craftsmanship benchmark (22 Dec 2026)
+
+The Three.js world now has three authored heroine assets built with the installed
+local tools rather than primitive scaffolding:
+
+- **Hearthglow Cottage** replaces the sixth Grass Lands hamlet cottage
+  (`hill:cottage:13`): jettied half-timber construction, true wall openings with
+  deep window reveals, modelled slates, dormer, stone chimney, copper gutters,
+  water butt, bracketed porch, flower boxes, ivy and lantern.
+- **Sugarplum Confectionery** replaces the south-side Candy house at local
+  `(-60.49, -16.85)` and faces the main street: recessed display bay with
+  shelves and modelled patisserie, piped shopfront, scalloped striped awning,
+  gold lettering, fluted frosting upper storey, licorice balcony, spiral-piped
+  meringue roof and a 14.6 m candy-cane turret with real helical ribbons.
+- **Frostgate Gatehouse** replaces the primitive Ice gatehouse: carved pointed
+  arch of individual voussoirs, ashlar-coursed twin towers, raised bronze
+  portcullis with chains, glazed lancet windows, rune friezes, heraldic banners,
+  bronze lanterns, crystal crown spires, icicle fringes, snow drifts and ice
+  outcrops. The walkable opening and four gate colliders are preserved.
+
+Production used **Blender 5.3.1** (Python/bmesh, Cycles, bundled glTF exporter)
+for modelling, materials, `.blend` sources and GLB export, the local **ComfyUI
+0.49.0 + Comfy Tatami** Image-to-Material graph for Frostgate's glacial ice PBR
+maps, and the existing headless-Edge QA harness. Full tool inventory, workflow,
+source paths, counts, corrections and limitations are in
+[`benchmark/README.md`](benchmark/README.md). Editable sources live in
+`benchmark/sources/`; GLBs are exported to `assets/models/benchmarks/` and staged
+to `web/assets/models/benchmarks/`.
+
+Verification on this pass: **GLB structural validation 3/3 passed**; world audit
+**807 records, 0 failure groups, 49/49 manifest assets loaded**; traversal audit
+**23/23 checks passed**; **33 in-world plates** including 12 dedicated benchmark
+views. See `web/qa/reports/current/benchmark-contact-sheet.jpg`,
+`web/qa/reports/current/world-audit.md`, `web/qa/reports/current/traversal-audit.md`
+and `benchmark/validation_report.json`. `web/stage-assets.mjs` now also copies
+the benchmark GLBs.
+
 ## Run
 
 ```powershell

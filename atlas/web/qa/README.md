@@ -7,9 +7,10 @@ Run from `atlas/web`:
 ```powershell
 node qa/run-world-audit.mjs        # static runtime audit of every env record
 node qa/run-traversal-audit.mjs    # real keyboard-input traversal / physics
-node qa/capture-inspection.mjs     # 21 multi-angle inspection plates (JPEG)
+node qa/capture-inspection.mjs     # 33 multi-angle inspection plates (JPEG)
 node qa/run-all.mjs                # all three (or --no-shots for audit only)
 python qa/make-inspection-sheet.py # optional: Pillow contact sheet from the plates
+python qa/make-benchmark-sheet.py  # optional: 12-plate authored-asset contact sheet
 ```
 
 Edge defaults to `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`; override with `EDGE_PATH`. Each runner binds an ephemeral `127.0.0.1` port, so it never collides with a preview server. Reports and plates are written to `qa/reports/current/`.
@@ -46,8 +47,22 @@ Drives actual `KeyboardEvent` inputs after pressing `V`, measuring real walk sta
 
 ## Current baseline (22 Dec 2026)
 
-- `run-world-audit.mjs`: **807 environment records**, 0 failure groups (632 static-solid · 1 interactive · 168 decorative-non-solid · 4 walkable-surface · 2 dynamic); 48/48 manifest assets loaded; 0 invalid transforms; 639 player colliders + 2 ring colliders; 0 invalid colliders; 702 terrain-seated records + 9 foundations + 26 surface-seated items + all 8 wall-hung lanterns pass; 0 solid or decorative overlaps across 317,206 pairs; 2,703 trail probes + 153 gate/street probes + all 11 walkable surfaces pass.
+- `run-world-audit.mjs`: **807 environment records**, 0 failure groups (632 static-solid · 1 interactive · 168 decorative-non-solid · 4 walkable-surface · 2 dynamic); 49/49 manifest assets loaded; 0 invalid transforms; 639 player colliders + 2 ring colliders; 0 invalid colliders; 702 terrain-seated records + 9 foundations + 26 surface-seated items + all 8 wall-hung lanterns pass; 0 solid or decorative overlaps; 2,703 trail probes + 153 gate/street probes + all 11 walkable surfaces pass.
 - `run-traversal-audit.mjs`: **23/23 checks passed**.
 - `run-all` exits non-zero on any failure, so it can gate changes in CI.
+
+## Authored asset benchmark (22 Dec 2026)
+
+- `capture-inspection.mjs` now emits **33 plates**: the original 21 plus 12
+  dedicated views of the three authored assets (`22-…33-benchmark-*` in
+  `shots/`). `make-benchmark-sheet.py` assembles those 12 into
+  `benchmark-contact-sheet.jpg`.
+- The manifest contains 49 entries; the three new ones are `heroCottage`,
+  `heroCandyShop` and `heroIceGate` from `assets/models/benchmarks/`.
+- The benchmark GLBs were checked separately by `atlas/benchmark/validate_assets.py`
+  (GLB header/chunks, embedded images, attributes, bounds, web-copy sync); see
+  `atlas/benchmark/validation_report.json`. World/traversal audits still cover
+  placement, grounding, colliders, routes and interactions; the new plates are
+  evidence for visual review, not a substitute for it.
 
 Evidence is in [`reports/current/`](reports/current/): `world-audit.json/.md`, `traversal-audit.json/.md`, `inspection-shots.json`, `inspection-contact-sheet.jpg`, `shots/`.

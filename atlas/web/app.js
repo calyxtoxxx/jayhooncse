@@ -2741,6 +2741,10 @@ const MANIFEST = [
   ['jay', 'assets/models/jay.glb'],
   ['sunghoon', 'assets/models/sunghoon.glb'],
   ['gnarled', 'assets/models/gnarled_tree.glb'],
+  // Authored benchmark buildings (Blender 5.3.1 sources in atlas/benchmark)
+  ['heroCottage', 'assets/models/benchmarks/Hearthglow_Cottage.glb'],
+  ['heroCandyShop', 'assets/models/benchmarks/Sugarplum_Confectionery.glb'],
+  ['heroIceGate', 'assets/models/benchmarks/Frostgate_Gatehouse.glb'],
   // fantasy town
   ['cart', 'assets/kenney/fantasy-town-kit/cart.glb'],
   ['cartHigh', 'assets/kenney/fantasy-town-kit/cart-high.glb'],
@@ -3052,6 +3056,77 @@ function placeOnAssetSurface(parent, key, surfaceName, localX, localZ, scale = 1
 }
 
 // ---------------------------------------------------------------------------
+// Authored benchmark assets. The local Blender source files, material authoring
+// scripts and QA plates live in atlas/benchmark/; the GLBs are staged under
+// web/assets/models/benchmarks/. These helpers keep the existing ENV register,
+// collider types and QA hooks while replacing primitive-only hero shells.
+// ---------------------------------------------------------------------------
+function heroCottage(x, z, ry, w, d, h) {
+  // Levelled fieldstone foundation computed from the same dense 11x11
+  // footprint used by the rest of the hamlet; the GLB's stone skirt reaches
+  // 4.25 m below the top grade so every downhill face meets the slope.
+  const fpInfo = {
+    min: { x: -w * 0.525, z: -d * 0.525 }, max: { x: w * 0.525, z: d * 0.525 },
+    cx: 0, cz: 0, hx: w * 0.525, hz: d * 0.525,
+  };
+  const tStats = sampleTerrainFootprint(x, z, ry, fpInfo, 'rect', 1);
+  const supportY = tStats.max;
+  const src = MODELS.heroCottage;
+  if (!src) return cottage(x, z, ry, w, d, h);
+  // Keep the hamlet's downstream RNG stream identical to the generated cottage
+  // path (it used two draws for wall/roof palette choices) so the authored
+  // replacement cannot reshuffle the well, trees or later scatter categories.
+  rnd(); rnd();
+  const g = new THREE.Group();
+  g.position.set(x, supportY, z);
+  g.rotation.y = ry;
+  const model = celify(src.clone(true));
+  model.name = 'Hearthglow_Cottage_benchmark';
+  g.add(model);
+  scene.add(g);
+  const hx = w * 0.5 + 0.25, hz = d * 0.5 + 0.25;
+  const rec = envRegister({
+    kind: 'cottage', zone: zoneAt(x, z), root: g, physics: 'static-solid', assetKey: 'heroCottage',
+    footprint: { shape: 'obb', x, z, hx, hz, rot: ry },
+    bounds: computeWorldBounds(g),
+    support: {
+      type: 'terrain', mode: 'foundation', supportY,
+      terrainMin: +tStats.min.toFixed(3), terrainMax: +tStats.max.toFixed(3),
+      terrainMedian: +tStats.median.toFixed(3), relief: +tStats.relief.toFixed(3),
+      sampleCount: tStats.count,
+    },
+    placement: { x, z, ry, w, d, h, originY: supportY, benchmark: true, asset: 'Hearthglow_Cottage.glb' },
+  });
+  rec.qa.foundation = {
+    wallBaseY: supportY, footingTopY: supportY, footingBottomY: supportY - 4.25,
+    terrainMin: tStats.min, terrainMax: tStats.max, terrainMedian: tStats.median,
+    relief: tStats.relief, terrainSamples: tStats.count, authoredSkirtDepth: 4.25,
+  };
+  const col = addBoxCollider(x, z, hx, hz, ry, supportY - 1.5, rec.bounds.max.y + 0.2, 'cottage');
+  if (col) { col.envId = rec.id; rec.colliderIds.push(col.id); }
+  rec.benchmark = {
+    asset: 'Hearthglow_Cottage', tier: 'Grass Lands heroine cottage',
+    source: 'atlas/benchmark/sources/Hearthglow_Cottage.blend',
+    triangles: getAssetStats('heroCottage'),
+  };
+  return g;
+}
+
+function getAssetStats(key) {
+  let tris = 0, meshes = 0, verts = 0;
+  const src = MODELS[key];
+  if (!src) return { tris, meshes, verts };
+  src.traverse((o) => {
+    if (!o.isMesh || !o.geometry) return;
+    meshes++;
+    const g = o.geometry;
+    tris += (g.index ? g.index.count : g.attributes.position.count) / 3;
+    verts += g.attributes.position?.count || 0;
+  });
+  return { tris: Math.round(tris), meshes, verts };
+}
+
+// ---------------------------------------------------------------------------
 // The hill, built around the real Baku treehouse model
 // ---------------------------------------------------------------------------
 function buildTreehouseReal() {
@@ -3201,7 +3276,11 @@ function buildTreehouseReal() {
     const fp = { shape: 'circle', x, z, r: Math.hypot(w, d) * 0.52 };
     if (nearTrail(x, z, fp.r + 3.0)) continue;
     if (!clearPlacement(fp, { margin: 2.6, path: false, full: true }).ok) continue;
-    cottage(x, z, -a + Math.PI, w, d, h);
+    // The sixth hamlet site (the one framed by the inspection camera) is the
+    // authored Hearthglow Cottage benchmark; the other eight remain the
+    // lightweight generated houses until their assets are rebuilt in turn.
+    if (hamletPlaced === 5) heroCottage(x, z, -a + Math.PI, w, d, h);
+    else cottage(x, z, -a + Math.PI, w, d, h);
     hamletPlaced++;
   }
 
@@ -3843,6 +3922,7 @@ function buildCandy() {
   // --- town houses: deterministic, collision-checked, stacked from floor ---
   const houseKinds = ['dome', 'mint', 'wafer'];
   const houseRecords = [];
+  let heroShopPlaced = false;
   for (let ringI = 0; ringI < 3; ringI++) {
     const radius = 44 + ringI * 15, count = 11 + ringI * 5;
     for (let i = 0; i < count; i++) {
@@ -3858,6 +3938,40 @@ function buildCandy() {
         if (nearTrail(wx, wz, houseR + 0.8)) continue;
         if (!clearPlacement(fp, { margin: 0.75, path: false, full: true }).ok) continue;
         const floor = candyFloorLocal(x, z);
+        // Replace the south-side town house at local (-60.49, -16.85) with the
+        // authored Sugarplum Confectionery. Its circular collision footprint
+        // and floor datum are unchanged, but the shop front turns to face the
+        // main street (+Z local) instead of the castle.
+        if (!heroShopPlaced && MODELS.heroCandyShop
+            && Math.abs(x + 60.493386635779196) < 0.18
+            && Math.abs(z + 16.845428211134006) < 0.18) {
+          const hs = celify(MODELS.heroCandyShop.clone(true));
+          hs.name = 'Sugarplum_Confectionery_benchmark';
+          hs.position.set(x, floor, z);
+          hs.rotation.y = Math.PI;
+          g.add(hs);
+          const hb = computeWorldBounds(hs);
+          const col = addCircleCollider(wx, wz, houseR + 0.25, hb.min.y - 0.2, hb.max.y + 0.2, 'candy house');
+          const rec = registerDistrictGroup(hs, 'candy-house', {
+            footprint: { shape: 'circle', x: wx, z: wz, r: houseR + 0.3 },
+            colliderIds: [col.id], floor,
+            support: { type: 'district-floor', mode: 'flat', supportY: baseY + floor },
+            placement: {
+              localX: x, localZ: z, houseKind: 'sugarplum-confectionery', width: 8.0, houseR,
+              ring: ringI, benchmark: true, asset: 'Sugarplum_Confectionery.glb', facing: '+Z local (main street)',
+            },
+          });
+          col.envId = rec.id;
+          rec.assetKey = 'heroCandyShop';
+          rec.benchmark = {
+            asset: 'Sugarplum_Confectionery', tier: 'Candy Kingdom heroine shop',
+            source: 'atlas/benchmark/sources/Sugarplum_Confectionery.blend',
+            triangles: getAssetStats('heroCandyShop'),
+          };
+          houseRecords.push(rec);
+          heroShopPlaced = true;
+          break;
+        }
         const hg = new THREE.Group();
         hg.position.set(x, floor, z);
         g.add(hg);
@@ -4335,21 +4449,32 @@ function buildIce() {
   const gateGroup = new THREE.Group();
   g.add(gateGroup);
   const gateX = 112;
+  const gateModel = celify(MODELS.heroIceGate.clone(true));
+  gateModel.name = 'Frostgate_Gatehouse_benchmark';
+  gateModel.position.set(gateX, 0, 0);
+  gateGroup.add(gateModel);
+  // The authored Frostgate keeps the old walkable opening (|z| < 4.6 m, head
+  // room > 9 m). Colliders sit on the two outer towers and the two carved
+  // arch piers; crystal outcrops beyond them remain decorative.
   const gateCols = [];
-  for (const [dz, h, r] of [[-16, 44, 5.0], [16, 44, 5.0], [-8, 28, 3.4], [8, 28, 3.4]]) {
-    add(gateGroup, crags[3], ice, gateX, h * 0.5, dz, r, h, r);
-    add(gateGroup, snowCrags[1], snow, gateX, h - 6, dz, r * 0.84, 14, r * 0.84);
-    const c = addCircleCollider(p.x + gateX, p.z + dz, r * 0.9, baseY - 2, baseY + h, 'ice gatehouse');
+  for (const [dz, h, r] of [[-16.55, 54.2, 5.5], [16.55, 54.2, 5.5], [-8.2, 23.5, 3.45], [8.2, 23.5, 3.45]]) {
+    const c = addCircleCollider(p.x + gateX, p.z + dz, r, baseY - 2, baseY + h, 'ice gatehouse');
     gateCols.push(c);
   }
-  add(gateGroup, G.box, white, gateX, 34, 0, 6.0, 3.0, 34);
-  for (const pz of [-16, 16]) add(gateGroup, G.box, white, gateX, 17, pz, 3.4, 34, 3.4);
-  for (let i = 0; i < 14; i++) add(gateGroup, G.cone, white, gateX, 31, -15 + i * 2.3, 0.7, 5, 0.7, 0, Math.PI, 0);
   const gateRec = reg(gateGroup, 'ice-gatehouse', {
-    footprint: { shape: 'obb', x: p.x + gateX, z: p.z, hx: 6, hz: 21, rot: 0 },
+    footprint: { shape: 'obb', x: p.x + gateX, z: p.z, hx: 7.2, hz: 24.0, rot: 0 },
     colliderIds: gateCols.map((c) => c.id), noPlacementBlock: true, complex: true,
-    placement: { localX: gateX, innerPillars: 8, outerPillars: 16 },
+    placement: {
+      localX: gateX, innerPiers: 8.2, outerTowers: 16.55, clearHalfWidth: 4.6,
+      benchmark: true, asset: 'Frostgate_Gatehouse.glb',
+    },
   });
+  gateRec.assetKey = 'heroIceGate';
+  gateRec.benchmark = {
+    asset: 'Frostgate_Gatehouse', tier: 'Ice Kingdom heroine gatehouse',
+    source: 'atlas/benchmark/sources/Frostgate_Gatehouse.blend',
+    triangles: getAssetStats('heroIceGate'),
+  };
   for (const c of gateCols) c.envId = gateRec.id;
 
   // --- spires: inside courtyard + outside wall skyline ----------------------

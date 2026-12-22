@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-22T02:01:59.216Z",
+  "generatedAt": "2026-12-22T02:58:31.613Z",
   "sections": {
     "models": {
-      "manifestCount": 46,
-      "loadedCount": 46,
+      "manifestCount": 49,
+      "loadedCount": 49,
       "missing": [],
       "reportedAssetFailures": [],
       "unusedModels": [
@@ -125,6 +125,87 @@
           "meshes": 5,
           "tris": 2052,
           "verts": 1490
+        },
+        "heroCottage": {
+          "localMin": [
+            -4.396,
+            -4.25,
+            -5.504
+          ],
+          "localMax": [
+            4.341,
+            10.33,
+            4.409
+          ],
+          "size": [
+            8.737,
+            14.58,
+            9.913
+          ],
+          "pivotToCenter": [
+            -0.027,
+            3.04,
+            -0.547
+          ],
+          "originAtBase": false,
+          "originAboveBase": true,
+          "meshes": 24,
+          "tris": 150673,
+          "verts": 216252
+        },
+        "heroCandyShop": {
+          "localMin": [
+            -4.879,
+            -0.25,
+            -4.135
+          ],
+          "localMax": [
+            4.277,
+            18.62,
+            3.885
+          ],
+          "size": [
+            9.156,
+            18.87,
+            8.02
+          ],
+          "pivotToCenter": [
+            -0.301,
+            9.185,
+            -0.125
+          ],
+          "originAtBase": false,
+          "originAboveBase": true,
+          "meshes": 23,
+          "tris": 380995,
+          "verts": 343765
+        },
+        "heroIceGate": {
+          "localMin": [
+            -9.493,
+            -1.725,
+            -25.5
+          ],
+          "localMax": [
+            8.012,
+            53.01,
+            23.952
+          ],
+          "size": [
+            17.505,
+            54.735,
+            49.451
+          ],
+          "pivotToCenter": [
+            -0.74,
+            25.643,
+            -0.774
+          ],
+          "originAtBase": false,
+          "originAboveBase": true,
+          "meshes": 13,
+          "tris": 206964,
+          "verts": 405391
         },
         "cart": {
           "localMin": [
@@ -1357,9 +1438,9 @@
     },
     "transforms": {
       "checkedObjects": 758,
-      "sceneMeshes": 3102,
+      "sceneMeshes": 3082,
       "instancedMeshes": 19,
-      "sceneTriangles": 2067461,
+      "sceneTriangles": 2782117,
       "invalidCount": 0,
       "invalidSample": []
     },
@@ -2303,16 +2384,16 @@
       },
       "ice-gatehouse": {
         "count": 1,
-        "triangles": 4740,
+        "triangles": 206964,
         "boundsMin": [
-          -362.7,
-          21,
-          168.5
+          -367.5,
+          19.3,
+          164.5
         ],
         "boundsMax": [
-          -352.7,
-          66,
-          211.4
+          -350,
+          74,
+          214
         ]
       }
     },
@@ -2717,14 +2798,14 @@
         "physics": "static-solid",
         "bounds": {
           "min": [
-            55.929,
-            14.125,
-            10.495
+            55.728,
+            13.895,
+            10.19
           ],
           "max": [
-            66.064,
-            25.969,
-            20.4
+            66.34,
+            28.475,
+            21.722
           ]
         },
         "support": {
@@ -2740,7 +2821,9 @@
           "w": 7.246868628636003,
           "d": 6.565723623125814,
           "h": 4.434166812617332,
-          "originY": 17.624874815917984
+          "originY": 18.144874815917984,
+          "benchmark": true,
+          "asset": "Hearthglow_Cottage.glb"
         }
       },
       {
@@ -3598,14 +3681,14 @@
         "physics": "static-solid",
         "bounds": {
           "min": [
-            390.175,
-            30.28,
-            -346.575
+            390.229,
+            30.03,
+            -345.731
           ],
           "max": [
-            398.839,
-            41.48,
-            -337.116
+            399.385,
+            48.9,
+            -337.71
           ]
         },
         "support": {
@@ -3617,10 +3700,13 @@
         "placement": {
           "localX": -60.493386635779196,
           "localZ": -16.845428211134006,
-          "houseKind": "wafer",
-          "width": 7.624221503734589,
+          "houseKind": "sugarplum-confectionery",
+          "width": 8,
           "houseR": 4.422048472166061,
-          "ring": 1
+          "ring": 1,
+          "benchmark": true,
+          "asset": "Sugarplum_Confectionery.glb",
+          "facing": "+Z local (main street)"
         }
       },
       {
@@ -9496,14 +9582,14 @@
         "physics": "static-solid",
         "bounds": {
           "min": [
-            -362.731,
-            21,
-            168.52
+            -367.493,
+            19.275,
+            164.5
           ],
           "max": [
-            -352.673,
-            66,
-            211.402
+            -349.988,
+            74.01,
+            213.952
           ]
         },
         "support": {
@@ -9514,8 +9600,11 @@
         "colliders": 4,
         "placement": {
           "localX": 112,
-          "innerPillars": 8,
-          "outerPillars": 16
+          "innerPiers": 8.2,
+          "outerTowers": 16.55,
+          "clearHalfWidth": 4.6,
+          "benchmark": true,
+          "asset": "Frostgate_Gatehouse.glb"
         }
       },
       {
@@ -28519,11 +28608,11 @@
     },
     "colliders": 639,
     "ringColliders": 2,
-    "sceneMeshes": 3102,
-    "sceneTriangles": 2067461
+    "sceneMeshes": 3082,
+    "sceneTriangles": 2782117
   },
   "runtime": {
-    "url": "http://127.0.0.1:65183/index.html?chars=1",
+    "url": "http://127.0.0.1:63602/index.html?chars=1",
     "viewport": "1600x900",
     "pageExceptions": [],
     "consoleErrors": [],

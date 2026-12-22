@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22T02:02:57.990Z",
-  "url": "http://127.0.0.1:52458/index.html?chars=1",
+  "generatedAt": "2026-12-22T02:59:31.287Z",
+  "url": "http://127.0.0.1:53125/index.html?chars=1",
   "viewport": "1600x900",
   "shots": [
     {
@@ -118,7 +118,7 @@
       ],
       "target": [
         61,
-        20.22,
+        20.74,
         15.45
       ],
       "fov": 48
@@ -317,6 +317,186 @@
         -24.08
       ],
       "fov": 47
+    },
+    {
+      "name": "22-benchmark-cottage-full",
+      "file": "shots/22-benchmark-cottage-full.jpg",
+      "pos": [
+        49.03,
+        23.94,
+        26.86
+      ],
+      "target": [
+        61,
+        22.64,
+        15.45
+      ],
+      "fov": 45
+    },
+    {
+      "name": "23-benchmark-cottage-gameplay",
+      "file": "shots/23-benchmark-cottage-gameplay.jpg",
+      "pos": [
+        55.67,
+        17.87,
+        27.51
+      ],
+      "target": [
+        61,
+        22.04,
+        15.45
+      ],
+      "fov": 48
+    },
+    {
+      "name": "24-benchmark-cottage-detail",
+      "file": "shots/24-benchmark-cottage-detail.jpg",
+      "pos": [
+        56.52,
+        19.09,
+        21.33
+      ],
+      "target": [
+        60.26,
+        21.24,
+        17.12
+      ],
+      "fov": 43
+    },
+    {
+      "name": "25-benchmark-shop-full",
+      "file": "shots/25-benchmark-shop-full.jpg",
+      "pos": [
+        391.31,
+        35.68,
+        -322.85
+      ],
+      "target": [
+        394.61,
+        38.98,
+        -341.85
+      ],
+      "fov": 55
+    },
+    {
+      "name": "26-benchmark-shop-gameplay",
+      "file": "shots/26-benchmark-shop-gameplay.jpg",
+      "pos": [
+        391.71,
+        32.88,
+        -327.85
+      ],
+      "target": [
+        394.31,
+        35.58,
+        -341.85
+      ],
+      "fov": 54
+    },
+    {
+      "name": "27-benchmark-shop-detail",
+      "file": "shots/27-benchmark-shop-detail.jpg",
+      "pos": [
+        392.51,
+        33.18,
+        -333.25
+      ],
+      "target": [
+        393.31,
+        33.48,
+        -338.95
+      ],
+      "fov": 50
+    },
+    {
+      "name": "28-benchmark-shop-skyline",
+      "file": "shots/28-benchmark-shop-skyline.jpg",
+      "pos": [
+        381.01,
+        40.78,
+        -320.35
+      ],
+      "target": [
+        394.51,
+        40.08,
+        -341.85
+      ],
+      "fov": 46
+    },
+    {
+      "name": "29-benchmark-gate-full",
+      "file": "shots/29-benchmark-gate-full.jpg",
+      "pos": [
+        -305,
+        51,
+        157
+      ],
+      "target": [
+        -358,
+        47.5,
+        190
+      ],
+      "fov": 48
+    },
+    {
+      "name": "30-benchmark-gate-gameplay",
+      "file": "shots/30-benchmark-gate-gameplay.jpg",
+      "pos": [
+        -336.5,
+        24.8,
+        189.1
+      ],
+      "target": [
+        -358,
+        32.6,
+        190
+      ],
+      "fov": 62
+    },
+    {
+      "name": "31-benchmark-gate-arch-detail",
+      "file": "shots/31-benchmark-gate-arch-detail.jpg",
+      "pos": [
+        -345.4,
+        27.4,
+        188
+      ],
+      "target": [
+        -357.7,
+        31.8,
+        189.5
+      ],
+      "fov": 52
+    },
+    {
+      "name": "32-benchmark-gate-crown",
+      "file": "shots/32-benchmark-gate-crown.jpg",
+      "pos": [
+        -322,
+        61,
+        214
+      ],
+      "target": [
+        -358,
+        58,
+        201
+      ],
+      "fov": 48
+    },
+    {
+      "name": "33-benchmark-gate-materials",
+      "file": "shots/33-benchmark-gate-materials.jpg",
+      "pos": [
+        -347,
+        26,
+        182
+      ],
+      "target": [
+        -356,
+        28.2,
+        181.8
+      ],
+      "fov": 42
     }
   ],
   "pageExceptions": [],

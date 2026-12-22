@@ -85,6 +85,16 @@ if (!checkOnly) {
     fs.mkdirSync(path.dirname(dst), { recursive: true });
     fs.copyFileSync(src, dst);
   }
+  // Authored benchmark buildings (sources/scripts in atlas/benchmark/, exports
+  // cached locally in atlas/assets/models/benchmarks/).
+  const benchSrc = path.join(assetsDir, 'models', 'benchmarks');
+  const benchDst = path.join(destDir, 'models', 'benchmarks');
+  if (fs.existsSync(benchSrc)) {
+    fs.mkdirSync(benchDst, { recursive: true });
+    for (const f of fs.readdirSync(benchSrc)) {
+      if (f.toLowerCase().endsWith('.glb')) fs.copyFileSync(path.join(benchSrc, f), path.join(benchDst, f));
+    }
+  }
   console.log('Staged recoverable assets into ' + destDir);
 }
 

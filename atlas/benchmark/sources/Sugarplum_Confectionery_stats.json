@@ -1,0 +1,97 @@
+{
+  "asset": "Sugarplum_Confectionery",
+  "objects": 23,
+  "vertices": 192271,
+  "triangles": 380995,
+  "materials": [
+    "bench_candy_biscuit_crumb",
+    "bench_candy_brass_hardware",
+    "bench_candy_chalk_lettering",
+    "bench_candy_chalkboard",
+    "bench_candy_cherry_blush",
+    "bench_candy_cherry_glaze",
+    "bench_candy_chocolate_wood",
+    "bench_candy_cocoa_trim",
+    "bench_candy_frosting_cream",
+    "bench_candy_frosting_lilac",
+    "bench_candy_frosting_mint",
+    "bench_candy_frosting_rose",
+    "bench_candy_gold_leaf",
+    "bench_candy_gummy_berry",
+    "bench_candy_mint_leaf",
+    "bench_candy_porcelain_stand",
+    "bench_candy_shop_glass",
+    "bench_candy_sugar_thread",
+    "bench_candy_wafer_wall",
+    "bench_candy_window_backglow",
+    "bench_candy_window_dark",
+    "bench_candy_window_honey",
+    "bench_candy_window_rose"
+  ],
+  "bounds_blender_min": [
+    -4.879,
+    -3.885,
+    -0.25
+  ],
+  "bounds_blender_max": [
+    4.277,
+    4.135,
+    18.62
+  ],
+  "size_xyz": [
+    9.156,
+    8.02,
+    18.87
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 37689548,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Sugarplum_Confectionery.glb",
+  "export_meshes": 23,
+  "source_stats": {
+    "asset": "Sugarplum_Confectionery",
+    "objects": 784,
+    "vertices": 192271,
+    "triangles": 380995,
+    "materials": [
+      "bench_candy_biscuit_crumb",
+      "bench_candy_brass_hardware",
+      "bench_candy_chalk_lettering",
+      "bench_candy_chalkboard",
+      "bench_candy_cherry_blush",
+      "bench_candy_cherry_glaze",
+      "bench_candy_chocolate_wood",
+      "bench_candy_cocoa_trim",
+      "bench_candy_frosting_cream",
+      "bench_candy_frosting_lilac",
+      "bench_candy_frosting_mint",
+      "bench_candy_frosting_rose",
+      "bench_candy_gold_leaf",
+      "bench_candy_gummy_berry",
+      "bench_candy_mint_leaf",
+      "bench_candy_porcelain_stand",
+      "bench_candy_shop_glass",
+      "bench_candy_sugar_thread",
+      "bench_candy_wafer_wall",
+      "bench_candy_window_backglow",
+      "bench_candy_window_dark",
+      "bench_candy_window_honey",
+      "bench_candy_window_rose"
+    ],
+    "bounds_blender_min": [
+      -4.879,
+      -3.885,
+      -0.25
+    ],
+    "bounds_blender_max": [
+      4.277,
+      4.135,
+      18.62
+    ],
+    "size_xyz": [
+      9.156,
+      8.02,
+      18.87
+    ],
+    "blender": "5.3.1"
+  }
+}

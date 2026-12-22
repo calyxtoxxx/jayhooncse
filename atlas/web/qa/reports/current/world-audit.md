@@ -1,15 +1,15 @@
 # World geometry, placement, collision & navigation audit
 
-Generated: 2026-12-22T02:01:59.216Z
-URL: `http://127.0.0.1:65183/index.html?chars=1` at 1600x900 · headless Microsoft Edge via CDP
+Generated: 2026-12-22T02:58:31.613Z
+URL: `http://127.0.0.1:63602/index.html?chars=1` at 1600x900 · headless Microsoft Edge via CDP
 
 ## Result
 
 - **Environment records inspected:** 807
-- **Asset manifest:** 46/46 loaded; missing: none
+- **Asset manifest:** 49/49 loaded; missing: none
 - **Runtime:** page exceptions 0, console errors 0
 - **Colliders:** 639 player colliders + 2 curtain rings
-- **Scene:** 3102 meshes, 2,067,461 triangles
+- **Scene:** 3082 meshes, 2,782,117 triangles
 - **Failure groups:** none
 
 Physical classes: static-solid 632 · interactive 1 · decorative-non-solid 168 · walkable-surface 4 · dynamic 2
@@ -22,6 +22,9 @@ Physical classes: static-solid 632 · interactive 1 · decorative-non-solid 168 
 | jay | -0.006 | 1.798 | 0.964 × 1.804 × 0.449 | 0.108 / 0.896 / 0.095 | 36 | 11390 | at base |
 | sunghoon | -0.006 | 1.88 | 0.844 × 1.886 × 0.468 | 0.07 / 0.937 / 0.046 | 41 | 13126 | at base |
 | gnarled | -0.288 | 9.103 | 4.996 × 9.391 × 4.144 | 0.521 / 4.408 / 0.22 | 5 | 2052 | above base (hanging/pivot) |
+| heroCottage | -4.25 | 10.33 | 8.737 × 14.58 × 9.913 | -0.027 / 3.04 / -0.547 | 24 | 150673 | above base (hanging/pivot) |
+| heroCandyShop | -0.25 | 18.62 | 9.156 × 18.87 × 8.02 | -0.301 / 9.185 / -0.125 | 23 | 380995 | above base (hanging/pivot) |
+| heroIceGate | -1.725 | 53.01 | 17.505 × 54.735 × 49.451 | -0.74 / 25.643 / -0.774 | 13 | 206964 | above base (hanging/pivot) |
 | cart | 0 | 0.536 | 0.893 × 0.536 × 1.34 | 0 / 0.268 / 0.025 | 3 | 608 | at base |
 | cartHigh | 0 | 0.861 | 0.893 × 0.861 × 1.39 | 0 / 0.43 / 0.05 | 3 | 1028 | at base |
 | stall | 0 | 0.366 | 0.65 × 0.366 × 1 | 0 / 0.183 / 0 | 1 | 106 | at base |
@@ -119,7 +122,7 @@ Legacy manifest models not instantiated in this build: bench, rockLarge, rockSma
 | ice-jetty | 1 | 4,752 | [-377.8,20.3,127] | [-312.8,21.7,133] |
 | ice-wall | 1 | 24,564 | [-578.9,21,80.9] | [-364.3,53.5,299.1] |
 | candy-gate | 1 | 17,568 | [334,30,-353.4] | [357.6,81.6,-296.6] |
-| ice-gatehouse | 1 | 4,740 | [-362.7,21,168.5] | [-352.7,66,211.4] |
+| ice-gatehouse | 1 | 206,964 | [-367.5,19.3,164.5] | [-350,74,214] |
 
 ## Failure groups
 

@@ -21,6 +21,13 @@ atlas/assets/models/*
 !atlas/assets/models/gnarled_tree.glb
 !atlas/assets/models/jay.glb
 !atlas/assets/models/sunghoon.glb
+# Authored benchmark building exports (sources/scripts/textures in atlas/benchmark/).
+!atlas/assets/models/benchmarks/
+!atlas/assets/models/benchmarks/*.glb
+# Benchmark intermediate build noise.
+atlas/benchmark/__pycache__/
+atlas/benchmark/**/*.log
+atlas/benchmark/**/*.blend1
 adventure-time-3d/models/
 adventure-time-3d/deliverables/
 adventure-time-3d/film/

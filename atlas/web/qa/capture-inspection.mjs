@@ -22,6 +22,9 @@ try {
     hams: __atlasDebug.env.records.filter(r=>r.kind==='candy-hamlet-house').map(r=>({x:r.root.position.x,z:r.root.position.z,y:r.root.position.y})),
     firs: __atlasDebug.env.records.filter(r=>r.kind==='fir').slice(0,12).map(r=>({x:r.root.position.x,z:r.root.position.z})),
     well: window.__hamletSummary?.well || null,
+    heroCottage: __atlasDebug.env.records.filter(r=>r.assetKey==='heroCottage').map(r=>({x:r.footprint.x,z:r.footprint.z,y:r.support.supportY,rot:r.footprint.rot})),
+    heroShop: __atlasDebug.env.records.filter(r=>r.assetKey==='heroCandyShop').map(r=>({x:r.footprint.x,z:r.footprint.z,y:r.support.supportY})),
+    heroGate: __atlasDebug.env.records.filter(r=>r.assetKey==='heroIceGate').map(r=>({x:r.footprint.x,z:r.footprint.z,y:r.support.supportY})),
   })`));
   const W = { candy: [455, 30, -325], ice: [-470, 21, 190] };
   const shots = [];
@@ -59,6 +62,35 @@ try {
     const [wx, wz] = layout.well;
     const cx = wx - 9.0, cz = wz + 5.4;
     add('21-grasslands-well', [cx, (await th(cx, cz)) + 2.1, cz], [wx, (await th(wx, wz)) + 2.2, wz], 47);
+  }
+  // Authored benchmark assets: full asset, gameplay distance, close detail and
+  // material/lighting response, all captured from the same live build.
+  const hcot = layout.heroCottage[0];
+  if (hcot) {
+    const fx = -Math.sin(hcot.rot), fz = -Math.cos(hcot.rot), rx = Math.cos(hcot.rot), rz = -Math.sin(hcot.rot);
+    const rel = (front, side) => [hcot.x + fx * front + rx * side, hcot.z + fz * front + rz * side];
+    let [cx, cz] = rel(14.0, 8.8);
+    add('22-benchmark-cottage-full', [cx, hcot.y + 5.8, cz], [hcot.x, hcot.y + 4.5, hcot.z], 45);
+    [cx, cz] = rel(13.0, 2.2);
+    add('23-benchmark-cottage-gameplay', [cx, (await th(cx, cz)) + 2.0, cz], [hcot.x, hcot.y + 3.9, hcot.z], 48);
+    [cx, cz] = rel(6.8, 2.9);
+    const [tx, tz] = rel(1.8, 0.3);
+    add('24-benchmark-cottage-detail', [cx, (await th(cx, cz)) + 2.25, cz], [tx, hcot.y + 3.1, tz], 43);
+  }
+  const hshop = layout.heroShop[0];
+  if (hshop) {
+    add('25-benchmark-shop-full', [hshop.x - 3.2, hshop.y + 5.4, hshop.z + 19.0], [hshop.x + 0.1, hshop.y + 8.7, hshop.z], 55);
+    add('26-benchmark-shop-gameplay', [hshop.x - 2.8, hshop.y + 2.6, hshop.z + 14.0], [hshop.x - 0.2, hshop.y + 5.3, hshop.z], 54);
+    add('27-benchmark-shop-detail', [hshop.x - 2.0, hshop.y + 2.9, hshop.z + 8.6], [hshop.x - 1.2, hshop.y + 3.2, hshop.z + 2.9], 50);
+    add('28-benchmark-shop-skyline', [hshop.x - 13.5, hshop.y + 10.5, hshop.z + 21.5], [hshop.x, hshop.y + 9.8, hshop.z], 46);
+  }
+  const hgate = layout.heroGate[0];
+  if (hgate) {
+    add('29-benchmark-gate-full', [hgate.x + 53, hgate.y + 30, hgate.z - 33], [hgate.x, hgate.y + 26.5, hgate.z], 48);
+    add('30-benchmark-gate-gameplay', [hgate.x + 21.5, hgate.y + 3.8, hgate.z - 0.9], [hgate.x, hgate.y + 11.6, hgate.z], 62);
+    add('31-benchmark-gate-arch-detail', [hgate.x + 12.6, hgate.y + 6.4, hgate.z - 2.0], [hgate.x + 0.3, hgate.y + 10.8, hgate.z - 0.5], 52);
+    add('32-benchmark-gate-crown', [hgate.x + 36, hgate.y + 40, hgate.z + 24], [hgate.x, hgate.y + 37, hgate.z + 11], 48);
+    add('33-benchmark-gate-materials', [hgate.x + 11.0, hgate.y + 5.0, hgate.z - 8.0], [hgate.x + 2.0, hgate.y + 7.2, hgate.z - 8.2], 42);
   }
 
   const manifest = { generatedAt: new Date().toISOString(), url: server.url + '/index.html?chars=1', viewport: '1600x900', shots: [] };

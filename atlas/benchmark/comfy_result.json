@@ -1,0 +1,62 @@
+{
+  "prompt_id": "01b8b251-0b27-4860-af8d-1b013cf7af0e",
+  "elapsed_seconds": 178.57,
+  "workflow": "F:\\jayhooncse\\comfy-tatami\\workflow\\Comfy Tatami - Image to Material (API).json",
+  "input": "atlas_glacial_ice.png",
+  "engine": "ComfyUI 0.49.0 / Comfy Tatami Qwen-Image-Edit-2509 int8 + Marigold v2",
+  "outputs": {
+    "66": {
+      "file": "glacial_roughness_00001.png",
+      "source": "F:\\AI\\ComfyUI\\ComfyUI_windows_portable\\ComfyUI\\output\\atlas_ice\\glacial_roughness_00001.png",
+      "bytes": 845858
+    },
+    "91": {
+      "file": "glacial_normal_00001.png",
+      "source": "F:\\AI\\ComfyUI\\ComfyUI_windows_portable\\ComfyUI\\output\\atlas_ice\\glacial_normal_00001.png",
+      "bytes": 710165
+    },
+    "69": {
+      "file": "glacial_basecolor_00001.png",
+      "source": "F:\\AI\\ComfyUI\\ComfyUI_windows_portable\\ComfyUI\\output\\atlas_ice\\glacial_basecolor_00001.png",
+      "bytes": 3691136
+    },
+    "82": {
+      "file": "glacial_height_00001.png",
+      "source": "F:\\AI\\ComfyUI\\ComfyUI_windows_portable\\ComfyUI\\output\\atlas_ice\\glacial_height_00001.png",
+      "bytes": 6113215
+    },
+    "79": {
+      "file": "glacial_ao_00001.png",
+      "source": "F:\\AI\\ComfyUI\\ComfyUI_windows_portable\\ComfyUI\\output\\atlas_ice\\glacial_ao_00001.png",
+      "bytes": 802817
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "01b8b251-0b27-4860-af8d-1b013cf7af0e",
+          "timestamp": 1797907025788
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [],
+          "prompt_id": "01b8b251-0b27-4860-af8d-1b013cf7af0e",
+          "timestamp": 1797907026075
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "01b8b251-0b27-4860-af8d-1b013cf7af0e",
+          "timestamp": 1797907203364
+        }
+      ]
+    ]
+  }
+}

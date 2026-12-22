@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22T02:02:49.137Z",
-  "url": "http://127.0.0.1:61209/index.html?chars=0",
+  "generatedAt": "2026-12-22T02:59:22.250Z",
+  "url": "http://127.0.0.1:53092/index.html?chars=0",
   "viewport": "1600x900",
   "edge": "headless Microsoft Edge via CDP",
   "passed": 23,
@@ -14,7 +14,7 @@
     {
       "name": "holding Space performs exactly one jump and lands",
       "ok": true,
-      "detail": "jumps=1 peak=1.56 final=0"
+      "detail": "jumps=1 peak=1.57 final=0"
     },
     {
       "name": "running jump keeps horizontal momentum",
@@ -34,17 +34,17 @@
     {
       "name": "Candy curtain wall (non-gate) blocks",
       "ok": true,
-      "detail": "[365.07,30.12,-297.03]"
+      "detail": "[365.06,30.12,-297.05]"
     },
     {
       "name": "Candy gate and main street are passable",
       "ok": true,
-      "detail": "[387.01,30.28,-325]"
+      "detail": "[386.98,30.28,-325]"
     },
     {
       "name": "Candy main street sits on the layered city floor",
       "ok": true,
-      "detail": "y=30.28 (expected ~30.28 near x=387.01)"
+      "detail": "y=30.28 (expected ~30.28 near x=386.98)"
     },
     {
       "name": "Ice curtain wall (non-gate) blocks",
@@ -59,12 +59,12 @@
     {
       "name": "frozen stair climbs to cave landing",
       "ok": true,
-      "detail": "pos=[-450.42,61,184] onGround=true"
+      "detail": "pos=[-450.63,61,184] onGround=true"
     },
     {
       "name": "piled jetty is walkable above the lake sheet",
       "ok": true,
-      "detail": "pos=[-361.04,21.52,128.31]"
+      "detail": "pos=[-360.94,21.52,128.31]"
     },
     {
       "name": "Stair A climbs to landing 1",
@@ -74,7 +74,7 @@
     {
       "name": "Stair B climbs to landing 2",
       "ok": true,
-      "detail": "[-5.17,33.83,15.65]"
+      "detail": "[-5.1,33.83,15.63]"
     },
     {
       "name": "Stair C climbs to the top landing",
@@ -104,7 +104,7 @@
     {
       "name": "E toggles the campfire and its point light",
       "ok": true,
-      "detail": "on={\"on\":true,\"flames\":true,\"light\":34.85265437999658} off={\"on\":false,\"flames\":false,\"light\":0} on2={\"on\":true,\"flames\":true,\"light\":38.67395656994668}"
+      "detail": "on={\"on\":true,\"flames\":true,\"light\":44.46291778084474} off={\"on\":false,\"flames\":false,\"light\":0} on2={\"on\":true,\"flames\":true,\"light\":32.18529267333643}"
     },
     {
       "name": "V returns to orbit mode",

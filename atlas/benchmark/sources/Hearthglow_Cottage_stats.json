@@ -1,0 +1,99 @@
+{
+  "asset": "Hearthglow_Cottage",
+  "objects": 24,
+  "vertices": 78561,
+  "triangles": 150673,
+  "materials": [
+    "bench_cottage_aged_copper",
+    "bench_cottage_brass",
+    "bench_cottage_fieldstone",
+    "bench_cottage_flower_center",
+    "bench_cottage_flower_coral",
+    "bench_cottage_flower_cream",
+    "bench_cottage_flower_gold",
+    "bench_cottage_flower_pink",
+    "bench_cottage_forged_iron",
+    "bench_cottage_ivy",
+    "bench_cottage_ivy_light",
+    "bench_cottage_lantern_glass",
+    "bench_cottage_limewash",
+    "bench_cottage_oak",
+    "bench_cottage_potting_soil",
+    "bench_cottage_ruby_door",
+    "bench_cottage_slate",
+    "bench_cottage_slate_brown",
+    "bench_cottage_slate_lichen",
+    "bench_cottage_stem",
+    "bench_cottage_terracotta",
+    "bench_cottage_window_dark",
+    "bench_cottage_window_glow",
+    "bench_cottage_window_honey"
+  ],
+  "bounds_blender_min": [
+    -4.396,
+    -4.409,
+    -4.25
+  ],
+  "bounds_blender_max": [
+    4.341,
+    5.504,
+    10.33
+  ],
+  "size_xyz": [
+    8.737,
+    9.913,
+    14.58
+  ],
+  "blender": "5.3.1",
+  "glb_bytes": 23164656,
+  "glb": "F:\\jayhooncse\\atlas\\assets\\models\\benchmarks\\Hearthglow_Cottage.glb",
+  "export_meshes": 24,
+  "source_stats": {
+    "asset": "Hearthglow_Cottage",
+    "objects": 1039,
+    "vertices": 78561,
+    "triangles": 150673,
+    "materials": [
+      "bench_cottage_aged_copper",
+      "bench_cottage_brass",
+      "bench_cottage_fieldstone",
+      "bench_cottage_flower_center",
+      "bench_cottage_flower_coral",
+      "bench_cottage_flower_cream",
+      "bench_cottage_flower_gold",
+      "bench_cottage_flower_pink",
+      "bench_cottage_forged_iron",
+      "bench_cottage_ivy",
+      "bench_cottage_ivy_light",
+      "bench_cottage_lantern_glass",
+      "bench_cottage_limewash",
+      "bench_cottage_oak",
+      "bench_cottage_potting_soil",
+      "bench_cottage_ruby_door",
+      "bench_cottage_slate",
+      "bench_cottage_slate_brown",
+      "bench_cottage_slate_lichen",
+      "bench_cottage_stem",
+      "bench_cottage_terracotta",
+      "bench_cottage_window_dark",
+      "bench_cottage_window_glow",
+      "bench_cottage_window_honey"
+    ],
+    "bounds_blender_min": [
+      -4.396,
+      -4.409,
+      -4.25
+    ],
+    "bounds_blender_max": [
+      4.341,
+      5.504,
+      10.33
+    ],
+    "size_xyz": [
+      8.737,
+      9.913,
+      14.58
+    ],
+    "blender": "5.3.1"
+  }
+}
