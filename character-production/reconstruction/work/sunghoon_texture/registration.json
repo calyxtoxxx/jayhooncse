@@ -1,0 +1,28 @@
+{
+  "template_bbox": [
+    600,
+    235,
+    935,
+    675
+  ],
+  "template_scale": 4.0,
+  "template_size": [
+    1340,
+    1760
+  ],
+  "warp_template_to_closeup": null,
+  "affine_front_to_closeup": [
+    [
+      2.834835907764841,
+      -0.010146266678331475,
+      -1308.5177057874669
+    ],
+    [
+      0.010146266678331475,
+      2.834835907764841,
+      -291.6882645752749
+    ]
+  ],
+  "method": "SIFT main-face matches, RANSAC 5px, inliers",
+  "n_inliers": 39
+}

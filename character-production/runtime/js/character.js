@@ -413,11 +413,18 @@ export class Character {
     this.locomotionProc = false;
     this.idleTime = Math.random() * 12;
     this.guitarStyle = id === 'sunghoon' ? 'prince' : 'vamp';
-    // Lead QA hotfix: Jay's exported secondary FK clips and extra bone overlay
-    // visibly tear the skinned face/limbs in WebGL. Keep his verified-stable
-    // native clips (Idle, Guitar) and drive all reactions with blendshapes and
-    // whole-actor root motion only. Sunghoon keeps the full rig/overlay.
-    this.boneOverlaySafe = id !== 'jay';
+    // Flow-derived r384 rigs replace the old procedural skinned figures. Their
+    // native clips are independently weighted and validated; keep every
+    // canonical clip and the layered procedural overlay enabled for both.
+    // The restricted-mode branches below remain available for diagnostics or
+    // deliberate rollback to a legacy rig.
+    this.boneOverlaySafe = true;
+    // Flow reconstruction shells are single fused surfaces with custom fitted
+    // bones. Native clips and facial morphs are authored for those surfaces;
+    // the legacy full-body pose overlay assumes the old procedural skeleton
+    // and can shear the head/face during expression bones. Keep native clips,
+    // morphs and safe whole-avatar motion, but do not layer legacy bone poses.
+    this.allowPoseOverlay = false;
     this.safeNativeClips = new Set(['Idle', 'Guitar']);
     this.onStateChange = null;
     this._worldQuat = new THREE.Quaternion();
@@ -476,6 +483,10 @@ export class Character {
       this.mixer.addEventListener('finished', (e) => this._onMixerFinished(e));
       this._snapshotRestArmDirections();
       this.morph = new MorphController(model);
+      // Flow Sunghoon's cheek/mouth regions are non-additive: the legacy full
+      // coarse weights tear the mouth diagonally. Keep visemes/blink at full
+      // strength but ease authored expression sets for that single shell.
+      this.morph.expressionGain = this.id === 'sunghoon' ? 0.32 : 1.0;
       this._startBase();
       this.ready = true;
       this.loadMs = Math.round(performance.now() - started);
@@ -881,7 +892,7 @@ export class Character {
     if (this.mixer) this.mixer.update(dt);
     this.group.updateWorldMatrix(true, true);
 
-    if (this.boneOverlaySafe) {
+    if (this.boneOverlaySafe && this.allowPoseOverlay) {
       const { ops, bob } = this._collectPose(dt, elapsed);
       for (const op of ops) this._applyOp(op);
       this.avatar.position.y = this.avatarBaseY + bob;

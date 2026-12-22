@@ -1,0 +1,810 @@
+{
+  "validator": "validate_flow_runtime.py",
+  "schema": "flow-runtime-validation/1",
+  "candidate": "F:\\jayhooncse\\character-production\\flow-production\\sunghoon\\sunghoon_flow.glb",
+  "character": "sunghoon",
+  "profile": "full",
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 1,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "ANIM_RECOMMENDED_MISSING",
+      "message": "sunghoon: recommended clips missing ['Guitar'] (the runtime then falls back to its procedural pose / root-motion overlay for that action)"
+    }
+  ],
+  "infos": [
+    {
+      "code": "BONE_JAW_ABSENT",
+      "message": "no jaw role found (optional; viseme fallback uses jawOpen morph targets / jaw bone if present)"
+    },
+    {
+      "code": "MORPH_EXTRA_VISEMES_MISSING",
+      "message": "optional richer visemes not present: ['PP', 'FF', 'TH', 'DD', 'KK', 'CH', 'SS', 'NN', 'RR']"
+    }
+  ],
+  "metrics": {
+    "bytes": 18317404,
+    "sha256": "303ecaad25eed7ce09835e1fecca5ff934d3265ed9e9520b1dfe3675d2e6e438",
+    "generator": "Khronos glTF Blender I/O v5.3.43",
+    "counts": {
+      "nodes": 56,
+      "meshes": 1,
+      "materials": 1,
+      "skins": 1,
+      "animations": 12,
+      "images": 1,
+      "textures": 1,
+      "accessors": 1930,
+      "bufferViews": 1955
+    },
+    "rig": {
+      "armatureNode": "Sunghoon_Flow_Rig",
+      "sceneRoots": [
+        "Sunghoon_Flow_Rig"
+      ],
+      "skinName": "Sunghoon_Flow_Rig",
+      "jointCount": 54,
+      "topJoints": [
+        "root"
+      ],
+      "armatureLocalDeviationFromIdentity": 0.0,
+      "armatureWorldDet3": 1.0,
+      "skeletonRootBone": "root"
+    },
+    "skinnedMeshes": [
+      "Sunghoon_Flow_Mesh"
+    ],
+    "geometry": {
+      "triangles": 81434,
+      "vertices": 49112,
+      "primitives": 1,
+      "primitivesWithoutNormals": 0,
+      "primitivesWithoutUv": 0,
+      "skinnedPrimitives": 1
+    },
+    "meshes": [
+      {
+        "node": "Sunghoon_Flow_Mesh",
+        "mesh": "Sunghoon_Flow_MeshData",
+        "primitives": 1,
+        "morphTargets": 24,
+        "skinned": true
+      }
+    ],
+    "bones": {
+      "resolved": {
+        "pelvis": "pelvis",
+        "spine": "spine",
+        "chest": "chest",
+        "upperArmL": "upper_arm.L",
+        "forearmL": "forearm.L",
+        "handL": "hand.L",
+        "upperArmR": "upper_arm.R",
+        "forearmR": "forearm.R",
+        "handR": "hand.R",
+        "neck": "neck",
+        "head": "head",
+        "thighL": "thigh.L",
+        "shinL": "shin.L",
+        "footL": "foot.L",
+        "thighR": "thigh.R",
+        "shinR": "shin.R",
+        "footR": "foot.R"
+      },
+      "ambiguous": {},
+      "totalJoints": 54,
+      "unmappedJointCount": 37
+    },
+    "propBones": {
+      "prop_scepter": {
+        "present": true,
+        "jointIndex": 36,
+        "parent": "hand.R",
+        "skinnedMeshes": [
+          "Sunghoon_Flow_MeshData"
+        ]
+      },
+      "prop_crown": {
+        "present": true,
+        "jointIndex": 45,
+        "parent": "head",
+        "skinnedMeshes": [
+          "Sunghoon_Flow_MeshData"
+        ]
+      }
+    },
+    "bounds": {
+      "min": [
+        -0.4294,
+        -0.0003,
+        -0.1863
+      ],
+      "max": [
+        0.4294,
+        1.9949,
+        0.2053
+      ],
+      "height": 1.9952,
+      "width": 0.8588,
+      "depth": 0.3916,
+      "autoNormaliseScale": 0.92223,
+      "normalisedCentreXZ": [
+        0.0,
+        0.0095
+      ],
+      "normalisedMinY": -0.0003
+    },
+    "facing": {
+      "source": "head-weighted vertices",
+      "count": 4314,
+      "headJointZ": -0.015,
+      "zMin": -0.1639,
+      "zMax": 0.1454,
+      "frontExtent": 0.1604,
+      "backExtent": 0.1489
+    },
+    "materials": {
+      "count": 1,
+      "referenced": 1,
+      "unreferenced": []
+    },
+    "images": {
+      "count": 1,
+      "embedded": 1,
+      "unreferenced": []
+    },
+    "morphs": {
+      "rawTargetsPerMesh": {
+        "Sunghoon_Flow_MeshData": 24
+      },
+      "channelKeys": [
+        "angry",
+        "blink",
+        "eyebrowsdown",
+        "eyebrowsup",
+        "eyesleft",
+        "eyesright",
+        "frown",
+        "happy",
+        "jawopen",
+        "lookdown",
+        "lookup",
+        "mouthpucker",
+        "mouthround",
+        "mouthsmile",
+        "mouthwide",
+        "sad",
+        "smile",
+        "surprised",
+        "visemeaa",
+        "visemee",
+        "visemei",
+        "visemeo",
+        "visemerest",
+        "visemeu"
+      ],
+      "rawNames": [
+        "angry",
+        "blink",
+        "eyebrowsDown",
+        "eyebrowsUp",
+        "eyesLeft",
+        "eyesRight",
+        "frown",
+        "happy",
+        "jawOpen",
+        "lookDown",
+        "lookUp",
+        "mouthPucker",
+        "mouthRound",
+        "mouthSmile",
+        "mouthWide",
+        "sad",
+        "smile",
+        "surprised",
+        "viseme_AA",
+        "viseme_E",
+        "viseme_I",
+        "viseme_O",
+        "viseme_U",
+        "viseme_rest"
+      ],
+      "expressionResolution": {
+        "neutral": {
+          "resolved": 0,
+          "of": 2,
+          "unresolved": [
+            "relaxed",
+            "viseme_rest"
+          ]
+        },
+        "happy": {
+          "resolved": 4,
+          "of": 12,
+          "unresolved": [
+            "joy",
+            "mouthSmileLeft",
+            "mouthSmileRight",
+            "cheekSquintLeft",
+            "cheekSquintRight",
+            "eyeSquintLeft",
+            "eyeSquintRight",
+            "browInnerUp"
+          ]
+        },
+        "sad": {
+          "resolved": 5,
+          "of": 15,
+          "unresolved": [
+            "sorrow",
+            "mouthFrown",
+            "mouthFrownLeft",
+            "mouthFrownRight",
+            "browInnerUp",
+            "eyeLookDownLeft",
+            "eyeLookDownRight",
+            "mouthShrugLower",
+            "mouthLowerDownLeft",
+            "mouthLowerDownRight"
+          ]
+        },
+        "angry": {
+          "resolved": 5,
+          "of": 15,
+          "unresolved": [
+            "anger",
+            "browDown",
+            "browDownLeft",
+            "browDownRight",
+            "eyeSquintLeft",
+            "eyeSquintRight",
+            "mouthFrownLeft",
+            "mouthFrownRight",
+            "noseSneerLeft",
+            "noseSneerRight"
+          ]
+        },
+        "surprised": {
+          "resolved": 5,
+          "of": 13,
+          "unresolved": [
+            "surprise",
+            "eyeWide",
+            "eyeWideLeft",
+            "eyeWideRight",
+            "browInnerUp",
+            "browOuterUpLeft",
+            "browOuterUpRight",
+            "mouthFunnel"
+          ]
+        },
+        "playful": {
+          "resolved": 4,
+          "of": 11,
+          "unresolved": [
+            "playful",
+            "mouthSmileLeft",
+            "mouthSmileRight",
+            "mouthDimpleLeft",
+            "browOuterUpLeft",
+            "eyeSquintRight",
+            "cheekSquintLeft"
+          ]
+        }
+      },
+      "overdriveRisk": {},
+      "visemeCoverage": {
+        "AA": [
+          "visemeaa",
+          "jawopen"
+        ],
+        "E": [
+          "visemee",
+          "jawopen",
+          "mouthwide"
+        ],
+        "I": [
+          "visemei",
+          "jawopen",
+          "mouthwide",
+          "mouthsmile"
+        ],
+        "O": [
+          "visemeo",
+          "jawopen",
+          "mouthround"
+        ],
+        "U": [
+          "visemeu",
+          "jawopen",
+          "mouthpucker",
+          "mouthround"
+        ],
+        "PP": [
+          "jawopen"
+        ],
+        "FF": [
+          "jawopen"
+        ],
+        "TH": [
+          "jawopen"
+        ],
+        "DD": [
+          "jawopen"
+        ],
+        "KK": [
+          "jawopen"
+        ],
+        "CH": [
+          "jawopen"
+        ],
+        "SS": [
+          "jawopen"
+        ],
+        "NN": [
+          "jawopen"
+        ],
+        "RR": [
+          "jawopen"
+        ]
+      }
+    },
+    "clips": [
+      {
+        "name": "Idle",
+        "canonical": "Idle",
+        "channels": 162,
+        "samplers": 162,
+        "duration": 2.0417,
+        "animatedJoints": 54,
+        "nonJointTargets": [],
+        "propBonesAnimated": [
+          "prop_crown",
+          "prop_scepter"
+        ],
+        "badChannels": 0,
+        "missingJointTracks": 0,
+        "rootMotion": {
+          "rangeMetres": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "netMetres": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "loopSeam": {
+          "maxRotationRadians": 0.0007,
+          "maxTranslationMetres": 0.0
+        }
+      },
+      {
+        "name": "Laugh",
+        "canonical": "Laugh",
+        "channels": 162,
+        "samplers": 162,
+        "duration": 1.0417,
+        "animatedJoints": 54,
+        "nonJointTargets": [],
+        "propBonesAnimated": [
+          "prop_crown",
+          "prop_scepter"
+        ],
+        "badChannels": 0,
+        "missingJointTracks": 0,
+        "rootMotion": {
+          "rangeMetres": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "netMetres": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Nod",
+        "canonical": "Nod",
+        "channels": 162,
+        "samplers": 162,
+        "duration": 1.2917,
+        "animatedJoints": 54,
+        "nonJointTargets": [],
+        "propBonesAnimated": [
+          "prop_crown",
+          "prop_scepter"
+        ],
+        "badChannels": 0,
+        "missingJointTracks": 0,
+        "rootMotion": {
+          "rangeMetres": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "netMetres": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Point",
+        "canonical": "Point",
+        "channels": 162,
+        "samplers": 162,
+        "duration": 1.9583,
+        "animatedJoints": 54,
+        "nonJointTargets": [],
+        "propBonesAnimated": [
+          "prop_crown",
+          "prop_scepter"
+        ],
+        "badChannels": 0,
+        "missingJointTracks": 0,
+        "rootMotion": {
+          "rangeMetres": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "netMetres": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Run",
+        "canonical": "Run",
+        "channels": 162,
+        "samplers": 162,
+        "duration": 0.7083,
+        "animatedJoints": 54,
+        "nonJointTargets": [],
+        "propBonesAnimated": [
+          "prop_crown",
+          "prop_scepter"
+        ],
+        "badChannels": 0,
+        "missingJointTracks": 0,
+        "rootMotion": {
+          "rangeMetres": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "netMetres": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "loopSeam": {
+          "maxRotationRadians": 0.0007,
+          "maxTranslationMetres": 0.0
+        }
+      },
+      {
+        "name": "ShakeHead",
+        "canonical": "ShakeHead",
+        "channels": 162,
+        "samplers": 162,
+        "duration": 1.4583,
+        "animatedJoints": 54,
+        "nonJointTargets": [],
+        "propBonesAnimated": [
+          "prop_crown",
+          "prop_scepter"
+        ],
+        "badChannels": 0,
+        "missingJointTracks": 0,
+        "rootMotion": {
+          "rangeMetres": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "netMetres": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Shrug",
+        "canonical": "Shrug",
+        "channels": 162,
+        "samplers": 162,
+        "duration": 1.1667,
+        "animatedJoints": 54,
+        "nonJointTargets": [],
+        "propBonesAnimated": [
+          "prop_crown",
+          "prop_scepter"
+        ],
+        "badChannels": 0,
+        "missingJointTracks": 0,
+        "rootMotion": {
+          "rangeMetres": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "netMetres": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Sit",
+        "canonical": "Sit",
+        "channels": 162,
+        "samplers": 162,
+        "duration": 3.8333,
+        "animatedJoints": 54,
+        "nonJointTargets": [],
+        "propBonesAnimated": [
+          "prop_crown",
+          "prop_scepter"
+        ],
+        "badChannels": 0,
+        "missingJointTracks": 0,
+        "rootMotion": {
+          "rangeMetres": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "netMetres": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Surprise",
+        "canonical": "Surprise",
+        "channels": 162,
+        "samplers": 162,
+        "duration": 1.2917,
+        "animatedJoints": 54,
+        "nonJointTargets": [],
+        "propBonesAnimated": [
+          "prop_crown",
+          "prop_scepter"
+        ],
+        "badChannels": 0,
+        "missingJointTracks": 0,
+        "rootMotion": {
+          "rangeMetres": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "netMetres": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Talk",
+        "canonical": "Talk",
+        "channels": 162,
+        "samplers": 162,
+        "duration": 2.0417,
+        "animatedJoints": 54,
+        "nonJointTargets": [],
+        "propBonesAnimated": [
+          "prop_crown",
+          "prop_scepter"
+        ],
+        "badChannels": 0,
+        "missingJointTracks": 0,
+        "rootMotion": {
+          "rangeMetres": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "netMetres": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "loopSeam": {
+          "maxRotationRadians": 0.0007,
+          "maxTranslationMetres": 0.0
+        }
+      },
+      {
+        "name": "Walk",
+        "canonical": "Walk",
+        "channels": 162,
+        "samplers": 162,
+        "duration": 1.0417,
+        "animatedJoints": 54,
+        "nonJointTargets": [],
+        "propBonesAnimated": [
+          "prop_crown",
+          "prop_scepter"
+        ],
+        "badChannels": 0,
+        "missingJointTracks": 0,
+        "rootMotion": {
+          "rangeMetres": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "netMetres": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "loopSeam": {
+          "maxRotationRadians": 0.0007,
+          "maxTranslationMetres": 0.0
+        }
+      },
+      {
+        "name": "Wave",
+        "canonical": "Wave",
+        "channels": 162,
+        "samplers": 162,
+        "duration": 2.2083,
+        "animatedJoints": 54,
+        "nonJointTargets": [],
+        "propBonesAnimated": [
+          "prop_crown",
+          "prop_scepter"
+        ],
+        "badChannels": 0,
+        "missingJointTracks": 0,
+        "rootMotion": {
+          "rangeMetres": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "netMetres": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "clipMapping": [
+      {
+        "raw": "Idle",
+        "canonical": "Idle"
+      },
+      {
+        "raw": "Laugh",
+        "canonical": "Laugh"
+      },
+      {
+        "raw": "Nod",
+        "canonical": "Nod"
+      },
+      {
+        "raw": "Point",
+        "canonical": "Point"
+      },
+      {
+        "raw": "Run",
+        "canonical": "Run"
+      },
+      {
+        "raw": "ShakeHead",
+        "canonical": "ShakeHead"
+      },
+      {
+        "raw": "Shrug",
+        "canonical": "Shrug"
+      },
+      {
+        "raw": "Sit",
+        "canonical": "Sit"
+      },
+      {
+        "raw": "Surprise",
+        "canonical": "Surprise"
+      },
+      {
+        "raw": "Talk",
+        "canonical": "Talk"
+      },
+      {
+        "raw": "Walk",
+        "canonical": "Walk"
+      },
+      {
+        "raw": "Wave",
+        "canonical": "Wave"
+      }
+    ],
+    "canonicalClips": [
+      "Idle",
+      "Laugh",
+      "Nod",
+      "Point",
+      "Run",
+      "ShakeHead",
+      "Shrug",
+      "Sit",
+      "Surprise",
+      "Talk",
+      "Walk",
+      "Wave"
+    ],
+    "requiredClips": {
+      "required": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Talk",
+        "Wave",
+        "Point",
+        "Shrug",
+        "Nod",
+        "ShakeHead",
+        "Laugh",
+        "Surprise",
+        "Sit"
+      ],
+      "present": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Talk",
+        "Wave",
+        "Point",
+        "Shrug",
+        "Nod",
+        "ShakeHead",
+        "Laugh",
+        "Surprise",
+        "Sit"
+      ],
+      "missing": [],
+      "recommendedMissing": [
+        "Guitar"
+      ]
+    },
+    "enabledNativeClips": [
+      "Idle",
+      "Laugh",
+      "Nod",
+      "Point",
+      "Run",
+      "ShakeHead",
+      "Shrug",
+      "Sit",
+      "Surprise",
+      "Talk",
+      "Walk",
+      "Wave"
+    ]
+  },
+  "generatedAt": "2026-12-22T11:16:22Z"
+}

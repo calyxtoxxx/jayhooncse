@@ -184,7 +184,7 @@ function updateActorUI() {
   const legend = $('#gestureLegend');
   if (legend) {
     legend.innerHTML = rootOnly
-      ? '<i class="legend-dot safe"></i>face + root motion <span class="legend-note">(Idle-only rig)</span>'
+      ? '<i class="legend-dot safe"></i>face + root motion <span class="legend-note">(restricted rig)</span>'
       : '<i class="legend-dot native"></i>GLB clip <i class="legend-dot proc"></i>procedural';
   }
   $$('.gesture-btn', els.gestureGrid).forEach((btn) => {
@@ -192,7 +192,7 @@ function updateActorUI() {
     btn.classList.toggle('is-native', native);
     btn.classList.toggle('is-safe', rootOnly && !native);
     btn.classList.toggle('is-proc', !native && !rootOnly);
-    btn.title = `${btn.querySelector('span')?.textContent || btn.dataset.action} — ${native ? 'real GLB clip' : rootOnly ? 'facial morphs + whole-actor root reaction (Jay\'s rig is Idle-only for stability)' : 'procedural fallback (no clip in this GLB)'}`;
+    btn.title = `${btn.querySelector('span')?.textContent || btn.dataset.action} — ${native ? 'real GLB clip' : rootOnly ? 'facial morphs + whole-actor root reaction (this rig is in safe mode)' : 'procedural fallback (no clip in this GLB)'}`;
   });
   // Seated motion is only available on the full rig; label it honestly.
   const sitBtn = $('.motion-btn[data-motion="sit"]', els.motionList);
@@ -200,14 +200,14 @@ function updateActorUI() {
     const sitSpec = MOTION_BUTTONS.find((m) => m.id === 'sit');
     const unavailable = rootOnly;
     sitBtn.classList.toggle('is-unavailable', unavailable);
-    sitBtn.querySelector('.motion-key').textContent = unavailable ? 'Sunghoon only' : 'Spotlight';
-    sitBtn.querySelector('small').textContent = unavailable ? `Jay's rig is Idle-only — seat Sunghoon instead` : sitSpec.hint;
-    sitBtn.title = unavailable ? "Jay's rig is Idle-only for stability; switch the spotlight to Sunghoon to use Sit." : sitSpec.hint;
+    sitBtn.querySelector('.motion-key').textContent = unavailable ? 'Unavailable' : 'Spotlight';
+    sitBtn.querySelector('small').textContent = unavailable ? `${actor.label} is in safe mode — a full rig is needed for seated poses` : sitSpec.hint;
+    sitBtn.title = unavailable ? `${actor.label} is in safe mode; seated poses require a full rig.` : sitSpec.hint;
   }
   if (els.directorNote) {
     els.directorNote.textContent = rootOnly
-      ? "Jay is in safe mode: Idle/Guitar, facial morphs and whole-body root motion only — his other FK clips are quarantined. Switch the spotlight to Sunghoon for full native clips and seated poses."
-      : "Sunghoon performs native GLB clips with layered fallbacks (Cross arms, Turn, Dance, Think). Gesture buttons act on the spotlighted performer; movement buttons direct both.";
+      ? `${actor.label} is in safe mode: facial morphs and whole-body root motion only — other FK clips are quarantined. Switch to a full rig for native clips and seated poses.`
+      : "Both performers use native GLB clips with layered fallbacks (Cross arms, Turn, Dance, Think). Gesture buttons act on the spotlighted performer; movement buttons direct both.";
   }
   // Face tab copy.
   if (diag) {

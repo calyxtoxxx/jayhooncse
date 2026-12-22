@@ -1,0 +1,699 @@
+{
+  "source_glb": "F:\\jayhooncse\\character-production\\reconstruction\\work\\jay_texture\\jay_flow_r384_face_final.glb",
+  "source_sha256": "bedbd0e498e752915682325779520723c5df535c957a4da35c0d8c9d9e01a9c4",
+  "source_bytes": 19496784,
+  "blend": "F:\\jayhooncse\\character-production\\flow-production\\jay\\jay_flow.blend",
+  "glb": "F:\\jayhooncse\\character-production\\flow-production\\jay\\jay_flow.glb",
+  "blend_sha256": "a79ecd51deef513d6a221c2f559c4af4c5b4270499934059e48e0719e8641414",
+  "glb_sha256": "ee504e88172e27bbf3fae1a5a1211831e312a676b708a59ca197c42d264b2928",
+  "glb_bytes": 21295640,
+  "fps": 24,
+  "mesh": {
+    "name": "Jay_Flow",
+    "vertices": 60211,
+    "triangles": 96602,
+    "uv_layers": [
+      "UVMap"
+    ],
+    "material": "Jay_Flow_Albedo",
+    "image": "Jay_Flow_Albedo_4096",
+    "rest_bounds_min": [
+      -0.4595,
+      -0.248,
+      -0.0001
+    ],
+    "rest_bounds_max": [
+      0.45,
+      0.2566,
+      1.996
+    ]
+  },
+  "rig": {
+    "armature": "Jay_Flow_Armature",
+    "bones": 53,
+    "bone_names": [
+      "root",
+      "pelvis",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "clavicle.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "clavicle.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "thumb.01.L",
+      "thumb.02.L",
+      "thumb.03.L",
+      "index.01.L",
+      "index.02.L",
+      "index.03.L",
+      "middle.01.L",
+      "middle.02.L",
+      "middle.03.L",
+      "ring.01.L",
+      "ring.02.L",
+      "ring.03.L",
+      "pinky.01.L",
+      "pinky.02.L",
+      "pinky.03.L",
+      "thumb.01.R",
+      "thumb.02.R",
+      "thumb.03.R",
+      "index.01.R",
+      "index.02.R",
+      "index.03.R",
+      "middle.01.R",
+      "middle.02.R",
+      "middle.03.R",
+      "ring.01.R",
+      "ring.02.R",
+      "ring.03.R",
+      "pinky.01.R",
+      "pinky.02.R",
+      "pinky.03.R",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "toe.R",
+      "prop_guitar"
+    ],
+    "deform_bones": 52,
+    "weights": {
+      "max_influences": 4,
+      "mean_influences": 1.613,
+      "unweighted_vertices": 0,
+      "vertices_with_4": 4290,
+      "weight_sum_min": 1.0,
+      "weight_sum_max": 1.0,
+      "guitar_prop_vertices": 19237,
+      "guitar_prop_weight_sum": 19291.1,
+      "arm_mask_vertices": 8878
+    }
+  },
+  "morphs": {
+    "names": [
+      "blink",
+      "happy",
+      "sad",
+      "angry",
+      "surprised",
+      "smile",
+      "frown",
+      "jawOpen",
+      "mouthWide",
+      "mouthRound",
+      "mouthPucker",
+      "mouthSmile",
+      "eyebrowsUp",
+      "eyebrowsDown",
+      "eyesLeft",
+      "eyesRight",
+      "viseme_AA",
+      "viseme_E",
+      "viseme_I",
+      "viseme_O",
+      "viseme_U",
+      "viseme_rest",
+      "lookUp",
+      "lookDown"
+    ],
+    "base_names": [
+      "blink",
+      "happy",
+      "sad",
+      "angry",
+      "surprised",
+      "smile",
+      "frown",
+      "jawOpen",
+      "mouthWide",
+      "mouthRound",
+      "mouthPucker",
+      "mouthSmile",
+      "eyebrowsUp",
+      "eyebrowsDown",
+      "eyesLeft",
+      "eyesRight",
+      "viseme_AA",
+      "viseme_E",
+      "viseme_I",
+      "viseme_O",
+      "viseme_U",
+      "viseme_rest",
+      "lookUp",
+      "lookDown"
+    ],
+    "withheld_arkit_aliases": {
+      "relaxed": "viseme_rest",
+      "joy": "happy",
+      "mouthSmileLeft": "smile",
+      "mouthSmileRight": "smile",
+      "cheekSquintLeft": "happy",
+      "cheekSquintRight": "happy",
+      "eyeSquintLeft": "happy",
+      "eyeSquintRight": "happy",
+      "browInnerUp": "eyebrowsUp",
+      "sorrow": "sad",
+      "mouthFrown": "frown",
+      "mouthFrownLeft": "frown",
+      "mouthFrownRight": "frown",
+      "eyeLookDownLeft": "lookDown",
+      "eyeLookDownRight": "lookDown",
+      "mouthShrugLower": "sad",
+      "mouthLowerDownLeft": "jawOpen",
+      "mouthLowerDownRight": "jawOpen",
+      "anger": "angry",
+      "browDown": "angry",
+      "browDownLeft": "angry",
+      "browDownRight": "angry",
+      "noseSneerLeft": "angry",
+      "noseSneerRight": "angry",
+      "surprise": "surprised",
+      "eyeWide": "surprised",
+      "eyeWideLeft": "surprised",
+      "eyeWideRight": "surprised",
+      "browOuterUpLeft": "eyebrowsUp",
+      "browOuterUpRight": "eyebrowsUp",
+      "mouthFunnel": "mouthRound",
+      "playful": "smile",
+      "mouthDimpleLeft": "smile"
+    },
+    "alias_export_policy": "excluded after runtime-qa reproduced critical double-drive/overdrive when both coarse baseline and ARKit aliases were present; export contains baseline 24 only",
+    "required_runtime_subset": [
+      "blink",
+      "happy",
+      "sad",
+      "angry",
+      "surprised",
+      "jawOpen",
+      "viseme_AA",
+      "viseme_E",
+      "viseme_I",
+      "viseme_O",
+      "viseme_U"
+    ],
+    "stats": {
+      "blink": {
+        "source": "blink",
+        "moved_vertices": 180,
+        "max_displacement_m": 0.00976,
+        "mean_displacement_m": 1.1e-05,
+        "bbox_min_xyz": [
+          -0.0761,
+          -0.1819,
+          1.8146
+        ],
+        "bbox_max_xyz": [
+          0.0773,
+          -0.135,
+          1.8392
+        ]
+      },
+      "happy": {
+        "source": "happy",
+        "moved_vertices": 1241,
+        "max_displacement_m": 0.00862,
+        "mean_displacement_m": 3.1e-05,
+        "bbox_min_xyz": [
+          -0.1029,
+          -0.1918,
+          1.7133
+        ],
+        "bbox_max_xyz": [
+          0.1083,
+          -0.0774,
+          1.9135
+        ]
+      },
+      "sad": {
+        "source": "sad",
+        "moved_vertices": 1029,
+        "max_displacement_m": 0.00932,
+        "mean_displacement_m": 3.6e-05,
+        "bbox_min_xyz": [
+          -0.1074,
+          -0.1917,
+          1.7094
+        ],
+        "bbox_max_xyz": [
+          0.1076,
+          -0.0774,
+          1.9176
+        ]
+      },
+      "angry": {
+        "source": "angry",
+        "moved_vertices": 819,
+        "max_displacement_m": 0.01101,
+        "mean_displacement_m": 4.2e-05,
+        "bbox_min_xyz": [
+          -0.1107,
+          -0.1847,
+          1.7106
+        ],
+        "bbox_max_xyz": [
+          0.1157,
+          -0.0813,
+          1.8733
+        ]
+      },
+      "surprised": {
+        "source": "surprised",
+        "moved_vertices": 1268,
+        "max_displacement_m": 0.01269,
+        "mean_displacement_m": 7.2e-05,
+        "bbox_min_xyz": [
+          -0.1107,
+          -0.1914,
+          1.7224
+        ],
+        "bbox_max_xyz": [
+          0.1157,
+          -0.0918,
+          1.9326
+        ]
+      },
+      "smile": {
+        "source": "smile",
+        "moved_vertices": 717,
+        "max_displacement_m": 0.00862,
+        "mean_displacement_m": 1.8e-05,
+        "bbox_min_xyz": [
+          -0.1025,
+          -0.1918,
+          1.7133
+        ],
+        "bbox_max_xyz": [
+          0.1083,
+          -0.0774,
+          1.8424
+        ]
+      },
+      "frown": {
+        "source": "frown",
+        "moved_vertices": 475,
+        "max_displacement_m": 0.00623,
+        "mean_displacement_m": 1.2e-05,
+        "bbox_min_xyz": [
+          -0.0685,
+          -0.1858,
+          1.7096
+        ],
+        "bbox_max_xyz": [
+          0.076,
+          -0.0774,
+          1.8711
+        ]
+      },
+      "jawOpen": {
+        "source": "jawOpen",
+        "moved_vertices": 866,
+        "max_displacement_m": 0.01776,
+        "mean_displacement_m": 2.6e-05,
+        "bbox_min_xyz": [
+          -0.0652,
+          -0.1912,
+          1.7171
+        ],
+        "bbox_max_xyz": [
+          0.0714,
+          -0.0906,
+          1.974
+        ]
+      },
+      "mouthWide": {
+        "source": "mouthWide",
+        "moved_vertices": 426,
+        "max_displacement_m": 0.00362,
+        "mean_displacement_m": 6e-06,
+        "bbox_min_xyz": [
+          -0.0974,
+          -0.1859,
+          1.7171
+        ],
+        "bbox_max_xyz": [
+          0.0988,
+          -0.0826,
+          1.8266
+        ]
+      },
+      "mouthRound": {
+        "source": "mouthRound",
+        "moved_vertices": 113,
+        "max_displacement_m": 0.00606,
+        "mean_displacement_m": 4e-06,
+        "bbox_min_xyz": [
+          -0.0471,
+          -0.1808,
+          1.716
+        ],
+        "bbox_max_xyz": [
+          0.0493,
+          -0.1229,
+          1.7762
+        ]
+      },
+      "mouthPucker": {
+        "source": "mouthPucker",
+        "moved_vertices": 117,
+        "max_displacement_m": 0.0079,
+        "mean_displacement_m": 5e-06,
+        "bbox_min_xyz": [
+          -0.0513,
+          -0.1809,
+          1.7161
+        ],
+        "bbox_max_xyz": [
+          0.054,
+          -0.1181,
+          1.7762
+        ]
+      },
+      "mouthSmile": {
+        "source": "mouthSmile",
+        "moved_vertices": 753,
+        "max_displacement_m": 0.01012,
+        "mean_displacement_m": 2.2e-05,
+        "bbox_min_xyz": [
+          -0.1074,
+          -0.1918,
+          1.7133
+        ],
+        "bbox_max_xyz": [
+          0.1083,
+          -0.0774,
+          1.8437
+        ]
+      },
+      "eyebrowsUp": {
+        "source": "eyebrowsUp",
+        "moved_vertices": 1079,
+        "max_displacement_m": 0.0118,
+        "mean_displacement_m": 5e-05,
+        "bbox_min_xyz": [
+          -0.1107,
+          -0.1862,
+          1.8142
+        ],
+        "bbox_max_xyz": [
+          0.1157,
+          -0.0918,
+          1.9368
+        ]
+      },
+      "eyebrowsDown": {
+        "source": "eyebrowsDown",
+        "moved_vertices": 623,
+        "max_displacement_m": 0.01101,
+        "mean_displacement_m": 3.7e-05,
+        "bbox_min_xyz": [
+          -0.1107,
+          -0.1847,
+          1.8201
+        ],
+        "bbox_max_xyz": [
+          0.1157,
+          -0.0926,
+          1.8733
+        ]
+      },
+      "eyesLeft": {
+        "source": "eyesLeft",
+        "moved_vertices": 223,
+        "max_displacement_m": 0.00312,
+        "mean_displacement_m": 5e-06,
+        "bbox_min_xyz": [
+          -0.0763,
+          -0.1812,
+          1.8071
+        ],
+        "bbox_max_xyz": [
+          0.077,
+          -0.1291,
+          1.8423
+        ]
+      },
+      "eyesRight": {
+        "source": "eyesRight",
+        "moved_vertices": 223,
+        "max_displacement_m": 0.00312,
+        "mean_displacement_m": 5e-06,
+        "bbox_min_xyz": [
+          -0.0758,
+          -0.1812,
+          1.8071
+        ],
+        "bbox_max_xyz": [
+          0.0774,
+          -0.1291,
+          1.8423
+        ]
+      },
+      "viseme_AA": {
+        "source": "viseme_AA",
+        "moved_vertices": 790,
+        "max_displacement_m": 0.01674,
+        "mean_displacement_m": 2.2e-05,
+        "bbox_min_xyz": [
+          -0.0614,
+          -0.1913,
+          1.7185
+        ],
+        "bbox_max_xyz": [
+          0.0654,
+          -0.0909,
+          1.969
+        ]
+      },
+      "viseme_E": {
+        "source": "viseme_E",
+        "moved_vertices": 754,
+        "max_displacement_m": 0.01131,
+        "mean_displacement_m": 1.7e-05,
+        "bbox_min_xyz": [
+          -0.0867,
+          -0.1915,
+          1.7161
+        ],
+        "bbox_max_xyz": [
+          0.088,
+          -0.0874,
+          1.9155
+        ]
+      },
+      "viseme_I": {
+        "source": "viseme_I",
+        "moved_vertices": 653,
+        "max_displacement_m": 0.00762,
+        "mean_displacement_m": 1.1e-05,
+        "bbox_min_xyz": [
+          -0.0963,
+          -0.1916,
+          1.7161
+        ],
+        "bbox_max_xyz": [
+          0.0955,
+          -0.0906,
+          1.8728
+        ]
+      },
+      "viseme_O": {
+        "source": "viseme_O",
+        "moved_vertices": 820,
+        "max_displacement_m": 0.01707,
+        "mean_displacement_m": 2.2e-05,
+        "bbox_min_xyz": [
+          -0.0672,
+          -0.1913,
+          1.716
+        ],
+        "bbox_max_xyz": [
+          0.0714,
+          -0.0906,
+          1.9563
+        ]
+      },
+      "viseme_U": {
+        "source": "viseme_U",
+        "moved_vertices": 459,
+        "max_displacement_m": 0.00916,
+        "mean_displacement_m": 1.1e-05,
+        "bbox_min_xyz": [
+          -0.0613,
+          -0.1916,
+          1.7161
+        ],
+        "bbox_max_xyz": [
+          0.0654,
+          -0.0971,
+          1.882
+        ]
+      },
+      "viseme_rest": {
+        "source": "viseme_rest",
+        "moved_vertices": 37,
+        "max_displacement_m": 0.00052,
+        "mean_displacement_m": 0.0,
+        "bbox_min_xyz": [
+          -0.0321,
+          -0.1734,
+          1.7263
+        ],
+        "bbox_max_xyz": [
+          0.0347,
+          -0.1437,
+          1.7487
+        ]
+      },
+      "lookUp": {
+        "source": "lookUp",
+        "moved_vertices": 199,
+        "max_displacement_m": 0.00337,
+        "mean_displacement_m": 5e-06,
+        "bbox_min_xyz": [
+          -0.0761,
+          -0.1812,
+          1.8079
+        ],
+        "bbox_max_xyz": [
+          0.0773,
+          -0.1338,
+          1.8416
+        ]
+      },
+      "lookDown": {
+        "source": "lookDown",
+        "moved_vertices": 200,
+        "max_displacement_m": 0.00324,
+        "mean_displacement_m": 4e-06,
+        "bbox_min_xyz": [
+          -0.0761,
+          -0.1812,
+          1.8075
+        ],
+        "bbox_max_xyz": [
+          0.0749,
+          -0.1231,
+          1.8412
+        ]
+      }
+    },
+    "method": "procedural regional surface displacement fields (smooth gaussian / super-gaussian regions on the reconstructed front face); no textures are edited per morph"
+  },
+  "actions": {
+    "Idle": {
+      "frames": [
+        0,
+        72
+      ],
+      "seconds": 3.0,
+      "loop": true
+    },
+    "Walk": {
+      "frames": [
+        0,
+        32
+      ],
+      "seconds": 1.3333,
+      "loop": true
+    },
+    "Run": {
+      "frames": [
+        0,
+        24
+      ],
+      "seconds": 1.0,
+      "loop": true
+    },
+    "Wave": {
+      "frames": [
+        0,
+        47
+      ],
+      "seconds": 1.9583,
+      "loop": false
+    },
+    "Point": {
+      "frames": [
+        0,
+        47
+      ],
+      "seconds": 1.9583,
+      "loop": false
+    },
+    "Nod": {
+      "frames": [
+        0,
+        31
+      ],
+      "seconds": 1.2917,
+      "loop": false
+    },
+    "ShakeHead": {
+      "frames": [
+        0,
+        31
+      ],
+      "seconds": 1.2917,
+      "loop": false
+    },
+    "Shrug": {
+      "frames": [
+        0,
+        39
+      ],
+      "seconds": 1.625,
+      "loop": false
+    },
+    "Talk": {
+      "frames": [
+        0,
+        48
+      ],
+      "seconds": 2.0,
+      "loop": true
+    },
+    "Laugh": {
+      "frames": [
+        0,
+        39
+      ],
+      "seconds": 1.625,
+      "loop": false
+    },
+    "Surprise": {
+      "frames": [
+        0,
+        35
+      ],
+      "seconds": 1.4583,
+      "loop": false
+    },
+    "Sit": {
+      "frames": [
+        0,
+        96
+      ],
+      "seconds": 4.0,
+      "loop": true
+    },
+    "Guitar": {
+      "frames": [
+        0,
+        96
+      ],
+      "seconds": 4.0,
+      "loop": true
+    }
+  },
+  "seconds_build": 44.15
+}

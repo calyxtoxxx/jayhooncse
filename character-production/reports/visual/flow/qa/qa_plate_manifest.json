@@ -1,0 +1,118 @@
+{
+  "generated_by": "character-production/tools/flow_qa/make_qa_plates.py",
+  "after_exposure_gain": 1.28,
+  "after_treatment": "crop to shared render region (turnaround) or silhouette (before/after); uniform brightness gain on AFTER only; no retouching, inpainting, or geometry edits",
+  "before_treatment": "none (original procedural preview files)",
+  "renderer": "character-production/reconstruction/render_glb.py (moderngl), az 0/45/90/180, el 5, 1400 px; clay via --clay",
+  "sources": {
+    "jay": {
+      "before": {
+        "path": "character-production/model/out/preview_jay_beauty.png",
+        "sha256": "e6e4539254aaf540f0542083b6513c6b28e3be1beddc00a79333cf1c5eff1409"
+      },
+      "after_glb": {
+        "path": "character-production/reconstruction/work/flow_base/jay_flow_r384_d90k_flow4096.glb",
+        "sha256": "d7b58bd8edcc444ba88b855425dbe65366648e7b9718f699bc7dd97bc3f67f5c"
+      }
+    },
+    "sunghoon": {
+      "before": {
+        "path": "character-production/model/out/preview_sunghoon_final_full.png",
+        "sha256": "3df1007206364ba1493f9fe075470368708d237f65f1fd9711fbd84e0edd38e6"
+      },
+      "after_glb": {
+        "path": "character-production/reconstruction/work/flow_base/sunghoon_flow_r384_d80k_flow4096.glb",
+        "sha256": "2b2f7e841bc3f13a80136db5693cbd5fc316683aa719f7cbb9ed67a757a9a78f"
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "character-production/reports/visual/flow/qa/qa_jay_before_after.png",
+      "sha256": "6ece45ba7acb67618d617eb10145bb04475436d69eb451cce08dec9c3253603c",
+      "bytes": 2007624,
+      "size": [
+        2400,
+        2060
+      ]
+    },
+    {
+      "path": "character-production/reports/visual/flow/qa/qa_jay_turnaround_4view.png",
+      "sha256": "2d053d508433ced6fd28f2edabf845084c27bfa96e3144ee6585f3a930996f0c",
+      "bytes": 979670,
+      "size": [
+        3360,
+        1710
+      ]
+    },
+    {
+      "path": "character-production/reports/visual/flow/qa/qa_jay_detail_evidence.png",
+      "sha256": "3d6bbc671d778546f93e3f4f9c46e6fd18a223251aaf49b060eab8a1e95cbe10",
+      "bytes": 1623506,
+      "size": [
+        2880,
+        2140
+      ]
+    },
+    {
+      "path": "character-production/reports/visual/flow/qa/qa_sunghoon_before_after.png",
+      "sha256": "819aa5c5171e7e4afe68f2417e3e044c8ee70a049646cbaec017eae3e32a56f5",
+      "bytes": 1975745,
+      "size": [
+        2400,
+        2060
+      ]
+    },
+    {
+      "path": "character-production/reports/visual/flow/qa/qa_sunghoon_turnaround_4view.png",
+      "sha256": "60f87037d32459af93c824be95d3695b14ce8c4139c6f32d3bef4f9cafe999fb",
+      "bytes": 939787,
+      "size": [
+        3360,
+        1710
+      ]
+    },
+    {
+      "path": "character-production/reports/visual/flow/qa/qa_sunghoon_detail_evidence.png",
+      "sha256": "6c934e83719773e3c67a4504d538c1a357bd2ab7c9b682f2a8f386ed7c425aa3",
+      "bytes": 1632881,
+      "size": [
+        2880,
+        2140
+      ]
+    }
+  ],
+  "render_inputs_inspected": [
+    "character-production/reports/visual/flow/qa/renders/jay_clay_back.png",
+    "character-production/reports/visual/flow/qa/renders/jay_clay_front.png",
+    "character-production/reports/visual/flow/qa/renders/jay_clay_side.png",
+    "character-production/reports/visual/flow/qa/renders/jay_clay_threequarter.png",
+    "character-production/reports/visual/flow/qa/renders/jay_clay_zoom_hands_front.png",
+    "character-production/reports/visual/flow/qa/renders/jay_clay_zoom_head_34.png",
+    "character-production/reports/visual/flow/qa/renders/jay_tex_back.png",
+    "character-production/reports/visual/flow/qa/renders/jay_tex_front.png",
+    "character-production/reports/visual/flow/qa/renders/jay_tex_side.png",
+    "character-production/reports/visual/flow/qa/renders/jay_tex_threequarter.png",
+    "character-production/reports/visual/flow/qa/renders/jay_zoom_hands_back.png",
+    "character-production/reports/visual/flow/qa/renders/jay_zoom_hands_front.png",
+    "character-production/reports/visual/flow/qa/renders/jay_zoom_head_34.png",
+    "character-production/reports/visual/flow/qa/renders/jay_zoom_head_back.png",
+    "character-production/reports/visual/flow/qa/renders/jay_zoom_head_front.png",
+    "character-production/reports/visual/flow/qa/renders/jay_zoom_head_side.png",
+    "character-production/reports/visual/flow/qa/renders/sunghoon_clay_back.png",
+    "character-production/reports/visual/flow/qa/renders/sunghoon_clay_front.png",
+    "character-production/reports/visual/flow/qa/renders/sunghoon_clay_side.png",
+    "character-production/reports/visual/flow/qa/renders/sunghoon_clay_threequarter.png",
+    "character-production/reports/visual/flow/qa/renders/sunghoon_clay_zoom_hands_front.png",
+    "character-production/reports/visual/flow/qa/renders/sunghoon_clay_zoom_head_front.png",
+    "character-production/reports/visual/flow/qa/renders/sunghoon_clay_zoom_head_side.png",
+    "character-production/reports/visual/flow/qa/renders/sunghoon_tex_back.png",
+    "character-production/reports/visual/flow/qa/renders/sunghoon_tex_front.png",
+    "character-production/reports/visual/flow/qa/renders/sunghoon_tex_side.png",
+    "character-production/reports/visual/flow/qa/renders/sunghoon_tex_threequarter.png",
+    "character-production/reports/visual/flow/qa/renders/sunghoon_zoom_hands_front.png",
+    "character-production/reports/visual/flow/qa/renders/sunghoon_zoom_head_34.png",
+    "character-production/reports/visual/flow/qa/renders/sunghoon_zoom_head_front.png",
+    "character-production/reports/visual/flow/qa/renders/sunghoon_zoom_head_side.png"
+  ]
+}

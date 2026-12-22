@@ -100,6 +100,9 @@ export class MorphController {
     this.expressionWeights = {};
     this.visemeWeights = {};
     this.autoBlink = true;
+    // Expression-only gain. Visemes, jawOpen and blink remain at full strength;
+    // single-shell reconstruction rigs may need softer authored expressions.
+    this.expressionGain = 1.0;
     this.blinkClock = 0;
     this.nextBlinkAt = 2.2 + Math.random() * 2.4;
     this.blinkValue = 0;
@@ -169,7 +172,7 @@ export class MorphController {
       if (!weight || weight < 0.001) continue;
       const ex = EXPRESSIONS[name];
       if (!ex) continue;
-      for (const [mkey, mweight] of Object.entries(ex.morphs)) raise(mkey.toLowerCase(), mweight * weight);
+      for (const [mkey, mweight] of Object.entries(ex.morphs)) raise(mkey.toLowerCase(), mweight * weight * this.expressionGain);
     }
     for (const [key, value] of Object.entries(this.visemeWeights)) raise(key, value);
     if (this.eyeSway) {

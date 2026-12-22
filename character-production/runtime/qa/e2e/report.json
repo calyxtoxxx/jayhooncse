@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-22T08:23:26.999Z",
+  "startedAt": "2026-12-22T11:28:52.977Z",
   "url": "http://127.0.0.1:8791/",
   "checks": [
     {
@@ -25,12 +25,12 @@
     {
       "name": "Jay has facial morph targets detected",
       "pass": true,
-      "detail": "312 channels / 24 keys"
+      "detail": "24 channels / 24 keys"
     },
     {
       "name": "Sunghoon has facial morph targets detected",
       "pass": true,
-      "detail": "264 channels / 24 keys"
+      "detail": "24 channels / 24 keys"
     },
     {
       "name": "viseme keys detected (AA/E/I/O/U)",
@@ -45,7 +45,7 @@
     {
       "name": "AnimationMixer time advances for both rigs",
       "pass": true,
-      "detail": "{\"t0\":{\"j\":0.4803999999985099,\"s\":0.4803999999985099},\"t1\":{\"j\":1.04039999999851,\"s\":1.04039999999851}}"
+      "detail": "{\"t0\":{\"j\":1.01939999999851,\"s\":1.01939999999851},\"t1\":{\"j\":2.1443000000044705,\"s\":2.1443000000044705}}"
     },
     {
       "name": "cast cards show full names (not ellipsized)",
@@ -65,7 +65,7 @@
     {
       "name": "expression \"happy\" changes real morph weights",
       "pass": true,
-      "detail": "{\"happy\":\"0.64\",\"sad\":\"0.00\",\"angry\":\"0.00\",\"surprised\":\"0.00\",\"jawopen\":\"0.00\",\"smile\":\"0.58\"}"
+      "detail": "{\"happy\":\"0.87\",\"sad\":\"0.00\",\"angry\":\"0.00\",\"surprised\":\"0.00\",\"jawopen\":\"0.00\",\"smile\":\"0.78\"}"
     },
     {
       "name": "expression \"happy\" becomes active UI state",
@@ -75,7 +75,7 @@
     {
       "name": "expression \"sad\" changes real morph weights",
       "pass": true,
-      "detail": "{\"happy\":\"0.58\",\"sad\":\"0.37\",\"angry\":\"0.00\",\"surprised\":\"0.00\",\"jawopen\":\"0.00\",\"smile\":\"0.52\"}"
+      "detail": "{\"happy\":\"0.09\",\"sad\":\"0.86\",\"angry\":\"0.00\",\"surprised\":\"0.00\",\"jawopen\":\"0.00\",\"smile\":\"0.08\"}"
     },
     {
       "name": "expression \"sad\" becomes active UI state",
@@ -85,7 +85,7 @@
     {
       "name": "expression \"angry\" changes real morph weights",
       "pass": true,
-      "detail": "{\"happy\":\"0.00\",\"sad\":\"0.49\",\"angry\":\"0.46\",\"surprised\":\"0.00\",\"jawopen\":\"0.05\",\"smile\":\"0.00\"}"
+      "detail": "{\"happy\":\"0.00\",\"sad\":\"0.02\",\"angry\":\"0.93\",\"surprised\":\"0.00\",\"jawopen\":\"0.08\",\"smile\":\"0.00\"}"
     },
     {
       "name": "expression \"angry\" becomes active UI state",
@@ -95,7 +95,7 @@
     {
       "name": "expression \"surprised\" changes real morph weights",
       "pass": true,
-      "detail": "{\"happy\":\"0.00\",\"sad\":\"0.00\",\"angry\":\"0.58\",\"surprised\":\"0.37\",\"jawopen\":\"0.38\",\"smile\":\"0.00\"}"
+      "detail": "{\"happy\":\"0.00\",\"sad\":\"0.00\",\"angry\":\"0.02\",\"surprised\":\"0.93\",\"jawopen\":\"0.62\",\"smile\":\"0.00\"}"
     },
     {
       "name": "expression \"surprised\" becomes active UI state",
@@ -105,7 +105,7 @@
     {
       "name": "expression \"playful\" changes real morph weights",
       "pass": true,
-      "detail": "{\"happy\":\"0.44\",\"sad\":\"0.00\",\"angry\":\"0.00\",\"surprised\":\"0.31\",\"jawopen\":\"0.09\",\"smile\":\"0.37\"}"
+      "detail": "{\"happy\":\"0.60\",\"sad\":\"0.00\",\"angry\":\"0.00\",\"surprised\":\"0.08\",\"jawopen\":\"0.02\",\"smile\":\"0.50\"}"
     },
     {
       "name": "expression \"playful\" becomes active UI state",
@@ -115,17 +115,17 @@
     {
       "name": "Sunghoon portrait preset focuses Sunghoon",
       "pass": true,
-      "detail": "{\"pos\":[0.5803200000000001,1.66,1.5800000000000003],\"active\":\"sunghoon\"}"
+      "detail": "{\"pos\":[0.6200000000000001,1.66,1.58],\"active\":\"sunghoon\"}"
     },
     {
       "name": "Sunghoon morphs respond to expression controls",
       "pass": true,
-      "detail": "{\"happy\":0.8810966646018014,\"smile\":0.788349647275296}"
+      "detail": "{\"happy\":0.30064051952224863,\"smile\":0.26899414904622243}"
     },
     {
       "name": "drag orbits the camera (OrbitControls)",
       "pass": true,
-      "detail": "{\"before\":[0,1.3600000000000008,6.05],\"after\":[-1.8027387162372668,1.1418194736930913,5.784103049771626]}"
+      "detail": "{\"before\":[0,1.3600000000000008,6.05],\"after\":[-1.9425522357968816,1.1418194736930913,5.738499948291323]}"
     },
     {
       "name": "scroll wheel zooms the camera",
@@ -165,7 +165,7 @@
     {
       "name": "Walk together: both rigs travelling with native Walk clip",
       "pass": true,
-      "detail": "{\"jay\":{\"action\":\"Walk\",\"source\":\"clip\",\"expression\":\"neutral\",\"speaking\":false,\"viseme\":null,\"seated\":false,\"position\":{\"x\":-0.987,\"z\":0.02},\"yaw\":0.399,\"traveling\":true,\"nativeAction\":\"Walk\",\"proceduralAction\":null},\"sunghoon\":{\"action\":\"Walk\",\"source\":\"clip\",\"expression\":\"neutral\",\"speaking\":false,\"viseme\":null,\"seated\":false,\"position\":{\"x\":0.987,\"z\":0.02},\"yaw\":-0.399,\"traveling\":true,\"nativeAction\":\"Walk\",\"proceduralAction\":null}}"
+      "detail": "{\"jay\":{\"action\":\"Walk\",\"source\":\"clip\",\"expression\":\"neutral\",\"speaking\":false,\"viseme\":null,\"seated\":false,\"position\":{\"x\":-0.924,\"z\":0.02},\"yaw\":0.572,\"traveling\":true,\"nativeAction\":\"Walk\",\"proceduralAction\":null},\"sunghoon\":{\"action\":\"Walk\",\"source\":\"clip\",\"expression\":\"neutral\",\"speaking\":false,\"viseme\":null,\"seated\":false,\"position\":{\"x\":0.924,\"z\":0.02},\"yaw\":-0.572,\"traveling\":true,\"nativeAction\":\"Walk\",\"proceduralAction\":null}}"
     },
     {
       "name": "Walk together: meet centre facing each other",
@@ -200,7 +200,7 @@
     {
       "name": "Turn (no clip) triggers procedural spin",
       "pass": true,
-      "detail": "{\"action\":\"Turn\",\"source\":\"procedural\",\"expression\":\"neutral\",\"speaking\":false,\"viseme\":null,\"seated\":false,\"position\":{\"x\":-1.06,\"z\":0.02},\"yaw\":1.446,\"traveling\":true,\"nativeAction\":null,\"proceduralAction\":\"Turn\"}"
+      "detail": "{\"action\":\"Turn\",\"source\":\"procedural\",\"expression\":\"neutral\",\"speaking\":false,\"viseme\":null,\"seated\":false,\"position\":{\"x\":-1.06,\"z\":0.02},\"yaw\":2.179,\"traveling\":true,\"nativeAction\":null,\"proceduralAction\":\"Turn\"}"
     },
     {
       "name": "Turn spin completes and yaw is restored",
@@ -225,7 +225,7 @@
     {
       "name": "TTS playback reaches the speaking pipeline",
       "pass": true,
-      "detail": "{\"text\":\"Well, look who wandered into the velvet hour. I saved you the good seat, right by the amplifiers.\",\"provider\":\"offline-understudy\",\"online\":false,\"latencyMs\":3213,\"waitedMs\":3256}"
+      "detail": "{\"text\":\"Well, look who wandered into the velvet hour. I saved you the good seat, right by the amplifiers.\",\"provider\":\"offline-understudy\",\"online\":false,\"latencyMs\":1581,\"waitedMs\":1638}"
     },
     {
       "name": "speech pipeline reports an engine (edge-tts or fallback)",
@@ -235,16 +235,16 @@
     {
       "name": "lip sync drives visemes from spoken words",
       "pass": true,
-      "detail": "{\"visemes\":[\"U\",\"DD\",\"AA\",\"RR\",\"I\",\"TH\",\"SS\"],\"maxJaw\":0.6788992861685226,\"maxAA\":0.9257264217856661,\"engines\":[\"edge-tts\"]}"
+      "detail": "{\"visemes\":[\"E\",\"DD\",\"U\",\"I\",\"O\",\"RR\",\"SS\",\"FF\",\"TH\",\"PP\",\"AA\"],\"maxJaw\":0.570641290973438,\"maxAA\":0.7608730605940747,\"engines\":[\"edge-tts\"]}"
     },
     {
       "name": "viseme morphs move the jaw / mouth (AA & jawOpen > 0.05)",
       "pass": true,
-      "detail": "{\"maxJaw\":0.6788992861685226,\"maxAA\":0.9257264217856661}"
+      "detail": "{\"maxJaw\":0.570641290973438,\"maxAA\":0.7608730605940747}"
     },
     {
       "name": "subtitle displays the spoken line",
-      "pass": false,
+      "pass": true,
       "detail": "Well, look who wandered into the velvet hour. I saved you the good seat, right by the amplifiers."
     },
     {
@@ -255,7 +255,7 @@
     {
       "name": "Group director routes a named Sunghoon prompt to Sunghoon",
       "pass": true,
-      "detail": "{\"speaker\":\"sunghoon\",\"text\":\"Hello, darling. Jay is already being dramatic, so you'll find the bar for decorum is pleasantly low tonight.\"}"
+      "detail": "{\"speaker\":\"sunghoon\",\"text\":\"Welcome to the velvet hour. I've arranged the lighting, the tea, and a safe distance from whatever Jay is planning.\"}"
     },
     {
       "name": "Let them talk queues an alternating two-line duet (Jay → Sunghoon)",
@@ -275,12 +275,12 @@
     {
       "name": "Stop interrupts playback and cancels the queued duet",
       "pass": true,
-      "detail": "{\"speakingBeforeStop\":{\"speaking\":null,\"speech\":\"idle\",\"busy\":true},\"afterStop1\":{\"speaking\":null,\"speech\":\"idle\",\"busy\":false,\"len\":8},\"afterStop2\":{\"speaking\":null,\"speech\":\"idle\",\"busy\":false,\"len\":8,\"action\":\"Idle\",\"speakingState\":false}}"
+      "detail": "{\"speakingBeforeStop\":{\"speaking\":\"jay\",\"speech\":\"speaking\",\"busy\":true},\"afterStop1\":{\"speaking\":null,\"speech\":\"speaking\",\"busy\":false,\"len\":9},\"afterStop2\":{\"speaking\":null,\"speech\":\"speaking\",\"busy\":false,\"len\":9,\"action\":\"Idle\",\"speakingState\":false}}"
     },
     {
       "name": "Diagnostics tab shows loaded clips, morph counts, provider health",
       "pass": true,
-      "detail": "STAGE RUNTIME | 6 fps | Renderer | Three.js r180 · | GPU | WebGL | Actors on stage | 2/2 loaded | Camera | wide | Session | s-f76m42 | AI DIRECTOR | Offline understudy | Provider chain | pollinations → offline-understudy | Addressin"
+      "detail": "STAGE RUNTIME | 8 fps | Renderer | Three.js r180 · | GPU | WebGL | Actors on stage | 2/2 loaded | Camera | wide | Session | a-ctq1ij | AI DIRECTOR | Offline understudy | Provider chain | pollinations → offline-understudy | Addressin"
     },
     {
       "name": "no browser console errors during full QA",
@@ -293,8 +293,8 @@
   "notes": [],
   "metrics": {
     "load": {
-      "jay": 275,
-      "sunghoon": 253
+      "jay": 386,
+      "sunghoon": 361
     },
     "expressions": {
       "neutral": {
@@ -318,15 +318,15 @@
         "visemeu": 0
       },
       "happy": {
-        "happy": 0.6437219011225394,
+        "happy": 0.8707715856195208,
         "sad": 0,
         "angry": 0,
         "surprised": 0,
-        "smile": 0.5759617010043774,
-        "mouthsmile": 0.5759617010043774,
+        "smile": 0.7791114187122029,
+        "mouthsmile": 0.7791114187122029,
         "frown": 0,
         "jawopen": 0,
-        "eyebrowsup": 0.1490724402599565,
+        "eyebrowsup": 0.20165236719609955,
         "eyebrowsdown": 0,
         "mouthround": 0,
         "mouthwide": 0,
@@ -338,19 +338,19 @@
         "visemeu": 0
       },
       "sad": {
-        "happy": 0.5834794844671058,
-        "sad": 0.3664783295980212,
+        "happy": 0.08677222763249419,
+        "sad": 0.86322592074325,
         "angry": 0,
         "surprised": 0,
-        "smile": 0.5220605913653051,
-        "mouthsmile": 0.5220605913653051,
-        "frown": 0.3471899964612833,
+        "smile": 0.07763830893433693,
+        "mouthsmile": 0.07763830893433693,
+        "frown": 0.8177929775462369,
         "jawopen": 0,
-        "eyebrowsup": 0.2244571906141852,
+        "eyebrowsup": 0.3240416930474084,
         "eyebrowsdown": 0,
-        "mouthround": 0.11572999882042775,
+        "mouthround": 0.27259765918207896,
         "mouthwide": 0,
-        "lookdown": 0.28932499705106934,
+        "lookdown": 0.6814941479551974,
         "visemeaa": 0,
         "visemee": 0,
         "visemei": 0,
@@ -359,18 +359,18 @@
       },
       "angry": {
         "happy": 0,
-        "sad": 0.49230141681325323,
-        "angry": 0.4563982943539163,
+        "sad": 0.019702152321962662,
+        "angry": 0.9302971390899314,
         "surprised": 0,
         "smile": 0,
         "mouthsmile": 0,
-        "frown": 0.6730522771492096,
-        "jawopen": 0.05441411904910992,
-        "eyebrowsup": 0.1817742001077648,
-        "eyebrowsdown": 0.43237733149318397,
-        "mouthround": 0.15580645723522696,
+        "frown": 0.8364359011075041,
+        "jawopen": 0.07963045152829853,
+        "eyebrowsup": 0.007258687697565193,
+        "eyebrowsdown": 0.8813341317694087,
+        "mouthround": 0.006221732312198737,
         "mouthwide": 0,
-        "lookdown": 0.38865901327362107,
+        "lookdown": 0.015554330780496839,
         "visemeaa": 0,
         "visemee": 0,
         "visemei": 0,
@@ -380,16 +380,16 @@
       "surprised": {
         "happy": 0,
         "sad": 0,
-        "angry": 0.5834904417230615,
-        "surprised": 0.3664783295980212,
+        "angry": 0.019237315857086566,
+        "surprised": 0.9307626288516252,
         "smile": 0,
         "mouthsmile": 0,
-        "frown": 0.5220703952258972,
-        "jawopen": 0.37904504516268417,
-        "eyebrowsup": 0.3471899964612833,
-        "eyebrowsdown": 0.5527804184744793,
-        "mouthround": 0.21217166450411756,
-        "mouthwide": 0.07715333254695182,
+        "frown": 0.01721233524055114,
+        "jawopen": 0.6174214699769824,
+        "eyebrowsup": 0.8817751220699608,
+        "eyebrowsdown": 0.018224825548818855,
+        "mouthround": 0.5388625745983094,
+        "mouthwide": 0.19595002712665796,
         "lookdown": 0,
         "visemeaa": 0,
         "visemee": 0,
@@ -398,18 +398,18 @@
         "visemeu": 0
       },
       "playful": {
-        "happy": 0.4404413007680533,
+        "happy": 0.5967524014044417,
         "sad": 0,
         "angry": 0,
-        "surprised": 0.3062393830386425,
-        "smile": 0.3726811006498913,
-        "mouthsmile": 0.5285295609216639,
+        "surprised": 0.07782329927444928,
+        "smile": 0.5049443396499124,
+        "mouthsmile": 0.7161028816853301,
         "frown": 0,
-        "jawopen": 0.08861059947549191,
-        "eyebrowsup": 0.4226165367738428,
+        "jawopen": 0.01631261112586344,
+        "eyebrowsup": 0.376170714333669,
         "eyebrowsdown": 0,
-        "mouthround": 0.17729648491710884,
-        "mouthwide": 0.06447144906076685,
+        "mouthround": 0.04505559431678644,
+        "mouthwide": 0.016383852478831434,
         "lookdown": 0,
         "visemeaa": 0,
         "visemee": 0,
@@ -422,22 +422,26 @@
       "text": "Well, look who wandered into the velvet hour. I saved you the good seat, right by the amplifiers.",
       "provider": "offline-understudy",
       "online": false,
-      "latencyMs": 3213,
-      "waitedMs": 3256
+      "latencyMs": 1581,
+      "waitedMs": 1638
     },
     "lipSync": {
       "samples": 40,
       "visemes": [
-        "U",
+        "E",
         "DD",
-        "AA",
-        "RR",
+        "U",
         "I",
+        "O",
+        "RR",
+        "SS",
+        "FF",
         "TH",
-        "SS"
+        "PP",
+        "AA"
       ],
-      "maxJaw": 0.679,
-      "maxAA": 0.926,
+      "maxJaw": 0.571,
+      "maxAA": 0.761,
       "engines": [
         "edge-tts"
       ],
@@ -446,7 +450,7 @@
     "groupReply": {
       "speaker": "sunghoon",
       "provider": "offline-understudy",
-      "text": "Hello, darling. Jay is already being dramatic, so you'll find the bar for decorum is pleasantly low tonight."
+      "text": "Welcome to the velvet hour. I've arranged the lighting, the tea, and a safe distance from whatever Jay is planning."
     },
     "duet": [
       {
@@ -464,29 +468,27 @@
     ],
     "interrupt": {
       "speakingBeforeStop": {
-        "speaking": null,
-        "speech": "idle",
+        "speaking": "jay",
+        "speech": "speaking",
         "busy": true
       },
       "afterStop1": {
         "speaking": null,
-        "speech": "idle",
+        "speech": "speaking",
         "busy": false,
-        "len": 8
+        "len": 9
       },
       "afterStop2": {
         "speaking": null,
-        "speech": "idle",
+        "speech": "speaking",
         "busy": false,
-        "len": 8,
+        "len": 9,
         "action": "Idle",
         "speakingState": false
       }
     }
   },
-  "finishedAt": "2026-12-22T08:25:55.968Z",
-  "passed": 56,
-  "failed": [
-    "subtitle displays the spoken line"
-  ]
+  "finishedAt": "2026-12-22T11:30:56.680Z",
+  "passed": 57,
+  "failed": []
 }

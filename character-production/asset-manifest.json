@@ -1,0 +1,120 @@
+{
+  "schema": 2,
+  "updated": "2026-12-22",
+  "production_basis": "Approved Flow front images -> local Hunyuan3D-2 mini-turbo r384 -> decimated clean mesh -> 4096 Flow reprojection + calibrated close-up face paint -> fitted rig, clips, baseline-24 morphs -> runtime",
+  "quality_status": "Substantially improved front-facing characters; NOT passed as professional multi-angle turnaround/close-up assets. See reports/FLOW_PRODUCTION_REPORT.md.",
+  "authoritative_source_root": "flow-production",
+  "characters": {
+    "jay": {
+      "display_name": "Marshall Lee Jay",
+      "blend": "flow-production/jay/jay_flow.blend",
+      "glb": "flow-production/jay/jay_flow.glb",
+      "builder": "flow-production/jay/build_jay_flow.py",
+      "glb_sha256": "ee504e88172e27bbf3fae1a5a1211831e312a676b708a59ca197c42d264b2928",
+      "blend_sha256": "a79ecd51deef513d6a221c2f559c4af4c5b4270499934059e48e0719e8641414",
+      "glb_bytes": 21295640,
+      "vertices_authored": 60211,
+      "triangles": 96602,
+      "joints": 53,
+      "armature": "Jay_Flow_Armature",
+      "prop_bones": ["prop_guitar"],
+      "native_clips": 13,
+      "morph_targets": 24,
+      "texture_size": 4096,
+      "runtime_model": "runtime/assets/models/jay.glb",
+      "source_visual_glb": "reconstruction/work/jay_texture/jay_flow_r384_face_final.glb",
+      "source_visual_glb_sha256": "bedbd0e498e752915682325779520723c5df535c957a4da35c0d8c9d9e01a9c4",
+      "static_validation": "PASS 0 errors / 0 warnings (full profile)",
+      "renders": [
+        "reports/visual/flow/jay/final_cycles/final_jay_front.png",
+        "reports/visual/flow/jay/final_cycles/final_jay_threequarter.png",
+        "reports/visual/flow/jay/final_cycles/final_jay_side.png",
+        "reports/visual/flow/jay/final_cycles/final_jay_back.png",
+        "reports/visual/flow/jay/final_cycles/final_jay_face.png",
+        "reports/visual/flow/jay/final_cycles/final_jay_hair.png",
+        "reports/visual/flow/jay/final_cycles/final_jay_clothing.png",
+        "reports/visual/flow/jay/final_cycles/final_jay_hands.png",
+        "reports/visual/flow/jay/final_cycles/final_jay_accessories.png",
+        "reports/visual/flow/jay/final_cycles/final_jay_clay.png",
+        "reports/visual/flow/jay/final_cycles/final_jay_wire.png",
+        "reports/visual/flow/jay/pose_contact_sheet.png",
+        "reports/visual/flow/jay/wide_qa_contact_sheet.png",
+        "reports/visual/flow/jay/facial_morph_keyposes.png"
+      ],
+      "runtime_screenshots": [
+        "reports/runtime/final_flow/02-jay-portrait.png",
+        "reports/runtime/final_flow/03-face-jay-happy.png",
+        "reports/runtime/final_flow/05-gesture-wave.png",
+        "reports/runtime/final_flow/12-jay-sit.png"
+      ]
+    },
+    "sunghoon": {
+      "display_name": "Prince Gumball Sunghoon",
+      "blend": "flow-production/sunghoon/sunghoon_flow.blend",
+      "glb": "flow-production/sunghoon/sunghoon_flow.glb",
+      "builder": "flow-production/sunghoon/build_sunghoon_flow.py",
+      "glb_sha256": "303ecaad25eed7ce09835e1fecca5ff934d3265ed9e9520b1dfe3675d2e6e438",
+      "blend_sha256": "559cb4bbff86dd6df67444e3eb3e990b9ea04534857436c67119e254c09b91b1",
+      "glb_bytes": 18317404,
+      "vertices_authored": 49093,
+      "triangles": 81434,
+      "joints": 54,
+      "armature": "Sunghoon_Flow_Rig",
+      "prop_bones": ["prop_scepter", "prop_crown"],
+      "native_clips": 12,
+      "morph_targets": 24,
+      "texture_size": 4096,
+      "runtime_model": "runtime/assets/models/sunghoon.glb",
+      "source_visual_glb": "reconstruction/work/sunghoon_texture/sunghoon_flow_r384_face_final.glb",
+      "source_visual_glb_sha256": "6823f9bf74c8878d19671bf5107a2ca4adf39979abe11f13b6a40b4fc202451a",
+      "static_validation": "PASS 0 errors / 1 warning (optional recommended Guitar clip absent; full profile)",
+      "renders": [
+        "reports/visual/flow/sunghoon-rig/sheet_poses_13clips.png",
+        "reports/visual/flow/sunghoon-rig/sheet_morphs_single.png",
+        "reports/visual/flow/sunghoon-rig/sheet_expressions_runtime.png",
+        "reports/visual/flow/sunghoon/face_final_closeup.png",
+        "reports/visual/flow/sunghoon/face_final_front.png",
+        "reports/visual/flow/sunghoon/face_final_threequarter45.png"
+      ],
+      "runtime_screenshots": [
+        "reports/runtime/final_flow/04-sunghoon-portrait-happy.png",
+        "reports/runtime/final_flow/01-initial.png",
+        "reports/runtime/final_flow/10-walk-together.png"
+      ]
+    }
+  },
+  "runtime": {
+    "integration_date": "2026-12-22",
+    "installed_jay_sha256": "ee504e88172e27bbf3fae1a5a1211831e312a676b708a59ca197c42d264b2928",
+    "installed_sunghoon_sha256": "303ecaad25eed7ce09835e1fecca5ff934d3265ed9e9520b1dfe3675d2e6e438",
+    "static_install_check": "PASS (Jay 0 errors/0 warnings; Sunghoon 0 errors/1 optional-clip warning)",
+    "browser_full_qa": "57 passed, 0 failed, 0 console errors",
+    "browser_report": "reports/runtime/final_flow/report.json",
+    "policy": {
+      "boneOverlaySafe": true,
+      "allowPoseOverlay": false,
+      "sunghoonExpressionGain": 0.32,
+      "jayExpressionGain": 1.0
+    },
+    "manifest": "tools/flow_runtime_manifest.json"
+  },
+  "simulation": {
+    "cloth": "not executed - fused single-shell reconstruction has no separable garment/collision topology",
+    "hair": "not executed - no hair-card or strand dynamic rig",
+    "secondary_motion": "authored prop/clip motion and whole-avatar runtime fallback only; not physics simulation"
+  },
+  "archives": {
+    "original_procedural": "archive/pre-elite-baseline",
+    "failed_procedural_refinement": "archive/failed-elite-pass-procedural",
+    "pre_flow_runtime_js": "runtime_backups/pre-flow-js"
+  },
+  "reports": [
+    "reports/FLOW_PRODUCTION_REPORT.md",
+    "reports/visual/flow/qa/QA_CRITIQUE.md",
+    "reports/runtime/flow_runtime_contract.md"
+  ],
+  "before_after_plates": {
+    "jay": "reports/visual/flow/qa/qa_jay_before_after.png",
+    "sunghoon": "reports/visual/flow/qa/qa_sunghoon_before_after.png"
+  }
+}
