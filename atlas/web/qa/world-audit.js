@@ -129,6 +129,7 @@
     const penOk = pen <= allowedPen + 0.035;
     const row = {
       id: r.id, kind: r.kind,
+      at: [round(r.footprint.x, 1), round(r.footprint.z, 1)],
       method: g.sampleRadius ? `dense-disk(r=${round(g.sampleRadius)})` : (isCandyFloor ? 'candy-floor-tier' : (isIceLake ? 'ice-sheet' : 'dense-footprint')),
       samples: stats.count, contactPlaneY: round(g.contactPlaneY), terrainMin: round(stats.min), terrainMax: round(stats.max),
       gapMax: round(gap), allowedGap: round(allowedGap), penetrationMax: round(pen), allowedPenetration: round(allowedPen),
@@ -151,6 +152,7 @@
       && f.terrainSamples >= 100;
     const row = {
       id: r.id, sampleCount: stats.count, terrainMin: round(stats.min), terrainMax: round(stats.max), relief: round(stats.relief),
+      at: [round(r.footprint.x, 1), round(r.footprint.z, 1)],
       wallBaseY: round(f.wallBaseY), footingTopY: round(f.footingTopY), footingBottomY: round(f.footingBottomY),
       footerReachesBelowGrade: f.footingBottomY <= stats.min + 0.06,
       plinthCoversGrade: f.footingTopY >= stats.max - 0.04,
@@ -178,6 +180,7 @@
     const seatOk = seat >= -0.02 && seat <= 0.045;
     const row = {
       id: r.id, kind: r.kind, supportAsset: parent.id, surface: r.support.surface,
+      at: [round(r.footprint.x, 1), round(r.footprint.z, 1)],
       bottomY: round(bottomY), surfaceY: round(actualSurfaceY), seatError: round(seat), fitsCounter: fits, pass: fits && seatOk,
     };
     if (!(fits && seatOk)) surfaceFails.push({ ...row, issue: !seatOk ? 'not seated on counter' : 'overhangs counter' });
@@ -222,11 +225,17 @@
   }
   const missingCollider = [];
   const footprintMismatch = [];
-  let solidRecords = 0, solidWithCollider = 0;
+  let solidRecords = 0, solidWithCollider = 0, interactiveRecords = 0, interactiveWithCollider = 0;
   for (const r of env.records) {
+    const own = (r.colliderIds || []).map((id) => colById.get(id)).filter(Boolean);
+    if (r.physics === 'interactive') {
+      interactiveRecords++;
+      if (own.length) interactiveWithCollider++;
+      if (!r.complex && !own.length) missingCollider.push({ id: r.id, kind: r.kind, physics: r.physics });
+      continue;
+    }
     if (r.physics !== 'static-solid') continue;
     solidRecords++;
-    const own = (r.colliderIds || []).map((id) => colById.get(id)).filter(Boolean);
     if (own.length) solidWithCollider++;
     if (!r.complex && !own.length) missingCollider.push({ id: r.id, kind: r.kind, physics: r.physics });
     if (r.complex) continue;
@@ -248,6 +257,7 @@
   out.sections.colliders = {
     checked: d.colliders.length, invalidIssues: colliderIssues.length, issuesSample: cap(colliderIssues, 30),
     staticSolidRecords: solidRecords, staticSolidWithCollider: solidWithCollider, missingCollider: cap(missingCollider, 40),
+    interactiveRecords, interactiveWithCollider,
     horizontalOrVerticalMismatch: cap(footprintMismatch, 30), mismatchCount: footprintMismatch.length,
   };
   if (colliderIssues.length || missingCollider.length || footprintMismatch.length) fail('colliders', 'Invalid, missing or mismatched collision geometry', { issues: colliderIssues.length, missing: missingCollider.length, mismatch: footprintMismatch.length });
@@ -264,7 +274,9 @@
       if (!d.footprintsOverlap(a.footprint, b.footprint, 0.03)) continue;
       if (a.bounds.min.y >= b.bounds.max.y - 0.18 || b.bounds.min.y >= a.bounds.max.y - 0.18) continue;
       const row = { a: a.id, aKind: a.kind, b: b.id, bKind: b.kind, aCenter: [round(a.footprint.x, 2), round(a.footprint.z, 2)], bCenter: [round(b.footprint.x, 2), round(b.footprint.z, 2)] };
-      if (a.physics === 'static-solid' && b.physics === 'static-solid') solidPairs.push(row);
+      const sa = a.physics === 'static-solid' || a.physics === 'interactive';
+      const sb = b.physics === 'static-solid' || b.physics === 'interactive';
+      if (sa && sb) solidPairs.push(row);
       else softPairs.push(row);
     }
   }
@@ -428,6 +440,9 @@
     };
   }
   out.sections.heroGeometry = hero;
+  // Full placement report: one row per registered object (id, zone, class,
+  // world bounds, support datum, collider count, placement inputs).
+  out.sections.records = recordRows();
 
   // --------------------------------------------------------- summary totals --
   out.summary = {

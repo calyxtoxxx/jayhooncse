@@ -93,7 +93,8 @@ export async function launchBrowser({ url, width = 1600, height = 900, query = '
     throw new Error(`Timed out waiting for: ${expression}`);
   };
   const screenshot = async (file, options = {}) => {
-    const s = await send('Page.captureScreenshot', { format: 'png', fromSurface: true, ...options });
+    const jpeg = path.extname(file).toLowerCase() === '.jpg' || path.extname(file).toLowerCase() === '.jpeg';
+    const s = await send('Page.captureScreenshot', { format: jpeg ? 'jpeg' : 'png', ...(jpeg ? { quality: 88 } : {}), fromSurface: true, ...options });
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, Buffer.from(s.data, 'base64'));
   };

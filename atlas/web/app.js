@@ -2615,7 +2615,7 @@ function buildHorizon() {
 // ---------------------------------------------------------------------------
 // Sky life
 // ---------------------------------------------------------------------------
-const life = { motes: null, birds: [], flame: null, fireLight: null };
+const life = { motes: null, birds: [], flame: null, fireLight: null, flames: null, fireOn: true };
 
 function buildLife() {
   const n = 720;
@@ -2775,7 +2775,7 @@ const MANIFEST = [
   ['lanternHang', 'assets/kenney/holiday-kit/lantern-hanging.glb'],
   // nature
   ['pine', 'assets/kenney/fantasy-town-kit/tree-high.glb'],
-  ['pine1', 'assets/kenney/fantasy-town-kit/tree.glb'],['pine2', 'assets/kenney/fantasy-town-kit/tree-crooked.glb'],['pine3', 'assets/kenney/fantasy-town-kit/tree-high-round.glb'],['pine2', 'assets/kenney/fantasy-town-kit/tree-crooked.glb'],['pine3', 'assets/kenney/fantasy-town-kit/tree-high-round.glb'],
+  ['pine1', 'assets/kenney/fantasy-town-kit/tree.glb'],['pine2', 'assets/kenney/fantasy-town-kit/tree-crooked.glb'],['pine3', 'assets/kenney/fantasy-town-kit/tree-high-round.glb'],
   ['logStack', 'assets/kenney/nature-kit/log_stack.glb'],
   ['logLarge', 'assets/kenney/nature-kit/log_large.glb'],
   ['mushRed', 'assets/kenney/nature-kit/mushroom_redGroup.glb'],
@@ -3086,7 +3086,7 @@ function buildTreehouseReal() {
       m.position.y + 4.30 * TH_SCALE, m.position.y + 10.0 * TH_SCALE, 'treehouse house'
     );
     const thRec = envRegister({
-      kind: 'treehouse', zone: 'hill', root: m, physics: 'static-solid',
+      kind: 'treehouse', assetKey: 'treehouse', zone: 'hill', root: m, physics: 'static-solid',
       footprint: { shape: 'circle', x: 0, z: 0, r: 13.5 },
       support: { type: 'terrain', mode: 'stairs-foot', supportY: terrainAtFoot, foot: [footX, terrainAtFoot, footZ] },
       placement: { x: 0, z: 0, scale: TH_SCALE, yaw: TH_YAW, stairFootWorld: [footX, m.position.y, footZ] },
@@ -3170,7 +3170,7 @@ function buildTreehouseReal() {
   life.fireLight = fl;
 
   const fireRecord = envRegister({
-    kind: 'firepit', zone: 'hill', root: g, physics: 'static-solid',
+    kind: 'firepit', zone: 'hill', root: g, physics: 'interactive', interaction: 'toggle-fire',
     footprint: { shape: 'circle', x: fx, z: fz, r: 3.0 },
     support: { type: 'terrain', mode: 'terrace', datum: fireY },
     placement: { x: fx, z: fz, kind: 'firepit' },
@@ -3204,6 +3204,91 @@ function buildTreehouseReal() {
     cottage(x, z, -a + Math.PI, w, d, h);
     hamletPlaced++;
   }
+
+  // A hand-built stone-and-timber village well gives the Grass Lands hamlet a
+  // real civic landmark: stone ring, water, posts, gabled shingle roof, rope,
+  // bucket and windlass. Placed through the same clearance registry as every
+  // other prop, on a dense footprint sample.
+  let wellRecord = null;
+  for (let tries = 0; tries < 180 && !wellRecord; tries++) {
+    const a = HR(0, Math.PI * 2), r = HR(42, 88);
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    const fp = { shape: 'circle', x, z, r: 2.95 };
+    if (nearTrail(x, z, 6.0)) continue;
+    if (!clearPlacement(fp, { margin: 2.0, path: false, full: true }).ok) continue;
+    const wi = { min: { x: -2.95, z: -2.95 }, max: { x: 2.95, z: 2.95 }, cx: 0, cz: 0, hx: 2.95, hz: 2.95 };
+    const ts = sampleTerrainFootprint(x, z, 0, wi, 'circle', 1);
+    if (ts.relief > 1.35) continue;
+    const wg = new THREE.Group();
+    // The well stands on a cylindrical stone retaining plinth that reaches
+    // below the lowest ground sample and is level with the highest one.
+    const plinthH = ts.relief + 0.5;
+    const wy = ts.max + 0.03;
+    wg.position.set(x, wy, z);
+    scene.add(wg);
+    const stoneMat = toon(0x8a8172), timberMat = toon(C.timber), roofMatW = toon(C.roof);
+    const wellWater = new THREE.MeshStandardMaterial({ color: 0x2c5a68, roughness: 0.16, metalness: 0.12, envMapIntensity: 1.2 });
+    const plinth = new THREE.Mesh(G.cyl, stoneMat);
+    plinth.position.y = -plinthH * 0.5;
+    plinth.scale.set(2.95, plinthH, 2.95);
+    plinth.castShadow = plinth.receiveShadow = true;
+    wg.add(plinth);
+    const ringStones = 12;
+    for (let i = 0; i < ringStones; i++) {
+      const a2 = (i / ringStones) * Math.PI * 2;
+      const s = new THREE.Mesh(G.sphere, stoneMat);
+      s.position.set(Math.cos(a2) * 1.95, 0.44, Math.sin(a2) * 1.95);
+      s.scale.set(0.56, 0.46 + (i % 3) * 0.04, 0.52);
+      s.rotation.y = a2;
+      s.castShadow = s.receiveShadow = true;
+      wg.add(s);
+    }
+    const water = new THREE.Mesh(G.cyl, wellWater);
+    water.position.y = 0.36; water.scale.set(1.6, 0.24, 1.6); water.receiveShadow = true; wg.add(water);
+    for (const sx of [-1.8, 1.8]) {
+      const post = new THREE.Mesh(G.box, timberMat);
+      post.position.set(sx, 2.0, 0); post.scale.set(0.3, 3.6, 0.3); post.castShadow = post.receiveShadow = true; wg.add(post);
+    }
+    const beam = new THREE.Mesh(G.cyl, timberMat);
+    beam.position.set(0, 3.45, 0); beam.rotation.z = Math.PI / 2; beam.scale.set(0.16, 4.25, 0.16); beam.castShadow = true; wg.add(beam);
+    // Small hand crank on the windlass.
+    for (const sx of [-2.05, 2.05]) {
+      const crank = new THREE.Mesh(G.cyl, timberMat);
+      crank.position.set(sx, 3.45, 0); crank.rotation.x = Math.PI / 2; crank.scale.set(0.11, 0.45, 0.11); crank.castShadow = true; wg.add(crank);
+      const handle = new THREE.Mesh(G.box, toon(0x4a3826));
+      handle.position.set(sx, 3.45, 0.28); handle.scale.set(0.14, 0.55, 0.14); wg.add(handle);
+    }
+    for (const sz of [-1, 1]) {
+      const slope = new THREE.Mesh(G.box, roofMatW);
+      slope.position.set(0, 4.42, sz * 0.82); slope.scale.set(4.8, 0.22, 2.15);
+      slope.rotation.x = sz * 0.57; slope.castShadow = slope.receiveShadow = true; wg.add(slope);
+    }
+    const ridge = new THREE.Mesh(G.box, toon(C.roofDark));
+    ridge.position.set(0, 4.98, 0); ridge.scale.set(4.95, 0.24, 0.3); wg.add(ridge);
+    // Rope drops from the windlass to a hanging oak bucket over the water.
+    const rope = new THREE.Mesh(G.cyl, toon(C.syrup));
+    rope.position.set(0.72, 2.25, 0.0); rope.scale.set(0.055, 2.4, 0.055); wg.add(rope);
+    const bucket = new THREE.Mesh(G.cyl, timberMat);
+    bucket.position.set(0.72, 1.08, 0.0); bucket.scale.set(0.4, 0.68, 0.4); bucket.castShadow = true; wg.add(bucket);
+    for (const by of [0.78, 1.38]) {
+      const band = new THREE.Mesh(new THREE.TorusGeometry(1, 0.06, 8, 20), toon(0x3d424a));
+      band.position.set(0.72, by, 0.0); band.rotation.x = Math.PI / 2; band.scale.set(0.42, 0.42, 0.42); wg.add(band);
+    }
+    const wcol = addCircleCollider(x, z, 2.85, wy - plinthH - .1, wy + 5.1, 'hill:village-well');
+    wellRecord = envRegister({
+      root: wg, kind: 'village-well', zone: 'hill', physics: 'static-solid',
+      footprint: fp, colliderIds: [wcol.id],
+      support: { type: 'terrain', mode: 'retaining-plinth', supportY: ts.max, terrainMin: ts.min, terrainMax: ts.max, relief: ts.relief, sampleCount: ts.count },
+      placement: { x, z, radius: 2.95, originY: wy, plinthH },
+    });
+    wcol.envId = wellRecord.id;
+    wellRecord.qa.ground = {
+      contactKind: 'retaining-plinth', contactPlaneY: wy, gapMax: Math.max(0, wy - ts.min),
+      penetrationMax: 0, relief: ts.relief, sampleCount: ts.count,
+      allowedGap: ts.relief + 0.10, allowedPenetration: 0.1,
+    };
+  }
+  window.__hamletSummary = { cottages: hamletPlaced, well: wellRecord ? [+wellRecord.placement.x.toFixed(2), +wellRecord.placement.z.toFixed(2)] : null };
 }
 
 // ---------------------------------------------------------------------------
@@ -3544,7 +3629,26 @@ function buildCandy() {
   g.add(floorGroup);
   add(floorGroup, G.cyl, toon(0xdcb98d), 0, 0.06, 0, 96, 0.12, 96);
   add(floorGroup, G.cyl, syrup, 0, 0.10, 0, 88, 0.20, 88);
-  add(floorGroup, G.cyl, vanilla, 0, 0.14, 0, 78, 0.28, 78);
+  const plazaMat = toon(0xe7cfb8);
+  add(floorGroup, G.cyl, plazaMat, 0, 0.14, 0, 78, 0.28, 78);
+  // A real raised-toned frosting street runs from the gate to the castle
+  // forecourt, split across the same three tiers as the walkable disc. This
+  // gives the main route a legible material rhythm instead of an empty white
+  // apron, and its top surfaces match the floor heights exactly.
+  const streetMatA = toon(0xf0c9bb), streetMatB = toon(0xfff0dc);
+  add(floorGroup, G.box, streetMatA, -93, 0.118, 0, 10.0, 0.012, 6.4);
+  add(floorGroup, G.box, streetMatB, -83, 0.198, 0, 10.0, 0.012, 6.4);
+  add(floorGroup, G.box, streetMatA, -55, 0.278, 0, 46.0, 0.012, 6.4);
+  for (const zs of [-1, 1]) {
+    add(floorGroup, G.box, streetMatB, -93, 0.118, zs * 3.25, 10.0, 0.014, 0.28);
+    add(floorGroup, G.box, streetMatB, -83, 0.198, zs * 3.25, 10.0, 0.014, 0.28);
+    add(floorGroup, G.box, streetMatB, -55, 0.278, zs * 3.25, 46.0, 0.014, 0.28);
+  }
+  // Alternating inlaid pavers along the inner stretch (geometry, not a decal).
+  for (let k = 0; k < 12; k++) {
+    const px = -75 + k * 3.7;
+    add(floorGroup, G.box, k % 2 ? cream : rose, px, 0.2795, 0, 3.0, 0.014, 5.2);
+  }
   const floorRec = registerDistrictGroup(floorGroup, 'candy-floor', {
     physics: 'walkable-surface', footprint: { shape: 'circle', x: c.x, z: c.z, r: 96 },
     support: { type: 'district-floor', mode: 'tiered', supportY: baseY + 0.28 }, noPlacementBlock: true,
@@ -3592,7 +3696,11 @@ function buildCandy() {
     const t = i / 20, a = Math.PI * t;
     add(gateGroup, G.cyl, i % 2 ? cream : pink, gateX, 35.0 + Math.sin(a) * 4.4, -11.5 * Math.cos(a), 1.2, 2.2, 1.2, 0, Math.PI / 2);
   }
-  for (let i = 0; i < 9; i++) add(gateGroup, G.cyl, toon(C.timber), gateX, 4.0 + i * 4.2, 0, 0.34, 22.0, 0.34, 0, Math.PI / 2);
+  // Raised portcullis: the grate hangs in the upper third of the arch so the
+  // 21 m gate passage is genuinely clear at walking/jumping height. (It used
+  // to be a solid wall of bars from y=4 to 42 while the collider allowed
+  // visitors to walk straight through it.)
+  for (let i = 0; i < 7; i++) add(gateGroup, G.cyl, toon(C.timber), gateX, 25.0 + i * 1.9, 0, 0.30, 20.0, 0.30, 0, Math.PI / 2);
   for (const zs of [-1, 1]) {
     const x = gateX - 13, z = zs * 22;
     add(gateGroup, G.cyl, vanilla, x, 1.6, z, 6.4, 3.2, 6.4);
@@ -3809,7 +3917,9 @@ function buildCandy() {
     cand.used = true;
     const key = stallKinds[stallRecords.length % stallKinds.length];
     const scale = 2.8 + R(0, 0.25);
-    const rot = cand.side > 0 ? Math.PI : 0;
+    // Face the counter toward the main street on both sides. (The old rotation
+    // put the awning back and bare table towards the visitor.)
+    const rot = cand.side > 0 ? 0 : Math.PI;
     const rec = placeProp(key, cand.lx, cand.lz, scale, rot, { clearance: 0.9, pathCheck: true });
     if (!rec) continue;
     const foods = FOOD_SETS[stallRecords.length % FOOD_SETS.length];
@@ -3922,6 +4032,7 @@ function buildCandy() {
 
   // --- outlying gumdrop hamlets: each house individually grounded ----------
   const hamletRecords = [];
+  const hamBelt = new THREE.TorusGeometry(1, 0.055, 8, 28);
   // Four compact gumdrop hamlets sit on the flat outer Candy shelf just beyond
   // the cotton grove (r < 220 keeps them on the surveyed flat shelf).
   const hamletCentres = [[0.52, 203], [1.86, 203.5], [3.82, 203], [5.18, 203.5]];
@@ -3956,10 +4067,25 @@ function buildCandy() {
         hg.rotation.y = Math.atan2(-bx, -bz);
         const bodyY = ry * 0.95;
         const coneH = ry * 1.25;
-        add(hg, G.sphere, rng() > 0.5 ? pink : mint, 0, bodyY, 0, rx, ry, rx * 0.94);
-        add(hg, G.cone, cream, 0, bodyY + ry * 0.72 + coneH * 0.5, 0, rx * 0.87, coneH, rx * 0.87);
-        add(hg, G.sphere, winMat, 0, bodyY * 0.88, -rx * 0.88, rx * 0.23, rx * 0.3, rx * 0.16);
-        add(hg, G.box, toon(C.door), 0, 1.55, -rx * 0.905, rx * 0.34, 2.7, 0.28);
+        // Each village varies its gumdrop / icing / roof palette and adds a real
+        // door frame, lintel, window surround and an icing belt — no two
+        // neighbouring houses read as the same prefab.
+        const bodyChoice = (hi * 2 + oi) % 3;
+        const bodyMat = bodyChoice === 0 ? pink : bodyChoice === 1 ? mint : vanilla;
+        const roofMatH = bodyChoice === 0 ? cream : bodyChoice === 1 ? rose : mint;
+        add(hg, G.sphere, bodyMat, 0, bodyY, 0, rx, ry, rx * 0.94);
+        add(hg, hamBelt, icing, 0, bodyY - ry * 0.04, 0, rx * 0.985, rx * 0.94, 1.8, 0, Math.PI / 2, 0);
+        add(hg, G.cone, roofMatH, 0, bodyY + ry * 0.72 + coneH * 0.5, 0, rx * 0.87, coneH, rx * 0.87);
+        add(hg, G.sphere, icing, 0, bodyY + ry * 0.72 + coneH, 0, rx * 0.13, rx * 0.13, rx * 0.13);
+        // Window: dark surround then a smaller, forward glow pane.
+        const winY = bodyY * 0.92;
+        add(hg, G.sphere, toon(C.timber), 0, winY, -rx * 0.945, rx * 0.27, rx * 0.33, rx * 0.075);
+        add(hg, G.sphere, winMat, 0, winY, -rx * 0.982, rx * 0.19, rx * 0.25, rx * 0.06);
+        // Door: timber frame, red leaf and a projecting eave over the threshold.
+        add(hg, G.box, toon(C.timber), 0, 1.58, -rx * 0.95, rx * 0.42, 3.12, 0.16);
+        add(hg, G.box, toon(C.door), 0, 1.52, -rx * 0.985, rx * 0.32, 2.76, 0.16);
+        add(hg, G.sphere, toon(0xf1c15a), rx * 0.10, 1.55, -rx * 1.075, 0.13, 0.13, 0.13);
+        add(hg, G.box, roofMatH, 0, 3.14, -rx * 0.93, rx * 0.56, 0.16, 0.78);
         const col = addCircleCollider(wx, wz, rx * 0.86, originY - .3, originY + bodyY + coneH, 'candy hamlet house');
         const rec = envRegister({
           root: hg, zone: 'candy', kind: 'candy-hamlet-house', physics: 'static-solid',
@@ -4433,6 +4559,7 @@ function buildIce() {
       support: { type: 'wall-bracket', assetId: iceWallRec.id, bracketY: wallTopY, lanternPivotY: wallTopY + 0.15 },
       noPlacementBlock: true, placement: { angle: a, wallRadius: 105.6, scale: 2.2 },
     });
+    rec.assetKey = 'lanternHang';
     rec.qa.support = { attachedTo: iceWallRec.id, bracketOverlap: true, hung: true };
     hangingRecords.push(rec);
   }
@@ -4632,6 +4759,20 @@ function buildCharacters() {
     root.position.set(spot.x, groundUnder(spot.x, spot.z, 0.4), spot.z);
     root.rotation.y = spot.ry;
     scene.add(root);
+    root.updateWorldMatrix(true, true);
+    const actorBounds = computeWorldBounds(root);
+    const feetStats = sampleTerrainFootprint(spot.x, spot.z, spot.ry, { min: { x: -0.38, z: -0.3 }, max: { x: 0.38, z: 0.3 }, cx: 0, cz: 0, hx: 0.38, hz: 0.3 }, 'rect', 1);
+    const actorRec = envRegister({
+      kind: 'actor', assetKey: spot.key, zone: 'hill', root, physics: 'dynamic',
+      bounds: actorBounds, footprint: { shape: 'circle', x: spot.x, z: spot.z, r: 0.48 },
+      support: { type: 'terrain', mode: 'terrace', supportY: root.position.y },
+      placement: { x: spot.x, z: spot.z, ry: spot.ry, clip: spot.clip },
+    });
+    actorRec.qa.ground = {
+      contactKind: 'feet', contactPlaneY: root.position.y,
+      gapMax: 0, penetrationMax: Math.max(0, feetStats.max - root.position.y),
+      relief: feetStats.relief, sampleCount: feetStats.count, allowedGap: 0.04, allowedPenetration: 0.2,
+    };
 
     const mixer = new THREE.AnimationMixer(root);
     const clip = src.animations.find((c) => c.name === spot.clip) || src.animations[0];
@@ -4831,8 +4972,8 @@ function updateHud() {
   const el = document.querySelector('#hud .keys');
   if (!el) return;
   el.innerHTML = walk.on
-    ? 'WALK - <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump · click to look · <kbd>R</kbd> reset · <kbd>V</kbd> orbit · <kbd>Esc</kbd>'
-    : 'drag to orbit · scroll to zoom · <kbd>V</kbd> walk the world · <kbd>1</kbd> world <kbd>2</kbd> candy <kbd>3</kbd> ice <kbd>4</kbd> hill';
+    ? 'WALK - <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump · click to look · <kbd>E</kbd> fire · <kbd>R</kbd> reset · <kbd>V</kbd> orbit · <kbd>Esc</kbd>'
+    : 'drag to orbit · scroll to zoom · <kbd>V</kbd> walk the world · <kbd>E</kbd> fire · <kbd>1</kbd> world <kbd>2</kbd> candy <kbd>3</kbd> ice <kbd>4</kbd> hill';
 }
 // ---------------------------------------------------------------------------
 // Camera presets
@@ -4888,6 +5029,11 @@ document.querySelectorAll('#places button').forEach((b) =>
 const keys = new Set();
 addEventListener('keydown', (e) => {
   keys.add(e.key.toLowerCase());
+  if (e.key.toLowerCase() === 'e') {
+    life.fireOn = !life.fireOn;
+    if (life.flames) life.flames.visible = life.fireOn;
+    updateHud();
+  }
   if (e.key === '1') goTo('world');
   if (e.key === '2') goTo('candy');
   if (e.key === '3') goTo('ice');
@@ -4953,9 +5099,10 @@ function animate() {
   }
 
   if (life.fireLight) {
-    life.fireLight.intensity = 38 + Math.sin(t * 11) * 6 + Math.sin(t * 23) * 3;
+    life.fireLight.intensity = life.fireOn ? 38 + Math.sin(t * 11) * 6 + Math.sin(t * 23) * 3 : 0;
   }
   if (life.flames) {
+    life.flames.visible = life.fireOn;
     life.flames.children.forEach((m, i) => {
       const ph = m.userData.phase;
       const pulse = 0.84 + 0.17 * Math.sin(t * (6.0 + i * 0.37) + ph) + 0.07 * Math.sin(t * 13.3 + i * 1.9);
@@ -4993,6 +5140,7 @@ goTo('hill', true);
 window.__atlasDebug = {
   THREE, scene, camera, renderer, controls, actors, walk, VIEWS, MODELS, terrainHeight, goTo,
   composer, gradePass, bloomPass,
+  life,
   env: ENV, trails: TRAILS, physicsClasses: PHYSICS, getAssetInfo, footprintsOverlap,
   candyFloorAt, candyFloorLocal, nearestOnPolyline, polylinePoint, sampleTerrainFootprint, groundUnder,
   manifest: MANIFEST, missingAssets, fireSite: FIRE_SITE, world: WORLD,

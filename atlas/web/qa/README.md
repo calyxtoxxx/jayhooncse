@@ -1,0 +1,53 @@
+# Atlas web world QA
+
+Self-contained, reproducible checks for environment geometry, placement, support, collision, navigation and traversal. Nothing here needs Playwright/Puppeteer: the harness starts a local static server and drives headless Microsoft Edge over CDP. Node 22+ is required (built-in `fetch` / `WebSocket`).
+
+Run from `atlas/web`:
+
+```powershell
+node qa/run-world-audit.mjs        # static runtime audit of every env record
+node qa/run-traversal-audit.mjs    # real keyboard-input traversal / physics
+node qa/capture-inspection.mjs     # 21 multi-angle inspection plates (JPEG)
+node qa/run-all.mjs                # all three (or --no-shots for audit only)
+python qa/make-inspection-sheet.py # optional: Pillow contact sheet from the plates
+```
+
+Edge defaults to `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`; override with `EDGE_PATH`. Each runner binds an ephemeral `127.0.0.1` port, so it never collides with a preview server. Reports and plates are written to `qa/reports/current/`.
+
+## What `run-world-audit.mjs` checks
+
+The browser-side audit (`world-audit.js`) runs in the live page and recomputes from the current world transforms — it does not simply trust placement-time flags.
+
+1. **Assets and pivots.** Every manifest GLB is loaded and measured (local min/max, pivot offset, mesh/triangle/vertex counts). Missing or failed assets fail the audit. Legacy/unused assets are listed, not hidden.
+2. **Invalid transforms.** All scene objects are scanned for non-finite position/quaternion/scale, zero scale and invalid world bounds; instanced matrices are also checked.
+3. **Explicit physical classification.** Every one of the 807 registered environment records has `physics` ∈ `static-solid | walkable-surface | interactive | decorative-non-solid | dynamic`, a zone, a support mode, world bounds, a footprint and a stable id. Classification and collider counts are reported per class.
+4. **Grounding / support.** Uses dense footprint sampling, never a nine-point shortcut:
+   - rectangles: 11 × 11 grid (121 points),
+   - circular props: centre + six rings (131 points),
+   - trees: a dense disk around the actual trunk,
+   - buildings: dedicated foundation checks (stone coping ≥ grade, footing below lowest grade, door at grade, ≥100 samples).
+   Floating gap and terrain penetration are recomputed against the current terrain at each sample. Asset-local surfaces (market counters, log tops) are checked against the real measured surface plane and extents, including seating error and overhang. Wall-hung lanterns must reference an existing wall + bracket.
+5. **Collider integrity.** Every collider is checked for finite values, positive radius/half extents, valid y range, valid ring geometry and an owning environment record. Every non-complex solid/interactive record must own (or share a ring) collider; collider centre/size/height are compared against the record's footprint and world bounds.
+6. **Unintended intersections.** Pairwise footprint + vertical-range tests for every non-complex solid/decorative pair (same assembly groups and parent→support pairs excluded). Results split into solid overlaps and decorative soft overlaps.
+7. **Navigation.** Both canonical trail polylines are sampled at 1.2 m with ±1.8 m lateral probes against the actual collision resolver. Candy gate, Ice gate and the Candy main street are probed on a grid. All registered walkable surfaces (treehouse ramps/balcony/bridge/lookout, Candy tiered floor, frozen ramp/landing, lake, piled jetty) are checked for support height and collision-free traversal.
+8. **Hero geometry presence.** Records/instances and triangle counts for treehouse, firepit, Candy castle/towers/wall/floor, Ice mountain/stair/lake/jetty/wall/gatehouse and the well are listed as a coverage receipt (not a substitute for visual inspection).
+9. **Placement report.** `world-audit.json → sections.records` is the complete per-object registry: id, kind, zone, physical class, world bounds, support datum, collider count, and placement inputs. Grounding/intersection failures include world coordinates.
+
+## What `run-traversal-audit.mjs` checks
+
+Drives actual `KeyboardEvent` inputs after pressing `V`, measuring real walk state: single jump/landing, jump momentum, fir trunk and cottage wall collision, both curtain walls + gate passages, Candy main street on the tiered floor, the frozen stair from foot to cave landing, the piled jetty deck, the full treehouse route (Stair A → landing → Stair B → landing → Stair C → balcony → bridge → lookout), `E` toggling the campfire flame cards and point light, `V` orbit return, and zero page/console errors.
+
+## Limits (read before declaring victory)
+
+- Grounding is analytic over the terrain function plus dense footprint sampling. It is not a triangle-BVH intersection test against every decorative mesh. Complex hand-authored assemblies (ring walls, gatehouses, castle complex, treehouse) are validated by their own colliders/support services and visual review rather than a single footprint.
+- Collision uses circles/OBBs, not the exact render triangles, by design for movement stability. This means narrow overhangs (eaves, awnings) can visually overlap above head height without affecting walking; intentional roof/eave overhangs are accepted.
+- The audit proves support/contact numerically and route traversal interactively; it does not measure artistic quality. See `reports/current/inspection-contact-sheet.jpg` and the 21 plates for visual review.
+- The traversal checks exercise a representative set of routes, not every possible jump of every prop. Harness limitations (headless Edge, fixed 80 ms sampling) apply to timing figures.
+
+## Current baseline (22 Dec 2026)
+
+- `run-world-audit.mjs`: **807 environment records**, 0 failure groups (632 static-solid · 1 interactive · 168 decorative-non-solid · 4 walkable-surface · 2 dynamic); 48/48 manifest assets loaded; 0 invalid transforms; 639 player colliders + 2 ring colliders; 0 invalid colliders; 702 terrain-seated records + 9 foundations + 26 surface-seated items + all 8 wall-hung lanterns pass; 0 solid or decorative overlaps across 317,206 pairs; 2,703 trail probes + 153 gate/street probes + all 11 walkable surfaces pass.
+- `run-traversal-audit.mjs`: **23/23 checks passed**.
+- `run-all` exits non-zero on any failure, so it can gate changes in CI.
+
+Evidence is in [`reports/current/`](reports/current/): `world-audit.json/.md`, `traversal-audit.json/.md`, `inspection-shots.json`, `inspection-contact-sheet.jpg`, `shots/`.

@@ -603,6 +603,154 @@ Capture logs: [`renders/realistic-world/verification.txt`](renders/realistic-wor
   bridge, lookout and `V` orbit return. Log in `verification.txt`.
 - `app.js` version tag bumped to `?v=20261222-pbr-render`.
 
+#### World environment overhaul — placement, support, collision and QA (22 Dec 2026)
+
+This pass targets spatial correctness rather than appearance. It replaces the
+ad-hoc scatter and nine-point grounding with a registered, deterministic,
+support-aware environment system, rebuilds both kingdom districts around it,
+and adds reproducible browser QA under `atlas/web/qa/`.
+
+**Baseline defects found by inspection**
+
+- Both baked trails stopped **~115 m short of their gates**: Candy at
+  `(305, -205)` vs gate `(355, -325)`, Ice at `(-310, 80)` vs gate
+  `(-358, 190)`. Grass was planted on the trails anyway.
+- The Candy gate had a solid wall of **portcullis bars from y=4 to y=42**
+  across the passage, while the collider ring allowed walking straight through
+  it.
+- Candy's city floor was **1.05 m above the terrain datum**, but the walker
+  only used `terrainHeight`, so a visitor entering the gate would sink 1 m
+  into the floor. The custom primitive market stalls also duplicated the real
+  GLB stalls, and GLB stall awnings were rotated to face *away* from the
+  street. All 24 market food items were placed on the ground at random
+  offsets, not on counters.
+- A relocated Grass Lands cottage at `(-22, 48.5)` sat directly on the new
+  Ice trail. Cottage footings were placed from the minimum of a 9-point
+  sample, which could leave the deepest downhill corner short.
+- The treehouse trunk collider ran 25 m above its visible trunk; its seat was
+  derived from the bounding-box minimum rather than the modelled stair foot.
+- The hanging lantern GLB (pivot above its mesh, min Y `-0.567`) was treated
+  as a ground prop, and lantern/bench/barrel/stall/food/flag/snowman scales
+  were 2–4× human scale. Outer cotton-candy fluffs and hamlet roofs each
+  queried `groundUnder` independently, so pieces could drift apart on slopes.
+- The canoe sat on the jetty and below the lake sheet; the jetty had visible
+  piles but no walkable surface. Golems, igloos, spires, pines and piles were
+  scattered with rejection rules limited to towers/corridors, not footprints.
+
+**Placement system (`ENV`, `placeGLB`, `placeOnAssetSurface`)**
+
+- Every manifest GLB is measured for local min/max, pivot offset, size,
+  meshes, vertices and triangles before placement. All 48 manifest assets load.
+- Ground contact uses dense footprint sampling, not nine generic points:
+  rectangles get an 11 × 11 grid (121 samples), circular props get a centre
+  plus six rings (131 samples), and tree trunks get their own dense disk.
+  Placement profiles decide the support percentile and allowed embed/contact:
+  natural rocks, rigid stalls/carts, centre-anchored posts, root-anchored
+  trees and foundation buildings each have explicit tolerances.
+- Cottages use a **computed-depth stone foundation**: the footprint maximum
+  sets the wall base, the minimum minus 0.35 m sets the footing bottom, and
+  the wall/door datum sits within 0.03 m of grade.
+- Every placement passes one clearance query: canonical trail corridors
+  (`TRAILS`), registered object footprints, reserved exclusions, and category
+  spacing. Scatter counts are seeded per category; results are deterministic.
+- `ENV.records` is the single source of truth: 807 environment records at the
+  time of writing, each with id, zone, kind, physical class, world bounds,
+  footprint, support datum, collider ids and placement inputs.
+- `placeOnAssetSurface` seats items on measured asset-local planes (stall
+  counter `y=0.3655`; log top `y=0.367`) and validates containment at build
+  time. 24 foods sit on 8 market counters (3 each); pancakes and the mug sit on
+  the large fire log.
+
+**Composition and geometry**
+
+- **Canonical trails.** `TRAILS` now runs from the hill to *inside* both gate
+  arches: Candy trail ends at `(418, -325)` through the gate to the forecourt;
+  Ice trail ends at `(-374, 184)` at the stair foot. Terrain colouring is
+  applied after district tints so the dirt road stays visible up to each
+  gate; grass, trees, props and stalls all query the same trail margin.
+- **Grass Lands.** Nine slope-founded cottages (with side framing, mullions,
+  flower boxes and variable roof/wall colours) form the hill hamlet. A new
+  hand-built **village well** (stone retaining plinth, 12-stone ring, water,
+  timber posts, windlass cranks, shingled gable roof, rope and banded bucket)
+  gives the settlement a civic landmark and is grounded/registered like every
+  other structure.
+- **Fireside terrace.** `terrainHeight` grades a real flat terrace at
+  `FIRE_SITE = (-16, -26, r 9.5→15.5, y 22.6)`; firepit stones, logs, pancakes,
+  mug and the two dynamic actors share that one datum.
+- **Treehouse.** Seated from the modelled stair entry local `(4.92, 7.30, 0)`
+  to within 0.02 m of terrain; trunk/house colliders now match actual mesh
+  bounds. Six walkable support rectangles are registered: three switchback
+  flights, balcony, sagging rope bridge and lookout.
+- **Candy Kingdom.** Rebuilt with 42 individually collision-checked houses
+  (six-ring-cylinder mint, wafer-roll, dome types; each seated on its floor
+  tier), eight real GLB stalls facing the main street, six carts, fourteen
+  barrels, twelve street lanterns, eight benches, eleven lollipops aligned to
+  the approach trail, 28 whole-tree cotton-candy groves, four compact
+  gumdrop hamlets (24 houses with icing belts, framed doors/windows and varied
+  palettes) and twelve Rock Candy crags. The city floor is three walkable tiers
+  (0.12 / 0.20 / 0.28 m) with a frosted street ribbon, border and alternating
+  inlaid pavers; the raised portcullis leaves 25 m of clear passage. Six
+  leaning towers remain a single castle complex with shared overlap group.
+- **Ice Kingdom.** Lake sheet at local `+0.14`, piled jetty deck at `+0.515`
+  with support piles and a walkable support service, canoe moved onto open ice
+  clear of the jetty. Thirteen eroded spires, 18 penguins, 8 snow golems,
+  12 igloos, 11 trail lanterns, 12 flags, 8 wall-bracket hanging lanterns,
+  18 ice floes, 148 snow firs and 184 hill firs are all clearance-checked.
+- **Interactive/dynamic classes.** The firepit is the interactive record
+  (`E` toggles flame cards + warm point light); Jay and Sunghoon are registered
+  dynamic actors with feet contact records. Static solids, walkable surfaces
+  and decorative non-solids cover the rest.
+
+**Reproducible QA (`atlas/web/qa/`)**
+
+```powershell
+cd atlas/web
+node qa/run-world-audit.mjs
+node qa/run-traversal-audit.mjs
+node qa/capture-inspection.mjs
+node qa/run-all.mjs            # all of the above
+```
+
+No Playwright dependency: the harness serves `atlas/web` on an ephemeral port
+and drives headless Edge over CDP. See [`web/qa/README.md`](web/qa/README.md)
+for method and explicit limits, and [`web/qa/reports/current/`](web/qa/reports/current/)
+for committed evidence.
+
+**Latest results**
+
+- **World audit: 807 records, 0 failure groups.**
+  - 48/48 manifest assets loaded; no missing assets, no non-finite/zero-scale
+    transforms.
+  - Physical classes: 632 static-solid, 1 interactive, 168 decorative-non-solid,
+    4 walkable-surface, 2 dynamic.
+  - 639 player colliders + 2 ring colliders; 0 invalid dimensions/orphans;
+    630/632 static solids own colliders and the remaining two are the wall-ring
+    records backed by the two validated ring colliders; 0 collider/footprint
+    mismatches.
+  - Grounding: 702 terrain-seated records checked at 121–131 dense samples
+    each; 9 cottage foundations; 26 asset-surface items; all pass, 0 floating
+    or over-buried records.
+  - Intersections: 317,206 solid/decor pairs checked; 0 solid overlaps and
+    0 decorative soft overlaps.
+  - Navigation: 2,703 trail probes, 153 gate/main-street probes and 11 walkable
+    surface checks; 0 blocked.
+- **Traversal audit: 23/23 checks passed** — jump/landing, momentum, fir and
+  cottage collisions, Candy/Ice walls + gates, Candy floor, frozen stair,
+  jetty, all three treehouse stair flights, balcony, bridge, lookout, fire
+  toggle, orbit return, and zero page/console errors.
+- **Visual inspection:** 21 plates at 1600 × 900 across world overview (two
+  angles), hill/treehouse (hero, portrait, ground level, fireside), Grass
+  Lands (cottage close-up, hamlet, well), Candy (gate approach, main street,
+  market counter, hamlet) and Ice (entrance, gate/mountain portrait, jetty,
+  lake, forest). Contact sheet:
+  [`web/qa/reports/current/inspection-contact-sheet.jpg`](web/qa/reports/current/inspection-contact-sheet.jpg).
+
+**Limits:** grounding is dense-sample analytic, not a triangle-BVH test
+against every decorative mesh; collision remains circle/OBB-based for stable
+movement (intentional roof eaves can overlap above head height); traversal
+checks cover representative routes rather than every possible jump. See the QA
+README. `index.html` is tagged `?v=20261222-world-overhaul`.
+
 ### Kingdom rebuild (Candy + Ice)
 
 Both kingdoms were rebuilt at kingdom scale in `src/bin/hill/kingdoms.rs.inc`,

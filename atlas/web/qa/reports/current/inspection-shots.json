@@ -1,0 +1,324 @@
+{
+  "generatedAt": "2026-12-22T02:02:57.990Z",
+  "url": "http://127.0.0.1:52458/index.html?chars=1",
+  "viewport": "1600x900",
+  "shots": [
+    {
+      "name": "01-world-overview",
+      "file": "shots/01-world-overview.jpg",
+      "pos": [
+        345,
+        194,
+        450
+      ],
+      "target": [
+        10,
+        35,
+        -50
+      ],
+      "fov": 65
+    },
+    {
+      "name": "02-world-alt-angle",
+      "file": "shots/02-world-alt-angle.jpg",
+      "pos": [
+        -360,
+        155,
+        355
+      ],
+      "target": [
+        0,
+        36,
+        -35
+      ],
+      "fov": 62
+    },
+    {
+      "name": "03-hill-hero",
+      "file": "shots/03-hill-hero.jpg",
+      "pos": [
+        54,
+        38,
+        70
+      ],
+      "target": [
+        0,
+        29,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "04-treehouse-portrait",
+      "file": "shots/04-treehouse-portrait.jpg",
+      "pos": [
+        29,
+        36,
+        44
+      ],
+      "target": [
+        0,
+        33,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "05-treehouse-ground",
+      "file": "shots/05-treehouse-ground.jpg",
+      "pos": [
+        17,
+        26.32,
+        30
+      ],
+      "target": [
+        0,
+        36.2,
+        1.5
+      ],
+      "fov": 56
+    },
+    {
+      "name": "06-fireside-ground",
+      "file": "shots/06-fireside-ground.jpg",
+      "pos": [
+        -34,
+        20.07,
+        -22
+      ],
+      "target": [
+        -15,
+        24.4,
+        -26
+      ],
+      "fov": 47
+    },
+    {
+      "name": "07-campfire-close",
+      "file": "shots/07-campfire-close.jpg",
+      "pos": [
+        -5.2,
+        21.98,
+        -41.5
+      ],
+      "target": [
+        -13.2,
+        24.6,
+        -24.5
+      ],
+      "fov": 43
+    },
+    {
+      "name": "08-grasslands-cottage",
+      "file": "shots/08-grasslands-cottage.jpg",
+      "pos": [
+        58.64,
+        17.46,
+        24.75
+      ],
+      "target": [
+        61,
+        20.22,
+        15.45
+      ],
+      "fov": 48
+    },
+    {
+      "name": "09-grasslands-hamlet-wide",
+      "file": "shots/09-grasslands-hamlet-wide.jpg",
+      "pos": [
+        86,
+        16.25,
+        34
+      ],
+      "target": [
+        48,
+        22,
+        2
+      ],
+      "fov": 48
+    },
+    {
+      "name": "10-candy-gate-approach",
+      "file": "shots/10-candy-gate-approach.jpg",
+      "pos": [
+        348.26,
+        35.2,
+        -319.36
+      ],
+      "target": [
+        356,
+        49,
+        -325
+      ],
+      "fov": 46
+    },
+    {
+      "name": "11-candy-main-street",
+      "file": "shots/11-candy-main-street.jpg",
+      "pos": [
+        359,
+        32.5,
+        -324.2
+      ],
+      "target": [
+        411,
+        36,
+        -325
+      ],
+      "fov": 62
+    },
+    {
+      "name": "12-candy-market-closeup",
+      "file": "shots/12-candy-market-closeup.jpg",
+      "pos": [
+        381.6,
+        32.05,
+        -318
+      ],
+      "target": [
+        381.2,
+        31.25,
+        -313.2
+      ],
+      "fov": 42
+    },
+    {
+      "name": "13-candy-town-from-wall",
+      "file": "shots/13-candy-town-from-wall.jpg",
+      "pos": [
+        380,
+        46,
+        -283
+      ],
+      "target": [
+        455,
+        54,
+        -325
+      ],
+      "fov": 56
+    },
+    {
+      "name": "14-candy-hamlet",
+      "file": "shots/14-candy-hamlet.jpg",
+      "pos": [
+        663.17,
+        29.88,
+        -199.13
+      ],
+      "target": [
+        631.17,
+        32.8,
+        -224.13
+      ],
+      "fov": 45
+    },
+    {
+      "name": "15-ice-entrance-ground",
+      "file": "shots/15-ice-entrance-ground.jpg",
+      "pos": [
+        -314,
+        23.2,
+        198
+      ],
+      "target": [
+        -454,
+        58,
+        185
+      ],
+      "fov": 55
+    },
+    {
+      "name": "16-ice-gate-portrait",
+      "file": "shots/16-ice-gate-portrait.jpg",
+      "pos": [
+        -294,
+        42,
+        202
+      ],
+      "target": [
+        -442,
+        54,
+        184
+      ],
+      "fov": 46
+    },
+    {
+      "name": "17-ice-mountain-flank",
+      "file": "shots/17-ice-mountain-flank.jpg",
+      "pos": [
+        -378,
+        50,
+        262
+      ],
+      "target": [
+        -478,
+        56,
+        184
+      ],
+      "fov": 52
+    },
+    {
+      "name": "18-ice-jetty-ground",
+      "file": "shots/18-ice-jetty-ground.jpg",
+      "pos": [
+        -338,
+        23.3,
+        130
+      ],
+      "target": [
+        -305,
+        23,
+        95
+      ],
+      "fov": 56
+    },
+    {
+      "name": "19-ice-lake-east",
+      "file": "shots/19-ice-lake-east.jpg",
+      "pos": [
+        -244,
+        40,
+        128
+      ],
+      "target": [
+        -312,
+        24,
+        98
+      ],
+      "fov": 48
+    },
+    {
+      "name": "20-forest-fir-close",
+      "file": "shots/20-forest-fir-close.jpg",
+      "pos": [
+        148.11,
+        -2.37,
+        -252.37
+      ],
+      "target": [
+        139.61,
+        0.17,
+        -256.87
+      ],
+      "fov": 50
+    },
+    {
+      "name": "21-grasslands-well",
+      "file": "shots/21-grasslands-well.jpg",
+      "pos": [
+        35.07,
+        28.32,
+        -18.68
+      ],
+      "target": [
+        44.07,
+        26.28,
+        -24.08
+      ],
+      "fov": 47
+    }
+  ],
+  "pageExceptions": [],
+  "consoleErrors": []
+}

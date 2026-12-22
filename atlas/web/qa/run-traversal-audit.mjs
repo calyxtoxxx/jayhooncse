@@ -111,12 +111,21 @@ try {
   const l7 = await leg(9.7, 1.8, 500);
   check('lookout deck reached', Math.abs(l7.pos[1] - 37.61) < 0.18 && l7.onGround, JSON.stringify(l7.pos));
 
-  // 11. Exit walk mode returns to orbit.
+  // 11. Interactive campfire: E toggles flame cards and its warm point light.
+  const fireState = () => ev(`JSON.stringify({on:__atlasDebug.life.fireOn, flames:__atlasDebug.life.flames?.visible, light:__atlasDebug.life.fireLight?.intensity})`).then(JSON.parse);
+  const f0 = await fireState();
+  await keyDown('e'); await sleep(120); await keyUp('e'); await sleep(260);
+  const f1 = await fireState();
+  await keyDown('e'); await sleep(120); await keyUp('e'); await sleep(260);
+  const f2 = await fireState();
+  check('E toggles the campfire and its point light', f0.on === true && f0.flames === true && f0.light > 1 && f1.on === false && f1.flames === false && f1.light === 0 && f2.on === true && f2.flames === true && f2.light > 1, `on=${JSON.stringify(f0)} off=${JSON.stringify(f1)} on2=${JSON.stringify(f2)}`);
+
+  // 12. Exit walk mode returns to orbit.
   await keyDown('v'); await sleep(180); await keyUp('v');
   const exitState = JSON.parse(await ev(`JSON.stringify({walkOn:__atlasDebug.walk.on, controls:__atlasDebug.controls.enabled})`));
   check('V returns to orbit mode', exitState.walkOn === false && exitState.controls === true, JSON.stringify(exitState));
 
-  // 12. Runtime health.
+  // 13. Runtime health.
   const pageErrors = [...new Set(browser.errors)];
   const badConsole = [...new Set(browser.consoleErrors)];
   check('no page exceptions', pageErrors.length === 0, JSON.stringify(pageErrors.slice(0, 3)));

@@ -1,18 +1,18 @@
 # World geometry, placement, collision & navigation audit
 
-Generated: 2026-12-22T01:33:42.274Z
-URL: `http://127.0.0.1:59679/index.html?chars=1` at 1600x900 · headless Microsoft Edge via CDP
+Generated: 2026-12-22T02:01:59.216Z
+URL: `http://127.0.0.1:65183/index.html?chars=1` at 1600x900 · headless Microsoft Edge via CDP
 
 ## Result
 
-- **Environment records inspected:** 804
-- **Asset manifest:** 48/48 loaded; missing: none
+- **Environment records inspected:** 807
+- **Asset manifest:** 46/46 loaded; missing: none
 - **Runtime:** page exceptions 0, console errors 0
-- **Colliders:** 638 player colliders + 2 curtain rings
-- **Scene:** 2911 meshes, 1,972,309 triangles
+- **Colliders:** 639 player colliders + 2 curtain rings
+- **Scene:** 3102 meshes, 2,067,461 triangles
 - **Failure groups:** none
 
-Physical classes: static-solid 632 · decorative-non-solid 168 · walkable-surface 4
+Physical classes: static-solid 632 · interactive 1 · decorative-non-solid 168 · walkable-surface 4 · dynamic 2
 
 ## 1. Asset bounds, pivots and missing assets
 
@@ -65,18 +65,18 @@ Physical classes: static-solid 632 · decorative-non-solid 168 · walkable-surfa
 | flag | 0 | 0.866 | 0.106 × 0.866 × 0.432 | 0 / 0.433 / -0.163 | 1 | 144 | at base |
 | rocksBig | 0 | 0.5 | 1.201 × 0.5 × 1.348 | 0 / 0.25 / 0 | 1 | 150 | at base |
 
-Legacy manifest models not instantiated in this build: treehouse, bench, rockLarge, rockSmall, snowTreeA, snowTreeB, lanternHang, pine, pine1, pine2, pine3, pine2, pine3.
+Legacy manifest models not instantiated in this build: bench, rockLarge, rockSmall, snowTreeA, snowTreeB, pine, pine1, pine2, pine3.
 
 ## 2. Grounding and support
 
-- Terrain-seated records checked with dense footprint sampling: **699** (699 pass / 0 fail).
+- Terrain-seated records checked with dense footprint sampling: **702** (702 pass / 0 fail).
 - Cottage foundations checked: **9** — failures: 0.
 - Asset-surface items (market food / log-top breakfast): **26** checked — failures: 0.
 - Wall-mounted hanging lanterns: failures: 0.
 
 ## 3. Collider integrity
 
-- Collider issues: 0; static solids with a collider: 630/632; missing: 0; footprint/height mismatches: 0.
+- Collider issues: 0; static solids with a collider: 630/632; interactive with a collider: 1/1; missing: 0; footprint/height mismatches: 0.
 
 ## 4. Unintended object intersections
 
@@ -112,13 +112,13 @@ Legacy manifest models not instantiated in this build: treehouse, bench, rockLar
 | candy-castle | 1 | 99,312 | [424,30.3,-356] | [486,154.8,-294] |
 | candy-tower | 6 | 81,984 | [410.2,30.3,-354.4] | [442.9,162,-332.2] |
 | candy-wall | 1 | 80,412 | [362.1,30,-423.2] | [553.2,62.4,-226.8] |
-| candy-floor | 1 | 288 | [359,30,-421] | [551,30.3,-229] |
+| candy-floor | 1 | 6,588 | [357,30,-421] | [551,30.3,-229] |
 | ice-mountain | 1 | 4,140 | [-528.5,21,136.1] | [-436.4,118,235.8] |
 | ice-stair | 1 | 27,300 | [-458,19.8,179] | [-373.8,62.6,189] |
 | ice-lake | 1 | 192 | [-381,19.1,44] | [-249,21.1,152] |
 | ice-jetty | 1 | 4,752 | [-377.8,20.3,127] | [-312.8,21.7,133] |
 | ice-wall | 1 | 24,564 | [-578.9,21,80.9] | [-364.3,53.5,299.1] |
-| candy-gate | 1 | 17,760 | [334,30,-353.4] | [357.6,81.6,-296.6] |
+| candy-gate | 1 | 17,568 | [334,30,-353.4] | [357.6,81.6,-296.6] |
 | ice-gatehouse | 1 | 4,740 | [-362.7,21,168.5] | [-352.7,66,211.4] |
 
 ## Failure groups

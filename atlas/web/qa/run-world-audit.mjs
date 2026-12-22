@@ -89,7 +89,7 @@ try {
   }
   L.push('## 3. Collider integrity');
   L.push('');
-  L.push(`- Collider issues: ${S.colliders.invalidIssues}; static solids with a collider: ${S.colliders.staticSolidWithCollider}/${S.colliders.staticSolidRecords}; missing: ${S.colliders.missingCollider.length}; footprint/height mismatches: ${S.colliders.mismatchCount}.`);
+  L.push(`- Collider issues: ${S.colliders.invalidIssues}; static solids with a collider: ${S.colliders.staticSolidWithCollider}/${S.colliders.staticSolidRecords}; interactive with a collider: ${S.colliders.interactiveWithCollider}/${S.colliders.interactiveRecords}; missing: ${S.colliders.missingCollider.length}; footprint/height mismatches: ${S.colliders.mismatchCount}.`);
   for (const x of S.colliders.issuesSample.slice(0, 12)) L.push(`  - issue ${x.id}: ${x.issue || JSON.stringify(x)}`);
   for (const x of S.colliders.missingCollider.slice(0, 15)) L.push(`  - missing collider: ${x.id} (${x.kind})`);
   for (const x of S.colliders.horizontalOrVerticalMismatch.slice(0, 12)) L.push(`  - mismatch: ${x.kind} ${x.id} colliders=${JSON.stringify(x.colliders)}`);
