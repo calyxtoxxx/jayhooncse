@@ -4,6 +4,111 @@ A small, walkable 3D prebuild of the Adventure Time world in Rust/Bevy, now on i
 
 The old `jayhoon-atlas` Ashidori/Woodsboro research scenes remain as a second binary. This README covers the Hill build.
 
+## Realism pass (26 Dec 2026, `web/`)
+
+- **Filmic golden hour instead of neon daylight.** Exposure, fog, environment
+  and key/rim light were rebalanced: a lower warm key with a cooler rim, a
+  dusty rose-peach exponential haze (`0xe6b9a5`, density `0.00046`), slightly
+  lower bloom, and a split-tone grade just below unity saturation. This keeps
+  Candy's dyes rich without fluorescent greens/pinks and lets the horizon
+  ranges recede into the sunset.
+- **Natural meadow palette.** Terrain greens were shifted toward olive and
+  moss, grass-card roots and tips were toned down, and broad dry/lush colour
+  waves were added to the terrain vertex colours. The Ice snowline gained a
+  low-frequency wobble so it no longer reads as a perfect stamped circle from
+  the world overview.
+- **Leaf-spray treehouse crown.** The 62 balloon-like canopy spheres on the
+  hero tree were replaced by 26 dark interior masses and 6,400 instanced,
+  alpha-cut leaf sprays with per-instance tints, anisotropic filtering and a
+  packed RGB/alpha texture (so distant mipmaps stay green instead of averaging
+  to black). The sprays sit outside the shadow pass; the core masses still
+  cast the crown shadow, and a faint translucent fill keeps the backlit side
+  readable.
+- **Living campfire.** The painted flame cards were replaced by eleven
+  procedural shader plumes whose fbm turbulence bends and tears them, cooling
+  from a gold root through amber to a transparent red tip. Nine soft smoke sprites
+  rise, curl and dissipate above them, the point light flickers less
+  aggressively, and `E` still toggles flames, smoke and firelight together.
+- **Verification.** Live browser probes confirmed 11 shader flames, 9 smoke
+  sprites, the 6,400-spray canopy, working fire toggle, no page exceptions and
+  no lost WebGL context. World audit **916 records, 0 failures**; isolated
+  traversal audit **23/23** including the fire toggle. Before/after captures
+  and close-ups are in `../reports/realism-pass/` (see
+  `before-after-sheet.jpg`).
+
+## Viewing experience, living water and ambient life (24 Dec 2026, `web/`)
+
+- **Viewing controls.** The browser world now opens with a compact glass HUD:
+  destination rail (World, Hill, Candy, Ice, Fireside, Frozen Lake), Walk / Tour /
+  Photo / Help modes, live location and mode chips, and a working compass.
+  Orbit controls zoom toward the cursor and support arrow-key orbit, `+`/`-`
+  zoom and WASD gliding. Preset flights arc smoothly and stop the moment the
+  visitor touches the camera.
+- **Walk mode.** Enter with `V`/`F` or the toolbar; `Shift` runs with a gentle
+  FOV kick and head bob, arrow keys look, `[`/`]` tune mouse sensitivity, and the
+  shadow focus follows the walker. Crosshair, zone-entry toasts and pointer-lock
+  handling make first person readable without changing the traversal physics.
+- **Guided tour and photo mode.** `T` flies a six-stop cinematic loop (world,
+  hill, fireside, Candy main street, Ice Kingdom, frozen lake) with captions,
+  progress, pause/previous/next/dots/exit. Dragging or scrolling pauses it.
+  `P` hides the whole interface for clean screenshots; `H` or `?` opens a full
+  control guide.
+- **Water that reads as water.** A shared GLSL living-water material drives the
+  open leads in the frozen marsh, the Grass Lands brook, the swamp pools and the
+  ice runnel: travelling analytic wavelets plus fbm micro-chop, view-dependent
+  Fresnel reflection of the painted dusk sky, deep/shallow body colour and warm
+  sun glints. The old flat dark-blue polynya fill is gone.
+- **Ambient detail.** Ground-seated trail lanterns, a readable hand-painted fork
+  signpost, a grass-cleared gingham picnic with basket and cushions, 18
+  butterflies, 110 drifting fireflies, campfire sparks, 7 bunting garlands
+  (84 flags + warm bulbs) and 7 tied balloons on Candy's main street, 84
+  ice-crystal glints over the lake and 900 snowflakes drifting across the Ice
+  shelf. These are decorative only and leave the audited ENV registry and all
+  collision/traversal rules untouched.
+- **Logical placement repair (24 Dec 2026).** A second runtime/visual pass moved
+  every prop that was buried, floating or in the wrong environment:
+  Frostgate's north tower no longer swallows statues, an obelisk or lanterns
+  (the gatehouse now blocks placement); the 60 m mountain mass reserves its
+  full flank so golems, igloos, snowmen and crystal spires stay out of the
+  rock; wall brackets and heraldic banners now touch the authored wall face
+  (raycast gap < 0.12 m); open-lake lanterns and the crystal spire in the
+  basin were removed/re-sited; the frozen stair gained five carved blue-ice
+  piers (broad feet, capitals keyed into the slab, solid colliders only below
+  the walkable soffit);
+  the Hearthglow water butt was moved from its floating ledge onto the measured
+  stone plinth top beneath the downspout; brook boulders moved out from under
+  the bridge; grass and flowers were cleared from the brook and swamp pools;
+  Candy canes no longer stand inside the city; candy lanterns sit on the paved
+  tiers instead of 0.27 m below them; trail lanterns stop outside the city and
+  stay off the lake; and the market awnings render from both sides. The over-
+  sized box "birds" that read as floating dark slabs were also slimmed and kept
+  to the outer sky. A follow-up layout pass balanced the Ice forecourt props
+  across both sides of the palace–gate axis, moved the gate-side lantern clear
+  of the cobbled causeway, tapered the frost causeway ends, and removed the last
+  brook boulder hidden under the swamp boardwalk. A third visual/ground-level
+  pass then widened the frozen stair so the straight Ice-gate route actually
+  climbs it, keyed the blue-ice pier caps to the ramp slope, added a fuller
+  62-clump treehouse crown, replaced the card "birds" with modelled birds,
+  made the HUD heading/location caption change per view, rebuilt the readable
+  arrowed fork signpost in a clear meadow site, shrank the campfire flames to
+  character scale, cleared grass from the fireside and signpost, removed trees
+  blocking cottage 14, themed Ice trail lamps with authored crystal lanterns,
+  lifted the Ice mountain core out of near-black, and enriched market counters.
+  A first-person playthrough then exposed and fixed the issues that only show
+  up while walking: `V` now spawns on a trail/threshold for each preset instead
+  of at the aerial camera's nadir; a stair-aware 22 m root-flare collider stops
+  ground cameras entering the dark treehouse underside while all stair/deck
+  routes remain open; the Ice trail now skirts the east/south lake shore
+  instead of walking over open water; trail dirt was narrowed from ~15 m to a
+  ~7 m track with grass verge and a finer terrain grid; deep-buried horizon
+  range skirts stop dark underside slabs floating above the snow; and redundant
+  ambient Ice lanterns were removed from the authored crystal-lantern run.
+- **Verification.** World audit **918 records, 0 failures**; traversal **23/23**;
+  Phase 2 **12/12**; Phase 3 **14/14**; Phase 4 **11/11** (the Phase 4 water
+  check now asserts the living-water shader). Browser probes confirmed mode
+  buttons, keyboard walk/look, photo, help and tour controls with zero page or
+  console errors. Captures are in `web/reports/current/upgrade-test/`.
+
 ## Phase 4 — horizon, Rock Candy ridge, avenue trees and Ice marsh/pool (22 Dec 2026)
 
 Follow-up repair after Phase 3 review; see
@@ -173,8 +278,8 @@ cargo run --bin hill -- --door
 cargo run --bin hill -- --bridge
 cargo run --bin hill -- --fire
 cargo run --bin hill -- --walk --no-mouse   # deterministic capture/testing
-cargo run --bin hill -- --lookout --story=55   # jump to Jay and Sunghoon's lookout beat
-cargo run --bin hill -- --meadow --story=90    # wildflower / dance area
+cargo run --bin hill -- --lookout              # rope-bridge lookout
+cargo run --bin hill -- --meadow               # meadow and wildflower area
 cargo run --bin hill -- --yard                 # coop, chickens and yard well
 cargo run --bin hill -- --porch                # BMO corner, charging lead and carved M
 cargo run --bin hill -- --pond                 # Tree Fort yard pond
@@ -183,9 +288,6 @@ cargo run --bin hill -- --ice                  # Ice Kingdom gate and courtyard
 cargo run --bin hill -- --village              # Grass Lands village, well and windmill
 cargo run --bin hill -- --physika              # stand beside the Physika barrel
 ```
-
-`--story=<seconds>` offsets the characters' story clock for preview. It does not
-change the visitor's clock or the world's fixed golden hour.
 
 The executable now resolves `assets/` from the Cargo manifest directory, so the built `target\debug\hill.exe` can also be launched directly.
 
@@ -254,8 +356,7 @@ source and the measurement sheet in
   ivy, buttress roots with moss, and a large bark trunk.
 - **Collision / route:** step surfaces for both landings and all three stair
   flights, the balcony, the sagging bridge and the lookout platform; house
-  volume + trunk colliders. Jay and Sunghoon's day loop now climbs the
-  switchback and crosses the new bridge to the right-bough lookout.
+  volume + trunk colliders.
 - **Dropped in this pass:** the old enterable interior, the deck prop set and
   the old lookout props (`add_adventure_dressing`, `add_tree_fort_details` are
   kept in source history but no longer spawned). Exterior-first was the agreed
@@ -265,51 +366,6 @@ Flow was used for two derived treehouse views in the existing project, but both
 came back mirrored and redesigned (lookout moved to the left, roof/stair
 changed), so they are stored as rejected reference attempts and the unseen
 right/back faces were derived conservatively instead.
-
-### Character game-ready rebuild
-
-- Jay and Sunghoon now load from `assets/models/game/{jay,sunghoon}-lod{0,1,2}.glb`,
-  built from the pass-2 meshes by `tools/characters/build_characters.py` in
-  Blender 5.3.1. Source meshes stay in `assets/models/*-faithful.glb`; the old
-  10-bone rigs are archived in `assets/models/backup-pass3/`.
-- Three LODs per character: **220k / 60k / 16k triangles** (previously 1.10M
-  and 1.36M at one level). Each LOD carries 2K/1K/2K, 1K/512/1K and
-  512/256/512 base/MR/normal JPG textures respectively. All six game GLBs
-  total **57.7 MiB**; the two LOD0 files the near camera uses are **41.7 MiB**,
-  down from the previous **223.4 MiB** pair.
-- The rig now has **19 joints** on Jay and **18** on Sunghoon: pelvis, spine,
-  chest, head, thighs, shins, feet, clavicles, upper arms, forearms, hands, and
-  a `guitar` bone. The holding arm stays planted so the geometric grip does not
-  slip: Jay's left hand rides the guitar neck, Sunghoon's left hand rides the
-  scepter. The free arm is animated (Jay's strumming arm, Sunghoon's right arm).
-- The guitar and scepter are segmented at component level and bound rigidly.
-  This is what stops the previous tearing: 50,310 Jay vertices ride the
-  `guitar` bone, and 13,248 Sunghoon scepter/hand vertices ride `hand.L`.
-- Seven clips are exported per character in alphabetical order: Dance, Flower,
-  Guitar, Hug, Idle, Run and Walk. The day loop picks a clip per beat and travel
-  state. The glTF loader binds AnimationTargets to its own player, so
-  `bind_animation_targets` rebinds each target to the character / barrel player
-  that owns the AnimationGraph.
-- Four facial blendshapes ship on every LOD: `Blink`, `Smile`, `MouthOpen`,
-  `BrowRaise`. They are present as glTF morph targets, but the game does not
-  drive them yet; a face-shape system is future work.
-- In game, all three LOD scenes load under each adventurer root. One graph over
-  all 21 clips lets a distance switch cross-fade to the matching node while the
-  other LODs stay hidden. Thresholds are **9 m** (LOD0) and **22 m** (LOD1);
-  beyond 22 m LOD2 is shown.
-- Leg swing is kept moderate on purpose: the merged jeans have a connected
-  crotch, and larger strides stretch the cloth. The life in the walk and run
-  comes from the whole-body bob, lean, roll and head/torso clips on top of the
-  limb clips.
-- Honest limits: the source is still photogrammetry patch soup, not clean
-  sculpted topology. Hands and props are rigidly separated for animation but
-  were not rebuilt from scratch; hair is still sculpted clumps rather than
-  cards; the neck/collar texture seam and the reconstructed likeness are
-  unchanged. A hand/guitar remodel and a hair-card pass need a human artist or
-  a separate modeling pass.
-- Evidence: `renders/char/characters-rig-sheet.jpg`,
-  `renders/char/characters-faces-sheet.jpg` and
-  `renders/characters-ingame/`; pipeline notes in `tools/characters/README.md`.
 
 ### Physika object pass
 
@@ -379,22 +435,18 @@ It copies the four ground/grass textures from
 `atlas/assets/free/kenney/`, and five tree GLBs from the full
 `atlas/assets/free/packs/kenney/` packs into the paths `app.js` expects. The
 script is idempotent; `--check` reports without writing. It also copies the
-four hero GLBs from `atlas/assets/models/`.
+two hero environment GLBs from `atlas/assets/models/`.
 
-**Hero assets remade 20 Dec 2026.** The original four GLBs were lost from the
-old machine. `atlas/assets/models/{treehouse,gnarled_tree,jay,sunghoon}.glb`
+**Hero assets remade 20 Dec 2026.** The original environment GLBs were lost from the
+old machine. `atlas/assets/models/{treehouse,gnarled_tree}.glb`
 are new originals generated by the tracked scripts in `atlas/remake/`
-(`build_tree.py`, `build_treehouse.py`, `build_characters.py`; notes in
-`REMAKE-PLAN.md`). They are deliberately un-ignored in `.gitignore` and
+(`build_tree.py`, `build_treehouse.py`). They are deliberately un-ignored in `.gitignore` and
 committed. `stage-assets.mjs --check` now reports 46/46 files present; the
 page shows no `#asset-warning`, and a missing asset still appears in
 `window.__assetFailures` if one is removed later.
 
 The remake is a clean stylised rebuild, not a recovery: treehouse 10,421 tris /
-27 materials; gnarled tree 2,052 tris / 5 materials; Jay 11,390 tris / 21
-materials; Sunghoon 13,126 tris / 17 materials. Both characters have an
-18-bone rigid-parent armature (no skin weights) and one clip (`Guitar` for Jay,
-`Idle` for Sunghoon).
+27 materials; gnarled tree 2,052 tris / 5 materials.
 
 What it is:
 
@@ -434,7 +486,7 @@ stacked cylinders rather than sculpted cake, and the walk colliders are circles
 and oriented boxes around buildings, trees, props and curtain walls rather than
 the exact triangle meshes.
 
-#### Web build: treehouse fix, characters, walk mode
+#### Web build: treehouse fix and walk mode
 
 - **Treehouse seated by measurement.** It computes its own `Box3` and now drops
   far enough that the foot of its modelled switchback stair meets the slope
@@ -444,13 +496,6 @@ the exact triangle meshes.
   Space to jump, gravity and terrain following. Press `V` or `Esc` to return to
   orbit; `R` resets to the hill path.
 - **`?cam=x,y,z,tx,ty,tz`** positions the camera for inspection shots.
-- **Characters: remade and enabled (20 Dec 2026).** `jay.glb` and
-  `sunghoon.glb` are the clean stylised replacements built by
-  `remake/build_characters.py` (18-bone armatures, rigid bone-parented parts,
-  `Guitar` / `Idle` clips). `buildCharacters()` now runs by default;
-  `?chars=0` hides them. The old `?-lod0.glb` / `?chars=1` gating notes above
-  describe the lost pre-remake files and are kept only as history.
-
 #### Web appearance pass (22 Dec 2026)
 
 - **Golden-hour sky and light.** Replaced the washed-out physical sky with a
@@ -1064,15 +1109,6 @@ Haven props were actually placed. This pass curates and places them:
 - Life: fireflies at pond, meadow and tree; dragonflies at pond; embers; falling leaves; birds with wing flap; butterflies; snail; BMO blink; chimney smoke; motes; wind flags.
 - World: 18 background trees; Candy Kingdom windows and lollipops; Ice Kingdom windows; rope ladder; Finn's blue sword; Jake's Everything Burrito; extra reeds and flowers around the pond; the earlier Tree Fort and meadow props remain.
 
-### Jay and Sunghoon's afternoon
-
-- Visible bodies: `assets/models/game/{jay,sunghoon}-lod{0,1,2}.glb`, the rebuilt game-ready LODs (see the character rebuild below). LOD0 is 41.7 MiB for both, down from 223.4 MiB; the game switches to 60k and 16k meshes at distance.
-- 143-second loop, ten beats: fire, race, stairs, bridge, lookout, meadow, wildflower, dance, race home, fire.
-- No interaction system. They do not follow, prompt, or give quests.
-- The GLBs have arm/hand rigs, four facial blendshapes and seven clips, and play limb clips on top of the whole-body path, turn, bob, lean and sway. The hug is still a lean, and the wildflower is a separate prop.
-- Props stay inside the current map. Meadow: quilt, basket, gramophone, maypole, wildflowers. Lookout: bench, blanket, mugs, wind chimes, telescope. Bridge: ribbons and bunting. Fire: guitar case and blanket. Tree Fort: BMO charger, Marceline's M, weapon rack, treasure chest, coop, well.
-- Dev starts: `--lookout`, `--meadow`, `--fort`, `--yard`, `--porch`, `--pond`, and `--story=<seconds>`.
-
 ### Adventure Time research notes
 
 Original geometry and procedural homages. No assets from the show.
@@ -1171,7 +1207,6 @@ Baku's CLI lives under `tools/baku-install`; it was installed from the signed Wi
 - The old interior, deck prop set and old lookout prop set were removed in this exterior-first pass; BMO, the quilt, the lookout bench/telescope and related dressing are no longer in the scene. Re-adding an interior (with a new room) and outdoor dressing is future work.
 - Research items not built: the top-of-tree lookout boat, treasure room, separate kitchen/living room and multi-room bedroom. The research links are secondary sources and the props are original homages, not show assets.
 - Birds and butterflies are low-detail animated meshes, not rigged characters; BMO is a console prop, not a walking NPC.
-- Jay and Sunghoon have arm/hand rigs and four facial blendshapes, but the holding arm is planted (Jay's left on the neck, Sunghoon's left on the scepter) while only the free arm animates; there is no finger articulation or cloth simulation, and the blendshapes are not driven by gameplay yet. The source hands/props are still fused photogrammetry separated by rigid weights rather than remodeled; hair is chunky; the neck seam remains. Leg swing is deliberately small because the merged jeans stretch at the crotch; the hugging beat is still a lean.
 - The three new districts are playable target areas built in one pass; the trails and district interiors were spot-checked from their entry cameras and a few bar/trigger walks, not exhaustively walked edge to edge. Collision is primitive circles/boxes, so some corners are approximate.
 - The Physika barrel is a one-shot: it does not reset until the app restarts, and its 34 shards are small enough to disappear into the tall grass after scattering.
 - The Poly Haven pier section is decorative and has no walkable collider or boarding interaction.
@@ -1193,7 +1228,6 @@ Baku's CLI lives under `tools/baku-install`; it was installed from the signed Wi
 - **Blender Agent Skills:** [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), cloned under `tools/blender-skills` for headless asset QA.
 - **Baku:** [anoma.ly/baku](https://anoma.ly/baku/), installed under `tools/baku-install`; used for the lookout pavilion, treehouse roof, bay window and Baku previews. [Psychoscript](https://github.com/anomalyco/psychoscript) is the confined Blender scripting language it runs.
 - **Retired treehouse crown:** `assets/models/treehouse_crown.glb` + `.blend`, source in `tools/baku_treehouse_crown.js`; an upper-trunk experiment no longer spawned.
-- **Game-ready characters:** `assets/models/game/jay-lod{0,1,2}.glb` and `sunghoon-lod{0,1,2}.glb`, built by `tools/characters/build_characters.py`; verification views in `renders/char/` and in-engine captures in `renders/characters-ingame/`. Legacy rigs are archived in `assets/models/backup-pass3/`; the earlier `tools/rig/rig_characters.py` / `rig_characters_v2.py` scripts are superseded by `tools/characters/`.
 - **Physika barrel:** `assets/models/physika_barrel.glb` + `.blend`, source in `tools/physika/make_barrel.py`; fractured and baked with Physika 0.2.0, then converted to ordinary keyframes for glTF.
 - **Free CC0 models:** Poly Haven `Lantern_01`, `Barrel_01`, `ladder_sectioned_01`, `dead_tree_trunk`, `flower_gazania`, `modular_wooden_pier` in `assets/free/`, see `assets/free/manifest.json`.
 - **Kenney CC0 props:** 56 staged models in `assets/free/kenney/<pack>/`, see `assets/free/kenney/manifest.json`; placed by `src/bin/hill/kenney.rs.inc`.

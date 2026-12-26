@@ -1,26 +1,24 @@
 # World geometry, placement, collision & navigation audit
 
-Generated: 2026-12-22T07:30:38.785Z
-URL: `http://127.0.0.1:62687/index.html?chars=1` at 1600x900 · headless Microsoft Edge via CDP
+Generated: 2026-12-25T18:57:25.125Z
+URL: `http://127.0.0.1:52822/index.html?chars=1` at 1600x900 · headless Microsoft Edge via CDP
 
 ## Result
 
-- **Environment records inspected:** 921
-- **Asset manifest:** 149/149 loaded; missing: none
+- **Environment records inspected:** 916
+- **Asset manifest:** 147/147 loaded; missing: none
 - **Runtime:** page exceptions 0, console errors 0
-- **Colliders:** 733 player colliders + 2 curtain rings
-- **Scene:** 6119 meshes, 22,061,593 triangles
+- **Colliders:** 738 player colliders + 2 curtain rings
+- **Scene:** 6464 meshes, 22,219,668 triangles
 - **Failure groups:** none
 
-Physical classes: static-solid 724 · interactive 1 · decorative-non-solid 190 · walkable-surface 4 · dynamic 2
+Physical classes: static-solid 723 · interactive 1 · decorative-non-solid 188 · walkable-surface 4
 
 ## 1. Asset bounds, pivots and missing assets
 
 | Asset | Local min Y | Local max Y | Size X×Y×Z | Pivot-to-center X/Y/Z | Meshes | Tris | Origin |
 |---|---:|---:|---|---|---:|---:|---|
 | treehouse | -0.344 | 16.038 | 18.236 × 16.381 × 12.9 | 3.637 / 7.847 / 1.575 | 27 | 10421 | above base (hanging/pivot) |
-| jay | -0.006 | 1.798 | 0.964 × 1.804 × 0.449 | 0.108 / 0.896 / 0.095 | 36 | 11390 | at base |
-| sunghoon | -0.006 | 1.88 | 0.844 × 1.886 × 0.468 | 0.07 / 0.937 / 0.046 | 41 | 13126 | at base |
 | gnarled | -0.288 | 9.103 | 4.996 × 9.391 × 4.144 | 0.521 / 4.408 / 0.22 | 5 | 2052 | above base (hanging/pivot) |
 | heroCottage | -4.25 | 10.33 | 8.737 × 14.58 × 9.913 | -0.027 / 3.04 / -0.547 | 24 | 150673 | above base (hanging/pivot) |
 | heroCandyShop | -0.25 | 18.62 | 9.156 × 18.87 × 8.02 | -0.301 / 9.185 / -0.125 | 23 | 380995 | above base (hanging/pivot) |
@@ -172,26 +170,27 @@ Legacy manifest models not instantiated in this build: Phase2_CandyPlanter, Phas
 
 ## 2. Grounding and support
 
-- Terrain-seated records checked with dense footprint sampling: **804** (804 pass / 0 fail).
+- Terrain-seated records checked with dense footprint sampling: **795** (795 pass / 0 fail).
 - Cottage foundations checked: **9** — failures: 0.
-- Asset-surface items (market food / log-top breakfast): **26** checked — failures: 0.
+- Asset-surface items (market food / log-top breakfast): **30** checked — failures: 0.
 - Wall-mounted hanging lanterns: failures: 0.
 
 ## 3. Collider integrity
 
-- Collider issues: 0; static solids with a collider: 722/724; interactive with a collider: 1/1; missing: 0; footprint/height mismatches: 0.
+- Collider issues: 0; static solids with a collider: 721/723; interactive with a collider: 1/1; missing: 0; footprint/height mismatches: 0.
 
 ## 4. Unintended object intersections
 
-- Solid-vs-solid overlaps: **0**; decorative overlaps: 2.
-  - soft: ice-hanging-lantern × ice-wall-banner @ -573.06,226.26
-  - soft: ice-hanging-lantern × ice-wall-banner @ -366.94,153.74
+- Solid-vs-solid overlaps: **0**; decorative overlaps: 3.
+  - soft: cottage × phase2-brook-stone @ 40.66,-57.09
+  - soft: ice-hanging-lantern × ice-wall-banner @ -571.41,225.68
+  - soft: ice-hanging-lantern × ice-wall-banner @ -368.59,154.32
 
 ## 5. Navigation
 
-- Trail samples tested: 2703; blocked: 0.
+- Trail samples tested: 2742; blocked: 0.
   - Hill to Candy gate: 1557 points over 615.5 m, blocked 0
-  - Hill to Ice gate: 1146 points over 450.2 m, blocked 0
+  - Hill to Ice gate: 1185 points over 464.7 m, blocked 0
 - Candy gate opening: 35 probes, blocked 0
 - Ice gate opening: 25 probes, blocked 0
 - Candy main street (gate -> castle forecourt): 93 probes, blocked 0
@@ -239,13 +238,13 @@ Legacy manifest models not instantiated in this build: Phase2_CandyPlanter, Phas
 | Hero kind | Records | Triangles | Bounds min | Bounds max |
 |---|---:|---:|---|---|
 | treehouse | 1 | 10,421 | [-11.5,27.7,-11.7] | [24.9,58.9,17.3] |
-| firepit | 1 | 69,236 | [-19.3,22.6,-29.4] | [-12.5,27.8,-22.7] |
+| firepit | 1 | 69,238 | [-19.3,22.1,-29.4] | [-12.5,24.9,-22.7] |
 | candy-castle | 1 | 279,826 | [438.1,30.3,-342.2] | [467.6,111.6,-309] |
 | candy-tower | 6 | 533,192 | [409.9,30.3,-354.1] | [432.3,100.7,-331.9] |
 | candy-wall | 1 | 2,416,164 | [357.7,30,-421.9] | [552.2,62.6,-229.5] |
 | candy-floor | 1 | 6,588 | [357,30,-421] | [551,30.3,-229] |
 | ice-mountain | 1 | 228,012 | [-532.7,20.8,137.7] | [-440.7,135.7,227.3] |
-| ice-stair | 1 | 27,300 | [-458,19.8,179] | [-373.8,62.6,189] |
+| ice-stair | 1 | 28,700 | [-458,19.8,175.3] | [-373.8,62.6,192.9] |
 | ice-lake | 1 | 63,921 | [-377.7,19.3,47.7] | [-252.7,21.5,148.5] |
 | ice-jetty | 1 | 96,102 | [-377.5,17.3,127] | [-313.5,24.9,133] |
 | ice-wall | 1 | 2,383,220 | [-583.6,20.2,76.4] | [-361.9,53.9,303.6] |

@@ -37,7 +37,7 @@ const treeExtras = [
 
 // If the hero models are restored later, stage them too. They live outside git
 // (atlas/assets/models/ is ignored) and are currently absent from this clone.
-const heroModels = ['treehouse.glb', 'gnarled_tree.glb', 'jay.glb', 'sunghoon.glb'];
+const heroModels = ['treehouse.glb', 'gnarled_tree.glb'];
 
 function removeEntry(p) {
   let st;
@@ -93,6 +93,17 @@ if (!checkOnly) {
     fs.mkdirSync(benchDst, { recursive: true });
     for (const f of fs.readdirSync(benchSrc)) {
       if (f.toLowerCase().endsWith('.glb')) fs.copyFileSync(path.join(benchSrc, f), path.join(benchDst, f));
+    }
+  }
+  // Lightweight in-world character cutouts (Marshall Lee / Jay and Prince
+  // Gumball / Sunghoon). They are plain RGBA WebPs used by camera-facing
+  // sprites at the fireside, not heavy rigged GLBs.
+  const charSrc = path.join(assetsDir, 'characters');
+  const charDst = path.join(destDir, 'characters');
+  if (fs.existsSync(charSrc)) {
+    fs.mkdirSync(charDst, { recursive: true });
+    for (const f of fs.readdirSync(charSrc)) {
+      if (/\.(webp|png|jpg)$/i.test(f)) fs.copyFileSync(path.join(charSrc, f), path.join(charDst, f));
     }
   }
   console.log('Staged recoverable assets into ' + destDir);

@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-24T11:15:54.662Z",
+  "name": "sunghoon_headturn_grid_edit",
+  "prompt": "Using this image as the exact identity, hair, crown and style reference, create a square 1:1 head-turn reference sheet of the SAME person in a 2x2 grid, as if the camera moved around him: top left, straight-on front view; top right, left three-quarter view with the face turned toward the viewer's right; bottom left, right three-quarter view with the face turned toward the viewer's left; bottom right, exact side profile facing right. Keep his exact face, narrow sharp eyes, exact eye size and eye shape, straight dark eyebrows, nose, lips, jawline, skin tone, small beauty mark on his cheek, dark structured voluminous swept-up quiff with an off-centre part and silky side locks, tilted gold crown set with blue sapphires and pearls, and plain dark charcoal crew-neck top unchanged — do not enlarge or round his eyes, do not beautify or stylize his face. Same calm neutral closed-mouth expression, same head size and eye line in every panel, same plain dark charcoal crew-neck top in every panel, head-and-shoulders framing with no hands visible. Plain mid-grey #9A9A9A background, soft even flat studio light from the front, 85mm lens, sharp focus, realistic skin, high-end realistic 3D character head reference. No text, no labels, no watermark, no border.",
+  "reference": "F:/jayhooncse/character-production/flow-output/head-references/sunghoon/sunghoon_edit_master_press_v1.jpg",
+  "aspect": "1:1",
+  "mode": "Edit Image",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\head-references\\sunghoon\\sunghoon_headturn_grid_edit_v1.jpg",
+      "bytes": 2424081,
+      "suggested": "sunghoon_edit_master_press_v1.jpg_8126ea6d.jpg",
+      "sha256": "7c455dee5d4651070a51d0eb5db7449fcc4c0133c0739d97b86ab2d0c7e68ada"
+    }
+  ],
+  "project": "https://flow.google.com/project/3ad90f02-8852-4fe4-81dd-eb10e28dcd19",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHdOrGckUWDuimHPi4FqAS7L-FZD9veo3tmkV8QTl43o62FgsP-9s9V7_j7X7Xld8cwcZFYNAxVV0gdSjFTjQ_BAhmz1DwZRKC051JLxTN8ODiW2pktbaUK07OIbekyMuY1L79Eoreu5iWsd5j6CyffTJqnoW2Jy8odXQ6ta=s512-rw",
+      "w": 512,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-24T11:16:48.657Z"
+}

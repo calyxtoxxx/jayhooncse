@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-22T07:32:01.223Z",
-  "url": "http://127.0.0.1:58303/index.html?chars=0",
+  "generatedAt": "2026-12-24T13:17:47.125Z",
+  "url": "http://127.0.0.1:55185/index.html?chars=0",
   "passed": 14,
   "total": 14,
-  "bootMs": 7946,
+  "bootMs": 9115,
   "frames": {
-    "avgMs": 16.67,
+    "avgMs": 16.81,
     "p50Ms": 16.7,
     "p95Ms": 16.8,
     "minMs": 16.5,
-    "maxMs": 16.8,
-    "fps": 60
+    "maxMs": 33.3,
+    "fps": 59.5
   },
   "groups": {
     "req": 47,
@@ -18,8 +18,8 @@
     "manifest": 149,
     "missing": [],
     "assetFailures": [],
-    "records": 919,
-    "phase3Records": 484,
+    "records": 916,
+    "phase3Records": 480,
     "loadedCount": 47,
     "candy": {
       "castle": "Phase3_CandyCastle",
@@ -53,14 +53,14 @@
       "wall": "Phase3_IceWallTower",
       "jetty": "Phase3_IceJetty",
       "floes": "Phase3",
-      "penguins": 24,
-      "penguinsAuth": 24,
+      "penguins": 21,
+      "penguinsAuth": 21,
       "penguinEvery": true,
       "golems": 8,
       "golemsAuth": 8,
       "golemEvery": true,
-      "igloos": 10,
-      "igloosAuth": 10,
+      "igloos": 9,
+      "igloosAuth": 9,
       "iglooEvery": true,
       "flags": 12,
       "flagsAuth": 12,
@@ -98,14 +98,14 @@
     },
     "otherPh3": [],
     "scene": {
-      "triangles": 22037077,
-      "drawCalls": 6042,
-      "meshes": 6042,
-      "instancedMeshes": 114,
+      "triangles": 22213778,
+      "drawCalls": 6498,
+      "meshes": 6498,
+      "instancedMeshes": 116,
       "visibleLights": 5,
-      "geometries": 600,
-      "textures": 257,
-      "records": 919,
+      "geometries": 619,
+      "textures": 261,
+      "records": 916,
       "manifest": 149
     }
   },
@@ -148,7 +148,7 @@
     {
       "name": "all Ice igloos, penguins and snow golems are authored models",
       "ok": true,
-      "detail": "{\"igloos\":\"10/10\",\"penguins\":\"24/24\",\"golems\":\"8/8\"}"
+      "detail": "{\"igloos\":\"9/9\",\"penguins\":\"21/21\",\"golems\":\"8/8\"}"
     },
     {
       "name": "Ice flags and wall banners replaced with authored cloth",
@@ -168,7 +168,7 @@
     {
       "name": "world remains interactive under real frame pacing",
       "ok": true,
-      "detail": "avg=16.67ms (60 fps), p50=16.7, p95=16.8, boot-to-ready≈7946ms"
+      "detail": "avg=16.81ms (59.5 fps), p50=16.7, p95=16.8, boot-to-ready≈9115ms"
     },
     {
       "name": "no page exceptions",

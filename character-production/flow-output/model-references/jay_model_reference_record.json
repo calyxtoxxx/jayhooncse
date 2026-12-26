@@ -1,0 +1,41 @@
+{
+  "startedAt": "2026-12-24T10:33:41.419Z",
+  "name": "jay_model_reference",
+  "prompt": "Use the attached image as the exact approved final character design and sole reference. Create a clean 3D character model turnaround reference sheet for a game artist. Preserve the SAME man, strictly identical face, facial identity, facial structure, skin tone, dark layered curtain-parted collar-length hair, exact body proportions, height, costume, colours, materials and props; do not redesign, restyle, simplify, add or remove anything. Character: Marshall Lee Jay — crimson-red, charcoal and ivory tartan plaid button-up with rolled sleeves, black leather guitar strap, slim faded indigo jeans with rolled cuffs, oxblood leather lace-up boots, silver rings and ear cuffs, and the worn crimson-and-black double-cut axe-shaped bass guitar strapped on his back with its neck rising behind his shoulder. Present the exact same character as a 3D CG model in a neutral A-pose, arms slightly away from the torso, feet shoulder-width apart, expression neutral and calm. Show FOUR full-body views arranged left to right at identical scale, with heads and feet aligned: (1) straight-on front view, (2) three-quarter front view, (3) right side profile, (4) directly behind. Camera at chest height with an orthographic-like long lens, no perspective distortion, full body from head to toe with margin. Even soft neutral studio lighting, solid flat medium-gray background, subtle contact shadows only. Crisp readable silhouette and clean material separation for 3D modelling. No text, no labels, no numbers, no watermark, no border, no extra characters or objects.",
+  "reference": "F:/jayhooncse/character-production/flow-output/approved/jay_marshall_front.jpg",
+  "aspect": "16:9",
+  "model": "Flow Agent / Nano Banana via flow.google.com",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\model-references\\jay_model_reference_v1.jpg",
+      "bytes": 2177117,
+      "suggested": "3D_character_turnaround_sheet_ge…_002c05c1.jpg",
+      "sha256": "c79b6ba37e84470f5cfd66ca190707ad76baf55c87bf0c760305f574788ac925"
+    },
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\model-references\\jay_model_reference_v2.jpg",
+      "bytes": 2195498,
+      "suggested": "Man_character_model_turnaround_s…_a165cc8a.jpg",
+      "sha256": "042dc07be197d11f9bd84bc3d1fbe1c9533fbc00eaa3237ab10f1444d6f2a84a"
+    }
+  ],
+  "project": "https://flow.google.com/project/afec7cb6-f737-42ea-af45-1ebf99c505a1",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHeZBpPxk_hToCbJ0ewyMCOZZtR04kE7uNK3RjMFT-FXjno5NoSi4yiz1X3FwusoQWSEKZdk11oZKcL6WRhwlQEXOEnyujsizd-ga-jhfmQeW5HvQMsUsCNRyma6w8xWKab9uOnG1nvkpbdpiiI-Xm2WLmKG6348UAFABvGExg=s1600-rw",
+      "w": 1600,
+      "h": 900
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHdBj5M5BM8Bp5v0pMt3S-Sxw7ej7M3HyETXX9BCazkkW1K-QJ1H3azA_OhZj8spVHeN47pyqecyukCgFaiUWmWgrG5jlUOMcUZo2CRKvPoUNpthpUhm14v-lJGTeozcv3MHq-EnVL92-VSHNwCCpvEcotKxTgJOd5b2kyp1=s1600-rw",
+      "w": 1600,
+      "h": 900
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHf2qUodyrzl9jnpYk_aWnxb-PeedmUqpr0tggKuZ5fPMrK0LpkUQuzKqWCMItF4MHLNnIogz3TX37f0igXsjPSCQJFPfj8v7P8EUA7JUtX9YJE9Lvp8mz1OeA_EM8ECQRbUVLIQwFHJX4RzcXPIepVb2KO9aRaclkeMB4SU4g=s512-rw",
+      "w": 288,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-24T10:34:51.360Z"
+}

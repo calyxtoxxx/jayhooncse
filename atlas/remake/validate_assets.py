@@ -1,4 +1,4 @@
-"""Read-only structural check of the four remade GLBs (stdlib only)."""
+"""Read-only structural check of the remade environment GLBs (stdlib only)."""
 import json
 import struct
 import sys
@@ -10,8 +10,6 @@ MODELS = ATLAS / "assets" / "models"
 EXPECT = {
     "treehouse.glb": {"min_tris": 8000, "max_tris": 40000, "animations": []},
     "gnarled_tree.glb": {"min_tris": 1500, "max_tris": 40000, "animations": []},
-    "jay.glb": {"min_tris": 5000, "max_tris": 30000, "animations": ["Guitar"]},
-    "sunghoon.glb": {"min_tris": 5000, "max_tris": 30000, "animations": ["Idle"]},
 }
 
 

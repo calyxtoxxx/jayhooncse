@@ -1,41 +1,41 @@
 {
-  "startedAt": "2026-12-22T09:02:51.394Z",
+  "startedAt": "2026-12-24T10:32:25.499Z",
   "name": "jay_closeup",
-  "prompt": "Use the attached image as the exact same approved character design. Keep the SAME young man, identical face, hair, colors, clothing and proportions; do not redesign or change his identity. Marshall Lee Jay: handsome Korean vampire rocker, warm pale skin, dark brown eyes, straight brows, black layered curtain-parted collar-length hair, crimson-red, charcoal and ivory tartan plaid button-up with rolled sleeves and dark buttons, black leather guitar strap, slim faded indigo jeans with rolled cuffs, oxblood leather lace-up boots, silver rings and ear cuffs, and a worn crimson-and-black double-cut axe-shaped bass guitar with steel plate edging hanging on his back. Create a large head-and-shoulders beauty portrait close-up. Show the exact same face with recognizable cheekbones, defined jaw, straight thick brows, expressive dark brown eyes, refined nose and full lips with the hint of tiny vampire fangs in a subtle confident smirk. The crimson tartan collar, black undershirt, leather strap and silver ear cuffs are visible. Rich deep wine-red studio bokeh background, soft rose-gold rim light, sharp focus on eyes, skin texture and individual hair strands. High-end semi-realistic stylized 3D collectible figure. No text, no watermark.",
+  "prompt": "Use the attached image as the exact same approved character design and strict facial identity reference. Keep the SAME young man, identical face, hair, colors, clothing and proportions; do not redesign or change his identity. Marshall Lee Jay: handsome Korean vampire rocker, warm pale skin, dark brown eyes, straight brows, black layered curtain-parted collar-length hair, crimson-red, charcoal and ivory tartan plaid button-up with rolled sleeves and dark buttons, black leather guitar strap, slim faded indigo jeans with rolled cuffs, oxblood leather lace-up boots, silver rings and ear cuffs, and a worn crimson-and-black double-cut axe-shaped bass guitar with steel plate edging hanging on his back. Create a large head-and-shoulders beauty portrait close-up. Show the exact same face with recognizable cheekbones, defined jaw, straight thick brows, expressive dark brown eyes, refined nose and full lips with the hint of tiny vampire fangs in a subtle confident smirk. The crimson tartan collar, black undershirt, leather strap and silver ear cuffs are visible. Rich deep wine-red studio bokeh background, soft rose-gold rim light, sharp focus on eyes, skin texture and individual hair strands. High-end semi-realistic stylized 3D collectible figure. No text, no watermark.",
   "reference": "F:/jayhooncse/character-production/flow-output/approved/jay_marshall_front.jpg",
   "aspect": "3:4",
   "model": "Flow Agent / Nano Banana via flow.google.com",
   "downloads": [
     {
       "file": "F:\\jayhooncse\\character-production\\flow-output\\jay\\jay_closeup_v1.jpg",
-      "bytes": 2680236,
-      "suggested": "Character_portrait_close-up_cee44689.jpg",
-      "sha256": "e170168b2c2df680bc4a453ac10e416db95c1dac11f877350beedcc1f6e522d1"
+      "bytes": 2657895,
+      "suggested": "Young_man_posing_portrait_8334a1c0.jpg",
+      "sha256": "0248dfa992754f8fa33fe20fd66ba64c5080183549cc9a68a424119643987fe2"
     },
     {
       "file": "F:\\jayhooncse\\character-production\\flow-output\\jay\\jay_closeup_v2.jpg",
-      "bytes": 2684507,
-      "suggested": "Vampire_rocker_portrait_headshot_98cfd463.jpg",
-      "sha256": "9d75fb4956718d09b5e28c71afc06bb593cb4e7b4d94b56e41235858d8778f4c"
+      "bytes": 2600840,
+      "suggested": "Man_posing_for_portrait_d3025c60.jpg",
+      "sha256": "9988cd8d46981dfeab3c8f1f7f576f9fdc2a9ed648bcc4d9cc569b262aec63d7"
     }
   ],
-  "project": "https://flow.google.com/project/e303f173-09b2-4d5b-af80-5bfed499a5fe",
+  "project": "https://flow.google.com/project/0eeb73d4-9e33-4803-8b33-e5a40a714322",
   "images": [
     {
-      "src": "https://flow.google.com/asb/AEOJRHdSuni9y2pEHCAo-YH-eDPCRspLtlwwW5wxbFGkPvkyxpuivSQP8rBfFQ5O33fALFebQ8ZTA-x27Woha2_nojg9DBIuobNJ6jEKY_N-rJwjsemYg0K_oo4Pxy32kaTR6GJCSgpQ6Yj-qulZkciz8uow-Yv9HLSmYSfehC7UyQ=s512-rw",
+      "src": "https://flow.google.com/asb/AEOJRHfejmPpewMNDUuoLjNvuDCONRsdABGDu2AreMjLqsjeenPEVnR_a46NXecoIjp7IktWjMe7bWw-lSSXfdK9d4SnzDmmsJmmRXspwgARvBQoJjVFNLzo4_fOGBNxQvMDfluE0v42coHvTb13lTPqSFEEleuhJsICMEtHQL3I=s512-rw",
       "w": 384,
       "h": 512
     },
     {
-      "src": "https://flow.google.com/asb/AEOJRHedxxI5QBdbHNUMe2BokiN3dXpx7DqVGOb3qK5hpAPlgnG288P0cwJmZMN_WgINuFcGGDPYlTmM6sJNfn1iB0zYVEcKqOvScxIKQpLp9smIUhLQ5RObYnjnYe19N798lB7W77gXGi3yxmKBWn2IVE3Q6Gmfbh2_VJLUTMZiig=s512-rw",
+      "src": "https://flow.google.com/asb/AEOJRHexoZkCUDr1ZTIU3ri7IbfN1vcK59HNsLoO8pqjqVm8wyc6Gkv-n2W0cl9vCsRPvSoyKAxNQV0ckWt2CQamJ2Zxu9POECaBn9Zyzt7nZ8Q-oy_7lckIkOl0KGuqfjm_CiUbj1Yw01B0Mq4flu5RPiBZtulBL-fzQJGIcqNfAw=s512-rw",
       "w": 384,
       "h": 512
     },
     {
-      "src": "https://flow.google.com/asb/AEOJRHcGPWMl3F0dSorapgDM5J1lJpPidBBXySa6qlyolRFw0mmnq8AuqoeRJ7mnf0feUm1m2oLTCgwu5T_ri96i0Uo66iJWn2ixzEVSggXqwF0sj1AXy2-FYb5SGpwGqqRVrcfOCD4rwTIveTPvfSwcqItMYnglm50IRSkBCB2a=s512-rw",
+      "src": "https://flow.google.com/asb/AEOJRHeg724LrAXAKibxDyXlNyUxdQdvdnCZ7P_GctXI6Oi6l3zSFrbNTk4ZAKxvc8JJU5KAsZe7beONDYaUx9rysoxRhEsd5uPryzzBWQnzusP1RmrjGiBF49am8kiJ3RF82WHjG_vgwGl8st57b6u0G5mhcKJc18jniNButA_F=s512-rw",
       "w": 288,
       "h": 512
     }
   ],
-  "finishedAt": "2026-12-22T09:04:01.256Z"
+  "finishedAt": "2026-12-24T10:33:41.031Z"
 }

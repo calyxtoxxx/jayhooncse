@@ -1,0 +1,30 @@
+{
+  "startedAt": "2026-12-25T07:05:16.890Z",
+  "name": "jay_face_clay_grid_2x2",
+  "prompt": "Use the attached image as the exact same approved character design of MARSHALL LEE (Jay) from Adventure Time and strict facial identity reference: the SAME young man, identical face shape, jawline, straight dark eyebrows, brown eyes, nose, lips, small white vampire fangs on the upper lip, warm pale skin with a subtle cool vampire undertone, black medium-length layered curtain-parted hair in silky inky locks, subtle silver ear cuffs. Ignore the plaid shirt, the guitar neck and the dark red background; replace them with a plain dark charcoal crew-neck top and a plain mid-grey #9A9A9A seamless studio background. Create a square 1:1 head-turn reference sheet of the SAME person as a 2x2 grid of UNTEXTURED neutral matte grey CLAY SCULPT bust renders (no colour texture, no hair colour): top left straight-on front view; top right left three-quarter view; bottom left right three-quarter view; bottom right exact side profile facing right. Same neutral closed-mouth expression, same head size and eye line in every panel, sculpted hair masses and ear cuffs in clay. Soft even studio light, plain mid-grey #9A9A9A background, 85mm lens, sharp focus on facial planes and anatomy. No text, no labels, no watermark, no border.",
+  "reference": "F:/jayhooncse/character-production/flow-output/selected/jay_closeup_approved.jpg",
+  "aspect": "1:1",
+  "model": "Flow Agent / Nano Banana via flow.google.com",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\face-references\\jay\\jay_face_clay_grid_2x2_v1.jpg",
+      "bytes": 1869442,
+      "suggested": "Character_design_reference_sheet…_44a9d2c2.jpg",
+      "sha256": "3f4ea1150e7221967ee51cb1e0dbfcc5269e0a52c31ab3f63c97ada51c60d061"
+    }
+  ],
+  "project": "https://flow.google.com/project/87378d9f-1310-460e-a323-cefb785336ca",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHeMjMJTE64wraosfS17Jss_cZCYQo0knA-fOlMWL9cI13VUDbHTEw_5waBy40c4P49aXFg_GbIO5F-nY6K_ON-92OW2Smq-1NcIgURg47t83NScNrJF6jCTB4auXykN-NHRQycsrVxZK_nxM0HfuYPRg9smMTkdsgUhvQPJtA=s512-rw",
+      "w": 512,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHcMvC4DckIWZDf0Dbuj9m0AmKiyu29wrMZ-FMK18mys8-Lb9pEVoEid5PPHQVatVJbxrXehDKTrvZ9Nnp4MqwNyS3sie9U2FVeMUt72Rn4k5CFCWmpkXOXoEGA-euF-HZXAJDHK3F-y96C9DsKLKJdihtP9nqjd2R_D8aTr=s512-rw",
+      "w": 384,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-25T07:06:19.963Z"
+}

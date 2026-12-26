@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-22T09:09:19.707Z",
+  "startedAt": "2026-12-24T10:34:52.359Z",
   "name": "sunghoon_threequarter",
   "prompt": "Use the attached image as the exact same approved character design. Keep the SAME young man, identical face, hair, colors, clothing and proportions; do not redesign or change his identity. Prince Gumball Sunghoon: elegant Korean candy prince, fair porcelain skin with warm peach undertone, cool dark almond eyes, straight dark brows, soft full lips, dark voluminous swept-up hair with an off-centre part and silky side locks, tilted gold crown with blue sapphires and pearls, regal hot-pink and raspberry brocade tunic with purple embroidered yoke and high collar, gold filigree scrollwork, sapphire brooch, light-pink satin puff sleeves with magenta slash insets and ribbon bows, fitted magenta under-sleeves with ornate gold cuffs, dark pink trousers, tall indigo-violet leather boots with gold buckles and trim, holding his ornate golden star scepter with a faceted sapphire crystal. Show him in a full-body three-quarter view, body and face turned about 35 degrees toward the left side of the frame, confidently holding the scepter upright in one hand with the other hand relaxed or at his hip. Crown, entire outfit and both boots fully visible. Same deep royal-violet studio gradient background, soft rose-gold rim light. High-end semi-realistic stylized 3D collectible figure, crisp brocade, satin and metalwork detail. No text, no watermark.",
   "reference": "F:/jayhooncse/character-production/flow-output/approved/sunghoon_gumball_front.jpg",
@@ -8,34 +8,34 @@
   "downloads": [
     {
       "file": "F:\\jayhooncse\\character-production\\flow-output\\sunghoon\\sunghoon_threequarter_v1.jpg",
-      "bytes": 2441175,
-      "suggested": "Man_holding_golden_scepter_5517a43b.jpg",
-      "sha256": "f9ca5f3ac728a468460ceea10626ccae0c85a134fe8b9f2f1e855063d13a3be6"
+      "bytes": 2278589,
+      "suggested": "Man_holding_golden_scepter_b17de2e4.jpg",
+      "sha256": "3ef56a33f28ed76d11e1012716d27be4e5ce2675626dee8d1518c0651790fb67"
     },
     {
       "file": "F:\\jayhooncse\\character-production\\flow-output\\sunghoon\\sunghoon_threequarter_v2.jpg",
-      "bytes": 2431480,
-      "suggested": "Character_holding_golden_star_sc…_13e0f888.jpg",
-      "sha256": "98a119cf0ae3db7c7a9182621351200d813836a1e343a45bd5a12d43dd1196fe"
+      "bytes": 2284165,
+      "suggested": "Prince_Gumball_holding_scepter_6324e157.jpg",
+      "sha256": "1c01acf4670521bdca54bc8b3e55c5db5c543c3523339efd60ee33d0dddf7a10"
     }
   ],
-  "project": "https://flow.google.com/project/173cdb57-9229-491e-9d31-ee48a8a4a69a",
+  "project": "https://flow.google.com/project/f7387a5c-e382-4653-bdf8-549a43a88315",
   "images": [
     {
-      "src": "https://flow.google.com/asb/AEOJRHd1Tv4-4xHT1Rznlsc26GKOQmeDvWtgtM_HFFr4LMCZquXIppHrQ8iwFzEV_Z01JdNmfN81UgHf11s2V7zKU5fYJ1QQ4nVXwaHxBqTgqiY3AkW52_O-Jrn75z2BB4aVhVhHNa-NI7pagWHUoqU1fiFsNYdJ51qngaVuHcPtBQ=s512-rw",
+      "src": "https://flow.google.com/asb/AEOJRHe6LhlXafkHbQBo_KQ33nKUFH1qq-s4I7vel3rIkcxcagunN3-oh5pQsjHZi7krARilnyjT9guwkaXehstE-EIVU59i5gKrAQoCU-twDRA8WhutxIEOhlzHQAMerDl8kfN13GrhR_LH-c4ptZqbI-PIBon3Qs-xcW2RL32iaA=s512-rw",
       "w": 288,
       "h": 512
     },
     {
-      "src": "https://flow.google.com/asb/AEOJRHetQGFna97UHiCdbFyrv1P3mxms0FXQmyJBm1x0YhE_TkXtKACnI-oH9keF5SNdCIFM_9wVreIqppsErxH7aWxQiEXHD8A445ZjMsi8tvKDkBkawyoQb9MmqCvdEgRG-rI8910G09AgMZeb4orH_ReYrrxDFDRV6QXG3r7x=s512-rw",
+      "src": "https://flow.google.com/asb/AEOJRHcvRsZtaxwaqJPmsNfgKpvvnqP2h8l2fUPlTt_GjkrSz0QO7IpSOh16cxzg8yFa1lK15-TNO8TYirsHJEVMed8SxD7J-kmuG3Ip3kLvgih-nW93OS-HF-P-ZHJGer_Kj7dM22D-mfpfD0yZooQCFmaaFKE_MylzAfNt8h9zag=s512-rw",
       "w": 288,
       "h": 512
     },
     {
-      "src": "https://flow.google.com/asb/AEOJRHf7LuWiAgGUvcGna1Yz8RmD8BonSsxxakPT6QItf0cGMlAXeo9ngoib8_Ks5jY1-cM6IYb5-GZ27FzqEo-g7TzQ-bh8uhH_OmfkAT9RgewmzavugdsFUtQ2-eOnVu3PlWONHjpcuXmr5It5Sh3s-DCndgZtqL3t7PqpFusmFg=s512-rw",
+      "src": "https://flow.google.com/asb/AEOJRHcUvYl0xp5c5Hl_I7-nUemrxGrJiTKF-emdHoAmB2IZUa778HjFYdZ7axiBrR5T6htqsRc02f1TXahxaF6p1Jslj30_Daz0gogXTu_4xdGI8ZgFB87K-KcM9fe6xlfHuFvIfFXl4p467pRmKRM05VSLVMl4bL5D_kNg7qIcZA=s512-rw",
       "w": 288,
       "h": 512
     }
   ],
-  "finishedAt": "2026-12-22T09:10:38.391Z"
+  "finishedAt": "2026-12-24T10:36:07.626Z"
 }

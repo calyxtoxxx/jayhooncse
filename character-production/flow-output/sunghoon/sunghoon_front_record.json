@@ -1,0 +1,41 @@
+{
+  "startedAt": "2026-12-24T10:25:45.289Z",
+  "name": "sunghoon_front",
+  "prompt": "Use the attached portrait photo as the STRICT, SOLE facial identity reference for this young Korean man. Preserve his exact recognizable face: sharp slender V-line jaw, straight dark eyebrows, cool almond-shaped dark eyes with subtle double eyelids, straight high nose bridge, soft full lips, fair porcelain skin and natural proportions. Ignore the blue checked shirt, grey studio backdrop and the '2026 ENniversary' text/watermark in the corner. Reimagine this exact man as PRINCE GUMBALL (Sunghoon) from Adventure Time as a premium stylized 3D character concept, semi-realistic anime-influenced collectible figure, not a generic cartoon. He is an elegant candy prince: fair porcelain skin with a soft warm peach undertone, dark structured voluminous swept-up quiff with an off-centre part and silky side locks framing his face. Costume: a regal hot-pink and raspberry royal tunic with a purple brocade yoke and high embroidered collar, ornate gold piping and gold filigree scrollwork, sapphire and gold brooch at the chest, light-pink satin puff sleeves gathered at the shoulders with magenta slash insets and ribbon bows, fitted magenta under-sleeves with golden bell-shaped embroidered cuffs, dark pink fitted trousers with purple side stripes, tall indigo-violet leather boots with gold trim and buckles. A tilted gold crown set with blue sapphires and pearls sits on his head. He holds a tall ornate gold royal scepter topped with a faceted blue sapphire star upright in one hand. Full body from crown to boots, straight-on front view, elegant confident stance, feet visible, clear silhouette, ultra-detailed face, hair, brocade and metalwork. Deep royal-violet to black studio gradient background with rose-gold cinematic rim light. No text, no logos, no watermark, no border.",
+  "reference": "F:\\jayhooncse\\character-production\\references-2026\\sunghoon_base.jpg",
+  "aspect": "9:16",
+  "model": "Flow Agent / Nano Banana via flow.google.com",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\sunghoon\\sunghoon_front_v1.jpg",
+      "bytes": 2206352,
+      "suggested": "Man_holding_royal_scepter_f2ad8bb1.jpg",
+      "sha256": "d5d8fe313857e9d9112db677d03df9f0cc19d95fd664da0e8cb93184983e8044"
+    },
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\sunghoon\\sunghoon_front_v2.jpg",
+      "bytes": 2093036,
+      "suggested": "Man_dressed_as_candy_prince_071685f8.jpg",
+      "sha256": "65b02d77f31fbbb165aac402c980c298c751ffd326978edbcfa9102fb87dcd74"
+    }
+  ],
+  "project": "https://flow.google.com/project/b1e69da3-41a9-4e2c-8e27-77e6a6373755",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHcS4MYAucvXOmOk9VlmDSWYoL5EMgz--_U7yCs7jfHjk4_ja8Ego_b8lK6CT1RYwQZurx7IU_IvHlr2BpquNpBmSOYZEVJfnluyQGuMER4IGKlGr16v6hJqTuBzBDz7_dFTJEhZpMSxnc7HgA016GAZTkp8gp3pJu-3DXc4oQ=s512-rw",
+      "w": 288,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHeYGToW5RfMQk6l_dmZAg41rrpRZao8o4o1NjdYefD5IcO3NT8CagcA_KsKEHQ7z4_nZFIAOFrc-iNQHnMi6yVBfNXgQIW7h22a5j59zWrGIc_yiBLPRYzBMtiSB5_aEjfFmMIjQNWUQ4hrJ9ScBm9FZccYwPu8eFf5yow-0Q=s512-rw",
+      "w": 288,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHeqrD0Uoc1dl8dUzU9FbIqFsIL7hflEKH2o715tntw8KvAFtCotn-DH4uuFe-Z8h8dLjTJRqwAHimp2nzKNnaTyt6KUuUxuCVR9OdxBKBo8wq-XBxdiWYYUiIvDssBIpREqgiOxRA1H8Ay2rNYHmTNxD7a-d4QPuh8bfhtxvA=s512-rw",
+      "w": 427,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-24T10:26:51.494Z"
+}

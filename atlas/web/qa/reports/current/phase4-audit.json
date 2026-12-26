@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-22T07:32:14.891Z",
-  "url": "http://127.0.0.1:61660/index.html?chars=0",
+  "generatedAt": "2026-12-24T13:18:01.767Z",
+  "url": "http://127.0.0.1:51847/index.html?chars=0",
   "passed": 11,
   "total": 11,
-  "bootMs": 11131,
+  "bootMs": 12069,
   "frames": {
     "avgMs": 16.67,
     "p50Ms": 16.7,
-    "p95Ms": 16.8,
+    "p95Ms": 16.7,
     "minMs": 16.5,
     "maxMs": 16.8,
     "fps": 60
@@ -57,19 +57,19 @@
       "baseY": 21,
       "centerTerrain": 19.5,
       "westBed": 20.681888580322266,
-      "waterBasicMeshes": 1,
+      "waterLiveMeshes": 1,
       "dressingChildren": 72,
       "phase4": true
     },
     "scene": {
-      "triangles": 22037077,
-      "drawCalls": 6042,
-      "meshes": 6042,
-      "instancedMeshes": 114,
-      "records": 919,
+      "triangles": 22213778,
+      "drawCalls": 6498,
+      "meshes": 6498,
+      "instancedMeshes": 116,
+      "records": 916,
       "manifest": 149,
-      "geometries": 600,
-      "textures": 257
+      "geometries": 619,
+      "textures": 261
     }
   },
   "results": [
@@ -104,9 +104,9 @@
       "detail": "key=Phase4_IcePoolIceSheet spanY=2.18 minY=19.31 maxY=21.5"
     },
     {
-      "name": "Ice pool has a carved basin under the sheet and graded unlit water leads",
+      "name": "Ice pool has a carved basin under the sheet and animated living-water leads",
       "ok": true,
-      "detail": "centerTerrain=19.50 (shelf 21.00), waterBasicMeshes=1"
+      "detail": "centerTerrain=19.50 (shelf 21.00), waterLiveMeshes=1"
     },
     {
       "name": "Ice marsh dressing present (shore banks, frozen reeds, dead-tree snags)",
@@ -116,7 +116,7 @@
     {
       "name": "world remains interactive under real frame pacing",
       "ok": true,
-      "detail": "avg=16.67ms (60 fps), p50=16.7, p95=16.8, boot-to-ready≈11131ms"
+      "detail": "avg=16.67ms (60 fps), p50=16.7, p95=16.7, boot-to-ready≈12069ms"
     },
     {
       "name": "no page exceptions",

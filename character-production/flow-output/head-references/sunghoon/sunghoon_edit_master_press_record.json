@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-24T11:14:18.415Z",
+  "name": "sunghoon_edit_master_press",
+  "prompt": "Edit this photo of this young Korean man (ENHYPEN Sunghoon). Keep his face, facial features, bone structure, eye size and eye shape, eyebrows, nose, lips, jawline, skin tone, expression and proportions EXACTLY unchanged — do not enlarge or round his eyes, do not beautify, slim, age, or stylize his face. Change only: his hair to dark structured voluminous swept-up quiff with an off-centre part and silky side locks framing his face (keep the same hairline), add a tilted gold crown set with blue sapphires and pearls on top of his head, replace the black jacket, white shirt and rings with a plain dark charcoal crew-neck top, and replace the background with a plain mid-grey #9A9A9A seamless studio background. Keep the same soft even studio lighting, 85mm lens, sharp focus on eyes and skin texture. High-end realistic 3D character head reference. No text, no watermark, no border.",
+  "reference": "F:/jayhooncse/character-production/references-2026/sunghoon-face/sunghoon_face_2026_press_front.jpg",
+  "aspect": "Auto",
+  "mode": "Edit Image",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\head-references\\sunghoon\\sunghoon_edit_master_press_v1.jpg",
+      "bytes": 2444422,
+      "suggested": "sunghoon_face_2026_press_front.jpg_a605dd48.jpg",
+      "sha256": "4a6d22f6e88c0e131476534ae88b799534a278e95337d2d5c5f6c9c0db1017fc"
+    }
+  ],
+  "project": "https://flow.google.com/project/00099b6e-a712-4a22-9ff9-daf0deb27fe4",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHd6vkEogd5K_aHEB7pUBOQb1RcFnywmOhoYeG0F58qXBvWS9EDpXHlnWJp3K66LADlEr4OHlsDRXFLP-nED-KHbBHk7nnWIPyRNjkOFIFzBLwTjRjy3IRv7AH8xO4p1c_YfGpeBPQpPsYNNPpr8mnzyk4iyEucA-POdXsiI3w=s512-rw",
+      "w": 384,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-24T11:15:20.178Z"
+}

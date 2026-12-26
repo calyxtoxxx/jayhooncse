@@ -1,8 +1,6 @@
-mod adventurers;
 mod cel;
 mod world;
 
-use adventurers::{AdventureClock, AdventureStatus};
 use bevy::{
     animation::{prelude::*, AnimationTarget},
     audio::Volume,
@@ -191,12 +189,6 @@ fn main() {
         Mode::Plate
     };
 
-    let story_offset = args
-        .iter()
-        .find_map(|arg| arg.strip_prefix("--story="))
-        .and_then(|value| value.parse::<f32>().ok())
-        .unwrap_or(0.0);
-
     let mut player = Player::start();
     if args.iter().any(|arg| arg == "--stairs") {
         player.pos = world::stairs_start();
@@ -293,11 +285,6 @@ fn main() {
             ignore_mouse: args.iter().any(|arg| arg == "--no-mouse"),
         })
         .insert_resource(player)
-        .insert_resource(AdventureClock {
-            offset: story_offset,
-        })
-        .insert_resource(AdventureStatus::default())
-        .init_resource::<adventurers::AdventurerClipState>()
         .init_resource::<AudioState>()
         .insert_resource(AudioState {
             muted: false,
@@ -343,9 +330,6 @@ fn main() {
                 animate_falling_leaves,
                 animate_embers,
                 animate_dragonflies,
-                adventurers::animate_adventurers,
-                adventurers::update_adventurer_lods,
-                adventurers::animate_adventurer_clips,
                 sync_audio,
                 audio_check,
             )
@@ -377,14 +361,6 @@ fn setup(
     asset_server: Res<AssetServer>,
 ) {
     let collisions = world::build_world(&mut commands, &mut meshes, &mut materials, &asset_server);
-    let day = adventurers::spawn_adventurers(
-        &mut commands,
-        &asset_server,
-        &mut meshes,
-        &mut materials,
-        &mut animation_graphs,
-    );
-
     // Physika-baked breakable barrel beside the trail. It is intact and paused
     // until the visitor walks up to it, then plays the 34 baked shard clips.
     let (bx, bz) = (4.9, 7.6);
@@ -410,7 +386,6 @@ fn setup(
         .with_children(|parent| {
             parent.spawn(SceneRoot(asset_server.load("models/physika_barrel.glb#Scene0")));
         });
-    commands.insert_resource(day);
     commands.insert_resource(collisions);
     spawn_ambience(&mut commands, &asset_server);
 
@@ -930,7 +905,7 @@ fn animate_physika_barrel(
 fn bind_animation_targets(
     mut targets: Query<(Entity, &mut AnimationTarget)>,
     parents: Query<&Parent>,
-    roots: Query<Entity, Or<(With<adventurers::Adventurer>, With<PhysikaBarrel>)>>,
+    roots: Query<Entity, With<PhysikaBarrel>>,
     mut bound: Local<std::collections::HashSet<Entity>>,
 ) {
     if targets.is_empty() {

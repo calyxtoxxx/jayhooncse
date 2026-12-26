@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-22T09:06:51.069Z",
+  "startedAt": "2026-12-24T10:30:52.259Z",
   "name": "jay_back",
   "prompt": "Use the attached image as the exact same approved character design. Keep the SAME young man, identical face, hair, colors, clothing and proportions; do not redesign or change his identity. Marshall Lee Jay: handsome Korean vampire rocker, warm pale skin, dark brown eyes, straight brows, black layered curtain-parted collar-length hair, crimson-red, charcoal and ivory tartan plaid button-up with rolled sleeves and dark buttons, black leather guitar strap, slim faded indigo jeans with rolled cuffs, oxblood leather lace-up boots, silver rings and ear cuffs, and a worn crimson-and-black double-cut axe-shaped bass guitar with steel plate edging hanging on his back. Show him from directly behind in a full-body back view, facing away from the camera. His layered black hair, the back of his tartan shirt, rolled cuffs, jeans, boots and the entire worn crimson-and-black axe-shaped bass guitar strapped across his back are clearly visible. Neutral relaxed stance, feet fully visible, same deep wine-red studio gradient background, soft rose rim light. High-end semi-realistic stylized 3D collectible figure. No text, no watermark.",
   "reference": "F:/jayhooncse/character-production/flow-output/approved/jay_marshall_front.jpg",
@@ -8,34 +8,34 @@
   "downloads": [
     {
       "file": "F:\\jayhooncse\\character-production\\flow-output\\jay\\jay_back_v1.jpg",
-      "bytes": 2250844,
-      "suggested": "Vampire_rocker_holding_bass_guitar_fbcf6b94.jpg",
-      "sha256": "7c79ae6706a64017161c2e60b6f05d6da77381112371e479de18453224956302"
+      "bytes": 2187914,
+      "suggested": "Man_standing_with_bass_guitar_7f2cdd32.jpg",
+      "sha256": "9dd2beaf8442c3f4c0a862d5de48befc4fd5e47cd72bc87ac5789643adf9bba4"
     },
     {
       "file": "F:\\jayhooncse\\character-production\\flow-output\\jay\\jay_back_v2.jpg",
-      "bytes": 2240799,
-      "suggested": "Man_holding_axe_guitar_c9d28b16.jpg",
-      "sha256": "f1455da9b3988f4ad49ef6ffc1d2bc9b41fea10edd3e0b00869dc43ba47e0a74"
+      "bytes": 2169103,
+      "suggested": "Man_holding_axe_bass_guitar_ddea06d5.jpg",
+      "sha256": "53525ecfcb32f7c81191c3da87bc021cecc5236ee8600e0205fe30446d13e5a8"
     }
   ],
-  "project": "https://flow.google.com/project/706dbfae-9ce5-4f5a-bb34-d9866b7f7439",
+  "project": "https://flow.google.com/project/5bc7948f-b17e-4f10-a537-386e6b4ac13a",
   "images": [
     {
-      "src": "https://flow.google.com/asb/AEOJRHe4gFXkOJlw7oDnzRy28qwiFcHWlMfCLw0gyZU1QQyQ3Iu1jTJMVPanDuLak2lYIClRRDVolIk1qBXi4-Q4E5ydyHkIIRG5_CE8nwGOOz_llvK2Yn4_-wh0WELYIkmv703P_c3VxBVoEWqNP9byaAgAEGZcIt45zZL0Tx53wQ=s512-rw",
+      "src": "https://flow.google.com/asb/AEOJRHdBqodQNB9ntgcdQoZIygkeUpG2IsxskkREXO_wcCoF3CgZnHfm3Dj7xwgfvhjOZMIaqgVTeu7dZgss9XEQ-sTjsDLREbq9OKYElQ5DMFGb92NJBZzBk6ow-umj6Em_pD75LLrR6rVTwRhTowDhCQnJNA6JWu19ZT1toriJ=s512-rw",
       "w": 288,
       "h": 512
     },
     {
-      "src": "https://flow.google.com/asb/AEOJRHcydn8k2Hkt62n_iFrSF5NdjwyNzn3FdLguzSF2emPGNuSPnkOFycY5BMdDBno3fXttsx4fkA3B9MpWWrcfB0eVsWLxf2APlG9XMLAvW5pDpmmIgHw1gcBrhTL9fjJId5vHnhsqBIibYrs-bauMjCbgVOebxnvibTdFeMcoLA=s512-rw",
+      "src": "https://flow.google.com/asb/AEOJRHeaNm0qQhVzATXr2ZTMtr0F92JcQWNfmsvacRkTrAt2B-OR9LVnMJsFvNHKqGSQvZElQpIZ3wkgAqdt-4gx6z6wagr527g4UQUYnDH-zZXOEfpTx0m4Ct7yK4DXNUbTyPL9Jw__pxtzJC76OaREohKAWKuFYCeFD6Axp_Ebdg=s512-rw",
       "w": 288,
       "h": 512
     },
     {
-      "src": "https://flow.google.com/asb/AEOJRHcMEWnYYnnN7QMqZEQH91pyTlcSFbyY5zDYoqOGQsezAYYrmw0V4GK1bsqkSY_oBhZEIi4190sUDxMTv0QfKp08lYurN3IOMHy0kmbm7Oq7ibSdes96saCgS2nbE7b_sRYy-fzOn0ILFHadCcj3CZVnlnYkeB2egn-S2rM3=s512-rw",
+      "src": "https://flow.google.com/asb/AEOJRHeD-7s0PirCrRRt9csPYA7jEDjqwYLKS96R9tDISeXNGICzEfVxerVdzAJ5dNZyQBHe14Kbzt_ov64_2LylMd3EHfB5y56hHt37xumawHsedhi4a6pR-VwuuvtOPw1caClhBUj9JhiGLkUU6Po29QyutYO_MFkvTTUlbeJN=s512-rw",
       "w": 288,
       "h": 512
     }
   ],
-  "finishedAt": "2026-12-22T09:08:05.051Z"
+  "finishedAt": "2026-12-24T10:32:24.325Z"
 }

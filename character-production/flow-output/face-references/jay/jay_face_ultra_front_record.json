@@ -1,0 +1,30 @@
+{
+  "startedAt": "2026-12-25T06:55:34.340Z",
+  "name": "jay_face_ultra_front",
+  "prompt": "Use the attached image as the exact same approved character design of MARSHALL LEE (Jay) from Adventure Time and strict facial identity reference: the SAME young man, identical face shape, jawline, straight dark eyebrows, brown eyes, nose, lips, small white vampire fangs on the upper lip, warm pale skin with a subtle cool vampire undertone, black medium-length layered curtain-parted hair in silky inky locks, subtle silver ear cuffs. Ignore the plaid shirt, the guitar neck and the dark red background; replace them with a plain dark charcoal crew-neck top and a plain mid-grey #9A9A9A seamless studio background. Create a square 1:1 ULTRA-DETAILED face reference portrait, head-and-shoulders, dead-on straight front view, eye level, centered symmetrical head, both eyes visible, calm neutral closed-mouth expression with the tips of the small white vampire fangs just visible on the upper lip. Show crisp individual eyelashes, detailed brown irises and catchlights, individual eyebrow hairs, realistic skin micro-texture and pores, natural lip texture, fine strands and hairline part, both ears and the silver ear cuffs. Premium stylized 3D collectible figure, semi-realistic anime-influenced CG character, high-end lookdev. Plain mid-grey #9A9A9A seamless studio background, soft even flat studio light from the front, 85mm lens, sharp focus, ultra-high-resolution detail, same head size and eye line. No text, no labels, no watermark, no border, no guitar, no plaid shirt.",
+  "reference": "F:/jayhooncse/character-production/flow-output/selected/jay_closeup_approved.jpg",
+  "aspect": "1:1",
+  "model": "Flow Agent / Nano Banana via flow.google.com",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\face-references\\jay\\jay_face_ultra_front_v1.jpg",
+      "bytes": 2176349,
+      "suggested": "Young_man_portrait_c3c40232.jpg",
+      "sha256": "5644a08c191d6fab8d419947a1f8a5b0d71f267210e82001d65fd782b838ad60"
+    }
+  ],
+  "project": "https://flow.google.com/project/1881d52c-3fb1-4275-9f1c-7806cfef4385",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHfl7hhlNcO51aXSPBWhJxh1eGXU3RVxh3JEdvNyKneD1sF01Xnvqwqnl2nezwxlGBXIqR99gJgUAG_RjZnh8K-dYAPdxCAQl0VYul99FpUM_rW9RnyoDXBT13kDf3H__Jd9Dvc0yWZS1dawiovtp4hmk7hGsXMzFJ7pHW8Wkg=s512-rw",
+      "w": 512,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHeN4Wm0kz50VzW_zkSYXLJtmH0XvoT5l0BZ1oMM3sJlOvexJ905nK3JN81xLRjPBcNA0vDs9Cfp1-6Bd0ZCIYMavok0QZB-PPRP-XvcrkN2096p2XOo_pgb32sklgih3EVvGr3PhU2XtlRh1NtqVb0xVk0ADvSAByXFMbNy=s512-rw",
+      "w": 384,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-25T06:56:37.995Z"
+}

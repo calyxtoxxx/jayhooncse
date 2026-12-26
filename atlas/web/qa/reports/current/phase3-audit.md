@@ -1,6 +1,6 @@
 # Phase 3 legacy repair acceptance & performance
 
-Generated: 2026-12-22T07:32:01.223Z
+Generated: 2026-12-24T13:17:47.125Z
 Summary: **14/14 checks passed**
 
 | Result | Check | Measurement |
@@ -12,16 +12,16 @@ Summary: **14/14 checks passed**
 | PASS | all 24 Candy hamlet gumdrop houses replaced | total=24 authored=24 |
 | PASS | all 28 cotton-candy trees replaced with authored vegetation | total=28 authored=28 |
 | PASS | Ice mountain-castle, curtain wall, frozen pool jetty and floes are authored | {"mountain":"Phase3_IceMountain","wall":"Phase3_IceWallTower","jetty":"Phase3_IceJetty","floes":"Phase3"} |
-| PASS | all Ice igloos, penguins and snow golems are authored models | {"igloos":"10/10","penguins":"24/24","golems":"8/8"} |
+| PASS | all Ice igloos, penguins and snow golems are authored models | {"igloos":"9/9","penguins":"21/21","golems":"8/8"} |
 | PASS | Ice flags and wall banners replaced with authored cloth | {"flags":"12/12","banners":8} |
 | PASS | Grass village well/banners are authored and every conifer uses authored firs (near master / far decimated LOD) | {"well":"Phase3_GrassWell","banners":2,"hillFirsAuthored":"184/184","iceFirsAuthored":"148/148"} |
 | PASS | Grass swamp pool, dock/punt, reeds, lilies, log, boulders and willow are in-world | {"x":48.43,"z":-59.52,"assets":["Phase3_SwampDock","Phase3_SwampReeds","Phase3_SwampLilies","Phase3_GrassRockA","Phase3_GrassRockB","Phase3_SwampLog","Phase3_SwampWillow"],"dock":true,"willow":true,"poolMesh":true,"lobeMesh":true} |
-| PASS | world remains interactive under real frame pacing | avg=16.67ms (60 fps), p50=16.7, p95=16.8, boot-to-ready≈7946ms |
+| PASS | world remains interactive under real frame pacing | avg=16.81ms (59.5 fps), p50=16.7, p95=16.8, boot-to-ready≈9115ms |
 | PASS | no page exceptions | [] |
 | PASS | no console errors | [] |
 
 ## Live scene cost (measured after bootstrap, default overview, 1600×900 headless Edge)
 
-- Scene graph: **22,037,077 triangles across 6,042 rendered meshes** (114 instanced mesh groups → 6,042 material draw units).
-- GPU resources: 600 geometries, 257 textures; environment records 919; manifest 149.
-- rAF frame pacing over 120 frames: avg **16.67 ms (60 fps)**, p50 16.7 ms, p95 16.8 ms, worst 16.8 ms. Boot-to-ready ≈ 7946 ms (Node launch + asset download + world build).
+- Scene graph: **22,213,778 triangles across 6,498 rendered meshes** (116 instanced mesh groups → 6,498 material draw units).
+- GPU resources: 619 geometries, 261 textures; environment records 916; manifest 149.
+- rAF frame pacing over 120 frames: avg **16.81 ms (59.5 fps)**, p50 16.7 ms, p95 16.8 ms, worst 33.3 ms. Boot-to-ready ≈ 9115 ms (Node launch + asset download + world build).

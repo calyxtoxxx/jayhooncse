@@ -12,6 +12,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { installScannedWorldAssets } from './scanned-upgrade.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -28,10 +30,10 @@ const C = {
   skyTop: 0x7d5a78,
   skyMid: 0xf3a973,
   skyHorizon: 0xffdda0,
-  grass: 0x6f9948,
-  grassDark: 0x476b35,
-  grassLight: 0xa5c069,
-  path: 0xbf9a6d,
+  grass: 0x66854e,
+  grassDark: 0x465e39,
+  grassLight: 0x92a56a,
+  path: 0xb89068,
   rock: 0x8b8c8d,
   snow: 0xf0f5ff,
 
@@ -67,18 +69,21 @@ const C = {
 // Renderer / scene / camera
 // ---------------------------------------------------------------------------
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = true;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.08;
+renderer.toneMappingExposure = 0.98;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0xf1b17f, 0.00036);
+// Dusty rose-peach haze: it takes the hard neon edge off the far meadows and
+// sinks the horizon ranges into the sunset instead of leaving them as crisp
+// cardboard cut-outs behind the hill.
+scene.fog = new THREE.FogExp2(0xe2b79f, 0.00027);
 
 const camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.5, 26000);
 
@@ -117,13 +122,18 @@ const CANDY_BENT = [
 const TRAILS = [
   {
     id: 'hill-candy', label: 'Hill to Candy gate',
-    halfWidth: 5.2, dirtHalf: 5.2, clearMargin: 2.4,
+    // A true walking track: 4.4 m clearance, 4 m of baked dirt and a 1.8 m
+    // verge so grass grows close to the path instead of a 15 m bare scar.
+    halfWidth: 4.4, dirtHalf: 4.0, clearMargin: 1.8,
     points: [[0, 50], [34, 60], [76, 52], [116, 22], [158, -34], [205, -105], [248, -186], [288, -255], [326, -305], [357, -325], [372, -325], [402, -325], [418, -325]],
   },
   {
     id: 'hill-ice', label: 'Hill to Ice gate',
-    halfWidth: 5.2, dirtHalf: 5.2, clearMargin: 2.4,
-    points: [[0, 50], [-38, 50], [-78, 45], [-120, 28], [-168, 23], [-218, 44], [-262, 84], [-300, 126], [-335, 165], [-357, 190], [-372, 190], [-375, 186], [-374, 184]],
+    halfWidth: 4.4, dirtHalf: 4.0, clearMargin: 1.8,
+    // The trail skirts the east and south shore of the frozen lake. Its old
+    // three points ran straight across the open-water ellipse, so a visitor
+    // following the markers literally walked on the water surface.
+    points: [[0, 50], [-38, 50], [-78, 45], [-120, 28], [-168, 23], [-218, 44], [-242, 62], [-250, 92], [-256, 122], [-272, 146], [-298, 162], [-330, 177], [-357, 190], [-372, 190], [-375, 186], [-374, 184]],
   },
 ];
 // Phase 2 authored bridges register their deck profile here. iceSurfaceAt()
@@ -297,7 +307,26 @@ buildSky();
 // Image-based lighting: a tiny painted sunset equirect feeds a PMREM so ice,
 // glass, brass and wet roofs pick up real warm highlights instead of flat
 // lighting. The visible sky stays the shader above.
-function buildEnvironment() {
+async function buildEnvironment() {
+  // Photographic dusk sky: one HDRI drives background, reflections and
+  // indirect light across all districts. Painted fallback only if unavailable.
+  try {
+    const hdr = await new HDRLoader().loadAsync('assets/textures/hdri/kloppenheim_06_puresky_4k.hdr');
+    hdr.mapping = THREE.EquirectangularReflectionMapping;
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    pmrem.compileEquirectangularShader();
+    scene.environment = pmrem.fromEquirectangular(hdr).texture;
+    scene.environmentIntensity = 0.6;
+    scene.background = hdr;
+    scene.backgroundBlurriness = 0.025;
+    scene.backgroundIntensity = 0.64;
+    scene.backgroundRotation = new THREE.Euler(0, 2.3, 0);
+    scene.environmentRotation = new THREE.Euler(0, 2.3, 0);
+    pmrem.dispose();
+    return;
+  } catch (e) {
+    console.warn('HDR sky unavailable, using painted fallback', e);
+  }
   const cv = document.createElement('canvas');
   cv.width = 1024; cv.height = 512;
   const ctx = cv.getContext('2d');
@@ -323,19 +352,19 @@ function buildEnvironment() {
   const pmrem = new THREE.PMREMGenerator(renderer);
   pmrem.compileEquirectangularShader();
   scene.environment = pmrem.fromEquirectangular(tex).texture;
-  scene.environmentIntensity = 0.72;
+  scene.environmentIntensity = 0.58;
   tex.dispose();
   pmrem.dispose();
 }
-buildEnvironment();
+await buildEnvironment();
 
 
 // ---------------------------------------------------------------------------
 // Light
 // ---------------------------------------------------------------------------
-scene.add(new THREE.HemisphereLight(0xffe8d8, 0x506c40, 1.18));
+scene.add(new THREE.HemisphereLight(0xffe2d0, 0x4a5d45, 0.64));
 
-const sun = new THREE.DirectionalLight(0xffdcb8, 4.05);
+const sun = new THREE.DirectionalLight(0xffd6ae, 4.35);
 sun.position.copy(sunDir).multiplyScalar(600);
 sun.castShadow = true;
 sun.shadow.mapSize.set(4096, 4096);
@@ -346,18 +375,22 @@ sun.shadow.camera.left = -S;
 sun.shadow.camera.right = S;
 sun.shadow.camera.top = S;
 sun.shadow.camera.bottom = -S;
-sun.shadow.bias = -0.00055;
-sun.shadow.normalBias = 0.045;
+sun.shadow.bias = -0.00035;
+sun.shadow.normalBias = 0.032;
+// The orthographic shadow frustum tightens around close views so the fixed
+// 4096px map resolves crisp contact shadows, and opens up again for the wide
+// district / world presets where every silhouette has to fit inside it.
+let sunShadowSpan = S;
 scene.add(sun);
 scene.add(sun.target);
 
-const rim = new THREE.DirectionalLight(0x94b4ff, 0.9);
+const rim = new THREE.DirectionalLight(0x91a9e8, 0.5);
 rim.position.set(400, 230, 320);
 scene.add(rim);
 
 // A low warm bounce from the opposite horizon separates shadowed undersides
 // without flattening the key light.
-const bounce = new THREE.DirectionalLight(0xffb77d, 0.28);
+const bounce = new THREE.DirectionalLight(0xffae76, 0.18);
 bounce.position.set(130, 45, 280);
 scene.add(bounce);
 
@@ -375,14 +408,14 @@ composer.setPixelRatio(renderer.getPixelRatio());
 composer.setSize(innerWidth, innerHeight);
 composer.addPass(new RenderPass(scene, camera));
 const bloomPass = new UnrealBloomPass(
-  new THREE.Vector2(innerWidth, innerHeight), 0.34, 0.62, 0.86
+  new THREE.Vector2(innerWidth, innerHeight), 0.22, 0.55, 1.0
 );
 composer.addPass(bloomPass);
 const GradeShader = {
   uniforms: {
     tDiffuse: { value: null },
     uTime: { value: 0 },
-    uVignette: { value: 0.30 },
+    uVignette: { value: 0.32 },
   },
   vertexShader: `
     varying vec2 vUv;
@@ -396,18 +429,22 @@ const GradeShader = {
     void main() {
       vec3 c = texture2D(tDiffuse, vUv).rgb;
       float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
-      // Saturation lift with a split-tone: warm highlights, cool plum shadows.
-      c = mix(vec3(l), c, 1.14);
-      c += vec3(0.012, 0.006, -0.008) * smoothstep(0.15, 0.8, l);
+      // Filmic split-tone. The old 1.14 saturation pushed lime greens and
+      // candy pinks into fluorescent territory; just below unity keeps dyes
+      // rich without glowing, while highlights lean honey and shadows cool
+      // toward dusty violet (the complementary bounce of a real sunset).
+      c = mix(vec3(l), c, 0.94);
+      c += vec3(0.010, 0.003, -0.008) * smoothstep(0.18, 0.9, l);
+      c += vec3(-0.004, -0.001, 0.008) * (1.0 - smoothstep(0.0, 0.28, l));
       // Keep linear contrast monotonic for HDR highlights: a nonlinear curve
       // here folds values above 1.5 and produces rainbow fringes in the sun.
       c = max(c, 0.0);
-      c = max((c - 0.18) * 1.08 + 0.18, 0.0);
+      c = max((c - 0.16) * 1.095 + 0.16, 0.0);
       // Optical vignette and very fine grain.
       vec2 q = vUv - 0.5;
       float vig = 1.0 - uVignette * smoothstep(0.25, 0.82, length(q * vec2(1.02, 1.22)));
       c *= vig;
-      c += (hash(vUv * vec2(1920.0, 1080.0) + fract(uTime) * 17.0) - 0.5) * 0.006;
+      c += (hash(vUv * vec2(1920.0, 1080.0) + fract(uTime) * 17.0) - 0.5) * 0.005;
       gl_FragColor = vec4(c, 1.0);
     }`,
 };
@@ -600,27 +637,33 @@ function toon(color, opts) {
   if (cache.has(key)) return cache.get(key);
   const dm = detailMaps(kind);
   const preset = {
-    bark: [0.94, 0.0, 0.34],
-    wood: [0.80, 0.0, 0.20],
-    shingle: [0.78, 0.0, 0.30],
-    plaster: [0.90, 0.0, 0.10],
-    stone: [0.90, 0.0, 0.26],
-    leaf: [0.80, 0.0, 0.22],
-    ice: [0.20, 0.04, 0.12],
-    snow: [0.72, 0.0, 0.09],
-    candy: [0.40, 0.0, 0.11],
-    fabric: [0.86, 0.0, 0.10],
-    metal: [0.27, 0.78, 0.07],
-    default: [0.86, 0.0, 0.10],
-  }[kind] || [0.86, 0.0, 0.10];
-  const m = new THREE.MeshStandardMaterial({
+    bark: { r: 0.94, m: 0.0, b: 0.40, cc: 0.0, ccr: 0.5, sheen: 0.05, env: 0.75 },
+    wood: { r: 0.78, m: 0.0, b: 0.24, cc: 0.18, ccr: 0.5, sheen: 0.04, env: 0.9 },
+    shingle: { r: 0.70, m: 0.0, b: 0.34, cc: 0.28, ccr: 0.42, sheen: 0.0, env: 1.0 },
+    plaster: { r: 0.88, m: 0.0, b: 0.12, cc: 0.03, ccr: 0.6, sheen: 0.0, env: 0.82 },
+    stone: { r: 0.86, m: 0.0, b: 0.30, cc: 0.05, ccr: 0.6, sheen: 0.0, env: 0.9 },
+    leaf: { r: 0.76, m: 0.0, b: 0.22, cc: 0.0, ccr: 0.5, sheen: 0.28, env: 0.85 },
+    ice: { r: 0.12, m: 0.0, b: 0.14, cc: 1.0, ccr: 0.055, sheen: 0.0, env: 2.25 },
+    snow: { r: 0.70, m: 0.0, b: 0.09, cc: 0.12, ccr: 0.45, sheen: 0.32, env: 0.95 },
+    candy: { r: 0.27, m: 0.0, b: 0.12, cc: 0.82, ccr: 0.16, sheen: 0.08, env: 1.12 },
+    fabric: { r: 0.82, m: 0.0, b: 0.10, cc: 0.0, ccr: 0.5, sheen: 0.85, env: 0.82 },
+    metal: { r: 0.26, m: 0.9, b: 0.07, cc: 0.15, ccr: 0.25, sheen: 0.0, env: 1.95 },
+    default: { r: 0.84, m: 0.0, b: 0.10, cc: 0.02, ccr: 0.5, sheen: 0.0, env: 0.88 },
+  }[kind] || { r: 0.84, m: 0.0, b: 0.10, cc: 0.02, ccr: 0.5, sheen: 0.0, env: 0.88 };
+  const m = new THREE.MeshPhysicalMaterial({
     color,
     map: dm.map,
     bumpMap: dm.bump,
-    bumpScale: preset[2],
-    roughness: preset[0],
-    metalness: preset[1],
-    envMapIntensity: kind === 'ice' ? 1.65 : 0.72,
+    bumpScale: preset.b,
+    roughness: preset.r,
+    metalness: preset.m,
+    clearcoat: preset.cc,
+    clearcoatRoughness: preset.ccr,
+    sheen: preset.sheen,
+    sheenColor: new THREE.Color(color),
+    sheenRoughness: 0.62,
+    ior: kind === 'ice' ? 1.31 : 1.5,
+    envMapIntensity: preset.env,
     ...(opts || {}),
   });
   cache.set(key, m);
@@ -645,6 +688,137 @@ function glowMat(color, emissive, intensity = 1.8) {
 // contact shadow and material breakup instead of ink hulls.
 function ink(mesh, _amount = 0.04) {
   return mesh;
+}
+
+// ---------------------------------------------------------------------------
+// Living water
+// ---------------------------------------------------------------------------
+// One shader family drives every open-water surface in the world: the leads in
+// the frozen marsh, the Grass Lands brook and the swamp pools. The surface is
+// built from travelling wavelets (analytic ripples + fbm micro-chop), a
+// view-dependent Fresnel mix between deep body colour and the painted dusk
+// sky, and a tight warm sun glint. It is deliberately world-space so it works
+// on curved ribbons and irregular polynya geometry without UV seams.
+const WATER_MATS = [];
+function waterMaterial(opts = {}) {
+  const deep = new THREE.Color(opts.deep ?? 0x041d2d);
+  const shallow = new THREE.Color(opts.shallow ?? 0x0e5a70);
+  const mat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: -1.5,
+    polygonOffsetUnits: -1.5,
+    uniforms: {
+      uTime: { value: 0 },
+      uDeep: { value: deep },
+      uShallow: { value: shallow },
+      uSunDir: { value: sunDir.clone() },
+      uFogColor: { value: scene.fog.color.clone() },
+      uFogDensity: { value: scene.fog.density },
+      uAlpha: { value: opts.alpha ?? 0.9 },
+      uWaveScale: { value: opts.waveScale ?? 0.6 },
+      uFlow: { value: opts.flow ?? 0.55 },
+      uChop: { value: opts.chop ?? 1.0 },
+      uFoam: { value: opts.foam ?? 0.35 },
+    },
+    vertexShader: `
+      varying vec3 vWorld;
+      varying vec3 vNormalW;
+      void main() {
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorld = wp.xyz;
+        vNormalW = normalize(mat3(modelMatrix) * normal);
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }`,
+    fragmentShader: `
+      precision highp float;
+      varying vec3 vWorld;
+      varying vec3 vNormalW;
+      uniform float uTime, uFogDensity, uAlpha, uWaveScale, uFlow, uChop, uFoam;
+      uniform vec3 uDeep, uShallow, uSunDir, uFogColor;
+      float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+      float noise(vec2 p) {
+        vec2 i = floor(p); vec2 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+                   mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+      }
+      float fbm(vec2 p) {
+        float v = 0.0; float a = 0.5;
+        mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+        for (int i = 0; i < 4; i++) { v += a * noise(p); p = rot * p * 2.03 + vec2(11.3, 5.7); a *= 0.5; }
+        return v;
+      }
+      // Analytic slope of a handful of travelling directional wavelets. This
+      // is what makes the reflections and sun glints actually move.
+      vec2 waveSlope(vec2 p, float t, float flow) {
+        vec2 g = vec2(0.0);
+        vec2 d; float k; float s; float a;
+        d = normalize(vec2(1.0, 0.35));  k = 0.95; s = 1.15; a = 0.085;
+        g += d * cos(dot(p, d) * k + t * s * flow) * a * k;
+        d = normalize(vec2(-0.5, 1.0)); k = 1.65; s = 1.85; a = 0.052;
+        g += d * cos(dot(p, d) * k + t * s * flow + 1.7) * a * k;
+        d = normalize(vec2(0.85, -0.8)); k = 2.7; s = 2.7; a = 0.030;
+        g += d * cos(dot(p, d) * k + t * s * flow + 4.1) * a * k;
+        d = normalize(vec2(-1.0, -0.2)); k = 4.6; s = 3.9; a = 0.014;
+        g += d * cos(dot(p, d) * k + t * s * flow + 2.3) * a * k;
+        return g;
+      }
+      void main() {
+        vec2 p = vWorld.xz * uWaveScale;
+        float t = uTime;
+        // Large travelling ripples plus fine wind-driven chop.
+        vec2 g = waveSlope(p, t, uFlow);
+        float e = 0.22;
+        vec2 q = p * 2.6 + vec2(t * 0.22 * uFlow, -t * 0.13 * uFlow);
+        float h0 = fbm(q);
+        float hx = fbm(q + vec2(e, 0.0));
+        float hz = fbm(q + vec2(0.0, e));
+        g += vec2(hx - h0, hz - h0) * 3.1 * uChop;
+        vec3 N = normalize(vec3(-g.x * 0.62, 1.0, -g.y * 0.62));
+        N = normalize(mix(normalize(vNormalW), N, 0.92));
+        vec3 V = normalize(cameraPosition - vWorld);
+        float ndv = clamp(dot(N, V), 0.0, 1.0);
+        float fresnel = 0.035 + 0.965 * pow(1.0 - ndv, 4.2);
+        vec3 R = reflect(-V, N);
+        // Reflection of the same painted dusk palette as the sky dome.
+        float h = clamp(R.y, 0.0, 1.0);
+        vec3 horizon = vec3(1.0, 0.58, 0.27);
+        vec3 mid = vec3(0.80, 0.34, 0.34);
+        vec3 upper = vec3(0.24, 0.25, 0.50);
+        vec3 sky = mix(horizon, mid, smoothstep(0.0, 0.16, h));
+        sky = mix(sky, upper, smoothstep(0.12, 0.48, h));
+        // Slightly warm the side of the sky facing the sun.
+        float sunSide = clamp(dot(normalize(R.xz), normalize(uSunDir.xz)) * 0.5 + 0.5, 0.0, 1.0);
+        sky = mix(sky, horizon * 1.08, sunSide * (1.0 - smoothstep(0.0, 0.22, h)) * 0.5);
+        // Body colour: deeper in the troughs and richer toward the centre.
+        float depthMix = fbm(vWorld.xz * 0.075 + vec2(t * 0.018, 0.0));
+        vec3 body = mix(uDeep, uShallow, 0.24 + 0.52 * depthMix);
+        // Soft sky-lit scattering just beneath the surface.
+        body += uShallow * 0.24 * (0.5 + 0.5 * sin(depthMix * 8.0 + t * 0.45));
+        vec3 col = mix(body, sky, clamp(fresnel * 0.9, 0.0, 0.86));
+        // Sun path: a broad warm sheen and tight sparkling glints.
+        vec3 L = normalize(uSunDir);
+        vec3 H = normalize(V + L);
+        float nh = max(dot(N, H), 0.0);
+        float glint = pow(nh, 260.0) * 2.4 + pow(nh, 34.0) * 0.22;
+        float sheen = pow(nh, 7.0) * 0.1;
+        col += vec3(1.0, 0.80, 0.56) * (glint + sheen);
+        // Fine foam/ripple crests; kept low and broken so it never reads as
+        // milky paint. Stronger on the moving brook and mild on still pools.
+        float crest = smoothstep(0.72, 0.86, fbm(p * 3.4 + vec2(-t * 0.42 * uFlow, t * 0.26 * uFlow)));
+        col += vec3(0.92, 0.78, 0.66) * crest * 0.09 * uFoam * 2.0;
+        float dist = length(cameraPosition - vWorld);
+        float fog = 1.0 - exp(-uFogDensity * uFogDensity * dist * dist);
+        col = mix(col, uFogColor, clamp(fog, 0.0, 1.0));
+        float alpha = clamp(uAlpha + fresnel * 0.1 + glint * 0.25, 0.0, 1.0);
+        gl_FragColor = vec4(col, alpha);
+      }`,
+  });
+  WATER_MATS.push(mat);
+  return mat;
 }
 
 const G = {
@@ -742,7 +916,8 @@ async function buildTerrain() {
   // terrain instead of beyond its edge. The old 2400 m plane ended at ±1200
   // while legacy cone "peaks" sat at 1380-2050 m with nothing below them.
   const size = 4800;
-  const seg = 500;
+  // Finer terrain grid keeps the narrower trail colour and plateau rims crisp.
+  const seg = 620;
   const geo = new THREE.PlaneGeometry(size, size, seg, seg);
   geo.rotateX(-Math.PI / 2);
 
@@ -755,7 +930,9 @@ async function buildTerrain() {
   const cS = new THREE.Color(C.snow);
   const cCandy = new THREE.Color(0xc9aa96);
   const cRock = new THREE.Color(C.rock);
-  const cDeep = new THREE.Color(0x3e6040);
+  const cDeep = new THREE.Color(0x3a543e);
+  const cLush = new THREE.Color(0x557a4a);
+  const cDry = new THREE.Color(0x9c946b);
   const tmp = new THREE.Color();
 
   for (let k = 0; k < pos.count; k++) {
@@ -769,10 +946,21 @@ async function buildTerrain() {
       Math.abs(terrainHeight(x + e, z) - y) + Math.abs(terrainHeight(x, z + e) - y);
     tmp.copy(cG).lerp(cGD, Math.min(1, slope * 0.14));
     tmp.lerp(cGL, 0.12 + 0.16 * Math.sin(x * 0.05) * Math.cos(z * 0.043));
+    // Broad sun-bleached / wetter meadow patches. The old two-tone vertex
+    // colour read as one flat carpet from the world overview; these slow
+    // overlapping waves give the open Grass Lands a believable dry-to-lush
+    // mosaic without adding geometry or changing walkable terrain.
+    const macro = 0.5 + 0.22 * Math.sin(x * 0.011 + 0.7 * Math.sin(z * 0.008))
+      + 0.16 * Math.sin(z * 0.017 + x * 0.004 + 1.6) + 0.08 * Math.sin((x - z) * 0.031);
+    tmp.lerp(cLush, smooth(Math.max(0, Math.min(1, (macro - 0.53) * 2.0))) * 0.44);
+    tmp.lerp(cDry, smooth(Math.max(0, Math.min(1, (0.45 - macro) * 2.2))) * 0.34);
 
-    // snow country around the ice kingdom
-    const di = Math.hypot(x - WORLD.ice.x, z - WORLD.ice.z);
-    if (di < 330) tmp.lerp(cS, smooth(Math.min(1, (330 - di) / 85)) * 0.97);
+    // snow country around the ice kingdom. A low-frequency wobble in the
+    // snowline replaces the perfect circular boundary that made the biome
+    // look stamped onto the continent from the overview.
+    const di = Math.hypot(x - WORLD.ice.x, z - WORLD.ice.z)
+      + 24 * Math.sin(x * 0.022 + z * 0.007) * Math.sin(z * 0.027 - 0.8) + 9 * Math.sin((x + z) * 0.051);
+    if (di < 336) tmp.lerp(cS, smooth(Math.min(1, (336 - di) / 92)) * 0.97);
 
     // candy plateau: peanut brittle
     const dc = Math.hypot(x - WORLD.candy.x, z - WORLD.candy.z);
@@ -833,7 +1021,7 @@ function scatterGrass() {
   const bctx = bladeCv.getContext('2d');
   let bs = 9417;
   const br = () => ((bs = Math.imul(bs, 1664525) + 1013904223 >>> 0) / 4294967296);
-  const palette = ['#3c5929', '#4d6b2d', '#5f7d33', '#748e3b', '#8da148', '#a8b45a'];
+  const palette = ['#354d2d', '#425d32', '#516c38', '#607b3e', '#748c48', '#8b9b55'];
   // Draw back-to-front so the darker, taller culms sit behind sunlit blades.
   for (let pass = 0; pass < 3; pass++) {
     for (let i = 0; i < 11; i++) {
@@ -843,9 +1031,11 @@ function scatterGrass() {
       const w = 4 + br() * 6 + pass;
       const col = palette[Math.min(palette.length - 1, Math.floor(br() * palette.length * 0.75) + pass)];
       const grad = bctx.createLinearGradient(0, 256, 0, topY);
-      grad.addColorStop(0, '#2c4521');
+      // Ground-coloured, slightly translucent roots blend the card into the
+      // lawn instead of forming a hard dark slab under every tuft.
+      grad.addColorStop(0, 'rgba(72,98,55,0.82)');
       grad.addColorStop(0.45, col);
-      grad.addColorStop(1, '#c6d37a');
+      grad.addColorStop(1, '#bcc184');
       bctx.fillStyle = grad;
       bctx.globalAlpha = 0.9 + br() * 0.1;
       bctx.beginPath();
@@ -855,7 +1045,7 @@ function scatterGrass() {
       bctx.closePath();
       bctx.fill();
       // A thin sunlit edge down one side gives each blade some volume.
-      bctx.strokeStyle = 'rgba(224,235,150,0.35)';
+      bctx.strokeStyle = 'rgba(214,220,154,0.30)';
       bctx.lineWidth = 1.1;
       bctx.beginPath();
       bctx.moveTo(baseX - w * 0.35, 252);
@@ -863,7 +1053,7 @@ function scatterGrass() {
       bctx.stroke();
       // A few oat-like seed heads catch the low sun.
       if (br() > 0.77) {
-        bctx.fillStyle = 'rgba(213,194,120,0.85)';
+        bctx.fillStyle = 'rgba(202,184,126,0.80)';
         for (let k = 0; k < 5; k++) {
           bctx.beginPath();
           bctx.ellipse(tipX + (k - 2) * 2.8, topY + 7 + k * 4.5, 2.6, 5.2, (k - 2) * 0.25, 0, Math.PI * 2);
@@ -938,6 +1128,7 @@ function scatterGrass() {
     }
     inst.count = n;
     inst.instanceMatrix.needsUpdate = true;
+    inst.userData.grass = true;
     scene.add(inst);
   });
 
@@ -1003,6 +1194,7 @@ function scatterGrass() {
   flowers.count = fn;
   flowers.instanceMatrix.needsUpdate = true;
   flowers.instanceColor.needsUpdate = true;
+  flowers.userData.flowers = true;
   scene.add(flowers);
 }
 
@@ -1143,8 +1335,8 @@ function iceSurfaceAt(x, z, maxY) {
     const info = iceStairInfo;
     const lx = x - info.x, lz = z - info.z;
     const consider = (localY) => considerWorld(info.baseY + localY);
-    if (lx >= 12 && lx <= 28.2 && lz >= -11 && lz <= -1) consider(40);
-    if (lx > 28 && lx <= 96 && Math.abs(lz + 6) <= 4.2) {
+    if (lx >= 12 && lx <= 28.2 && lz >= -12.4 && lz <= 0.4) consider(40);
+    if (lx > 28 && lx <= 96 && Math.abs(lz + 6) <= 6.4) {
       consider(0.15 + ((96 - lx) / 68) * 39.85);
     }
     // frozen lake: flush with the snow shelf and walkable as ice
@@ -1188,6 +1380,19 @@ function resolveHorizontal(pos, feetY) {
     }
     for (const c of colliders) {
       if (feetY + PLAYER_HEIGHT <= c.yMin || feetY >= c.yMax) continue;
+      if (c.treehouseFlare) {
+        if (treehouseSurfaceAt(pos.x, pos.z, feetY + 1.2) !== null) continue;
+        // Allow only the short apron immediately outside the modelled stair
+        // foot; the rest of the root-flare ring stays solid at ground level.
+        if (treehouseInfo) {
+          const ti = treehouseInfo, tc = Math.cos(ti.yaw), ts = Math.sin(ti.yaw);
+          const tdx = pos.x - ti.x, tdz = pos.z - ti.z;
+          const tlx = (tc * tdx - ts * tdz) / ti.scale, tlz = (ts * tdx + tc * tdz) / ti.scale;
+          // The apron extends outward along the stair's approach axis so a
+          // visitor arriving from the path can walk straight onto Stair A.
+          if (Math.abs(tlz - 7.30) < 1.45 && tlx > 3.2) continue;
+        }
+      }
       if (c.type === 'circle') {
         const dx = pos.x - c.x, dz = pos.z - c.z;
         let d = Math.hypot(dx, dz);
@@ -2333,6 +2538,34 @@ function cragGeometry(seed = 0, radial = 24, heightSeg = 7, rough = 0.17) {
   return gg;
 }
 
+// A broad-based, narrowed-cap glacial pier for the frozen stair. Unlike a
+// plain cone this keeps a real top surface that can meet the slab soffit, and
+// its radius wanders with angle and height so it reads as carved blue ice.
+function buttressGeometry(seed = 0, tiltK = 0) {
+  const gg = new THREE.CylinderGeometry(0.62, 1.05, 1, 14, 9);
+  const p = gg.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const ang = Math.atan2(z, x), hh = Math.max(0, Math.min(1, y + 0.5));
+    const lobe = 1 + 0.22 * Math.sin(ang * 3 + seed * 1.7 + hh * 4.6)
+      + 0.13 * Math.sin(ang * 5 - seed * 0.9 - hh * 6.4)
+      + 0.075 * Math.sin(ang * 9 + seed * 2.2 + hh * 9.0);
+    p.setX(i, x * lobe);
+    p.setZ(i, z * lobe);
+    p.setY(i, y + 0.045 * Math.sin(ang * 2 + seed + hh * 2.1) * Math.sin(hh * Math.PI));
+  }
+  // Optional shear on the upper courses: the cap then follows the ramp slope
+  // exactly instead of cutting horizontally up through the treads.
+  if (tiltK) {
+    for (let i = 0; i < p.count; i++) {
+      const hh = Math.max(0, Math.min(1, p.getY(i) + 0.5));
+      p.setY(i, p.getY(i) + tiltK * p.getX(i) * hh);
+    }
+  }
+  gg.computeVertexNormals();
+  return gg;
+}
+
 function buildIceLegacy() {
   const p = WORLD.ice;
   const baseY = terrainHeight(p.x, p.z);
@@ -2664,15 +2897,19 @@ function buildHorizon() {
   };
   // Near ring: 18 substantial massifs forming a continuous skyline; far ring:
   // 14 larger/hazier ranges peeking through the saddles for real depth.
-  buildRing(1320, 18, 0.13, 0.92, 1.18, 24);
-  buildRing(1545, 14, 0.37, 1.10, 1.42, 26);
+  // Deep skirts: the modules are wider than local terrain undulation, so the
+  // old 24–26 m sink let the underside of distant ranges show as dark floating
+  // slabs above the snow. Bury the base courses thoroughly; the summits stay
+  // 200 m+ tall.
+  buildRing(1320, 18, 0.13, 0.92, 1.18, 74);
+  buildRing(1545, 14, 0.37, 1.10, 1.42, 88);
   group.userData = { rangeCount: 32, nearRing: 18, farRing: 14, keys, nativeRangeTris: keys.map((k) => getAssetStats(k).tris) };
 }
 
 // ---------------------------------------------------------------------------
 // Sky life
 // ---------------------------------------------------------------------------
-const life = { motes: null, birds: [], flame: null, fireLight: null, flames: null, fireOn: true };
+const life = { motes: null, birds: [], flame: null, fireLight: null, flames: null, smoke: null, fireOn: true };
 
 function buildLife() {
   const n = 720;
@@ -2712,21 +2949,38 @@ function buildLife() {
   );
   scene.add(life.motes);
 
+  // Proper little dusk birds: tapered swept wings hinged at a soft body with
+  // head, beak and tail. They replace the old opaque rectangular cards that
+  // read as black paper tents when they drifted near a ground camera.
+  const wingShape = new THREE.BufferGeometry();
+  wingShape.setAttribute('position', new THREE.Float32BufferAttribute([
+    0.10, 0, 0.48, 2.55, 0.06, 0.06, 1.42, 0, -0.62, 0.10, 0, -0.42,
+  ], 3));
+  wingShape.setIndex([0, 1, 2, 0, 2, 3]);
+  wingShape.computeVertexNormals();
+  const birdBodyMat = toon(0x49342a, { roughness: 0.82 });
+  const wingMat = toon(0x5a4030, { roughness: 0.84, side: THREE.DoubleSide });
+  const beakMat = toon(0xd9984c, { roughness: 0.72 });
   for (let i = 0; i < 10; i++) {
     const b = new THREE.Group();
-    const wingGeo = new THREE.BoxGeometry(6, 0.5, 1.6);
-    const bm = toon(0x2a2233);
-    const l = new THREE.Mesh(wingGeo, bm);
-    l.position.x = -3;
-    l.rotation.z = 0.3;
-    const r = new THREE.Mesh(wingGeo, bm);
-    r.position.x = 3;
-    r.rotation.z = -0.3;
-    b.add(l, r);
+    const body = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), birdBodyMat);
+    body.scale.set(0.34, 0.27, 0.92);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(1, 8, 6), birdBodyMat);
+    head.position.set(0, 0.14, 0.86); head.scale.setScalar(0.23);
+    const beak = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 6), beakMat);
+    beak.position.set(0, 0.09, 1.18); beak.scale.set(0.10, 0.34, 0.10); beak.rotation.x = Math.PI / 2;
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 5), birdBodyMat);
+    tail.position.set(0, 0.02, -0.92); tail.scale.set(0.28, 0.62, 0.07); tail.rotation.x = -Math.PI / 2;
+    const l = new THREE.Group(); l.position.set(-0.1, 0.06, 0); l.scale.x = -1;
+    l.add(new THREE.Mesh(wingShape, wingMat));
+    const r = new THREE.Group(); r.position.set(0.1, 0.06, 0);
+    r.add(new THREE.Mesh(wingShape, wingMat));
+    b.add(body, head, beak, tail, l, r);
+    b.scale.setScalar(rr(0.82, 1.0));
     b.userData = {
-      radius: rr(120, 320),
-      height: rr(90, 210),
-      speed: rr(0.04, 0.1),
+      radius: rr(190, 380),
+      height: rr(115, 225),
+      speed: rr(0.035, 0.085),
       phase: rnd() * Math.PI * 2,
       l, r,
     };
@@ -2795,8 +3049,6 @@ const KIT = {
 
 const MANIFEST = [
   ['treehouse', 'assets/models/treehouse.glb'],
-  ['jay', 'assets/models/jay.glb'],
-  ['sunghoon', 'assets/models/sunghoon.glb'],
   ['gnarled', 'assets/models/gnarled_tree.glb'],
   // Authored benchmark buildings (Blender 5.3.1 sources in atlas/benchmark)
   ['heroCottage', 'assets/models/benchmarks/Hearthglow_Cottage.glb'],
@@ -2827,7 +3079,7 @@ const MANIFEST = [
   ['Phase2_CandyTownhouseB', 'assets/models/benchmarks/Phase2_CandyTownhouseB.glb'],
   ['Phase2_CandyTownhouseC', 'assets/models/benchmarks/Phase2_CandyTownhouseC.glb'],
   ['Phase2_CandyTownhouseD', 'assets/models/benchmarks/Phase2_CandyTownhouseD.glb'],
-  ['Phase2_IcePalace', 'assets/models/benchmarks/Phase2_IcePalace.glb'],
+  ['Phase2_IcePalace', 'assets/models/photoreal/Rimecourt_Rebuilt.glb'],
   ['Phase2_IceBridge', 'assets/models/benchmarks/Phase2_IceBridge.glb'],
   ['Phase2_IcePavilion', 'assets/models/benchmarks/Phase2_IcePavilion.glb'],
   ['Phase2_IceLantern', 'assets/models/benchmarks/Phase2_IceLantern.glb'],
@@ -2841,7 +3093,7 @@ const MANIFEST = [
   ['Phase2_IceGeode', 'assets/models/benchmarks/Phase2_IceGeode.glb'],
   // PHASE3_MANIFEST_BEGIN
   ['Phase3_CandyBanner', 'assets/models/benchmarks/Phase3_CandyBanner.glb'],
-  ['Phase3_CandyCastle', 'assets/models/benchmarks/Phase3_CandyCastle.glb'],
+  ['Phase3_CandyCastle', 'assets/models/photoreal/Sugarspire_Rebuilt.glb'],
   ['Phase3_CandyCottonTreeA', 'assets/models/benchmarks/Phase3_CandyCottonTreeA.glb'],
   ['Phase3_CandyCottonTreeB', 'assets/models/benchmarks/Phase3_CandyCottonTreeB.glb'],
   ['Phase3_CandyCottonTreeC', 'assets/models/benchmarks/Phase3_CandyCottonTreeC.glb'],
@@ -2878,7 +3130,7 @@ const MANIFEST = [
   ['Phase3_IceIglooB', 'assets/models/benchmarks/Phase3_IceIglooB.glb'],
   ['Phase3_IceIglooC', 'assets/models/benchmarks/Phase3_IceIglooC.glb'],
   ['Phase3_IceJetty', 'assets/models/benchmarks/Phase3_IceJetty.glb'],
-  ['Phase3_IceMountain', 'assets/models/benchmarks/Phase3_IceMountain.glb'],
+  ['Phase3_IceMountain', 'assets/models/photoreal/Rimecourt_Mountain_Rebuilt.glb'],
   ['Phase3_IcePenguinA', 'assets/models/benchmarks/Phase3_IcePenguinA.glb'],
   ['Phase3_IcePenguinB', 'assets/models/benchmarks/Phase3_IcePenguinB.glb'],
   ['Phase3_IcePenguinC', 'assets/models/benchmarks/Phase3_IcePenguinC.glb'],
@@ -2983,9 +3235,6 @@ async function loadModels() {
     try {
       const gltf = await loader.loadAsync(path);
       MODELS[key] = gltf.scene;
-      // GLTFLoader keeps clips on the result, not on scene. buildCharacters()
-      // reads them from MODELS[key], so carry them across here.
-      gltf.scene.animations = gltf.animations;
     } catch (e) {
       // fall back to the fantasy kit tree if a nature-kit file is named differently
       if (key === 'pine' || key === 'pine1') {
@@ -3018,35 +3267,59 @@ function celify(obj) {
     if (!src) return;
     const rawName = (src.name || '').toLowerCase();
     let kind = null;
-    if (/bark/.test(rawName)) kind = 'bark';
-    else if (/timber|door|rope/.test(rawName)) kind = rawName.includes('rope') ? 'fabric' : 'wood';
-    else if (/plaster/.test(rawName)) kind = 'plaster';
-    else if (/stone/.test(rawName)) kind = 'stone';
-    else if (/roof/.test(rawName)) kind = 'shingle';
-    else if (/leaf|ivy/.test(rawName)) kind = 'leaf';
-    else if (/flag|flower/.test(rawName)) kind = 'fabric';
-    else if (/brass|metal/.test(rawName)) kind = 'metal';
+    if (/bark|trunk|piling|driftwood/.test(rawName)) kind = 'bark';
+    else if (/timber|door|wood|oak|plank|deck|beam|post|log|stump|handle/.test(rawName)) kind = 'wood';
+    else if (/rope|cord|thread|cloth|banner|flag|fabric|awning|ribbon|hemp|scarf/.test(rawName)) kind = 'fabric';
+    else if (/leaf|ivy|foliage|fern|grass|reed|sedge|moss|needle|herb|petal|flower|bloom|stem/.test(rawName)) kind = 'leaf';
+    else if (/plaster|limewash|stucco|render/.test(rawName)) kind = 'plaster';
+    else if (/roof|slate|shingle|thatch/.test(rawName)) kind = 'shingle';
+    else if (/snow|slush|packed_snow|snow_cap|snow_crust|snow_dust|floe_snow/.test(rawName)) kind = 'snow';
+    else if (/ice|glacier|borealis|crystal|hoar|rune_cyan|rune_amber|rime|frosted|stalactite|icicle/.test(rawName)) kind = 'ice';
+    else if (/metal|brass|bronze|copper|gold|iron|steel|silver|pewter|bell|hardware|inlay|wire/.test(rawName)) kind = 'metal';
+    else if (/stone|rock|ashlar|granite|fieldstone|coping|marble|cobble|gravel/.test(rawName)) kind = 'stone';
+    else if (/frosting|icing|glaze|caramel|toffee|chocolate|cocoa|wafer|biscuit|sugar|gummy|gumdrop|fondant|macaron|peppermint|candy|sherbet|cream|lilac|mint|rose|enamel|porcelain|soda|licorice|lemon|pink|confection|cane|p3c|p4a|p4b|p4c|p3e|p3f|p3g|p3h|ct_|cta|ctb|ctc|ctd|cte|ctf|cc_|cq/.test(rawName)) kind = 'candy';
+    else if (/glass|window/.test(rawName)) kind = 'glass';
     const isGlow = /lanternglow|glasswarm/.test(rawName);
     const isGlass = /glass/.test(rawName);
     const isMetal = kind === 'metal' || /metal|brass/.test(rawName);
     const dm = kind ? detailMaps(kind) : null;
     const useOwnDetail = dm && !src.map;
-    const std = new THREE.MeshStandardMaterial({
+    const spec = {
+      bark: { r: 0.94, cc: 0.0, ccr: 0.5, sheen: 0.05, env: 0.76, b: 0.4 },
+      wood: { r: 0.76, cc: 0.2, ccr: 0.5, sheen: 0.04, env: 0.92, b: 0.26 },
+      fabric: { r: 0.82, cc: 0.0, ccr: 0.5, sheen: 0.85, env: 0.82, b: 0.1 },
+      leaf: { r: 0.76, cc: 0.0, ccr: 0.5, sheen: 0.3, env: 0.86, b: 0.22 },
+      plaster: { r: 0.88, cc: 0.03, ccr: 0.6, sheen: 0.0, env: 0.84, b: 0.14 },
+      shingle: { r: 0.72, cc: 0.28, ccr: 0.42, sheen: 0.0, env: 1.0, b: 0.34 },
+      snow: { r: 0.7, cc: 0.14, ccr: 0.42, sheen: 0.34, env: 0.98, b: 0.1 },
+      ice: { r: 0.11, cc: 1.0, ccr: 0.05, sheen: 0.0, env: 2.2, b: 0.16 },
+      metal: { r: 0.25, cc: 0.18, ccr: 0.24, sheen: 0.0, env: 1.95, b: 0.08 },
+      stone: { r: 0.86, cc: 0.04, ccr: 0.6, sheen: 0.0, env: 0.9, b: 0.3 },
+      candy: { r: 0.28, cc: 0.78, ccr: 0.16, sheen: 0.1, env: 1.15, b: 0.12 },
+      glass: { r: 0.08, cc: 1.0, ccr: 0.04, sheen: 0.0, env: 2.1, b: 0.04 },
+    }[kind] || { r: 0.82, cc: 0.03, ccr: 0.5, sheen: 0.0, env: 0.9, b: 0.12 };
+    const std = new THREE.MeshPhysicalMaterial({
       name: src.name || '',
       map: src.map || (useOwnDetail ? dm.map : null),
       bumpMap: useOwnDetail ? dm.bump : null,
-      bumpScale: kind === 'bark' ? 0.38 : kind === 'wood' ? 0.22 : kind === 'shingle' ? 0.32 : 0.14,
+      bumpScale: spec.b,
       normalMap: src.normalMap || null,
       normalScale: src.normalScale ? src.normalScale.clone() : new THREE.Vector2(1, 1),
       color: src.color ? src.color.clone() : new THREE.Color(0xffffff),
-      roughness: isGlow || isGlass && /blue/.test(rawName) ? 0.16 : src.roughness ?? (kind === 'leaf' ? 0.82 : 0.8),
+      roughness: isGlow || (kind === 'glass') ? 0.14 : (kind ? spec.r : (src.roughness ?? 0.8)),
       metalness: isMetal ? (src.metalness ?? 0.7) : src.metalness ?? 0.0,
+      clearcoat: isGlow || kind === 'glass' ? 0.75 : spec.cc,
+      clearcoatRoughness: isGlow ? 0.18 : spec.ccr,
+      sheen: spec.sheen,
+      sheenColor: (src.color || new THREE.Color(0xffffff)).clone(),
+      sheenRoughness: 0.62,
+      ior: kind === 'ice' ? 1.31 : 1.5,
       vertexColors: src.vertexColors === true,
       alphaTest: src.alphaTest || 0,
       transparent: src.transparent === true,
       opacity: src.opacity ?? 1,
       side: src.side ?? THREE.FrontSide,
-      envMapIntensity: isGlass ? 1.9 : isMetal ? 1.35 : kind === 'ice' ? 1.6 : 0.85,
+      envMapIntensity: isGlass ? 2.1 : isMetal ? 1.95 : spec.env,
       emissive: src.emissive ? src.emissive.clone() : new THREE.Color(0x000000),
       emissiveIntensity: src.emissiveIntensity ?? 1.0,
       emissiveMap: src.emissiveMap || null,
@@ -3223,6 +3496,43 @@ function placeOnAssetSurface(parent, key, surfaceName, localX, localZ, scale = 1
 // web/assets/models/benchmarks/. These helpers keep the existing ENV register,
 // collider types and QA hooks while replacing primitive-only hero shells.
 // ---------------------------------------------------------------------------
+// The Hearthglow GLB's water butt was authored at local (-3.86, 0, -3.20): at
+// the wall-base height but just outside the stone foundation, so on the hill
+// slope it hovered beside the downspout. Move only that barrel's vertices
+// inward onto the plinth top (measured at y=0.635 there) where the downspout
+// already ends. Other oak/iron parts outside the barrel cylinder are untouched.
+function reseatHearthglowWaterButt(root, model) {
+  const shift = new THREE.Vector3(0.44, 0.635, 0.30);
+  const m = new THREE.Matrix4().copy(root.matrixWorld).invert();
+  const v = new THREE.Vector3(), q = new THREE.Quaternion(), wq = new THREE.Quaternion();
+  root.getWorldQuaternion(q);
+  const dw = shift.clone().applyQuaternion(q);
+  let moved = 0;
+  model.traverse((o) => {
+    if (!o.isMesh || !o.material) return;
+    const matName = o.material.name || '';
+    if (!/bench_cottage_(oak|forged_iron)$/.test(matName)) return;
+    const pos = o.geometry.attributes.position;
+    o.getWorldQuaternion(wq);
+    const localShift = dw.clone().applyQuaternion(wq.clone().invert());
+    let changed = false;
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld).applyMatrix4(m);
+      const radial = Math.hypot(v.x + 3.86, v.z + 3.20);
+      if (radial < 0.47 && v.y > -0.05 && v.y < 1.30) {
+        pos.setXYZ(i, pos.getX(i) + localShift.x, pos.getY(i) + localShift.y, pos.getZ(i) + localShift.z);
+        changed = true; moved++;
+      }
+    }
+    if (changed) {
+      pos.needsUpdate = true;
+      o.geometry.computeBoundingBox();
+      o.geometry.computeBoundingSphere();
+    }
+  });
+  return moved;
+}
+
 function heroCottage(x, z, ry, w, d, h) {
   // Levelled fieldstone foundation computed from the same dense 11x11
   // footprint used by the rest of the hamlet; the GLB's stone skirt reaches
@@ -3246,6 +3556,8 @@ function heroCottage(x, z, ry, w, d, h) {
   model.name = 'Hearthglow_Cottage_benchmark';
   g.add(model);
   scene.add(g);
+  g.updateMatrixWorld(true);
+  window.__hearthglowBarrelMoved = reseatHearthglowWaterButt(g, model);
   const hx = w * 0.5 + 0.25, hz = d * 0.5 + 0.25;
   const rec = envRegister({
     kind: 'cottage', zone: zoneAt(x, z), root: g, physics: 'static-solid', assetKey: 'heroCottage',
@@ -3374,8 +3686,11 @@ function addTerrainRibbon(name, points, width, opts = {}) {
     const nx = -tan.z, nz = tan.x;
     if (prev) walked += p.distanceTo(prev);
     prev = p.clone();
+    // Optional soft pointed ends so a short causeway melts into snow at its
+    // thresholds instead of stopping as an exposed rectangular patch.
+    const taperK = opts.taperEnds ? (0.12 + 0.88 * smooth(Math.min(1, Math.min(t, 1 - t) / 0.18))) : 1;
     for (const side of [-1, 1]) {
-      const px = p.x + nx * side * width * 0.5, pz = p.z + nz * side * width * 0.5;
+      const px = p.x + nx * side * width * 0.5 * taperK, pz = p.z + nz * side * width * 0.5 * taperK;
       const py = (opts.flatY !== undefined ? opts.flatY : sampler(px, pz)) + off;
       pos.push(px, py, pz);
       uv.push(side < 0 ? 0 : 1, walked / tile);
@@ -3390,14 +3705,17 @@ function addTerrainRibbon(name, points, width, opts = {}) {
   geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   geo.setIndex(idx);
   geo.computeVertexNormals();
-  const mat = new THREE.MeshStandardMaterial({
-    map: phase2GroundTexture(opts.kind || 'cobble'), roughness: opts.roughness ?? 0.9, metalness: opts.metalness ?? 0.0,
-    color: opts.color ?? 0xffffff, transparent: opts.opacity !== undefined && opts.opacity < 1, opacity: opts.opacity ?? 1,
-    depthWrite: !opts.opacity || opts.opacity >= 1, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
-    side: THREE.DoubleSide,
-  });
+  const isWater = opts.kind === 'water';
+  const mat = isWater
+    ? waterMaterial({ deep: opts.deep ?? 0x072b3c, shallow: opts.shallow ?? 0x2a8094, alpha: opts.opacity ?? 0.92, waveScale: opts.waveScale ?? 0.85, flow: opts.flow ?? 1.0, chop: 1.15, foam: 0.55 })
+    : new THREE.MeshStandardMaterial({
+      map: phase2GroundTexture(opts.kind || 'cobble'), roughness: opts.roughness ?? 0.9, metalness: opts.metalness ?? 0.0,
+      color: opts.color ?? 0xffffff, transparent: opts.opacity !== undefined && opts.opacity < 1, opacity: opts.opacity ?? 1,
+      depthWrite: !opts.opacity || opts.opacity >= 1, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+      side: THREE.DoubleSide,
+    });
   const mesh = new THREE.Mesh(geo, mat);
-  mesh.name = name; mesh.receiveShadow = true;
+  mesh.name = name; mesh.receiveShadow = !isWater; if (isWater) mesh.renderOrder = 3;
   scene.add(mesh);
   return mesh;
 }
@@ -3424,13 +3742,53 @@ function addTerrainPool(name, cx, cz, rx, rz, opts = {}) {
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   geo.setIndex(idx); geo.computeVertexNormals();
-  const mat = new THREE.MeshStandardMaterial({
-    map: phase2GroundTexture('water'), color: opts.color ?? 0x5f8268, roughness: opts.roughness ?? 0.24,
-    metalness: opts.metalness ?? 0.06, opacity: opts.opacity ?? 0.88, transparent: true, depthWrite: false,
-    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: THREE.DoubleSide,
+  // Swamp pools share the living-water shader, tuned slower and greener so
+  // they read as still peaty backwater instead of a flat painted sheet.
+  const mat = waterMaterial({
+    deep: 0x0b2627, shallow: 0x5b876d, alpha: opts.opacity ?? 0.9,
+    waveScale: 0.62, flow: 0.28, chop: 0.55, foam: 0.16,
   });
-  const mesh = new THREE.Mesh(geo, mat); mesh.name = name; mesh.receiveShadow = true; mesh.renderOrder = 2; scene.add(mesh);
+  const mesh = new THREE.Mesh(geo, mat); mesh.name = name; mesh.receiveShadow = false; mesh.renderOrder = 3; scene.add(mesh);
   return mesh;
+}
+
+// Grass and wildflowers are scattered before the Phase 2 brook and swamp are
+// built. Once those water shapes exist, part the instanced meadow cards inside
+// the wet beds so no blades or flowers grow out of the brook, pool or lobe.
+function clearMeadowVegetationFromWater() {
+  const w = window.__phase2WaterClear;
+  if (!w) return { grass: 0, flowers: 0 };
+  const inWater = (x, z) => {
+    if (w.brook && w.brook.length > 1 && nearestOnPolyline(x, z, w.brook).d < (w.brookWidth || 2.35) * 0.5 + 0.38) return true;
+    for (const c of [w.swamp, w.lobe]) {
+      if (!c) continue;
+      const dx = (x - c.x) / c.rx, dz = (z - c.z) / c.rz;
+      if (dx * dx + dz * dz < 1.04) return true;
+    }
+    return false;
+  };
+  const m = new THREE.Matrix4(), p = new THREE.Vector3();
+  const cleared = { grass: 0, flowers: 0 };
+  scene.traverse((o) => {
+    if (!o.isInstancedMesh || !(o.userData.grass || o.userData.flowers)) return;
+    let changed = false;
+    for (let i = 0; i < o.count; i++) {
+      m.fromArray(o.instanceMatrix.array, i * 16); p.setFromMatrixPosition(m);
+      // Also wear a small trodden clearing around the fireside terrace so the
+      // stone ring, logs and seated pair are readable instead of buried in
+      // waist-high cards.
+      // The fork signpost also gets a small swept clearance in the meadow wedge.
+      const atFire = Math.hypot(p.x - FIRE_SITE.x, p.z - FIRE_SITE.z) < 5.4;
+      const atSign = Math.hypot(p.x - 5, p.z - 62) < 2.9;
+      if (!inWater(p.x, p.z) && !atFire && !atSign) continue;
+      m.makeScale(0, 0, 0).setPosition(p);
+      o.setMatrixAt(i, m); changed = true;
+      cleared[o.userData.flowers ? 'flowers' : 'grass']++;
+    }
+    if (changed) o.instanceMatrix.needsUpdate = true;
+  });
+  window.__meadowWaterClearing = cleared;
+  return cleared;
 }
 
 function plantAuthoredFirs(items, snowy, lod = false) {
@@ -3697,6 +4055,188 @@ function buildTreehouseReal() {
     m.position.set(0, terrainAtFoot - 0.02, 0);
     scene.add(m);
 
+    // Fuller canopy pass. The authored crown consists of a handful of coarse
+    // faceted blobs skewered on bare stubs. A previous pass hid them under 62
+    // large smooth spheres, which traded faceting for a balloon-like silhouette.
+    // Instead, keep a small set of dark interior masses for volume and cover
+    // the crown with thousands of instanced, alpha-cut leaf sprays. The sprays
+    // break the silhouette into real foliage, catch the low sun on their
+    // outward-facing cards and still cost only two triangles apiece.
+    {
+      const crng = mulberry32(0x7EEA05E);
+      const CR = (a, b) => a + (b - a) * crng();
+      const leafGeo = new THREE.SphereGeometry(1, 12, 9);
+      const lp = leafGeo.attributes.position;
+      for (let i = 0; i < lp.count; i++) {
+        const x = lp.getX(i), y = lp.getY(i), z = lp.getZ(i);
+        const wob = 1 + 0.075 * Math.sin(x * 4.1 + y * 3.3 + z * 2.7) + 0.045 * Math.sin(x * 7.3 - z * 6.1 + y * 5.2);
+        lp.setXYZ(i, x * wob, y * wob, z * wob);
+      }
+      leafGeo.computeVertexNormals();
+
+      // Greyscale leaf-spray sprite (tinted per instance). A twig with paired
+      // pointed leaves, midribs and subtle shading reads as foliage rather than
+      // as a green rectangle, while alphaTest keeps the cutout crisp at range.
+      //
+      // The colour and coverage are painted on separate canvases and packed
+      // into a DataTexture. With an ordinary transparent CanvasTexture, mipmaps
+      // average the transparent black background into the leaf RGB; at hill
+      // distance that turned every spray into a near-black silhouette. Keeping
+      // full leaf colour under transparent texels means distant mips stay the
+      // right green.
+      const sprayCv = document.createElement('canvas');
+      const maskCv = document.createElement('canvas');
+      sprayCv.width = maskCv.width = 256;
+      sprayCv.height = maskCv.height = 256;
+      const sctx = sprayCv.getContext('2d');
+      const mctx = maskCv.getContext('2d');
+      sctx.fillStyle = 'rgb(218,218,218)'; sctx.fillRect(0, 0, 256, 256);
+      const drawLeaf = (ctx, mask, x, y, len, wid, ang, tone) => {
+        ctx.save();
+        ctx.translate(x, y); ctx.rotate(ang);
+        if (mask) {
+          ctx.fillStyle = '#ffffff';
+        } else {
+          const g = ctx.createLinearGradient(-wid, 0, wid, 0);
+          g.addColorStop(0, `rgb(${tone - 42},${tone - 42},${tone - 42})`);
+          g.addColorStop(0.48, `rgb(${tone},${tone},${tone})`);
+          g.addColorStop(1, `rgb(${tone - 26},${tone - 26},${tone - 26})`);
+          ctx.fillStyle = g;
+        }
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(wid, -len * 0.26, wid * 0.74, -len * 0.72, 0, -len);
+        ctx.bezierCurveTo(-wid * 0.74, -len * 0.72, -wid, -len * 0.26, 0, 0);
+        ctx.closePath(); ctx.fill();
+        if (!mask) {
+          ctx.strokeStyle = `rgba(${tone - 96},${tone - 96},${tone - 96},0.72)`;
+          ctx.lineWidth = 2.1; ctx.beginPath(); ctx.moveTo(0, -3); ctx.lineTo(0, -len + 5); ctx.stroke();
+          ctx.lineWidth = 1.1;
+          for (let k = 1; k < 5; k++) {
+            const yy = -len * (0.15 + k * 0.16);
+            ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(wid * 0.55, yy - len * 0.075);
+            ctx.moveTo(0, yy); ctx.lineTo(-wid * 0.55, yy - len * 0.075); ctx.stroke();
+          }
+        }
+        ctx.restore();
+      };
+      const drawTwig = (ctx, mask) => {
+        ctx.strokeStyle = mask ? '#ffffff' : 'rgb(92,82,62)';
+        ctx.lineWidth = 5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(128, 252); ctx.quadraticCurveTo(120, 148, 130, 42); ctx.stroke();
+      };
+      drawTwig(sctx, false); drawTwig(mctx, true);
+      const sprayLeaves = [
+        [128, 234, 62, 20, -1.08], [126, 228, 66, 20, 0.94],
+        [125, 194, 74, 23, -1.02], [126, 188, 72, 23, 1.05],
+        [125, 150, 78, 24, -0.95], [128, 145, 78, 24, 0.90],
+        [126, 108, 72, 22, -0.82], [130, 102, 70, 22, 0.76],
+        [128, 72, 56, 18, -0.55], [130, 68, 54, 18, 0.48],
+        [129, 44, 48, 15, 0.04],
+      ];
+      sprayLeaves.forEach((a, i) => {
+        const tone = 196 + (i % 3) * 17;
+        drawLeaf(sctx, false, a[0], a[1], a[2], a[3], a[4], tone);
+        drawLeaf(mctx, true, a[0], a[1], a[2], a[3], a[4], tone);
+      });
+      const srgb = sctx.getImageData(0, 0, 256, 256).data;
+      const malpha = mctx.getImageData(0, 0, 256, 256).data;
+      const sprayPixels = new Uint8Array(256 * 256 * 4);
+      for (let y = 0; y < 256; y++) {
+        for (let x = 0; x < 256; x++) {
+          const si = (y * 256 + x) * 4;
+          // DataTexture origin is bottom-left; flip so the twig grows upward.
+          const di = ((255 - y) * 256 + x) * 4;
+          sprayPixels[di] = srgb[si]; sprayPixels[di + 1] = srgb[si + 1];
+          sprayPixels[di + 2] = srgb[si + 2]; sprayPixels[di + 3] = malpha[si + 3];
+        }
+      }
+      const sprayTex = new THREE.DataTexture(sprayPixels, 256, 256, THREE.RGBAFormat);
+      sprayTex.colorSpace = THREE.SRGBColorSpace;
+      sprayTex.generateMipmaps = true;
+      sprayTex.minFilter = THREE.LinearMipmapLinearFilter;
+      sprayTex.magFilter = THREE.LinearFilter;
+      sprayTex.wrapS = sprayTex.wrapT = THREE.ClampToEdgeWrapping;
+      sprayTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      sprayTex.needsUpdate = true;
+      const sprayGeo = new THREE.PlaneGeometry(1, 1);
+      const sprayMat = new THREE.MeshStandardMaterial({
+        map: sprayTex, color: 0xffffff, alphaTest: 0.36, side: THREE.DoubleSide,
+        roughness: 0.9, metalness: 0, envMapIntensity: 0.3,
+        // A faint warm-green fill stands in for sunlight transmitted through
+        // thin leaves: the camera-facing side of the crown is backlit at dusk
+        // and would otherwise collapse to a near-black mass.
+        emissive: 0x1c3a1a, emissiveIntensity: 0.7,
+      });
+
+      const leafMats = [0x2c5230, 0x376335, 0x44743b].map((c) => new THREE.MeshStandardMaterial({
+        color: c, roughness: 0.94, metalness: 0, envMapIntensity: 0.22,
+      }));
+      const canopy = new THREE.Group(); canopy.name = 'treehouse_replace_canopy';
+      const centre = new THREE.Vector3(8.2, 53.2, 0.3);
+      // Dark inner masses only hint at depth between the sprays; they no longer
+      // define the silhouette.
+      for (let i = 0; i < 26; i++) {
+        const u = CR(-0.82, 0.88), ang = CR(0, Math.PI * 2), rad = CR(0.42, 0.76);
+        const sq = Math.sqrt(Math.max(0, 1 - u * u));
+        const px = centre.x + Math.cos(ang) * sq * 9.2 * rad;
+        const pz = centre.z + Math.sin(ang) * sq * 6.3 * rad;
+        const py = centre.y + u * 5.0 * rad - 0.6;
+        const cl = new THREE.Mesh(leafGeo, leafMats[i % leafMats.length]);
+        const s = CR(1.0, 1.75);
+        cl.position.set(px, py, pz);
+        cl.scale.set(s * CR(0.95, 1.2), s * CR(0.68, 0.9), s * CR(0.95, 1.2));
+        cl.rotation.set(CR(-0.3, 0.3), CR(0, Math.PI * 2), CR(-0.3, 0.3));
+        cl.castShadow = true; cl.receiveShadow = true;
+        canopy.add(cl);
+      }
+
+      const sprayCount = 6400;
+      const sprays = new THREE.InstancedMesh(sprayGeo, sprayMat, sprayCount);
+      sprays.name = 'treehouse_canopy_leaf_sprays';
+      sprays.frustumCulled = false;
+      const tints = [0x5f8a59, 0x6d9a60, 0x7ca96c, 0x8ab678, 0x9ac086, 0xabc992, 0xbdd09c, 0xcfc992];
+      const sm = new THREE.Matrix4(), sqQ = new THREE.Quaternion(), sqE = new THREE.Euler();
+      const spos = new THREE.Vector3(), sscale = new THREE.Vector3(), sNormal = new THREE.Vector3();
+      const zAxis = new THREE.Vector3(0, 0, 1), scolor = new THREE.Color();
+      for (let i = 0; i < sprayCount; i++) {
+        // Slightly flattened ellipsoid shell, with a wider drooping skirt and
+        // gaps that let the dark core and a few branches show through.
+        const u = CR(-0.94, 1), ang = CR(0, Math.PI * 2), rad = Math.pow(CR(0.72, 1.1), 0.72);
+        const sq = Math.sqrt(Math.max(0, 1 - u * u));
+        const ex = Math.cos(ang) * sq, ez = Math.sin(ang) * sq;
+        const R = CR(0.94, 1.08);
+        const px = centre.x + ex * 10.9 * rad * R;
+        const pz = centre.z + ez * 7.35 * rad * R;
+        const py = centre.y + u * 5.55 * rad * R + CR(-0.45, 0.45) - (u < 0 ? 0.35 : 0);
+        // Face mostly outward from the crown centre, with much random roll and
+        // tilt so the sun catches individual sprays at different angles.
+        sNormal.set(ex * 0.95 + CR(-0.42, 0.42), u * 0.86 + CR(-0.36, 0.4), ez * 0.95 + CR(-0.42, 0.42)).normalize();
+        sqQ.setFromUnitVectors(zAxis, sNormal);
+        sqE.set(0, 0, CR(0, Math.PI * 2));
+        sqQ.multiply(new THREE.Quaternion().setFromEuler(sqE));
+        const sc = CR(1.22, 2.2);
+        sscale.set(sc * CR(0.86, 1.18), sc * CR(0.86, 1.12), sc);
+        spos.set(px, py, pz);
+        sm.compose(spos, sqQ, sscale);
+        sprays.setMatrixAt(i, sm);
+        // Cool, darker greens on the underside/inner shell; warmer olive-gold
+        // on the sunlit upper rim.
+        const sunSide = Math.max(0, u * 0.62 + (-ex * 0.38 - ez * 0.3) * 0.45 + CR(-0.22, 0.22));
+        const ti = Math.max(0, Math.min(tints.length - 1, Math.floor(sunSide * tints.length + CR(-0.8, 1.3))));
+        scolor.setHex(tints[ti]).offsetHSL(CR(-0.012, 0.012), CR(-0.03, 0.03), CR(-0.025, 0.025));
+        sprays.setColorAt(i, scolor);
+      }
+      sprays.instanceMatrix.needsUpdate = true;
+      sprays.instanceColor.needsUpdate = true;
+      // The dark core masses cast the crown's ground shadow. The thin sprays
+      // stay out of the shadow pass, where thousands of alpha cards would cost
+      // more than the soft foliage shadow they would add.
+      sprays.castShadow = false; sprays.receiveShadow = false;
+      canopy.add(sprays);
+      scene.add(canopy);
+    }
+
     treehouseInfo = { x: m.position.x, y: m.position.y, z: m.position.z, scale: TH_SCALE, yaw: TH_YAW };
     const cs = Math.cos(TH_YAW), sn = Math.sin(TH_YAW);
     const toW = (lx, lz) => {
@@ -3706,6 +4246,15 @@ function buildTreehouseReal() {
     // solid trunk; the house itself is an OBB from deck height upward so the
     // visitor can still walk under the balcony.
     const trunkCol = addCircleCollider(0, 0, 5.2, baseY - 5, m.position.y + 16.1 * TH_SCALE, 'treehouse trunk');
+    // The root flare spreads well beyond the 5.2 m core. A wide, low collider
+    // covers just the ground-floor root bowl (up to stair-feet height) so a
+    // first-person camera can never enter the dark bark geometry, while every
+    // elevated stair/deck route stays above its top and remains walkable.
+    const rootCol = addCircleCollider(0, 0, 22.0, baseY - 5, baseY + 2.4, 'treehouse root flare');
+    // Ground walkers are kept outside the whole root/underside apron; a walker
+    // actually standing on a registered stair/deck surface bypasses this one
+    // flare collider (see resolveHorizontal) so every route stays open.
+    rootCol.treehouseFlare = true;
     const [hxw, hzw] = toW(-0.425, 1.275);
     const houseCol = addBoxCollider(
       hxw, hzw, 4.475 * TH_SCALE, 3.575 * TH_SCALE, TH_YAW,
@@ -3717,8 +4266,8 @@ function buildTreehouseReal() {
       support: { type: 'terrain', mode: 'stairs-foot', supportY: terrainAtFoot, foot: [footX, terrainAtFoot, footZ] },
       placement: { x: 0, z: 0, scale: TH_SCALE, yaw: TH_YAW, stairFootWorld: [footX, m.position.y, footZ] },
     });
-    thRec.colliderIds.push(trunkCol.id, houseCol.id);
-    trunkCol.envId = thRec.id; houseCol.envId = thRec.id;
+    thRec.colliderIds.push(trunkCol.id, houseCol.id, rootCol.id);
+    trunkCol.envId = thRec.id; houseCol.envId = thRec.id; rootCol.envId = thRec.id;
     thRec.qa.stairFoot = { world: [footX, m.position.y, footZ], terrain: terrainAtFoot, gap: m.position.y - terrainAtFoot };
     // The GLB contains the modelled stair/bridge/lookout geometry; these
     // surfaces are the matching walkable supports (not solid colliders).
@@ -3758,51 +4307,122 @@ function buildTreehouseReal() {
       g.add(s);
     }
   }
-  // Layered flame cards: additive teardrops of different widths/heights sway
-  // independently, so the campfire reads as living fire instead of a single
-  // orange pyramid.
-  const fcv = document.createElement('canvas');
-  fcv.width = 128; fcv.height = 256;
-  const fctx = fcv.getContext('2d');
-  const fgrad = fctx.createLinearGradient(0, 256, 0, 4);
-  fgrad.addColorStop(0.0, 'rgba(255,244,180,0.95)');
-  fgrad.addColorStop(0.22, 'rgba(255,204,86,0.95)');
-  fgrad.addColorStop(0.52, 'rgba(255,116,28,0.82)');
-  fgrad.addColorStop(0.82, 'rgba(222,52,10,0.38)');
-  fgrad.addColorStop(1.0, 'rgba(160,20,0,0)');
-  fctx.fillStyle = fgrad;
-  fctx.beginPath();
-  fctx.moveTo(64, 252);
-  fctx.bezierCurveTo(6, 224, 20, 136, 46, 86);
-  fctx.bezierCurveTo(56, 62, 56, 34, 68, 8);
-  fctx.bezierCurveTo(78, 60, 96, 96, 104, 148);
-  fctx.bezierCurveTo(116, 200, 104, 238, 64, 252);
-  fctx.closePath();
-  fctx.fill();
-  const flameTex = new THREE.CanvasTexture(fcv);
-  flameTex.colorSpace = THREE.SRGBColorSpace;
+  // Procedural flame tongues. Each crossed card runs a small turbulent shader:
+  // two scrolling fbm fields bend the plume, carve holes that rise and vanish,
+  // and ramp from a white-gold root through amber to a transparent red tip.
+  // This replaces the old opaque painted teardrops, which read as yellow
+  // cut-outs rather than fire.
+  const flameMaterial = (seed) => new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 }, uPhase: { value: seed * 9.17 }, uSeed: { value: seed },
+    },
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide, toneMapped: false,
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }`,
+    fragmentShader: `
+      precision highp float;
+      varying vec2 vUv;
+      uniform float uTime, uPhase, uSeed;
+      float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float noise(vec2 p) {
+        vec2 i = floor(p), f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+                   mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+      }
+      float fbm(vec2 p) {
+        float v = 0.0, a = 0.52;
+        for (int i = 0; i < 4; i++) { v += a * noise(p); p = p * 2.07 + vec2(7.3, 3.1); a *= 0.5; }
+        return v;
+      }
+      void main() {
+        vec2 uv = vUv;
+        float y = uv.y;
+        float t = uTime * 1.55 + uPhase;
+        // The plume bends with low-frequency turbulence that is strongest at
+        // the tip; flames lean and recover instead of pulsing symmetrically.
+        float bend = fbm(vec2(y * 2.3 - t * 0.42 + uSeed * 13.0, uSeed * 7.0 + t * 0.16)) - 0.5;
+        float x = (uv.x - 0.5) * 2.0 - bend * (0.24 + y * 0.78);
+        // Teardrop envelope: broad at the burning base, pinched, then tapered.
+        float w = mix(0.70, 0.03, smoothstep(0.02, 0.98, y)) * (0.88 + 0.12 * sin(y * 5.2 + uSeed * 4.0));
+        w *= smoothstep(0.0, 0.085, y);
+        float d = abs(x) / max(w, 0.001);
+        float body = smoothstep(1.0, 0.18, d);
+        // Upward-warped turbulence eats holes into the upper plume and makes
+        // the lower body lick and flicker.
+        float n = fbm(vec2(x * 2.35 + uSeed * 3.1, y * 3.6 - t * 2.55));
+        float fine = fbm(vec2(x * 5.2 - uSeed * 9.0, y * 7.4 - t * 4.1));
+        float flame = body + (n - 0.5) * (0.30 + y * 0.85) + (fine - 0.5) * 0.22;
+        float alpha = smoothstep(0.14, 0.80, flame);
+        alpha *= smoothstep(0.0, 0.055, y) * smoothstep(1.0, 0.72, y);
+        // Hot core is bright and pale; outer edges and tongues cool to orange
+        // and deep cherry. The bloom pass picks up only the hottest root.
+        float heat = smoothstep(0.30, 1.0, flame) * smoothstep(0.72, 0.12, y);
+        vec3 deep = vec3(0.82, 0.10, 0.008);
+        vec3 amber = vec3(0.98, 0.36, 0.03);
+        vec3 gold = vec3(1.0, 0.66, 0.18);
+        vec3 col = mix(deep, amber, smoothstep(0.16, 0.56, heat));
+        col = mix(col, gold, smoothstep(0.68, 1.0, heat));
+        col *= 0.84 + 0.34 * heat;
+        gl_FragColor = vec4(col * alpha, alpha * 0.82);
+      }`,
+  });
   const flameGroup = new THREE.Group();
   flameGroup.position.set(fx, 0.35, fz);
-  for (let i = 0; i < 10; i++) {
-    const w = rr(1.0, 2.3), h = rr(2.3, 5.0);
-    const mat = new THREE.MeshBasicMaterial({
-      map: flameTex, transparent: true, blending: THREE.AdditiveBlending,
-      depthWrite: false, side: THREE.DoubleSide, toneMapped: false,
-      color: new THREE.Color().setHSL(0.09 + rr(-0.015, 0.015), 1.0, 0.58 + rr(-0.05, 0.08)),
-    });
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
-    m.position.set(rr(-0.75, 0.75), h * 0.5 - 0.1, rr(-0.75, 0.75));
+  // A ring of smaller licked tongues around two taller central plumes, kept
+  // at character scale so the fire never towers over the people beside it.
+  for (let i = 0; i < 11; i++) {
+    const central = i < 2;
+    const w = central ? rr(1.02, 1.25) : rr(0.64, 0.98);
+    const h = central ? rr(1.7, 2.02) : rr(0.84, 1.5);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), flameMaterial(i * 0.173 + 0.07));
+    const a = i < 2 ? i * 2.1 : rnd() * Math.PI * 2;
+    const radius = central ? 0 : rr(0.16, 0.62);
+    m.position.set(Math.cos(a) * radius, h * 0.5 - 0.06, Math.sin(a) * radius);
     m.rotation.y = rnd() * Math.PI;
     m.userData.phase = rnd() * Math.PI * 2;
     m.userData.baseH = h;
     m.userData.baseX = m.position.x;
+    m.userData.baseY = m.position.y;
     flameGroup.add(m);
   }
   g.add(flameGroup);
   life.flames = flameGroup;
   life.flame = flameGroup;
-  const fl = new THREE.PointLight(0xff944a, 34, 34, 2);
-  fl.position.set(fx, 1.8, fz);
+  // Soft woodsmoke: normal-blended billboards that rise, spread and thin out
+  // above the flame tips. They are deliberately low-contrast so they read as
+  // drifting smoke against both the bright sky and the dark tree crown.
+  const smokeCv = document.createElement('canvas');
+  smokeCv.width = smokeCv.height = 128;
+  const smctx = smokeCv.getContext('2d');
+  const smgrad = smctx.createRadialGradient(64, 64, 3, 64, 64, 62);
+  smgrad.addColorStop(0, 'rgba(220,214,208,0.62)');
+  smgrad.addColorStop(0.42, 'rgba(188,182,180,0.32)');
+  smgrad.addColorStop(1, 'rgba(150,146,150,0)');
+  smctx.fillStyle = smgrad; smctx.fillRect(0, 0, 128, 128);
+  const smokeTex = new THREE.CanvasTexture(smokeCv);
+  smokeTex.colorSpace = THREE.SRGBColorSpace;
+  const smokeGroup = new THREE.Group();
+  smokeGroup.position.set(fx, 0, fz);
+  for (let i = 0; i < 9; i++) {
+    const sm = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: smokeTex, color: 0x81787a, transparent: true, opacity: 0.0,
+      depthWrite: false, fog: true, toneMapped: true,
+    }));
+    sm.userData.phase = i / 9 + rr(-0.035, 0.035);
+    sm.userData.drift = rr(-0.45, 0.55);
+    sm.userData.swirl = rr(0.2, 0.55);
+    smokeGroup.add(sm);
+  }
+  g.add(smokeGroup);
+  life.smoke = smokeGroup;
+  const fl = new THREE.PointLight(0xff8a3f, 24, 24, 2);
+  fl.position.set(fx, 1.55, fz);
   g.add(fl);
   life.fireLight = fl;
 
@@ -4047,15 +4667,28 @@ function buildPhase2Grass() {
         // Brook flows beneath the arch along the local Y direction.
         const across = (t, along = 0) => [bx + s * t + c * along, bz + c * t - s * along];
         const waterPts = [-13, -9, -5, -1.5, 1.5, 5, 9, 13].map((t) => across(t));
+        // Publish the real brook centreline so the previously scattered meadow
+        // cards can be cleared out of the water once the district is built.
+        window.__phase2WaterClear = { brook: waterPts.map((p) => [p[0], p[1]]), brookWidth: 2.35, swamp: null, lobe: null };
         addTerrainRibbon('phase2_grass_brook', waterPts, 2.35, { kind: 'water', offset: 0.07, opacity: 0.92, tile: 2.6, roughness: 0.24, metalness: 0.05 });
         for (const side of [-1, 1]) {
           addTerrainRibbon('phase2_grass_brook_bank_' + side, [-13, -8, -4, 0, 4, 8, 13].map((t) => across(t, side * 1.52)), 0.62, { kind: 'cobble', offset: 0.075, tile: 1.4 });
         }
-        // A few boulders and reeds dress the banks, kept off the walking line.
-        for (let i = 0; i < 8; i++) {
-          const t = -10.5 + i * 3.0, side = i % 2 ? 1 : -1, along = side * (1.85 + (i % 3) * 0.28);
+        // A few boulders dress the open brook banks. Keep them outside the
+        // bridge footprint (deck ±6.5 m, approaches ±8.15 m); boulders placed
+        // under the deck were completely hidden and read as missing props.
+        // The Phase 3 swamp boardwalk is later placed at the pool end of this
+        // same brook, so reserve a 3 m disc around its deterministic centre.
+        const swampPre = across(16.8);
+        let dockPreX = best.x - swampPre[0], dockPreZ = best.z - swampPre[1];
+        const dockPreL = Math.hypot(dockPreX, dockPreZ) || 1; dockPreX /= dockPreL; dockPreZ /= dockPreL;
+        const dockReserveX = swampPre[0] + dockPreX * (8.6 + 1.6), dockReserveZ = swampPre[1] + dockPreZ * (7.2 + 1.6);
+        const boulderTs = [-12.0, -10.4, -8.8, 8.8, 10.4, 12.0];
+        for (let i = 0; i < boulderTs.length; i++) {
+          const t = boulderTs[i], side = i % 2 ? 1 : -1, along = side * (1.85 + (i % 3) * 0.28);
           const [rx, rz] = across(t, along);
           if (nearestOnPolyline(rx, rz, TRAILS[0].points).d < 6 || nearestOnPolyline(rx, rz, TRAILS[1].points).d < 6) continue;
+          if (Math.hypot(rx - dockReserveX, rz - dockReserveZ) < 3.0) continue;
           placeGLB('rocksBig', rx, rz, r2(0.62, 1.05), r2(0, Math.PI * 2), { zone: 'hill', kind: 'phase2-brook-stone', profile: { physics: 'decorative-non-solid', collider: 'none', shape: 'circle', mode: 'rigid', embed: 0.46, contactKind: 'base', maxGapFactor: 0.03 }, placement: { phase2: true } });
         }
         summary.brook = true;
@@ -4077,6 +4710,10 @@ function buildPhase2Grass() {
           const [swampX, swampZ] = across(16.8);
           const rxS = 8.6, rzS = 7.2;
           summary.swamp = { x: +swampX.toFixed(2), z: +swampZ.toFixed(2), assets: [] };
+          if (window.__phase2WaterClear) {
+            window.__phase2WaterClear.swamp = { x: swampX, z: swampZ, rx: rxS, rz: rzS };
+            window.__phase2WaterClear.lobe = { x: swampX + 5.4, z: swampZ - 2.1, rx: 4.1, rz: 3.4 };
+          }
           addTerrainPool('phase3_swamp_pool', swampX, swampZ, rxS, rzS, { color: 0x526f5d, opacity: 0.90, offset: 0.065 });
           // A second small peaty pool lobe and wet mud apron, terrain-conforming.
           addTerrainPool('phase3_swamp_pool_lobe', swampX + 5.4, swampZ - 2.1, 4.1, 3.4, { color: 0x4e6959, opacity: 0.88, offset: 0.07 });
@@ -4178,6 +4815,9 @@ function buildPhase2Grass() {
       // otherwise fill the frame with a trunk at 2.7 m from the lens.
       if (Math.hypot(x + 34, z + 22) < 7.5) continue;
       if (Math.hypot(x, z) < 22) continue;
+      // No authored village tree pressed against a cottage facade: the old
+      // pine at (-77,-20) covered most of cottage 14's lit entrance.
+      if (ENV.records.some((rec) => rec.kind === 'cottage' && Math.hypot(rec.footprint.x - x, rec.footprint.z - z) < 13.5)) continue;
       // Preserve the open south-east foreground of the hill hero camera.
       if (x > 12 && z > 10 && Math.hypot(x, z) < 72) continue;
       const key = treeKeys[(summary.trees + tries) % treeKeys.length];
@@ -4237,7 +4877,7 @@ function buildPhase2Grass() {
 // Runs inside buildIce before spires/igloos/dressing are scattered, so those
 // finders automatically respect the new palace, bridge, statues and crystals.
 // ---------------------------------------------------------------------------
-function buildPhase2Ice(p, baseY) {
+function buildPhase2Ice(p, baseY, gateRec) {
   const summary = { palace: null, bridge: null, pavilion: null, statues: [], lanterns: [], crystals: [], obelisks: [] };
   window.__phase2IceSummary = summary;
   const R2 = mulberry32(0x1CEF2026);
@@ -4301,6 +4941,10 @@ function buildPhase2Ice(p, baseY) {
       return 0.42 + 4.80 * Math.pow(Math.max(0, Math.cos(Math.PI * ax / 16)), 1.55);
     };
     let chosen = null;
+    // The skybridge physically meets the gatehouse forecourt, so its own
+    // footprint is allowed to touch the gate block while it is sited. Every
+    // later scatter sees the gate as a solid blocker again.
+    gateRec.noPlacementBlock = true;
     for (const [lx, lz] of [[121, 21], [119, 20], [123, 23], [120, 18], [118, 24]]) {
       const [x, z] = W(lx, lz);
       const fp = { shape: 'obb', x, z, hx: halfLen + 0.25, hz: Math.max(halfWidth + 0.4, bInfo.hz * 0.84), rot: ry };
@@ -4313,6 +4957,7 @@ function buildPhase2Ice(p, baseY) {
       if (!trailOk) continue;
       chosen = { lx, lz, x, z }; break;
     }
+    gateRec.noPlacementBlock = false;
     if (chosen) {
       const e1 = terrainHeight(chosen.x - dirx * halfLen, chosen.z - dirz * halfLen);
       const e2 = terrainHeight(chosen.x + dirx * halfLen, chosen.z + dirz * halfLen);
@@ -4333,22 +4978,44 @@ function buildPhase2Ice(p, baseY) {
         const mid2 = [gateEnd[0] + dirx * 2.8, gateEnd[1] + dirz * 2.8];
         const linkA = [[palFront], [mid1], [palEnd]].map(([q]) => W(q[0], q[1]));
         const linkB = [[gateEnd], [mid2], [[gateEnd[0] * 0.35 + nearGate[0] * 0.65, gateEnd[1] * 0.35 + nearGate[1] * 0.65]], [nearGate]].map(([q]) => W(q[0], q[1]));
-        addTerrainRibbon('phase2_ice_causeway_palace', linkA, 2.35, { kind: 'frost', offset: 0.065, tile: 2.4 });
-        addTerrainRibbon('phase2_ice_causeway_gate', linkB, 2.35, { kind: 'frost', offset: 0.065, tile: 2.4 });
+        addTerrainRibbon('phase2_ice_causeway_palace', linkA, 2.35, { kind: 'frost', offset: 0.065, tile: 2.4, taperEnds: true });
+        addTerrainRibbon('phase2_ice_causeway_gate', linkB, 2.35, { kind: 'frost', offset: 0.065, tile: 2.4, taperEnds: true });
         // A frozen meltwater runnel passes beneath the high arch.
         const runnel = [-12, -8, -4, 0, 4, 8, 12].map((t) => W(chosen.lx + perpx * t, chosen.lz + perpz * t));
         addTerrainRibbon('phase2_ice_runnel', runnel, 2.9, { kind: 'water', offset: 0.05, opacity: 0.88, tile: 3.0, roughness: 0.24, metalness: 0.08 });
         // Four ice lanterns flank the bridge landings.
         for (const [end, sign, tagname] of [[palEnd, -1, 'palace-side lantern'], [gateEnd, 1, 'gate-side lantern']]) {
           for (const side of [-1, 1]) {
-            const lx = end[0] + perpx * side * (halfWidth + 2.15) + dirx * sign * 0.65;
-            const lz = end[1] + perpz * side * (halfWidth + 2.15) + dirz * sign * 0.65;
-            const lr = icePlace('Phase2_IceLantern', lx, lz, 0, {
-              scale: 1.06, footFrac: 0.52, colliderFactor: 0.82, mode: 'foundation', embed: 0.10,
-              allowedGap: 0.26, maxAllowedGap: 0.42, allowedPenetration: 0.28, margin: 0.25,
-              tag: tagname, role: 'bridge-lantern',
-            });
-            if (lr) summary.lanterns.push(lr);
+            const baseLx = end[0] + perpx * side * (halfWidth + 2.15) + dirx * sign * 0.65;
+            const baseLz = end[1] + perpz * side * (halfWidth + 2.15) + dirz * sign * 0.65;
+            // The diagonal bridge meets Frostgate asymmetrically, so one
+            // nominal gate-side flank falls inside the north tower. Swing that
+            // lantern to the matching open shoulder of the landing instead.
+            const shifts = [[0, 0], [-perpx * side * 6.0, -perpz * side * 6.0], [-perpx * side * 8.0, -perpz * side * 8.0], [dirx * sign * 2.5, dirz * sign * 2.5]];
+            let placedLr = null;
+            for (const [ox, oz] of shifts) {
+              const lr = icePlace('Phase2_IceLantern', baseLx + ox, baseLz + oz, 0, {
+                scale: 1.06, footFrac: 0.52, colliderFactor: 0.82, mode: 'foundation', embed: 0.10,
+                allowedGap: 0.26, maxAllowedGap: 0.42, allowedPenetration: 0.28, margin: 0.25,
+                tag: tagname, role: 'bridge-lantern',
+              });
+              if (lr) { summary.lanterns.push(lr); placedLr = lr; break; }
+            }
+            if (!placedLr) {
+              // Guaranteed clear shoulders around the gate landing, used only
+              // if the geometric flank candidates are all occupied.
+              // The missing gate-side flank falls to the north-west palace
+              // shoulder (negative lateral offset), balancing the pair.
+              const fallbackPts = sign === 1 ? [[111, 25], [122, 9], [123, 10]] : [[126, 22], [131, 22], [133, 24]];
+              for (const [flx, flz] of fallbackPts) {
+                const lr = icePlace('Phase2_IceLantern', flx, flz, 0, {
+                  scale: 1.06, footFrac: 0.52, colliderFactor: 0.82, mode: 'foundation', embed: 0.10,
+                  allowedGap: 0.26, maxAllowedGap: 0.42, allowedPenetration: 0.28, margin: 0.25,
+                  tag: tagname, role: 'bridge-lantern',
+                });
+                if (lr) { summary.lanterns.push(lr); break; }
+              }
+            }
           }
         }
       }
@@ -4357,37 +5024,38 @@ function buildPhase2Ice(p, baseY) {
 
   // 3. Palace forecourt statues flanking the approach and obelisks at the gate way.
   const court = (fwd, side) => [px + dirx * fwd + perpx * side, pz + dirz * fwd + perpz * side];
-  for (const [key, fwd, side, scale, tag] of [
-    ['Phase2_IceStatueSentinel', 10.3, -5.9, 0.94, 'Sentinel of the Rimecourt'],
-    ['Phase2_IceStatueOwl', 10.3, 5.9, 1.02, 'Frost Owl of the Gate'],
-    ['Phase2_IceStatueSentinel', 23.5, -7.8, 0.72, 'Way-Warden Sentinel'],
-    ['Phase2_IceStatueOwl', 23.5, 7.8, 0.78, 'Way-Watcher Owl'],
-  ]) {
-    const [lx, lz] = court(fwd, side);
-    const dx = 112 - lx, dz = 0 - lz;
-    const rec = icePlace(key, lx, lz, Math.atan2(-dx, -dz), {
-      scale, footFrac: 0.72, colliderFactor: 0.88, mode: 'foundation', embed: 0.12,
-      allowedGap: 0.30, maxAllowedGap: 0.5, allowedPenetration: 0.30, margin: 0.4,
-      tag, role: 'forecourt-statue',
-    });
-    if (rec) summary.statues.push(rec);
-  }
-  // two obelisks on the gate-side causeway shoulders
-  for (const side of [-1, 1]) {
-    // Flank the gate-side bridge landing, well clear of the gate passage and
-    // the canonical approach trail probes.
-    const baseEnd = bridgeGateEnd || [gateLx + 8.2, gateLz + 11.0];
+  // Four guardian statues, two on each side of the palace-to-gate axis. Local
+  // coordinates are explicit so the composition stays symmetric even where a
+  // diagonal bridge clips the naive mirrored positions.
+  const statueSpecs = [
+    { key: 'Phase2_IceStatueSentinel', pts: [[119, 32], [113, 32], [116, 32], [115, 29]], scale: 0.94, tag: 'Sentinel of the Rimecourt' },
+    { key: 'Phase2_IceStatueOwl', pts: [[129.44, 26.22], [131, 23], [118, 29], [132, 20]], scale: 1.02, tag: 'Frost Owl of the Gate' },
+    { key: 'Phase2_IceStatueSentinel', pts: [[115, 29], [118, 26], [116, 32], [119, 32]], scale: 0.72, tag: 'Way-Warden Sentinel' },
+    { key: 'Phase2_IceStatueOwl', pts: [[133, 24], [135, 25], [134, 27], [131, 23]], scale: 0.78, tag: 'Way-Watcher Owl' },
+  ];
+  for (const spec of statueSpecs) {
     let rec = null;
-    for (const [fwd, off, sc] of [[6.0, 6.3, 1.04], [8.2, 6.0, 1.0], [4.5, 8.6, 0.96]]) {
-      const lx = baseEnd[0] + dirx * fwd + perpx * side * off, lz = baseEnd[1] + dirz * fwd + perpz * side * off;
-      const dx = gateLx - lx, dz = gateLz - lz;
-      rec = icePlace('Phase2_IceMonumentObelisk', lx, lz, Math.atan2(-dx, -dz), {
-        scale: sc, footFrac: 0.72, colliderFactor: 0.88, mode: 'foundation', embed: 0.12,
-        allowedGap: 0.28, maxAllowedGap: 0.45, allowedPenetration: 0.28, margin: 0.35,
-        tag: 'Causeway rune obelisk', role: 'causeway-obelisk',
+    for (const [lx, lz] of spec.pts) {
+      const dx = 112 - lx, dz = 0 - lz;
+      rec = icePlace(spec.key, lx, lz, Math.atan2(-dx, -dz), {
+        scale: spec.scale, footFrac: 0.72, colliderFactor: 0.88, mode: 'foundation', embed: 0.12,
+        allowedGap: 0.30, maxAllowedGap: 0.5, allowedPenetration: 0.30, margin: 0.4,
+        tag: spec.tag, role: 'forecourt-statue',
       });
       if (rec) break;
     }
+    if (rec) summary.statues.push(rec);
+  }
+  // Two rune obelisks on opposite sides of the causeway: one on the open
+  // south-east gate landing shoulder, one on the north-west palace shoulder.
+  const obeliskSpecs = [[121.37, 5.65, 1.04, 112, 0], [114, 26, 1.0, 112, 0]];
+  for (const [lx, lz, sc, tx, tz] of obeliskSpecs) {
+    const dx = tx - lx, dz = tz - lz;
+    const rec = icePlace('Phase2_IceMonumentObelisk', lx, lz, Math.atan2(-dx, -dz), {
+      scale: sc, footFrac: 0.72, colliderFactor: 0.88, mode: 'foundation', embed: 0.12,
+      allowedGap: 0.28, maxAllowedGap: 0.45, allowedPenetration: 0.28, margin: 0.35,
+      tag: 'Causeway rune obelisk', role: 'causeway-obelisk',
+    });
     if (rec) summary.obelisks.push(rec);
   }
   // Optional garden pavilion on the palace flank.
@@ -5429,11 +6097,24 @@ function buildCandy() {
     const rec = placeProp(key, cand.lx, cand.lz, scale, rot, { clearance: 0.9, pathCheck: true });
     if (!rec) continue;
     const foods = FOOD_SETS[stallRecords.length % FOOD_SETS.length];
-    const zSlots = [-0.285, 0, 0.285];
-    for (let fi = 0; fi < 3; fi++) {
-      placeOnAssetSurface(rec, foods[fi], 'counter', 0, zSlots[fi], FOOD_SCALES[foods[fi]], R(-0.28, 0.28));
+    const zSlots = [-0.33, -0.17, 0, 0.17, 0.33];
+    for (let fi = 0; fi < zSlots.length; fi++) {
+      const food = foods[(fi + stallRecords.length) % foods.length];
+      const fsc = FOOD_SCALES[food] * (Math.abs(zSlots[fi]) > 0.3 ? 0.82 : 0.94);
+      const rotOff = fi < 3 ? R(-0.3, 0.3) : (fi === 3 ? 0.16 : -0.16);
+      try { placeOnAssetSurface(rec, food, 'counter', 0, zSlots[fi], fsc, rotOff); } catch {}
     }
     stallRecords.push(rec);
+  }
+
+  // The authored market awnings are single-sided in the source GLB; seen from
+  // the rear they vanished into "bare tables with wings". Render both sides.
+  for (const rec of stallRecords) {
+    rec.root.traverse((o) => {
+      if (!o.isMesh || !o.material) return;
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      for (const m of mats) { m.side = THREE.DoubleSide; m.needsUpdate = true; }
+    });
   }
 
   // --- carts, barrels, benches and street lanterns: deterministic clearance --
@@ -5457,7 +6138,9 @@ function buildCandy() {
     const a = R(0, Math.PI * 2), r = R(80.5, 86);
     const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
     if (Math.abs(Math.atan2(Math.sin(a - Math.PI), Math.cos(a - Math.PI))) < 0.28) continue;
-    const rec = placeProp('lantern', lx, lz, R(2.5, 2.95), -a, { clearance: 0.5, pathCheck: true });
+    // Lanterns stand on the raised candy paving; override the generic terrain
+    // embed so their plinths sit on the tier rather than 0.27 m inside it.
+    const rec = placeProp('lantern', lx, lz, R(2.5, 2.95), -a, { clearance: 0.5, pathCheck: true, profile: { embed: 0.01 } });
     if (rec) { lanternRecords.push(rec); i++; }
   }
   const benchRecords = [];
@@ -5745,6 +6428,7 @@ function buildIce() {
   const eyeMat = glowMat(C.iceGlow, 0x66e8ff, 2.3), warmMat = glowMat(C.warmGlow, 0xff9440, 2.1);
   const crags = [cragGeometry(1.3), cragGeometry(3.7), cragGeometry(5.9), cragGeometry(8.2)];
   const snowCrags = [cragGeometry(2.1, 24, 6, 0.24), cragGeometry(4.6, 24, 6, 0.24)];
+  const buttressMat = toon(0x4f7f9f, { roughness: 0.58, metalness: 0.04 });
   const add = (parent, geo, mat, x, y, z, sx = 1, sy = 1, sz = 1, ry = 0, rx = 0, rz = 0) => {
     const m = new THREE.Mesh(geo, mat);
     m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.set(rx, ry, rz);
@@ -5794,11 +6478,14 @@ function buildIce() {
       if (m.name === 'P4_Ice_WaterBed') {
         m.color.setHex(0x0b3247); m.vertexColors = false; m.roughness = 0.36; m.metalness = 0.04; m.envMapIntensity = 0.45; m.needsUpdate = true;
       } else if (m.name === 'P4_Ice_Water') {
-        // The illuminated exported water layer turns warm taupe in this scene's
-        // orange sun + bloom regardless of base colour. Use an unlit deep-teal
-        // water tone for the open leads (the glossy sheet/slush layer still
-        // supplies highlights); it stays cold blue under every light.
-        o.material = new THREE.MeshBasicMaterial({ color: 0x0a2c3e, fog: true, toneMapped: true });
+        // Open leads use the living-water shader: wind ripples, Fresnel sky
+        // reflection and sun glints instead of a flat dark-blue fill. The bed
+        // below stays visible through the slightly translucent surface.
+        o.material = waterMaterial({
+          deep: 0x031a2b, shallow: 0x135f78, alpha: 0.9,
+          waveScale: 0.58, flow: 0.62, chop: 1.0, foam: 0.2,
+        });
+        o.renderOrder = 4;
       }
     });
     lakeGroup.add(pm); lakeGroup.userData.assetKey = poolKey;
@@ -5937,6 +6624,18 @@ function buildIce() {
     const mm = phase2TemplateClone(authMountain).clone(true);
     mm.position.set(-14, 0, -6); mountainGroup.add(mm);
     mountainGroup.userData.assetKey = authMountain;
+    // Lift the authored deep-ice / froststone maps out of near-black so the
+    // carved mountain mass reads as glacial blue rock like the frostgate and
+    // palace walls, while keeping the snow patches and runes untouched.
+    mm.traverse((o) => {
+      if (!o.isMesh || !o.material) return;
+      const mat = o.material, nm = mat.name || '';
+      if (!/deep_ice|froststone|glacial|basalt/i.test(nm)) return;
+      if (mat.color) mat.color.setRGB(0.86, 1.0, 1.16);
+      if (mat.emissive) { mat.emissive.setHex(0x22455e); mat.emissiveIntensity = 0.42; }
+      mat.roughness = Math.min(0.82, (mat.roughness ?? 0.5) + 0.08);
+      mat.needsUpdate = true;
+    });
   } else {
     add(mountainGroup, crags[0], ice, -14, peakH * 0.5, -6, 46, peakH, 46);
     add(mountainGroup, snowCrags[0], snow, -14, peakH - 23, -6, 31, 48, 31);
@@ -5956,6 +6655,10 @@ function buildIce() {
     noPlacementBlock: true, complex: true, overlapGroup: 'ice-mountain', placement: { peakH: authMountain ? 115 : peakH, localX: -14, localZ: -6 },
   });
   mountainCol.envId = mountainRec.id;
+  // The authored mountain is far wider than its 42 m foot collider. Reserve
+  // its full visible mass for placement so golems, igloos, snowmen and crystal
+  // scatters cannot end up buried inside its flanks.
+  ENV.exclusions.push({ id: 'ice:mountain-mass', label: 'Ice mountain mass', footprint: { shape: 'circle', x: p.x - 14, z: p.z - 6, r: 60 } });
   if (authMountain) {
     mountainCol.yMin = Math.max(mountainCol.yMin, mountainRec.bounds.min.y - 1.4);
     mountainCol.yMax = Math.min(mountainCol.yMax, mountainRec.bounds.max.y + 1.5);
@@ -5970,11 +6673,11 @@ function buildIce() {
   for (let i = 0; i < stairSteps; i++) {
     const xc = 96 - ((i + 0.5) / stairSteps) * 68;
     const topY = 0.15 + ((96 - xc) / 68) * 39.85;
-    add(stairGroup, G.box, i % 2 ? white : toon(0xdfeef9), xc, topY - 0.25, -6, 1.02, 0.5, 8.4);
+    add(stairGroup, G.box, i % 2 ? white : toon(0xdfeef9), xc, topY - 0.25, -6, 1.02, 0.5, 12.8);
   }
-  add(stairGroup, G.box, ice, 62, 19.28, -6, 78.4, 1.6, 8.4, 0, 0, Math.atan2(39.85, -68));
-  add(stairGroup, G.box, white, 20.1, 39.4, -6, 16.2, 1.2, 10.0);
-  add(stairGroup, G.box, toon(0xdfeef9), 20.1, 40.03, -6, 15.6, 0.08, 9.4);
+  add(stairGroup, G.box, ice, 62, 19.28, -6, 78.4, 1.6, 12.8, 0, 0, Math.atan2(39.85, -68));
+  add(stairGroup, G.box, white, 20.1, 39.4, -6, 16.2, 1.2, 13.0);
+  add(stairGroup, G.box, toon(0xdfeef9), 20.1, 40.03, -6, 15.6, 0.08, 12.4);
   for (const [px, pz] of [[12.4, -10.6], [12.4, -1.4], [27.6, -10.6], [27.6, -1.4]]) {
     add(stairGroup, G.box, ice, px, 40.8, pz, 0.55, 1.7, 0.55);
   }
@@ -5982,23 +6685,46 @@ function buildIce() {
   for (let i = 5; i < stairSteps; i += 8) {
     const xc = 96 - ((i + 0.5) / stairSteps) * 68;
     const topY = 0.15 + ((96 - xc) / 68) * 39.85;
-    for (const pz of [-10.05, -1.95]) add(stairGroup, G.box, ice, xc, topY + 0.55, pz, 0.34, 1.1, 0.34);
+    for (const pz of [-12.1, 0.1]) add(stairGroup, G.box, ice, xc, topY + 0.55, pz, 0.34, 1.1, 0.34);
+  }
+  // Carved blue-ice piers carry the long ramp from below. Each has a broad
+  // foot, a narrower capital that penetrates 0.35 m into the slab soffit, and
+  // a matching solid collider so nobody can walk through its base.
+  const buttressCols = [];
+  for (let i = 0; i < 5; i++) {
+    const xc = [86, 72, 58, 44, 32][i];
+    const topY = 0.15 + ((96 - xc) / 68) * 39.85;
+    const groundRel = terrainHeight(p.x + xc, p.z - 6) - baseY;
+    const topTarget = topY - 0.9;
+    const h = topTarget - groundRel;
+    if (h < 1.0) continue;
+    const sx = 4.6, sz = 6.4;
+    // Shear so the cap is parallel to the tread slope (39.85 / 68).
+    const capGeo = buttressGeometry(1.2 + i * 2.1, -(39.85 / 68) * sx / h);
+    const buttress = add(stairGroup, capGeo, buttressMat, xc, groundRel + h * 0.5, -6, sx, h, sz, 0);
+    buttress.userData.iceButtress = true;
+    // Collision follows the taper of the ramp: at the downhill edge of the
+    // broad foot the slab is ~2.5 m lower, so stop the solid proxy that far
+    // below the central capital to keep the walkable ramp unambiguous.
+    const bc = addBoxCollider(p.x + xc, p.z - 6, 4.3, 6.0, 0, baseY - 0.25, baseY + topTarget - 2.8, 'ice stair buttress');
+    if (bc) { bc.userData = { ...(bc.userData || {}), stairButtress: true }; buttressCols.push(bc); }
   }
   iceStairInfo = { x: p.x, z: p.z, baseY };
-  const caveCol = addBoxCollider(p.x + 11.6, p.z - 6, 0.9, 5.2, 0, baseY + 39, baseY + 42.4, 'ice cave threshold');
+  const caveCol = addBoxCollider(p.x + 11.6, p.z - 6, 0.9, 6.4, 0, baseY + 39, baseY + 42.4, 'ice cave threshold');
   const stairRec = reg(stairGroup, 'ice-stair', {
-    physics: 'walkable-surface', footprint: { shape: 'obb', x: p.x + 52, z: p.z - 6, hx: 41, hz: 5.2, rot: 0 },
-    support: { type: 'frozen-stair', mode: 'ramp+landing', supportY: baseY + 0.15, localRamp: { x0: 96, x1: 28, z: -6, halfWidth: 4.2, y0: 0.15, y1: 40.0 }, landing: { x0: 12, x1: 28.2, z0: -11, z1: -1, y: 40.0 } },
-    colliderIds: [caveCol?.id].filter(Boolean), noPlacementBlock: true, complex: true, placement: { steps: stairSteps },
+    physics: 'walkable-surface', footprint: { shape: 'obb', x: p.x + 52, z: p.z - 6, hx: 41, hz: 6.6, rot: 0 },
+    support: { type: 'frozen-stair', mode: 'ramp+landing', supportY: baseY + 0.15, localRamp: { x0: 96, x1: 28, z: -6, halfWidth: 6.4, y0: 0.15, y1: 40.0 }, landing: { x0: 12, x1: 28.2, z0: -12.4, z1: 0.4, y: 40.0 } },
+    colliderIds: [caveCol?.id, ...buttressCols.map((c) => c.id)].filter(Boolean), noPlacementBlock: true, complex: true, placement: { steps: stairSteps },
   });
   if (caveCol) caveCol.envId = stairRec.id;
+  for (const bc of buttressCols) bc.envId = stairRec.id;
   ENV.walkables.push({
     type: 'walkable-surface', id: 'ice:stair-ramp', family: 'ice-stair', ownerId: stairRec.id,
-    ramp: { ax: p.x + 96, az: p.z - 6, bx: p.x + 28, bz: p.z - 6, halfWidth: 4.2, y0: baseY + 0.15, y1: baseY + 40.0 }, kind: 'ramp',
+    ramp: { ax: p.x + 96, az: p.z - 6, bx: p.x + 28, bz: p.z - 6, halfWidth: 6.4, y0: baseY + 0.15, y1: baseY + 40.0 }, kind: 'ramp',
   });
   ENV.walkables.push({
     type: 'walkable-surface', id: 'ice:stair-landing', family: 'ice-stair', ownerId: stairRec.id,
-    rect: { x0: p.x + 12, x1: p.x + 28.2, z0: p.z - 11, z1: p.z - 1, localY: 40.0, baseY }, kind: 'platform',
+    rect: { x0: p.x + 12, x1: p.x + 28.2, z0: p.z - 12.4, z1: p.z + 0.4, localY: 40.0, baseY }, kind: 'platform',
   });
 
   // --- curtain wall ring ----------------------------------------------------
@@ -6054,7 +6780,7 @@ function buildIce() {
   }
   const gateRec = reg(gateGroup, 'ice-gatehouse', {
     footprint: { shape: 'obb', x: p.x + gateX, z: p.z, hx: 7.2, hz: 24.0, rot: 0 },
-    colliderIds: gateCols.map((c) => c.id), noPlacementBlock: true, complex: true,
+    colliderIds: gateCols.map((c) => c.id), noPlacementBlock: false, complex: true,
     placement: {
       localX: gateX, innerPiers: 8.2, outerTowers: 16.55, clearHalfWidth: 4.6,
       benchmark: true, asset: 'Frostgate_Gatehouse.glb',
@@ -6070,19 +6796,23 @@ function buildIce() {
 
   // Phase 2: palace way, ceremonial bridge, statues and authored crystal groves.
   // Runs before spire/igloo/lantern scatter so every later finder avoids them.
-  buildPhase2Ice(p, baseY);
+  buildPhase2Ice(p, baseY, gateRec);
 
   // --- spires: inside courtyard + outside wall skyline ----------------------
   const spireRecords = [];
   const spireSpecs = [];
   const phase2SpireKeys = ['Phase2_IceCrystalSpireA', 'Phase2_IceCrystalSpireB', 'Phase2_IceCrystalArch', 'Phase2_IceCrystalCluster'].filter((k) => MODELS[k]);
-  for (let i = 0; i < 8; i++) spireSpecs.push({ angle: 1.28 + i * 0.65, rMin: 64, rMax: 82, zone: 'inner' });
+  // Courtyard spires occupy the open east/south arcs, leaving the west mass
+  // for the mountain-castle and the south-east basin for the lake.
+  for (const angle of [0.35, 0.85, 1.35, 1.85, 2.35, 2.75, 4.25, 4.95]) spireSpecs.push({ angle, rMin: 64, rMax: 82, zone: 'inner' });
   for (let i = 0; i < 5; i++) spireSpecs.push({ angle: 1.45 + i * 1.05, rMin: 132, rMax: 148, zone: 'outer' });
   for (let si = 0; si < spireSpecs.length; si++) {
     const spec = spireSpecs[si];
-    for (let attempt = 0; attempt < 8; attempt++) {
+    for (let attempt = 0; attempt < 42; attempt++) {
       const a = spec.angle + R(-0.12, 0.12), r = R(spec.rMin, spec.rMax);
       const x = Math.cos(a) * r, z = Math.sin(a) * r;
+      // A crystal spire must not grow through the frozen lake / open water.
+      if (insideIceLake(x, z)) continue;
       const sr = R(10, 16.5), h = R(38, 74);
       const fp = { shape: 'circle', x: p.x + x, z: p.z + z, r: sr * 0.92 };
       if (nearTrail(p.x + x, p.z + z, sr * 0.8 + 0.8)) continue;
@@ -6130,7 +6860,7 @@ function buildIce() {
   const colonies = [{ x: 46, z: -34 }, { x: -46, z: 42 }, { x: 12, z: 62 }, { x: -70, z: -30 }];
   for (let ci = 0; ci < colonies.length; ci++) {
     const col = colonies[ci];
-    for (let k = 0, tries = 0; k < 6 && tries < 50; tries++) {
+    for (let k = 0, tries = 0; k < 6 && tries < 180; tries++) {
       const a = R(0, Math.PI * 2), rd = Math.sqrt(rng()) * 11;
       const x = col.x + Math.cos(a) * rd, z = col.z + Math.sin(a) * rd;
       const s = R(1.15, 1.75);
@@ -6219,11 +6949,13 @@ function buildIce() {
 
   // --- igloo camps: real domes with entry tunnels, individually grounded ----
   const iglooRecords = [];
-  const campAngles = [0.7, 1.95, 3.3, 4.55, 5.7];
+  // Camps ring every side of the courtyard except the mountain's west mass
+  // (angle ≈3.5) and the lake basin in the south-east.
+  const campAngles = [0.7, 1.55, 2.25, 5.1, 5.7];
   for (let ci = 0; ci < 5; ci++) {
-    const cRad = R(54, 82);
+    const cRad = R(58, 84);
     const ccx = Math.cos(campAngles[ci]) * cRad, ccz = Math.sin(campAngles[ci]) * cRad;
-    for (let k = 0, tries = 0; k < 3 && tries < 40; tries++) {
+    for (let k = 0, tries = 0; k < 3 && tries < 180; tries++) {
       const a = R(0, Math.PI * 2), rd = R(0, 14);
       const x = ccx + Math.cos(a) * rd, z = ccz + Math.sin(a) * rd;
       const s = R(2.2, 3.1);
@@ -6266,19 +6998,26 @@ function buildIce() {
   const lanternRecords = [];
   const iceTrail = TRAILS[1];
   for (const side of [-1, 1]) {
-    for (let k = 0; k < 6; k++) {
-      const pt = polylinePoint(iceTrail.points, 0.78 + k * 0.034);
-      const off = (7.7 + (k % 2) * 0.35) * side;
+    // Walk the whole snowfield approach in ~10 m steps, alternating offsets.
+    // Each station tries a few shoulder offsets so the lake, carved basin and
+    // Frostgate never leave the run short of its ten authored replacements.
+    for (let k = 0; k < 9; k++) {
+      const pt = polylinePoint(iceTrail.points, 0.78 + k * 0.024);
+      for (const extra of [0, 1.6, -1.0, 3.0, -2.2, 0.8]) {
+      const off = (7.7 + (k % 2) * 0.35 + extra) * side;
       const wx = pt.x + pt.nx * off, wz = pt.z + pt.nz * off;
       const lx = wx - p.x, lz = wz - p.z;
       if (Math.hypot(lx, lz) > 238) continue;
+      // Never plant a trail lantern in the open lake, on a floe or in a carved
+      // basin: the walk surface there is ice/water, not ground for a timber foot.
+      if (insideIceLake(lx, lz)) continue;
       if (nearestOnPolyline(wx, wz, iceTrail.points).d < 6.9) continue;
       const fp = { shape: 'circle', x: wx, z: wz, r: 0.55 };
       if (!clearPlacement(fp, { margin: 0.5, path: false, full: true }).ok) continue;
       const h = 6.2 + R(-.6, .8);
       // Seat trail lanterns on the actual local ground. Most stand on the flat
       // shelf (baseY), but the Phase 4 pool basin lowers a few edge positions.
-      const lanternGroundY = terrainHeight(wx, wz);
+      const lanternGroundY = Math.max(terrainHeight(wx, wz), baseY + 0.12);
       const lg = new THREE.Group();
       lg.position.set(lx, lanternGroundY - baseY - 0.10, lz);
       g.add(lg);
@@ -6313,6 +7052,8 @@ function buildIce() {
       rec.qa.ground = { contactKind: 'pole', contactPlaneY: lanternGroundY - .12, gapMax: 0, penetrationMax: .12, relief: 0, sampleCount: 9, allowedGap: .04, allowedPenetration: .4 };
       if (lanternKey) { rec.assetKey = lanternKey; rec.phase2 = { key: lanternKey, tag: 'authored approach lantern replacement', authored: true, triangles: getAssetStats(lanternKey) }; }
       lanternRecords.push(rec);
+      break;
+      }
     }
   }
 
@@ -6347,7 +7088,9 @@ function buildIce() {
     // Skip an angle if it coincides with a wall crown tower (i % 5 === 0).
     const segAcc = Math.round((a / (Math.PI * 2)) * 60);
     if (segAcc % 5 === 0) continue;
-    const wx = p.x + Math.cos(a) * 109.25, wz = p.z + Math.sin(a) * 109.25;
+    // Inward bracket end (local x = -0.55) meets the authored wall's outer
+    // face at r≈106.95; the lantern itself hangs outward at r≈108.3.
+    const wx = p.x + Math.cos(a) * 107.50, wz = p.z + Math.sin(a) * 107.50;
     const hg = new THREE.Group();
     hg.position.set(wx, wallTopY + 0.18, wz);
     hg.rotation.y = -a;
@@ -6362,7 +7105,7 @@ function buildIce() {
     const rec = reg(hg, 'ice-hanging-lantern', {
       physics: 'decorative-non-solid', footprint: { shape: 'circle', x: wx, z: wz, r: 1.15 },
       support: { type: 'wall-bracket', assetId: iceWallRec.id, bracketY: wallTopY, lanternPivotY: wallTopY + 0.15 },
-      noPlacementBlock: true, placement: { angle: a, wallRadius: 109.25, scale: 2.2 },
+      noPlacementBlock: true, placement: { angle: a, wallRadius: 107.50, scale: 2.2 },
     });
     rec.assetKey = 'lanternHang';
     rec.qa.support = { attachedTo: iceWallRec.id, bracketOverlap: true, hung: true };
@@ -6377,9 +7120,10 @@ function buildIce() {
       if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < 0.3) continue;
       const segAcc = Math.round((a / (Math.PI * 2)) * 60);
       if (segAcc % 5 === 0) continue;
-      // The authored wall module's outer face reaches r≈108.1, so banners
-      // hang just proud of that face (not embedded in the wall thickness).
-      const wx = p.x + Math.cos(a) * 109.05, wz = p.z + Math.sin(a) * 109.05;
+      // Raycast against the authored wall modules puts their outer face at
+      // r≈106.9. The banner is 0.77 m deep, so centre it at r≈107.70 to put
+      // its back against the stone instead of floating 1.3 m out in the air.
+      const wx = p.x + Math.cos(a) * 107.70, wz = p.z + Math.sin(a) * 107.70;
       const by = baseY + 19.45;
       const bg = new THREE.Group(); bg.position.set(wx, by, wz);
       bg.rotation.y = Math.atan2(-Math.cos(a), -Math.sin(a)); // cloth front +Y -> radial outward
@@ -6390,7 +7134,7 @@ function buildIce() {
         root: bg, kind: 'ice-wall-banner', assetKey: 'Phase3_IceBanner', zone: 'ice', physics: 'decorative-non-solid',
         footprint: { shape: 'circle', x: wx, z: wz, r: 0.95 }, noPlacementBlock: true,
         support: { type: 'wall-bracket', assetId: iceWallRec.id, bracketY: by, mode: 'hanging-banner' },
-        placement: { angle: a, wallRadius: 109.05, phase3: true, scale: 1.0 },
+        placement: { angle: a, wallRadius: 107.70, phase3: true, scale: 1.0 },
       });
       rec.phase3 = { key: 'Phase3_IceBanner', tag: 'authored heraldic wall banner', authored: true };
       bannerRecords.push(rec);
@@ -6456,7 +7200,11 @@ function dressWorld() {
   for (let i = 0, tries = 0; i < 8 && tries < 180; tries++) {
     const a = (i / 8) * TAU + 0.3 + R(-0.14, 0.14);
     const r = R(98, 162);
-    const rec = tryGLB('gnarled', Math.cos(a) * r, Math.sin(a) * r, R(1.6, 2.7), R(0, TAU), { clearance: 1.3 });
+    const gx = Math.cos(a) * r, gz = Math.sin(a) * r;
+    // Keep the huge gnarled hero trees well off the cottage facades and door
+    // approaches; one previously stood directly in front of cottage 14.
+    if (ENV.records.some((rec) => rec.kind === 'cottage' && Math.hypot(rec.footprint.x - gx, rec.footprint.z - gz) < 21)) continue;
+    const rec = tryGLB('gnarled', gx, gz, R(1.6, 2.7), R(0, TAU), { clearance: 1.3 });
     if (rec) { gnarledRecords.push(rec); i++; }
   }
 
@@ -6503,6 +7251,9 @@ function dressWorld() {
       const wx = pt.x + pt.nx * off, wz = pt.z + pt.nz * off;
       const cp = nearestOnPolyline(wx, wz, candyTrail.points);
       if (cp.d < candyTrail.halfWidth + 3.1) continue;
+      // Striped canes line the country approach outside the walls; inside the
+      // city the terracotta lanes belong to the authored lamps and planters.
+      if (Math.hypot(wx - WORLD.candy.x, wz - WORLD.candy.z) < 103) continue;
       tryGLB(k % 3 === 0 ? 'caneGreen' : 'caneRed', wx, wz, R(4.3, 5.1), -Math.atan2(pt.tz, pt.tx) + R(-0.12, 0.12), {
         clearance: 0.5, pathCheck: false,
       });
@@ -6558,6 +7309,547 @@ function dressWorld() {
   };
 }
 
+// ===========================================================================
+// AMBIENT LIFE & HAND-PLACED SMALL DETAILS
+// ===========================================================================
+// Purely decorative atmosphere layered on top of the audited environment:
+// warmly lit trail lanterns, a hand-painted fork signpost, a picnic on the
+// meadow, bunting and balloons on Candy's main street, butterflies and
+// fireflies around the hill, campfire sparks, drifting ice-crystal motes and
+// snow flurries over the Ice Kingdom. These objects are not ENV colliders;
+// every ground placement is either off the trail or clearance-tested, so the
+// walkable world and its navigation audits are unchanged.
+function buildAmbientDressing() {
+  const rng = mulberry32(0xA11B1E5);
+  const R = (a, b) => a + (b - a) * rng();
+  const TAU = Math.PI * 2;
+  const amb = {
+    lanterns: [], butterflies: [], balloons: [], poles: 0, flags: 0,
+    polesWorld: [], flagMinClearance: Infinity,
+    fireflies: null, fireflyData: null, sparks: null, snow: null, iceGlints: null, iceGlintData: null,
+  };
+  life.ambient = amb;
+
+  const softDot = (inner, outer) => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 64;
+    const ctx = cv.getContext('2d');
+    const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, inner); g.addColorStop(0.38, outer); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 64, 64);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+  };
+  const warmDot = softDot('rgba(255,248,220,1)', 'rgba(255,196,112,0.62)');
+  const sparkDot = softDot('rgba(255,246,214,1)', 'rgba(255,132,42,0.70)');
+  const coolDot = softDot('rgba(244,253,255,1)', 'rgba(160,230,255,0.62)');
+  const fireflyDot = softDot('rgba(250,255,210,1)', 'rgba(190,255,120,0.62)');
+  const snowDot = softDot('rgba(255,255,255,1)', 'rgba(224,244,255,0.52)');
+
+  const woodMat = toon(C.timber);
+  const woodDark = toon(0x3d2b1d);
+  const stoneMat = toon(C.rock);
+  const ironMat = toon(0x3b3a3d);
+  const goldMat = toon(0xc9a13a);
+  const warmLamp = glowMat(0xffe1a0, 0xff8f3a, 2.4);
+  const coolLamp = glowMat(0xc7f1ff, 0x5fdcff, 2.2);
+  const shadow = (m, cast = true, recv = true) => { m.castShadow = cast; m.receiveShadow = recv; return m; };
+  const add = (parent, geo, mat, x, y, z, sx = 1, sy = 1, sz = 1, ry = 0, rx = 0, rz = 0) => {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.set(rx, ry, rz);
+    shadow(m); parent.add(m); return m;
+  };
+
+  // --- 1. Warm lanterns along both approach trails -------------------------
+  // Positioned just outside the canonical trail clearance, alternating sides.
+  // Each lantern is clearance-tested against every registered object so it
+  // never pokes through a cottage, fir or stall.
+  for (const tr of TRAILS) {
+    const len = polylinePoint(tr.points, 1).progress ? (() => {
+      let s = 0; for (let i = 0; i < tr.points.length - 1; i++) s += Math.hypot(tr.points[i + 1][0] - tr.points[i][0], tr.points[i + 1][1] - tr.points[i][1]); return s;
+    })() : 1;
+    let side = 1, n = 0;
+    for (let d = 34; d < len - 16; d += 42) {
+      const t = d / len;
+      const pt = polylinePoint(tr.points, t);
+      side = -side;
+      let placed = false;
+      for (const extra of [0, 1.6, -1.2, 3.0]) {
+        const off = tr.halfWidth + 3.55 + extra;
+        const x = pt.x + pt.nx * off * side, z = pt.z + pt.nz * off * side;
+        // Trail lanterns belong on the country approach, never on Candy's
+        // lamp-lined main street inside the city wall. Stop their run at the
+        // gate threshold (local city radius 98 m).
+        if (Math.hypot(x - WORLD.candy.x, z - WORLD.candy.z) < 98) continue;
+        if (Math.hypot(x - WORLD.ice.x, z - WORLD.ice.z) < 98) continue;
+        // No trail lantern in the frozen lake or on a carved basin: these are
+        // ground posts, not posts that wade through open water.
+        if (insideIceLake(x - WORLD.ice.x, z - WORLD.ice.z)) continue;
+        // Do not plant a lamp against a cotton-candy tree trunk (the canopy
+        // footprint is much wider than the trunk the clearance test sees).
+        if (ENV.records.some((rec) => /cotton/i.test(rec.kind) && Math.hypot(rec.footprint.x - x, rec.footprint.z - z) < 3.0)) continue;
+        const fp = { shape: 'circle', x, z, r: 0.5 };
+        if (!clearPlacement(fp, { margin: 0.4, path: true, full: true }).ok) continue;
+        // Seat the stone foot on the lowest ground under its disc so the base
+        // is embedded on slopes rather than hovering over the downhill edge.
+        let y = groundUnder(x, z, 0.38);
+        if (Math.hypot(x - WORLD.ice.x, z - WORLD.ice.z) < 246) y = Math.max(y, terrainHeight(WORLD.ice.x, WORLD.ice.z) + 0.12);
+        // Cool lanterns only once the trail is actually on the Ice snowfield
+        // (the same 245 m shelf radius the terrain uses), not on green hills
+        // that merely fall inside the wider district-clearance zone.
+        const cold = Math.hypot(x - WORLD.ice.x, z - WORLD.ice.z) < 246;
+        // The Ice approach already carries ten authored crystal lanterns along
+        // the trail; no extra ambient copies, which doubled into a lantern mob.
+        if (cold) continue;
+        const g = new THREE.Group();
+        g.position.set(x, y, z);
+        // Face the lamp arm across the trail toward the walker.
+        g.rotation.y = Math.atan2(-pt.nx * side, -pt.nz * side);
+        add(g, G.cylLow, stoneMat, 0, 0.14, 0, 0.31, 0.28, 0.31);
+        add(g, G.box, woodMat, 0, 1.5, 0, 0.16, 2.55, 0.16);
+        add(g, G.box, woodDark, 0, 2.76, 0.27, 0.11, 0.11, 0.68);
+        add(g, G.box, woodDark, 0.16, 2.58, 0.55, 0.06, 0.31, 0.06);
+        add(g, G.box, woodDark, -0.16, 2.58, 0.55, 0.06, 0.31, 0.06);
+        add(g, G.box, cold ? coolLamp : warmLamp, 0, 2.35, 0.55, 0.25, 0.34, 0.25);
+        add(g, G.coneLow, ironMat, 0, 2.58, 0.55, 0.27, 0.18, 0.27);
+        add(g, G.sphere, goldMat, 0, 2.7, 0.55, 0.055, 0.075, 0.055);
+        scene.add(g);
+        amb.lanterns.push(g);
+        placed = true; n++; break;
+      }
+      if (!placed) continue;
+    }
+    amb["lanterns_" + tr.id] = n;
+  }
+
+  // --- 2. Painted wayfinder on the wedge of meadow between the two trails ---
+  // The fork itself is at (0,50). The sign stands symmetrically south of it
+  // in the open meadow wedge at (5,62), off both trail beds and trees, facing north toward the hill so a walker
+  // leaving the treehouse reads "Candy" to the left and "Ice" to the right.
+  {
+    // Clear of the willow at (-2.2,63.4) and both trail beds; confirmed by a
+    // full-record clearance search in the current build.
+    const found = { x: 5, z: 62, y: groundUnder(5, 62, 0.8) };
+    {
+      const sg = new THREE.Group();
+      sg.position.set(found.x, found.y, found.z);
+      add(sg, G.cylLow, stoneMat, 0, 0.12, 0, 0.6, 0.24, 0.6);
+      add(sg, G.cylLow, woodMat, 0, 1.75, 0, 0.15, 3.3, 0.15);
+      add(sg, G.coneLow, woodDark, 0, 3.46, 0, 0.26, 0.24, 0.26);
+      const targets = [
+        { label: 'Candy Kingdom', color: '#ffc1d6', dx: WORLD.candy.x - found.x, dz: WORLD.candy.z - found.z, y: 3.04 },
+        { label: 'Ice Kingdom', color: '#bfe9ff', dx: WORLD.ice.x - found.x, dz: WORLD.ice.z - found.z, y: 2.48 },
+      ];
+      // Both boards face north toward the hill. From that approach Candy lies
+      // to the left and Ice to the right, and the arrow flips accordingly.
+      const faceYaw = Math.PI;
+      const rightX = Math.cos(faceYaw), rightZ = -Math.sin(faceYaw);
+      for (const tg of targets) {
+        const board = new THREE.Group();
+        board.rotation.y = faceYaw;
+        const arrowRight = (tg.dx * rightX + tg.dz * rightZ) > 0;
+        const cv = document.createElement('canvas'); cv.width = 512; cv.height = 128;
+        const ctx = cv.getContext('2d');
+        ctx.clearRect(0, 0, 512, 128);
+        // Board body is inset so a contrasting dark arrow can protrude
+        // clearly beyond its edge; the label is centred inside the body.
+        ctx.fillStyle = 'rgba(34,20,20,.30)'; ctx.beginPath(); ctx.roundRect(42, 13, 434, 108, 22); ctx.fill();
+        ctx.fillStyle = tg.color; ctx.beginPath(); ctx.roundRect(40, 8, 428, 104, 22); ctx.fill();
+        ctx.strokeStyle = 'rgba(70,36,30,.55)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(43, 11, 422, 98, 19); ctx.stroke();
+        ctx.beginPath();
+        if (arrowRight) { ctx.moveTo(448, 30); ctx.lineTo(508, 61); ctx.lineTo(448, 92); }
+        else { ctx.moveTo(60, 30); ctx.lineTo(4, 61); ctx.lineTo(60, 92); }
+        ctx.closePath(); ctx.fillStyle = 'rgba(54,29,25,.88)'; ctx.fill();
+        ctx.fillStyle = '#2e1915'; ctx.font = '600 48px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(tg.label, 254, 62);
+        const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        const face = new THREE.Mesh(new THREE.PlaneGeometry(2.05, 0.51), new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.78, metalness: 0.0, side: THREE.DoubleSide }));
+        face.position.set(arrowRight ? 1.38 : -1.38, tg.y, 0.17); face.castShadow = true;
+        board.add(face);
+        board.position.set(0, 0, 0);
+        sg.add(board);
+      }
+      scene.add(sg);
+      amb.signpost = { x: +found.x.toFixed(2), z: +found.z.toFixed(2) };
+    }
+  }
+
+  // --- 3. A picnic laid out in the open foreground meadow -------------------
+  // Fixed to (24,25): clear of the treehouse bounds (max x 24.9, max z 17.3),
+  // both trails, the fireside terrace and every registered solid. Visible
+  // from the default hill view and under open sky rather than the stairwell.
+  {
+    const site = { x: 24, z: 25, y: 0 };
+    const cs = []; for (let ix = -2; ix <= 2; ix += 2) for (let iz = -2; iz <= 2; iz += 2) cs.push(terrainHeight(site.x + ix, site.z + iz));
+    // Seat the basket and cushions on the highest sampled ground so they
+    // never sink into an uphill edge; the cloth still follows every vertex.
+    site.y = Math.max(...cs);
+    if (site) {
+      const g = new THREE.Group();
+      g.position.set(site.x, site.y + 0.05, site.z);
+      g.rotation.y = 0.32; // basket toward the hill, cushions toward the viewer
+      // Part the tall meadow grass and flowers around the blanket so the
+      // picnic reads as a little clearing rather than poking through blades.
+      {
+        const cosC = Math.cos(g.rotation.y), sinC = Math.sin(g.rotation.y);
+        const tmpM = new THREE.Matrix4(), tmpP = new THREE.Vector3();
+        scene.traverse((o) => {
+          if (!o.isInstancedMesh || !(o.userData.grass || o.userData.flowers)) return;
+          const arr = o.instanceMatrix.array, pad = o.userData.flowers ? 0.12 : 0.28;
+          for (let i = 0; i < o.count; i++) {
+            tmpM.fromArray(arr, i * 16); tmpP.setFromMatrixPosition(tmpM);
+            const dx = tmpP.x - site.x, dz = tmpP.z - site.z;
+            const lx = dx * cosC - dz * sinC, lz = dx * sinC + dz * cosC;
+            if (Math.abs(lx) < 3.3 * 0.5 + pad && Math.abs(lz) < 2.45 * 0.5 + pad) {
+              tmpM.makeScale(0, 0, 0).setPosition(tmpP);
+              o.setMatrixAt(i, tmpM);
+            }
+          }
+          o.instanceMatrix.needsUpdate = true;
+        });
+      }
+      // Gingham cloth that conforms to the slope instead of hovering as a plane.
+      const gc = document.createElement('canvas'); gc.width = gc.height = 128;
+      const gx = gc.getContext('2d'); gx.fillStyle = '#f8ead6'; gx.fillRect(0, 0, 128, 128);
+      gx.fillStyle = 'rgba(214,74,78,.72)'; for (let i = 0; i < 128; i += 32) { gx.fillRect(i, 0, 16, 128); gx.fillRect(0, i, 128, 16); }
+      gx.fillStyle = 'rgba(214,74,78,.35)'; for (let i = 0; i < 128; i += 32) for (let j = 0; j < 128; j += 32) gx.fillRect(i, j, 16, 16);
+      const gtex = new THREE.CanvasTexture(gc); gtex.wrapS = gtex.wrapT = THREE.RepeatWrapping; gtex.repeat.set(2.2, 1.7); gtex.colorSpace = THREE.SRGBColorSpace; gtex.anisotropy = 4;
+      const cw = 3.3, cd = 2.45, NX = 8, NZ = 6, pos = [], uv = [], idx = [];
+      const cosR = Math.cos(g.rotation.y), sinR = Math.sin(g.rotation.y);
+      for (let iz = 0; iz <= NZ; iz++) for (let ix = 0; ix <= NX; ix++) {
+        const lx = (ix / NX - 0.5) * cw, lz = (iz / NZ - 0.5) * cd;
+        const wx = site.x + lx * cosR + lz * sinR, wz = site.z - lx * sinR + lz * cosR;
+        pos.push(lx, terrainHeight(wx, wz) + 0.055 - (site.y + 0.05), lz);
+        uv.push(ix / NX, iz / NZ);
+      }
+      for (let iz = 0; iz < NZ; iz++) for (let ix = 0; ix < NX; ix++) {
+        const a = iz * (NX + 1) + ix, b = a + 1, c = a + NX + 1, d = c + 1;
+        idx.push(a, c, b, b, c, d);
+      }
+      const cgeo = new THREE.BufferGeometry();
+      cgeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      cgeo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+      cgeo.setIndex(idx); cgeo.computeVertexNormals();
+      const cloth = new THREE.Mesh(cgeo, new THREE.MeshStandardMaterial({ map: gtex, roughness: 0.94, metalness: 0, side: THREE.DoubleSide }));
+      cloth.receiveShadow = true; g.add(cloth);
+      // Woven basket with a handle, a folded napkin and a pair of cushions.
+      const wicker = toon(0xa86b3d), wickerDark = toon(0x6e4529), linen = toon(0xf4e5ce);
+      // Local ground height under a point on the cloth, relative to the group.
+      // Each item is seated on this so nothing floats above the sloping blanket.
+      const clothY = (lx, lz) => terrainHeight(site.x + lx * cosR + lz * sinR, site.z - lx * sinR + lz * cosR) - site.y + 0.025;
+      add(g, G.box, wicker, -0.78, clothY(-0.78, -0.42) + 0.22, -0.42, 0.78, 0.44, 0.52, 0.22);
+      add(g, G.box, wickerDark, -0.78, clothY(-0.78, -0.42) + 0.46, -0.42, 0.82, 0.08, 0.56, 0.22);
+      add(g, new THREE.TorusGeometry(1, 0.1, 8, 20), wickerDark, -0.78, clothY(-0.78, -0.42) + 0.5, -0.42, 0.31, 0.38, 0.28, 0.22, 0, Math.PI / 2);
+      add(g, G.box, linen, -0.56, clothY(-0.56, -0.36) + 0.51, -0.36, 0.45, 0.035, 0.38, 0.5, 0, 0.18, 0.05);
+      add(g, G.box, toon(0xe9b45c), 0.75, clothY(0.75, 0.32) + 0.085, 0.32, 0.62, 0.17, 0.62, 0.25);
+      add(g, G.box, toon(0xcf7f8e), 0.03, clothY(0.03, 0.58) + 0.08, 0.58, 0.6, 0.16, 0.58, -0.3);
+      // Two little plates, a round loaf and a red apple.
+      const plateMat = toon(0xf7f0e4);
+      add(g, G.cyl, plateMat, 0.85, clothY(0.85, -0.28) + 0.03, -0.28, 0.27, 0.035, 0.27);
+      add(g, G.cyl, plateMat, 0.28, clothY(0.28, -0.45) + 0.03, -0.45, 0.24, 0.035, 0.24);
+      add(g, G.sphere, toon(0xc98a4c), 0.85, clothY(0.85, -0.28) + 0.15, -0.28, 0.2, 0.15, 0.18);
+      add(g, G.sphere, toon(0xd94a45), 0.28, clothY(0.28, -0.45) + 0.135, -0.45, 0.115, 0.115, 0.115);
+      add(g, G.cylLow, woodDark, 0.28, clothY(0.28, -0.45) + 0.26, -0.45, 0.018, 0.1, 0.018, 0, 0, 0.25);
+      scene.add(g);
+      amb.picnic = { x: +site.x.toFixed(2), z: +site.z.toFixed(2) };
+    }
+  }
+
+  // --- 4. Butterflies in the meadow ----------------------------------------
+  {
+    const wingGeo = new THREE.PlaneGeometry(0.3, 0.25);
+    wingGeo.rotateX(-Math.PI / 2);
+    const palette = [0xffd27a, 0xf5a6c8, 0xf7efe0, 0x9ed7ff, 0xffb07a, 0xd6b3ff];
+    for (let i = 0; i < 18; i++) {
+      const a = R(0, TAU), r = R(20, 108);
+      const bx = Math.cos(a) * r, bz = Math.sin(a) * r;
+      // Stay over open meadow, not under the treehouse stairs or roof.
+      if (nearTrail(bx, bz, 2.5) || (bx > -16 && bx < 29 && bz > -16 && bz < 23)) { i--; continue; }
+      // Do not seed a butterfly inside a cottage, tree trunk, rock or well;
+      // its looping flight radius is up to 2.4 m, so reserve a 3.2 m disc.
+      let blocked = false;
+      for (const rec of ENV.records) {
+        if (rec.physics === 'decorative-non-solid' || !rec.footprint) continue;
+        if (footprintsOverlap({ shape: 'circle', x: bx, z: bz, r: 3.2 }, rec.footprint, 0.2)) { blocked = true; break; }
+      }
+      if (blocked) { i--; continue; }
+      const gy = groundUnder(bx, bz, 1.2);
+      const col = palette[i % palette.length];
+      const wm = new THREE.MeshStandardMaterial({ color: col, roughness: 0.82, metalness: 0, emissive: new THREE.Color(col), emissiveIntensity: 0.16, side: THREE.DoubleSide });
+      const g = new THREE.Group();
+      const left = new THREE.Group(), right = new THREE.Group();
+      const lw = new THREE.Mesh(wingGeo, wm); lw.position.x = -0.16; left.add(lw);
+      const rw = new THREE.Mesh(wingGeo, wm); rw.position.x = 0.16; right.add(rw);
+      const body = new THREE.Mesh(G.cylLow, toon(0x3a2a25)); body.scale.set(0.035, 0.26, 0.035); body.rotation.x = Math.PI / 2; body.position.z = 0.02; g.add(left, right, body);
+      g.userData = { bx, bz, by: gy + R(1.2, 2.6), r: R(0.9, 2.4), speed: R(0.5, 1.1), phase: R(0, TAU), wing: R(8, 13), left, right, s: R(0.75, 1.15) };
+      g.scale.setScalar(g.userData.s);
+      scene.add(g); amb.butterflies.push(g);
+    }
+  }
+
+  // --- 5. Fireflies around the fireside terrace and lower meadow -----------
+  {
+    const n = 110, pos = new Float32Array(n * 3), data = [];
+    for (let i = 0, tries = 0; i < n && tries < 4000; tries++) {
+      let bx, bz;
+      if (i < 55) { const a = R(0, TAU), r = R(6, 28); bx = FIRE_SITE.x + Math.cos(a) * r; bz = FIRE_SITE.z + Math.sin(a) * r; }
+      else { const a = R(0, TAU), r = R(18, 96); bx = Math.cos(a) * r; bz = Math.sin(a) * r; }
+      // Outside the treehouse footprint and its stair/lookout apron.
+      if (bx > -15 && bx < 28 && bz > -15 && bz < 21) continue;
+      // Keep firefly clouds in open air, not inside cottages, trunks or rocks.
+      let blocked = false;
+      for (const rec of ENV.records) {
+        if (rec.physics === 'decorative-non-solid' || !rec.footprint) continue;
+        if (footprintsOverlap({ shape: 'circle', x: bx, z: bz, r: 1.8 }, rec.footprint, 0.1)) { blocked = true; break; }
+      }
+      if (blocked) continue;
+      const by = groundUnder(bx, bz, 1.2) + R(0.7, 3.6);
+      pos[i * 3] = bx; pos[i * 3 + 1] = by; pos[i * 3 + 2] = bz;
+      data.push({ bx, by, bz, ph: R(0, TAU), sp: R(0.35, 0.9), rx: R(0.4, 1.6), ry: R(0.3, 0.8), rz: R(0.4, 1.6) });
+      i++;
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xd8ff9e, map: fireflyDot, size: 0.5, sizeAttenuation: true, transparent: true, opacity: 0.88, depthWrite: false, blending: THREE.AdditiveBlending, fog: true }));
+    pts.frustumCulled = false; scene.add(pts);
+    amb.fireflies = pts; amb.fireflyData = data;
+  }
+
+  // --- 6. Campfire sparks rising and fading above the flames ---------------
+  {
+    const n = 64, pos = new Float32Array(n * 3), data = [];
+    for (let i = 0; i < n; i++) {
+      data.push({ ph: R(0, 1), sp: R(0.14, 0.34), rx: R(-1.1, 1.1), rz: R(-1.1, 1.1), sway: R(0, TAU) });
+      pos[i * 3] = FIRE_SITE.x; pos[i * 3 + 1] = FIRE_SITE.y + 1; pos[i * 3 + 2] = FIRE_SITE.z;
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xffc070, map: sparkDot, size: 0.3, sizeAttenuation: true, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending, fog: true }));
+    pts.frustumCulled = false; pts.visible = life.fireOn; scene.add(pts);
+    amb.sparks = pts; amb.sparkData = data;
+  }
+
+  // --- 7. Candy main street: striped bunting poles, pennant garlands and
+  //        helium balloons. Built in the district's local frame so the
+  //        street's stepped floor datum is respected exactly. -----------------
+  {
+    const c = WORLD.candy, baseY = terrainHeight(c.x, c.z);
+    const cg = new THREE.Group(); cg.position.set(c.x, baseY, c.z); scene.add(cg);
+    const flagCols = [0xffd166, 0xff8fab, 0x8fd9c4, 0xa7c7ff, 0xfff0d0, 0xc9a7ff, 0xffb07a];
+    const flagPos = [], bulbPos = [];
+    const poleCols = [toon(C.candyCream), toon(C.candyRose), toon(C.candyMint)];
+    const floorAt = (lx, lz) => candyFloorLocal(lx, lz);
+    const poleTop = 5.55;
+    let pairs = 0;
+    for (let lx = -98; lx <= -43.5 && pairs < 7; lx += 4.4) {
+      for (const sideOffset of [0, 0.8, -0.8]) {
+        if (pairs >= 7) break;
+        const lz = 4.9 + sideOffset;
+        let ok = true;
+        for (const s of [-1, 1]) {
+          const wx = c.x + lx, wz = c.z + lz * s;
+          if (!clearPlacement({ shape: 'circle', x: wx, z: wz, r: 0.38 }, { margin: 0.38, path: false, full: true }).ok) { ok = false; break; }
+        }
+        if (!ok) continue;
+        for (const s of [-1, 1]) {
+          const zz = lz * s, fy = floorAt(lx, zz);
+          add(cg, G.cylLow, poleCols[(pairs + (s > 0 ? 0 : 1)) % poleCols.length], lx, fy + poleTop * 0.5, zz, 0.095, poleTop, 0.095);
+          add(cg, G.sphere, glowMat(0xffe1a0, 0xff8f3a, 1.9), lx, fy + poleTop + 0.08, zz, 0.17, 0.2, 0.17);
+          add(cg, G.sphere, toon(C.candyCream), lx, fy + 0.08, zz, 0.26, 0.11, 0.26);
+          amb.polesWorld.push({ x: +(c.x + lx).toFixed(2), z: +(c.z + zz).toFixed(2), baseY: +(baseY + fy).toFixed(2), topY: +(baseY + fy + poleTop).toFixed(2), laneOffset: +Math.abs(zz).toFixed(2) });
+        }
+        // Catenary swag between the two poles, crossing above the walk lane.
+        const A = [-0.0, floorAt(lx, lz) + poleTop - 0.28, lz], B = [0.0, floorAt(lx, -lz) + poleTop - 0.28, -lz];
+        const flagsOnLine = 12;
+        for (let k = 0; k < flagsOnLine; k++) {
+          const t = (k + 0.5) / flagsOnLine;
+          const z = A[2] + (B[2] - A[2]) * t;
+          const sag = Math.sin(Math.PI * t) * 1.05 + 0.08;
+          const y = A[1] + (B[1] - A[1]) * t - sag;
+          flagPos.push({ x: lx + 0.02, y, z, rot: Math.PI / 2, color: flagCols[(k + pairs * 2) % flagCols.length] });
+          // Lowest fabric edge above the stepped street floor: must clear a
+          // visitor's head comfortably (poles/garlands are never eye-level).
+          amb.flagMinClearance = Math.min(amb.flagMinClearance, y - 0.44 - floorAt(lx, z));
+          if (k % 2 === 0) bulbPos.push({ x: lx, y: y + 0.07, z: z + (t < 0.5 ? 0.22 : -0.22) });
+        }
+        // Thin rope line following the swag (a tube of 14 straight segments).
+        const rope = toon(0x6e4f35);
+        const segs = 14;
+        for (let k = 0; k < segs; k++) {
+          const t0 = k / segs, t1 = (k + 1) / segs;
+          const z0 = A[2] + (B[2] - A[2]) * t0, z1 = A[2] + (B[2] - A[2]) * t1;
+          const y0 = A[1] + (B[1] - A[1]) * t0 - Math.sin(Math.PI * t0) * 1.05;
+          const y1 = A[1] + (B[1] - A[1]) * t1 - Math.sin(Math.PI * t1) * 1.05;
+          const dz = z1 - z0, dy = y1 - y0, L = Math.hypot(dz, dy);
+          const m = add(cg, G.cylLow, rope, lx, (y0 + y1) * 0.5, (z0 + z1) * 0.5, 0.026, L, 0.026);
+          m.rotation.x = Math.atan2(dz, dy);
+        }
+        pairs++;
+        break;
+      }
+    }
+    if (flagPos.length) {
+      const tri = new THREE.BufferGeometry();
+      tri.setAttribute('position', new THREE.Float32BufferAttribute([0, 0.02, 0, 0, -0.44, 0, 0.5, -0.21, 0], 3));
+      tri.setIndex([0, 1, 2]); tri.computeVertexNormals();
+      const fm = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.78, metalness: 0, side: THREE.DoubleSide });
+      const inst = new THREE.InstancedMesh(tri, fm, flagPos.length);
+      const dummy = new THREE.Object3D(), col = new THREE.Color();
+      flagPos.forEach((f, i) => {
+        dummy.position.set(f.x, f.y, f.z); dummy.rotation.set(0, f.rot, 0); dummy.scale.setScalar(1.0); dummy.updateMatrix();
+        inst.setMatrixAt(i, dummy.matrix); inst.setColorAt(i, col.setHex(f.color));
+      });
+      inst.instanceMatrix.needsUpdate = true; if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
+      inst.castShadow = false; cg.add(inst); amb.flags = flagPos.length;
+    }
+    if (bulbPos.length) {
+      const bg = new THREE.SphereGeometry(0.07, 8, 6);
+      const bm = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.5, 0.78), toneMapped: false });
+      const inst = new THREE.InstancedMesh(bg, bm, bulbPos.length);
+      const dummy = new THREE.Object3D();
+      bulbPos.forEach((b, i) => { dummy.position.set(b.x, b.y, b.z); dummy.updateMatrix(); inst.setMatrixAt(i, dummy.matrix); });
+      inst.instanceMatrix.needsUpdate = true; cg.add(inst);
+    }
+    amb.poles = pairs;
+    amb.bulbs = bulbPos.length;
+
+    // Helium balloons tied beside the market lane.
+    const balloonCols = [0xff9fbe, 0xffd36e, 0x92dcc7, 0xa9c2ff, 0xd2a6ff, 0xffb184];
+    const balloonCands = [[-96.0, 7.2], [-92.4, -7.0], [-86.4, 6.9], [-82.0, -7.1], [-73.0, 7.2], [-66.5, -7.0], [-58.6, 7.2], [-52.4, -7.0], [-48.0, 7.1]];
+    let bi = 0;
+    for (const [lx, lz] of balloonCands) {
+      if (bi >= 9) break;
+      const wx = c.x + lx, wz = c.z + lz;
+      if (!clearPlacement({ shape: 'circle', x: wx, z: wz, r: 0.42 }, { margin: 0.3, path: false, full: true }).ok) continue;
+      const fy = floorAt(lx, lz), h = R(4.2, 5.3);
+      const color = balloonCols[bi % balloonCols.length];
+      const bm = new THREE.MeshStandardMaterial({ color, roughness: 0.22, metalness: 0.02, emissive: new THREE.Color(color), emissiveIntensity: 0.12, envMapIntensity: 0.85 });
+      const g = new THREE.Group(); g.position.set(lx, fy, lz);
+      const str = add(g, G.cylLow, toon(0xf3e7d5), 0, h * 0.5, 0, 0.012, h, 0.012); str.castShadow = false;
+      add(g, G.coneLow, bm, 0, h + 0.02, 0, 0.11, 0.16, 0.11, 0, Math.PI);
+      const b = add(g, G.sphere, bm, 0, h + 0.6, 0, 0.52, 0.66, 0.52); b.rotation.z = R(-0.12, 0.12);
+      add(g, G.sphere, toon(C.candyCream), 0.16, 0.06, 0.12, 0.19, 0.09, 0.19).castShadow = false;
+      g.userData = { baseY: fy, phase: R(0, TAU), speed: R(0.55, 1.0) };
+      cg.add(g); amb.balloons.push(g); bi++;
+    }
+  }
+
+  // --- 8. Ice-crystal glints hovering over the frozen lake and snow flurries
+  //        across the whole Ice shelf. ---------------------------------------
+  {
+    const p = WORLD.ice, baseY = terrainHeight(p.x, p.z);
+    const lakeX = p.x + 155, lakeZ = p.z - 92, n = 84, pos = new Float32Array(n * 3), data = [];
+    for (let i = 0; i < n; i++) {
+      const a = R(0, TAU), r = R(8, 56);
+      const x = lakeX + Math.cos(a) * r, z = lakeZ + Math.sin(a) * r;
+      const y = terrainHeight(x, z) + R(0.3, 2.1);
+      pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
+      data.push({ bx: x, by: y, bz: z, ph: R(0, TAU), sp: R(0.3, 0.8) });
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xc9f2ff, map: coolDot, size: 0.5, sizeAttenuation: true, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending, fog: true }));
+    pts.frustumCulled = false; scene.add(pts); amb.iceGlints = pts; amb.iceGlintData = data;
+
+    const sn = 900, sp = new Float32Array(sn * 3), sd = [];
+    for (let i = 0; i < sn; i++) {
+      const a = R(0, TAU), r = Math.sqrt(rng()) * 248;
+      const bx = p.x + Math.cos(a) * r, bz = p.z + Math.sin(a) * r;
+      const y0 = baseY + R(1, 74);
+      sp[i * 3] = bx; sp[i * 3 + 1] = y0; sp[i * 3 + 2] = bz;
+      sd.push({ bx, bz, y0, sp: R(0.9, 2.4), ph: R(0, TAU), dr: R(0.5, 2.0) });
+    }
+    const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+    const snow = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xf2fbff, map: snowDot, size: 0.58, sizeAttenuation: true, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.NormalBlending, fog: true }));
+    snow.frustumCulled = false; scene.add(snow); amb.snow = snow; amb.snowData = sd; amb.iceBaseY = baseY;
+  }
+
+  window.__ambientSummary = {
+    lanterns: amb.lanterns.length, signpost: !!amb.signpost, picnic: !!amb.picnic,
+    butterflies: amb.butterflies.length, fireflies: amb.fireflyData?.length || 0,
+    sparks: amb.sparkData?.length || 0, buntingPairs: amb.poles, flags: amb.flags,
+    balloons: amb.balloons.length, iceGlints: amb.iceGlintData?.length || 0, snow: amb.snowData?.length || 0,
+  };
+}
+
+function updateAmbient(dt, t) {
+  const a = life.ambient;
+  if (!a) return;
+  const cam = camera.position;
+  // Butterflies: lazy looping flight with quick wing beats.
+  for (const b of a.butterflies) {
+    const d = b.userData, ang = t * d.speed * 0.6 + d.phase;
+    b.position.set(
+      d.bx + Math.cos(ang) * d.r + Math.sin(t * 0.9 + d.phase) * 0.3,
+      d.by + Math.sin(t * 1.7 + d.phase) * 0.32,
+      d.bz + Math.sin(ang) * d.r * 0.72
+    );
+    b.rotation.y = -ang + Math.sin(t * 1.3 + d.phase) * 0.4;
+    const flap = 0.28 + 0.62 * Math.sin(t * d.wing + d.phase);
+    d.left.rotation.z = flap; d.right.rotation.z = -flap;
+  }
+  // Fireflies: soft drifting, visible around the hill only when near enough.
+  if (a.fireflies) {
+    const nearHill = Math.hypot(cam.x, cam.z) < 480;
+    a.fireflies.visible = nearHill;
+    if (nearHill) {
+      const pos = a.fireflies.geometry.attributes.position;
+      for (let i = 0; i < a.fireflyData.length; i++) {
+        const d = a.fireflyData[i];
+        pos.array[i * 3] = d.bx + Math.sin(t * d.sp + d.ph) * d.rx;
+        pos.array[i * 3 + 1] = d.by + Math.sin(t * d.sp * 1.6 + d.ph * 1.9) * d.ry;
+        pos.array[i * 3 + 2] = d.bz + Math.cos(t * d.sp * 0.8 + d.ph) * d.rz;
+      }
+      pos.needsUpdate = true;
+    }
+  }
+  // Campfire sparks rise, drift and loop; hidden entirely when the fire is out.
+  if (a.sparks) {
+    a.sparks.visible = life.fireOn && Math.hypot(cam.x - FIRE_SITE.x, cam.z - FIRE_SITE.z) < 360;
+    if (a.sparks.visible) {
+      const pos = a.sparks.geometry.attributes.position;
+      for (let i = 0; i < a.sparkData.length; i++) {
+        const d = a.sparkData[i], age = (t * d.sp + d.ph) % 1;
+        pos.array[i * 3] = FIRE_SITE.x + d.rx * (0.25 + age * 1.25) + Math.sin(t * 2.7 + d.sway) * 0.2 * age;
+        pos.array[i * 3 + 1] = FIRE_SITE.y + 0.8 + age * 6.8;
+        pos.array[i * 3 + 2] = FIRE_SITE.z + d.rz * (0.25 + age * 1.15) + Math.cos(t * 2.3 + d.sway) * 0.18 * age;
+      }
+      pos.needsUpdate = true;
+    }
+  }
+  // Balloons bob gently on their strings.
+  for (const g of a.balloons) {
+    const d = g.userData;
+    g.position.y = d.baseY + Math.sin(t * d.speed + d.phase) * 0.24;
+    g.rotation.z = Math.sin(t * d.speed * 0.72 + d.phase) * 0.055;
+    g.rotation.x = Math.cos(t * d.speed * 0.6 + d.phase) * 0.035;
+  }
+  // Ice glints and local snowfall.
+  if (a.iceGlints) {
+    const nearIce = Math.hypot(cam.x - WORLD.ice.x, cam.z - WORLD.ice.z) < 560;
+    a.iceGlints.visible = nearIce;
+    if (nearIce) {
+      const pos = a.iceGlints.geometry.attributes.position;
+      for (let i = 0; i < a.iceGlintData.length; i++) {
+        const d = a.iceGlintData[i];
+        pos.array[i * 3] = d.bx + Math.sin(t * d.sp + d.ph) * 0.7;
+        pos.array[i * 3 + 1] = d.by + Math.sin(t * d.sp * 1.5 + d.ph * 2.1) * 0.35;
+        pos.array[i * 3 + 2] = d.bz + Math.cos(t * d.sp * 0.8 + d.ph) * 0.7;
+      }
+      pos.needsUpdate = true;
+    }
+  }
+  if (a.snow) {
+    const nearIce = Math.hypot(cam.x - WORLD.ice.x, cam.z - WORLD.ice.z) < 560;
+    a.snow.visible = nearIce;
+    if (nearIce) {
+      const pos = a.snow.geometry.attributes.position, H = 74;
+      for (let i = 0; i < a.snowData.length; i++) {
+        const d = a.snowData[i];
+        let age = (d.y0 - a.iceBaseY - t * d.sp) % H; if (age < 0) age += H;
+        pos.array[i * 3] = d.bx + Math.sin(t * 0.33 + d.ph) * d.dr;
+        pos.array[i * 3 + 1] = a.iceBaseY + age + 0.6;
+        pos.array[i * 3 + 2] = d.bz + Math.cos(t * 0.27 + d.ph * 1.3) * d.dr;
+      }
+      pos.needsUpdate = true;
+    }
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Build
 // ---------------------------------------------------------------------------
@@ -6566,58 +7858,481 @@ await buildTerrain();
 scatterGrass();
 buildTreehouseReal();
 buildPhase2Grass();
+clearMeadowVegetationFromWater();
 buildCandy();
 buildIce();
 buildHorizon();
 buildLife();
 dressWorld();
+buildAmbientDressing();
+await installScannedWorldAssets({ scene, terrainHeight, WORLD, mulberry32, renderer, env: ENV });
 
 // ---------------------------------------------------------------------------
-// Jay and Sunghoon: the rigged GLBs from the game, with their clips playing
+// Marshall Lee (Jay) & Prince Gumball (Sunghoon): living at the fireside
 // ---------------------------------------------------------------------------
-const actors = [];
+// Two quiet residents, built as reference-derived cutout sprites. There is no
+// nameplate, prompt, menu or dialogue for them: they follow their own small
+// routine (make music, warm up, practise a flourish, watch the hill), keep one
+// another company, and simply react when a visitor clicks or walks up to them.
+const hillResidents = [];
+const residentParticles = [];
+const residentParticleTex = {};
+const residentState = { hover: null };
 
-function buildCharacters() {
-  const spots = [
-    { key: 'jay', x: -13.0, z: -24.0, ry: 2.3, clip: 'Guitar' },
-    { key: 'sunghoon', x: -8.6, z: -22.4, ry: -0.8, clip: 'Idle' },
+const residentShadowTex = (() => {
+  const cv = document.createElement('canvas');
+  cv.width = 128; cv.height = 64;
+  const c = cv.getContext('2d');
+  c.save(); c.translate(64, 32); c.scale(1, .5);
+  const g = c.createRadialGradient(0, 0, 2, 0, 0, 60);
+  g.addColorStop(0, 'rgba(8,3,12,.72)');
+  g.addColorStop(.55, 'rgba(8,3,12,.36)');
+  g.addColorStop(1, 'rgba(8,3,12,0)');
+  c.fillStyle = g; c.beginPath(); c.arc(0, 0, 60, 0, Math.PI * 2); c.fill(); c.restore();
+  return new THREE.CanvasTexture(cv);
+})();
+
+function residentCanvasTexture(cv) {
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return tex;
+}
+
+function residentParticleTexture(kind) {
+  if (residentParticleTex[kind]) return residentParticleTex[kind];
+  const cv = document.createElement('canvas');
+  cv.width = 128; cv.height = 128;
+  const c = cv.getContext('2d');
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  if (kind === 'note') {
+    c.fillStyle = '#ffe6a8'; c.strokeStyle = '#ffe6a8';
+    c.lineWidth = 9; c.beginPath(); c.moveTo(77, 26); c.lineTo(77, 91); c.stroke();
+    c.beginPath(); c.moveTo(77, 28); c.quadraticCurveTo(105, 38, 105, 59); c.lineWidth = 11; c.stroke();
+    c.beginPath(); c.ellipse(58, 95, 22, 15, -.3, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.ellipse(103, 83, 18, 13, -.3, 0, Math.PI * 2); c.fill();
+  } else {
+    c.translate(64, 64); c.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 ? 22 : 52, a = -Math.PI / 2 + i * Math.PI / 5;
+      c.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+    }
+    c.closePath(); c.fillStyle = '#ffd58d'; c.fill(); c.lineWidth = 5; c.strokeStyle = '#fff7df'; c.stroke();
+  }
+  residentParticleTex[kind] = residentCanvasTexture(cv);
+  return residentParticleTex[kind];
+}
+
+function createResident(spec, texture) {
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const aspect = texture.image.width / texture.image.height;
+  const group = new THREE.Group();
+  const shadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(spec.h * aspect * 1.12, spec.h * aspect * .55),
+    new THREE.MeshBasicMaterial({ map: residentShadowTex, transparent: true, opacity: .7, depthWrite: false, fog: false })
+  );
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = .035; shadow.renderOrder = 2;
+  group.add(shadow);
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: texture, transparent: true, alphaTest: .035, depthWrite: true, fog: false,
+    color: 0xfff5eb, toneMapped: true,
+  }));
+  sprite.center.set(.5, 0);
+  sprite.scale.set(spec.h * aspect, spec.h, 1);
+  sprite.position.y = .045;
+  sprite.renderOrder = 8;
+  group.add(sprite);
+  scene.add(group);
+  const actor = {
+    ...spec, group, sprite, shadow, texture, aspect,
+    baseW: spec.h * aspect, baseH: spec.h,
+    x: spec.x, z: spec.z, facing: 1,
+    planIndex: 0, state: 'act', action: null, beatElapsed: 0, beatDuration: 1,
+    tx: spec.x, tz: spec.z, speed: .42,
+    reaction: null, ackCooldown: 0, emitTimer: 0, listening: false, admiring: false,
+    hovered: false, phase: spec.phase || 0,
+  };
+  group.position.set(actor.x, terrainHeight(actor.x, actor.z), actor.z);
+  residentBeginBeat(actor);
+  hillResidents.push(actor);
+  return actor;
+}
+
+// Residents are kept to ground-level routes. At startup each walk is checked
+// against terrain grade and every solid collider with a 0.78 m body clearance;
+// an excursion that cannot clear everything is simply left out of the day.
+function residentSpotClear(x, z, radius = .78) {
+  const y = terrainHeight(x, z);
+  for (const c of colliders) {
+    if (y + 2.65 <= c.yMin || y + .05 >= c.yMax) continue;
+    if (c.type === 'circle') {
+      if (Math.hypot(x - c.x, z - c.z) < c.r + radius) return false;
+    } else {
+      const cs = Math.cos(c.rot), sn = Math.sin(c.rot);
+      const dx = x - c.x, dz = z - c.z;
+      const lx = cs * dx - sn * dz, lz = sn * dx + cs * dz;
+      const qx = Math.max(-c.hx, Math.min(c.hx, lx));
+      const qz = Math.max(-c.hz, Math.min(c.hz, lz));
+      if (Math.hypot(lx - qx, lz - qz) < radius) return false;
+    }
+  }
+  return true;
+}
+
+function residentRouteClear(points, radius = .78) {
+  for (let i = 0; i < points.length - 1; i++) {
+    const a = points[i], b = points[i + 1];
+    const dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz);
+    if (len < .02) continue;
+    const steps = Math.max(1, Math.ceil(len / .3));
+    let prevY = terrainHeight(a[0], a[1]);
+    for (let k = 0; k <= steps; k++) {
+      const t = k / steps, x = a[0] + dx * t, z = a[1] + dz * t;
+      const y = terrainHeight(x, z);
+      if (k > 0 && Math.abs(y - prevY) / (len / steps) > .22) return false;
+      if (!residentSpotClear(x, z, radius)) return false;
+      prevY = y;
+    }
+  }
+  return true;
+}
+
+function residentExcursionClear(home, outer) {
+  return residentRouteClear([home, ...outer, ...outer.slice(0, -1).reverse(), home]);
+}
+
+async function buildResidents() {
+  const params = new URLSearchParams(location.search);
+  if (params.get('residents') === '0' || params.get('duo') === '0') return;
+  const texLoader = new THREE.TextureLoader();
+  let jayTex, sunTex;
+  try {
+    [jayTex, sunTex] = await Promise.all([
+      texLoader.loadAsync('assets/characters/jay.webp'),
+      texLoader.loadAsync('assets/characters/sunghoon.webp'),
+    ]);
+  } catch (e) {
+    console.warn('Fireside residents unavailable', e);
+    return;
+  }
+  // Real, unhurried days: music, resting, warming up, practising, taking in the
+  // view, and now-and-then a wander out to the edge of the terrace and back.
+  // Sunghoon keeps to the right-hand side of the fire, clear of the large logs.
+  const jayHome = [-19.3, -28.8];
+  const sunHome = [-9.2, -23.2];
+  const jayOuter = [[-17.3, -33.2], [-15.3, -34.8], [-13.4, -35.0]];
+  const sunOuter = [[-7.0, -25.0], [-5.2, -28.0], [-3.0, -31.0], [-1.5, -33.0]];
+  const jayHomeOk = residentRouteClear([jayHome, [-20.2, -30.0], [-18.55, -30.75], [-16.8, -31.15], [-17.75, -29.65], jayHome], .72);
+  const sunHomeOk = residentRouteClear([sunHome, [-8.6, -21.7], [-9.6, -22.3], [-8.4, -24.4], sunHome], .72);
+  const jayPlan = jayHomeOk ? [
+    { do: 'act', action: 'music', dur: 11 },
+    { do: 'walk', to: [-20.2, -30.0], speed: .38 },
+    { do: 'act', action: 'rest', dur: 8 },
+    { do: 'walk', to: [-18.55, -30.75], speed: .42 },
+    { do: 'walk', to: [-16.8, -31.15], speed: .44 },
+    { do: 'act', action: 'warm', dur: 9 },
+    { do: 'walk', to: [-17.75, -29.65], speed: .4 },
+    { do: 'act', action: 'music', dur: 10 },
+    { do: 'walk', to: jayHome, speed: .4 },
+    { do: 'act', action: 'rest', dur: 5 },
+  ] : [
+    { do: 'act', action: 'music', dur: 11 }, { do: 'act', action: 'rest', dur: 9 }, { do: 'act', action: 'warm', dur: 9 },
   ];
-  for (const spot of spots) {
-    const src = MODELS[spot.key];
-    if (!src) {
-      console.warn('character missing', spot.key);
-      continue;
-    }
-    // Skinned meshes must be cloned with SkeletonUtils; a plain clone breaks the
-    // bone bindings and the mesh explodes across the world.
-    const root = celify(cloneSkinned(src));
-    root.position.set(spot.x, groundUnder(spot.x, spot.z, 0.4), spot.z);
-    root.rotation.y = spot.ry;
-    scene.add(root);
-    root.updateWorldMatrix(true, true);
-    const actorBounds = computeWorldBounds(root);
-    const feetStats = sampleTerrainFootprint(spot.x, spot.z, spot.ry, { min: { x: -0.38, z: -0.3 }, max: { x: 0.38, z: 0.3 }, cx: 0, cz: 0, hx: 0.38, hz: 0.3 }, 'rect', 1);
-    const actorRec = envRegister({
-      kind: 'actor', assetKey: spot.key, zone: 'hill', root, physics: 'dynamic',
-      bounds: actorBounds, footprint: { shape: 'circle', x: spot.x, z: spot.z, r: 0.48 },
-      support: { type: 'terrain', mode: 'terrace', supportY: root.position.y },
-      placement: { x: spot.x, z: spot.z, ry: spot.ry, clip: spot.clip },
-    });
-    actorRec.qa.ground = {
-      contactKind: 'feet', contactPlaneY: root.position.y,
-      gapMax: 0, penetrationMax: Math.max(0, feetStats.max - root.position.y),
-      relief: feetStats.relief, sampleCount: feetStats.count, allowedGap: 0.04, allowedPenetration: 0.2,
-    };
+  if (jayHomeOk && residentExcursionClear(jayHome, jayOuter)) {
+    jayPlan.push(
+      { do: 'walk', to: jayOuter[0], speed: .5 },
+      { do: 'walk', to: jayOuter[1], speed: .5 },
+      { do: 'walk', to: jayOuter[2], speed: .48 },
+      { do: 'act', action: 'view', dur: 8 },
+      { do: 'walk', to: jayOuter[1], speed: .48 },
+      { do: 'walk', to: jayOuter[0], speed: .5 },
+      { do: 'walk', to: jayHome, speed: .5 },
+      { do: 'act', action: 'rest', dur: 4 },
+    );
+  }
+  const sunPlan = sunHomeOk ? [
+    { do: 'act', action: 'staff', dur: 9 },
+    { do: 'walk', to: [-8.6, -21.7], speed: .42 },
+    { do: 'act', action: 'rest', dur: 7 },
+    { do: 'walk', to: [-9.6, -22.3], speed: .42 },
+    { do: 'act', action: 'look', dur: 10 },
+    { do: 'walk', to: [-8.4, -24.4], speed: .4 },
+    { do: 'act', action: 'rest', dur: 6 },
+    { do: 'walk', to: sunHome, speed: .4 },
+    { do: 'act', action: 'staff', dur: 7 },
+  ] : [
+    { do: 'act', action: 'staff', dur: 9 }, { do: 'act', action: 'rest', dur: 8 }, { do: 'act', action: 'look', dur: 9 },
+  ];
+  if (sunHomeOk && residentExcursionClear(sunHome, sunOuter)) {
+    sunPlan.push(
+      { do: 'walk', to: sunOuter[0], speed: .48 },
+      { do: 'walk', to: sunOuter[1], speed: .48 },
+      { do: 'walk', to: sunOuter[2], speed: .46 },
+      { do: 'walk', to: sunOuter[3], speed: .46 },
+      { do: 'act', action: 'view', dur: 8 },
+      { do: 'walk', to: sunOuter[2], speed: .46 },
+      { do: 'walk', to: sunOuter[1], speed: .46 },
+      { do: 'walk', to: sunOuter[0], speed: .48 },
+      { do: 'walk', to: sunHome, speed: .48 },
+      { do: 'act', action: 'look', dur: 5 },
+    );
+  }
+  createResident({
+    id: 'jay', h: 2.82, x: jayHome[0], z: jayHome[1], phase: .4, plan: jayPlan,
+  }, jayTex);
+  createResident({
+    id: 'sunghoon', h: 2.68, x: sunHome[0], z: sunHome[1], phase: 2.1, plan: sunPlan,
+  }, sunTex);
+}
 
-    const mixer = new THREE.AnimationMixer(root);
-    const clip = src.animations.find((c) => c.name === spot.clip) || src.animations[0];
-    if (clip) {
-      const action = mixer.clipAction(clip);
-      action.play();
-    }
-    actors.push({ root, mixer, name: spot.key });
+function residentBeginBeat(a) {
+  const beat = a.plan[a.planIndex % a.plan.length];
+  a.reaction = null;
+  if (beat.do === 'walk') {
+    a.state = 'walk'; a.action = null;
+    a.tx = beat.to[0]; a.tz = beat.to[1]; a.speed = beat.speed || .42;
+    return;
+  }
+  a.state = 'act'; a.action = beat.action;
+  a.beatElapsed = 0; a.beatDuration = beat.dur || 6;
+  a.emitTimer = beat.action === 'music' ? .9 : beat.action === 'staff' ? 1.15 : 99;
+}
+
+function residentNextBeat(a) {
+  a.planIndex = (a.planIndex + 1) % a.plan.length;
+  residentBeginBeat(a);
+}
+
+function spawnResidentParticles(kind, actor, count = 1, energy = 1) {
+  for (let i = 0; i < count; i++) {
+    const mat = new THREE.SpriteMaterial({
+      map: residentParticleTexture(kind), transparent: true, depthTest: false, depthWrite: false,
+      fog: false, toneMapped: false, opacity: 1,
+    });
+    const s = new THREE.Sprite(mat);
+    const gy = terrainHeight(actor.x, actor.z);
+    s.position.set(
+      actor.x + (Math.random() - .5) * .7,
+      gy + 1.7 + Math.random() * .65,
+      actor.z + (Math.random() - .5) * .3
+    );
+    const sc = .18 + Math.random() * .15;
+    s.scale.set(sc, sc, 1); s.renderOrder = 35;
+    scene.add(s);
+    residentParticles.push({
+      sprite: s, age: 0, life: 1.6 + Math.random() * .9,
+      vx: (Math.random() - .5) * .65 * energy,
+      vy: (.55 + Math.random() * .55) * energy,
+      vz: (Math.random() - .5) * .3 * energy,
+      spin: (Math.random() - .5) * 1.5,
+    });
   }
 }
+
+function reactToResident(actor, greeting = false) {
+  if (!actor) return;
+  const jay = actor.id === 'jay';
+  actor.reaction = {
+    type: jay ? 'riff' : 'twirl',
+    elapsed: 0,
+    duration: greeting ? (jay ? 2.8 : 2.6) : (jay ? 4.4 : 3.8),
+    emitTimer: .08,
+    greeting,
+  };
+  actor.emitTimer = .08;
+  spawnResidentParticles(jay ? 'note' : 'star', actor, 2, greeting ? .7 : 1);
+}
+
+function residentEmit(actor, action, reaction, dt) {
+  const kind = action === 'music' || action === 'riff' ? 'note'
+    : action === 'staff' || action === 'twirl' ? 'star' : null;
+  if (!kind) return;
+  actor.emitTimer -= dt;
+  if (actor.emitTimer > 0) return;
+  spawnResidentParticles(kind, actor, reaction ? 1 : 1, reaction ? 1 : .72);
+  if (reaction) actor.emitTimer = kind === 'note' ? .62 : .46;
+  else actor.emitTimer = action === 'music' ? 1.55 : 1.95;
+}
+
+function updateResidentParticles(dt) {
+  for (let i = residentParticles.length - 1; i >= 0; i--) {
+    const p = residentParticles[i];
+    p.age += dt;
+    const k = p.age / p.life;
+    if (k >= 1) {
+      scene.remove(p.sprite); p.sprite.material.dispose();
+      residentParticles.splice(i, 1); continue;
+    }
+    p.vy -= .2 * dt;
+    p.sprite.position.x += p.vx * dt;
+    p.sprite.position.y += p.vy * dt;
+    p.sprite.position.z += p.vz * dt;
+    p.sprite.material.rotation += p.spin * dt;
+    p.sprite.material.opacity = Math.min(1, (1 - k) * 2.2);
+    const pop = .8 + .2 * Math.sin(Math.min(1, k * 7) * Math.PI * .5);
+    p.sprite.scale.setScalar((.17 + .1 * Math.sin(p.life * 2.3) ** 2) * pop);
+  }
+}
+
+function updateResidents(dt, t) {
+  if (!hillResidents.length) return;
+  const fwd = new THREE.Vector3();
+  camera.getWorldDirection(fwd);
+  const rx = -fwd.z, rz = fwd.x;
+  const jay = hillResidents.find((a) => a.id === 'jay');
+  const sun = hillResidents.find((a) => a.id === 'sunghoon');
+  const apart = jay && sun ? Math.hypot(jay.x - sun.x, jay.z - sun.z) : 99;
+  const jayMakingMusic = !!(jay && (jay.action === 'music' || jay.reaction?.type === 'riff'));
+  const sunFlourishing = !!(sun && (sun.action === 'staff' || sun.reaction?.type === 'twirl'));
+  if (jay) jay.admiring = apart < 9.5 && sunFlourishing && !jay.reaction && jay.state === 'act';
+  if (sun) sun.listening = apart < 9.5 && jayMakingMusic && !sun.reaction && sun.state === 'act';
+
+  for (const a of hillResidents) {
+    a.ackCooldown = Math.max(0, a.ackCooldown - dt);
+    // A visitor walking right up to a resident gets a quiet, in-world hello.
+    if (walk.on && !a.reaction && a.ackCooldown <= 0
+        && Math.hypot(walk.pos.x - a.x, walk.pos.z - a.z) < 4.6) {
+      reactToResident(a, true);
+      a.ackCooldown = 24;
+    }
+
+    let action = null, react = null, moved = false, mx = 0, mz = 0;
+    if (a.reaction) {
+      react = a.reaction;
+      react.elapsed += dt;
+      action = react.type;
+      residentEmit(a, action, true, dt);
+      if (react.elapsed >= react.duration) a.reaction = null;
+    } else if (a.state === 'act') {
+      action = a.action;
+      a.beatElapsed += dt;
+      residentEmit(a, action, false, dt);
+      if (a.beatElapsed >= a.beatDuration) {
+        residentNextBeat(a);
+        if (a.state === 'act') action = a.action; else action = null;
+      }
+    }
+    if (!a.reaction && a.state === 'walk') {
+      action = null;
+      const dx = a.tx - a.x, dz = a.tz - a.z, d = Math.hypot(dx, dz);
+      if (d < .065) {
+        residentNextBeat(a);
+        if (a.state === 'act') action = a.action;
+      } else {
+        const step = Math.min(d, a.speed * dt);
+        mx = dx / d * step; mz = dz / d * step;
+        a.x += mx; a.z += mz; moved = true;
+        const screenMove = mx * rx + mz * rz;
+        if (screenMove < -.0005) a.facing = -1;
+        else if (screenMove > .0005) a.facing = 1;
+      }
+    }
+
+    const gy = terrainHeight(a.x, a.z);
+    a.group.position.set(a.x, gy, a.z);
+    let bounce = .014 + Math.sin(t * 1.35 + a.phase) * .009;
+    let sx = 1, sy = 1, rot = 0, spinX = 1;
+
+    if (react) {
+      const u = Math.min(1, react.elapsed / react.duration);
+      const fade = 1 - u * .28;
+      if (action === 'riff') {
+        const beat = Math.abs(Math.sin(react.elapsed * Math.PI * 4));
+        bounce = beat * (react.greeting ? .13 : .22) * fade;
+        rot = Math.sin(react.elapsed * Math.PI * 8) * .035;
+        sy = 1 - beat * .032;
+      } else {
+        const wave = Math.abs(Math.sin(react.elapsed * Math.PI * 2.4));
+        bounce = wave * (react.greeting ? .08 : .14) * fade;
+        const turn = Math.cos(react.elapsed * Math.PI * 3.2);
+        spinX = .28 + .72 * (.5 + .5 * turn);
+        sx = .86 + .14 * Math.abs(turn);
+        rot = Math.sin(react.elapsed * Math.PI * 3.2) * .025;
+      }
+    } else if (action === 'music') {
+      bounce = Math.abs(Math.sin(t * 2.7 + a.phase)) * .035;
+      rot = Math.sin(t * 1.8 + a.phase) * .022;
+      sx = 1 + Math.sin(t * 5.4 + a.phase) * .012;
+      sy = 1 - Math.abs(Math.sin(t * 2.7 + a.phase)) * .012;
+    } else if (action === 'staff') {
+      const e = a.beatElapsed;
+      bounce = Math.abs(Math.sin(e * 1.7)) * .045;
+      const turn = Math.cos(e * 1.9);
+      spinX = .4 + .6 * (.5 + .5 * turn);
+      rot = Math.sin(e * 1.55) * .03;
+    } else if (action === 'look') {
+      rot = Math.sin(t * .65 + a.phase) * .013;
+      bounce = .012 + Math.sin(t * 1.1 + a.phase) * .008;
+    } else if (action === 'view') {
+      rot = Math.sin(t * .48 + a.phase) * .02;
+      bounce = .012 + Math.sin(t * .9 + a.phase) * .007;
+    } else if (action === 'warm') {
+      rot = Math.sin(t * .85 + a.phase) * .016;
+      bounce = .015 + Math.sin(t * 1.5 + a.phase) * .01;
+    } else if (action === 'rest') {
+      sy = 1 + Math.sin(t * 1.25 + a.phase) * .007;
+    } else if (moved) {
+      bounce = Math.abs(Math.sin(t * 5.4 + a.phase)) * .06;
+      sy = 1 + Math.sin(t * 10.8 + a.phase) * .012;
+    }
+
+    // Company: Sunghoon gently keeps time when Jay plays; Jay can't help but
+    // tap along when Sunghoon practises with the staff. Walks are never canned.
+    if (!react && action && a.listening) {
+      bounce += Math.abs(Math.sin(t * 3.25 + a.phase)) * .034;
+      rot += Math.sin(t * 3.25 + a.phase) * .022;
+    }
+    if (!react && action && a.admiring) {
+      bounce += Math.abs(Math.sin(t * 2.35 + a.phase)) * .022;
+      rot += Math.sin(t * 2.35 + a.phase) * .012;
+    }
+
+    a.sprite.position.y = .045 + bounce;
+    a.sprite.scale.set(a.baseW * sx * a.facing * spinX, a.baseH * sy, 1);
+    a.sprite.material.rotation = rot;
+    const wantColor = residentState.hover === a.id ? 0xffffff : 0xfff5eb;
+    a.sprite.material.color.lerp(new THREE.Color(wantColor), Math.min(1, dt * 8));
+  }
+  updateResidentParticles(dt);
+}
+
+await buildResidents();
+
+// Clicking a resident is a wordless, in-world interaction: a riff or a little
+// flourish. No overlays, no cursor hijacking while orbiting or walking away.
+const residentRay = new THREE.Raycaster();
+const residentNdc = new THREE.Vector2();
+let residentPointerDown = null;
+function residentPickAt(e) {
+  if (!hillResidents.length) return null;
+  residentNdc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  residentRay.setFromCamera(residentNdc, camera);
+  const hits = residentRay.intersectObjects(hillResidents.map((a) => a.sprite), false);
+  if (!hits.length) return null;
+  return hillResidents.find((a) => a.sprite === hits[0].object) || null;
+}
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  residentPointerDown = e.button === 0 ? { x: e.clientX, y: e.clientY } : null;
+});
+renderer.domElement.addEventListener('pointermove', (e) => {
+  if (walk.on || photoMode || e.buttons) {
+    residentState.hover = null; renderer.domElement.style.cursor = ''; return;
+  }
+  const hit = residentPickAt(e);
+  residentState.hover = hit ? hit.id : null;
+  renderer.domElement.style.cursor = hit ? 'pointer' : '';
+});
+renderer.domElement.addEventListener('pointerleave', () => {
+  residentState.hover = null; renderer.domElement.style.cursor = '';
+});
+renderer.domElement.addEventListener('pointerup', (e) => {
+  const down = residentPointerDown; residentPointerDown = null;
+  if (!down || walk.on || photoMode || e.button !== 0) return;
+  if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 7) return;
+  const hit = residentPickAt(e);
+  if (hit) reactToResident(hit);
+});
 
 // ---------------------------------------------------------------------------
 // Walk mode: pointer-lock first person with gravity, jumping, collisions and
@@ -6634,12 +8349,30 @@ const walk = {
   speed: 6.2,
   jumpBuffer: 0,
   lastDt: 0,
+  baseFov: 48,
+  sens: 0.0022,
+  bob: 0,
+  zoneName: '',
+  enter: null,
+  exit: null,
 };
 const GRAVITY = 22;
 const JUMP_SPEED = 8.4;
 
 function setupWalk() {
   const canvas = renderer.domElement;
+  // First-person entry points for each orbit view. Dropping the walker at the
+  // aerial camera's nadir used to strand visitors in the low meadow beneath
+  // the hill postcard; each preset now steps onto its own path or threshold.
+  const WALK_STARTS = {
+    hill: { x: 34, z: 60, yaw: Math.atan2(34, 60), pitch: -0.02 },
+    world: { x: 34, z: 60, yaw: Math.atan2(34, 60), pitch: -0.02 },
+    candy: { x: 367, z: -325, yaw: -Math.PI / 2, pitch: -0.04 },
+    market: { x: 367, z: -325, yaw: -Math.PI / 2, pitch: -0.04 },
+    ice: { x: -368, z: 190, yaw: Math.PI / 2, pitch: -0.03 },
+    lake: { x: -383, z: 130, yaw: -Math.PI / 2, pitch: -0.06 },
+    fireside: { x: -29, z: -20, yaw: Math.atan2(-13, 6), pitch: -0.08 },
+  };
   const requestLook = () => {
     try {
       const p = canvas.requestPointerLock?.();
@@ -6647,9 +8380,10 @@ function setupWalk() {
     } catch {}
   };
   const startWalk = () => {
-    camera.fov = 48;
+    camera.fov = walk.baseFov;
     camera.updateProjectionMatrix();
-    const gx = camera.position.x, gz = camera.position.z;
+    const start = WALK_STARTS[currentPlace] || WALK_STARTS.hill;
+    const gx = start.x, gz = start.z;
     let gy = terrainHeight(gx, gz);
     const th = treehouseSurfaceAt(gx, gz, gy + 0.6);
     if (th !== null && th > gy) gy = th;
@@ -6658,9 +8392,9 @@ function setupWalk() {
     walk.vy = 0;
     walk.onGround = true;
     walk.jumpBuffer = 0;
-    const dir = new THREE.Vector3().subVectors(controls.target, camera.position).normalize();
-    walk.yaw = Math.atan2(-dir.x, -dir.z);
-    walk.pitch = Math.max(-0.7, Math.min(0.35, Math.asin(Math.max(-1, Math.min(1, dir.y)))));
+    walk.bob = 0;
+    walk.yaw = start.yaw;
+    walk.pitch = start.pitch;
     resolveHorizontal(walk.pos, walk.pos.y);
     walk.pos.y = walkGroundAt(walk.pos.x, walk.pos.z, walk.pos.y + 0.6);
     requestLook();
@@ -6669,6 +8403,9 @@ function setupWalk() {
     if (document.pointerLockElement) document.exitPointerLock();
     walk.vel.set(0, 0, 0);
     walk.vy = 0;
+    walk.bob = 0;
+    camera.fov = walk.baseFov;
+    camera.updateProjectionMatrix();
     camera.position.set(walk.pos.x, walk.pos.y + PLAYER_EYE, walk.pos.z);
     const d = new THREE.Vector3(
       -Math.sin(walk.yaw) * Math.cos(walk.pitch),
@@ -6678,37 +8415,56 @@ function setupWalk() {
     controls.target.copy(camera.position).addScaledVector(d, 28);
     controls.update();
   };
+  const enterWalk = (quiet = false) => {
+    if (walk.on) return;
+    if (tour.active) stopTour(true);
+    if (photoMode) setPhoto(false);
+    flying = null;
+    walk.on = true;
+    controls.enabled = false;
+    startWalk();
+    syncModeUI();
+    updateHud();
+    walk.zoneName = walkLocationName(walk.pos.x, walk.pos.z);
+    setLocation(walk.zoneName, true);
+    setHeading(walk.zoneName, 'On foot - W A S D to walk, Shift to run, V to orbit');
+    if (!quiet) showToast('Walk mode · click the world to look around · V returns to orbit');
+  };
+  const exitWalk = (quiet = false) => {
+    if (!walk.on) return;
+    walk.on = false;
+    controls.enabled = true;
+    stopWalk();
+    syncModeUI();
+    updateHud();
+    const meta = PLACE_META[currentPlace];
+    if (meta) setLocation(meta.label, true); else setLocation('Exploring', true);
+    if (meta) setHeading(meta.heading, meta.hud); else setHeading('The Hill Above', 'A small walkable world at golden hour');
+    if (!quiet) showToast('Orbit view · drag to look around');
+  };
+  walk.enter = enterWalk;
+  walk.exit = exitWalk;
+  walk.toggle = () => { if (walk.on) exitWalk(); else enterWalk(); };
+
   addEventListener('keydown', (e) => {
     const k = e.key.toLowerCase();
-    if (k === 'v') {
-      if (walk.on) {
-        walk.on = false;
-        controls.enabled = true;
-        stopWalk();
-      } else {
-        walk.on = true;
-        controls.enabled = false;
-        startWalk();
-      }
-      updateHud();
+    if ((k === 'v' || k === 'f') && !e.repeat) {
+      if (walk.on) exitWalk(); else enterWalk();
     }
     if (k === 'escape' && walk.on) {
-      walk.on = false;
-      controls.enabled = true;
-      stopWalk();
-      updateHud();
+      exitWalk();
     }
     if (k === 'r' && walk.on) {
-      walk.pos.set(36, terrainHeight(36, 42), 42);
-      walk.vel.set(0, 0, 0);
-      walk.vy = 0;
-      walk.onGround = true;
-      walk.yaw = 0.71;
-      walk.pitch = -0.02;
-      walk.jumpBuffer = 0;
-      updateHud();
+      resetWalkToHill();
     }
-    if (k === ' ' && walk.on && !e.repeat) walk.jumpBuffer = 0.15;
+    if (k === ' ' && walk.on && !e.repeat) {
+      walk.jumpBuffer = 0.15;
+      e.preventDefault();
+    }
+    if (walk.on && (k === '[' || k === ']')) {
+      walk.sens = Math.max(0.0008, Math.min(0.006, walk.sens + (k === ']' ? 0.00035 : -0.00035)));
+      showToast(`Mouse sensitivity ${Math.round(walk.sens / 0.0022 * 100)}%`);
+    }
   });
 
   canvas.addEventListener('click', () => {
@@ -6717,20 +8473,51 @@ function setupWalk() {
 
   document.addEventListener('pointerlockchange', () => {
     if (!document.pointerLockElement && walk.on) {
-      // keep walk mode but require a click to look again
+      // Keep walk mode active; a fresh click recaptures the mouse.
       updateHud();
     }
   });
 
   addEventListener('mousemove', (e) => {
     if (!walk.on || document.pointerLockElement !== canvas) return;
-    walk.yaw -= e.movementX * 0.0022;
-    walk.pitch = Math.max(-1.2, Math.min(1.2, walk.pitch - e.movementY * 0.002));
+    walk.yaw -= e.movementX * walk.sens;
+    walk.pitch = Math.max(-1.2, Math.min(1.2, walk.pitch - e.movementY * walk.sens * 0.9));
   });
+}
+
+function resetWalkToHill() {
+  walk.pos.set(34, terrainHeight(34, 60), 60);
+  walk.vel.set(0, 0, 0);
+  walk.vy = 0;
+  walk.onGround = true;
+  walk.yaw = Math.atan2(34, 60);
+  walk.pitch = -0.02;
+  walk.jumpBuffer = 0;
+  walk.bob = 0;
+  updateHud();
+  setLocation('The Hill', true);
+  setHeading('The Hill Above', PLACE_META.hill.hud);
+  showToast('Back on the hill path');
+}
+
+function walkLocationName(x, z) {
+  if (Math.hypot(x - FIRE_SITE.x, z - FIRE_SITE.z) < 15) return 'The Fireside';
+  const zd = zoneAt(x, z);
+  if (zd === 'candy') return 'Candy Kingdom';
+  if (zd === 'ice') return 'Ice Kingdom';
+  if (Math.hypot(x, z) < 44) return 'The Hill';
+  return 'Grass Lands meadow';
 }
 
 function updateWalk(dt) {
   walk.lastDt = dt;
+  // Arrow keys offer keyboard-only looking alongside pointer lock.
+  const lookSpeed = 1.55;
+  if (keys.has('arrowleft')) walk.yaw += lookSpeed * dt;
+  if (keys.has('arrowright')) walk.yaw -= lookSpeed * dt;
+  if (keys.has('arrowup')) walk.pitch = Math.min(1.2, walk.pitch + lookSpeed * 0.72 * dt);
+  if (keys.has('arrowdown')) walk.pitch = Math.max(-1.2, walk.pitch - lookSpeed * 0.72 * dt);
+
   const fwd = new THREE.Vector3(-Math.sin(walk.yaw), 0, -Math.cos(walk.yaw));
   const right = new THREE.Vector3(-fwd.z, 0, fwd.x);
   const wish = new THREE.Vector3();
@@ -6794,25 +8581,128 @@ function updateWalk(dt) {
     walk.onGround = false;
   }
 
-  camera.position.set(walk.pos.x, walk.pos.y + PLAYER_EYE, walk.pos.z);
+  // Subtle head bob and a small sprint FOV kick make movement feel grounded
+  // without touching the physical walk state used by the traversal audit.
+  const moving = Math.hypot(walk.vel.x, walk.vel.z);
+  let bob = 0;
+  if (walk.onGround && moving > 0.45) {
+    walk.bob += dt * moving * (running ? 0.9 : 1.05);
+    bob = Math.sin(walk.bob * 2.1) * 0.042 + Math.abs(Math.sin(walk.bob)) * 0.025;
+  }
+  const targetFov = walk.baseFov + (running && moving > 4.5 ? 6.5 : 0);
+  camera.fov += (targetFov - camera.fov) * (1 - Math.exp(-6 * dt));
+  camera.updateProjectionMatrix();
+  camera.position.set(walk.pos.x, walk.pos.y + PLAYER_EYE + bob, walk.pos.z);
   const dir = new THREE.Vector3(
     -Math.sin(walk.yaw) * Math.cos(walk.pitch),
     Math.sin(walk.pitch),
     -Math.cos(walk.yaw) * Math.cos(walk.pitch)
   );
   camera.lookAt(camera.position.clone().add(dir));
+
+  const zoneName = walkLocationName(walk.pos.x, walk.pos.z);
+  if (zoneName !== walk.zoneName) {
+    walk.zoneName = zoneName;
+    setLocation(zoneName, false, 'Entering ');
+    setHeading(zoneName, 'On foot - W A S D to walk, Shift to run, V to orbit');
+  }
 }
 
+// ---------------------------------------------------------------------------
+// UI, destinations, guided tour, photo mode and help
+// ---------------------------------------------------------------------------
+const ui = {
+  location: document.getElementById('location-name'),
+  mode: document.getElementById('mode-name'),
+  brandTitle: document.querySelector('#brand .title'),
+  hudName: document.querySelector('#hud .name'),
+  toolbar: document.getElementById('toolbar'),
+  btnWalk: document.querySelector('#toolbar [data-action="walk"]'),
+  btnTour: document.querySelector('#toolbar [data-action="tour"]'),
+  btnPhoto: document.querySelector('#toolbar [data-action="photo"]'),
+  btnHelp: document.querySelector('#toolbar [data-action="help"]'),
+  tourbar: document.getElementById('tourbar'),
+  tourCount: document.getElementById('tourCount'),
+  tourTitle: document.getElementById('tourTitle'),
+  tourBlurb: document.getElementById('tourBlurb'),
+  tourProgress: document.getElementById('tourProgress'),
+  tourDots: document.getElementById('tourDots'),
+  tourPlay: document.getElementById('tourPlay'),
+  toast: document.getElementById('toast'),
+  help: document.getElementById('help'),
+  photoExit: document.getElementById('photoExit'),
+  compass: document.getElementById('compassDial'),
+};
+let toastTimer = 0;
+function showToast(message, ms = 2400) {
+  if (!ui.toast) return;
+  ui.toast.textContent = message;
+  ui.toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => ui.toast.classList.remove('show'), ms);
+}
+
+let currentPlace = 'hill';
+let photoMode = false;
+let helpOpen = false;
+
+const PLACE_META = {
+  world: { label: 'World overview', title: 'The whole world', heading: 'The Whole World', hud: 'Three kingdoms, one golden hour', blurb: 'Three kingdoms and a treehouse hill, held together by one long golden hour.' },
+  hill: { label: 'The Hill', title: 'The Hill & treehouse', heading: 'The Hill Above', hud: 'The treehouse, the hamlet and the open meadow', blurb: 'Home: a crooked treehouse above the meadow, ringed by a cottage hamlet and conifer woods.' },
+  candy: { label: 'Candy Kingdom', title: 'Candy Kingdom', heading: 'Candy Kingdom', hud: 'Sugarspire, the frosted town and the busy market', blurb: 'Sugarspire palace, striped towers and the frosted town at the heart of the east.' },
+  ice: { label: 'Ice Kingdom', title: 'Ice Kingdom', heading: 'Ice Kingdom', hud: 'Rimecourt Palace above the frozen marsh', blurb: 'Rimecourt Palace rises from the snowfield, guarded by crystal spires and a frozen stair.' },
+  fireside: { label: 'The Fireside', title: 'The fireside', heading: 'The Fireside', hud: 'The campfire in the evening grass', blurb: 'The campfire, with sparks, fireflies and butterflies in the grass.' },
+  lake: { label: 'The Frozen Lake', title: 'The frozen lake', heading: 'The Frozen Lake', hud: 'Open water between shelves of blue ice', blurb: 'Open leads of dark, rippling water between shelves of blue ice and snow-capped floes.' },
+  market: { label: 'Candy Main Street', title: 'Candy main street', heading: 'Candy Main Street', hud: 'Bunting, balloons and market stalls below Sugarspire', blurb: 'Market stalls, carriages and bunting beneath the clock tower and Sugarspire palace.' },
+};
+function setLocation(label, clearZone = false, prefix = '') {
+  if (ui.location && ui.location.textContent !== label) ui.location.textContent = label;
+  if (!clearZone && prefix) showToast(prefix + label, 1700);
+  if (clearZone && walk.on) walk.zoneName = label.replace('Entering ', '');
+}
+function setHeading(title, hud) {
+  if (ui.brandTitle) ui.brandTitle.textContent = title;
+  if (ui.hudName) ui.hudName.textContent = hud;
+}
+function syncModeUI() {
+  document.body.classList.toggle('walking', walk.on);
+  document.body.classList.toggle('touring', tour.active);
+  document.body.classList.toggle('photo-mode', photoMode);
+  ui.btnWalk?.setAttribute('aria-pressed', String(walk.on));
+  ui.btnTour?.setAttribute('aria-pressed', String(tour.active));
+  ui.btnPhoto?.setAttribute('aria-pressed', String(photoMode));
+  ui.btnHelp?.setAttribute('aria-pressed', String(helpOpen));
+  if (ui.mode) ui.mode.textContent = photoMode ? 'Photo' : walk.on ? 'Walk' : tour.active ? 'Tour' : 'Orbit';
+}
+function setPhoto(on) {
+  photoMode = !!on;
+  syncModeUI();
+  if (photoMode) {
+    if (helpOpen) setHelp(false);
+    showToast('Photo mode · press P to bring the interface back', 1800);
+  } else {
+    showToast('Interface restored');
+  }
+}
+function setHelp(on) {
+  helpOpen = !!on;
+  ui.help?.classList.toggle('hidden', !helpOpen);
+  ui.help?.setAttribute('aria-hidden', String(!helpOpen));
+  ui.btnHelp?.setAttribute('aria-pressed', String(helpOpen));
+  if (helpOpen) document.getElementById('helpClose')?.focus();
+}
 function updateHud() {
   const el = document.querySelector('#hud .keys');
   if (!el) return;
   el.innerHTML = walk.on
-    ? 'WALK - <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump · click to look · <kbd>E</kbd> fire · <kbd>R</kbd> reset · <kbd>V</kbd> orbit · <kbd>Esc</kbd>'
-    : 'drag to orbit · scroll to zoom · <kbd>V</kbd> walk the world · <kbd>E</kbd> fire · <kbd>1</kbd> world <kbd>2</kbd> candy <kbd>3</kbd> ice <kbd>4</kbd> hill';
+    ? '<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump · click to capture mouse · <kbd>E</kbd> light / smother fire · <kbd>R</kbd> hill · <kbd>V</kbd> orbit'
+    : 'drag to orbit · scroll to zoom · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> glide · <kbd>V</kbd> walk · <kbd>E</kbd> light / smother fire · <kbd>T</kbd> tour · <kbd>P</kbd> photo · <kbd>H</kbd> help';
 }
+
 // ---------------------------------------------------------------------------
 // Camera presets
 // ---------------------------------------------------------------------------
+const candyBase = terrainHeight(WORLD.candy.x, WORLD.candy.z);
 const VIEWS = {
   world: {
     pos: new THREE.Vector3(345, 194, 450),
@@ -6831,73 +8721,224 @@ const VIEWS = {
     pos: new THREE.Vector3(WORLD.ice.x + 236, 158, WORLD.ice.z + 232),
     target: new THREE.Vector3(WORLD.ice.x, 54, WORLD.ice.z),
   },
+  fireside: {
+    pos: new THREE.Vector3(-27.4, terrainHeight(-16, -26) + 4.0, -18.8),
+    target: new THREE.Vector3(-15.0, terrainHeight(-16, -26) + 1.65, -25.7),
+    fov: 43,
+  },
+  lake: {
+    pos: new THREE.Vector3(WORLD.ice.x + 226, 40, WORLD.ice.z - 62),
+    target: new THREE.Vector3(WORLD.ice.x + 158, 24, WORLD.ice.z - 92),
+    fov: 48,
+  },
+  market: {
+    pos: new THREE.Vector3(WORLD.candy.x - 101, candyBase + 2.1, WORLD.candy.z + 0.2),
+    target: new THREE.Vector3(WORLD.candy.x - 45, candyBase + 3.6, WORLD.candy.z - 0.3),
+    fov: 60,
+  },
 };
 
 let flying = null;
-function goTo(name, instant = false) {
-  const v = VIEWS[name];
+function setActivePlace(name) {
+  document.querySelectorAll('#places button').forEach((b) => b.classList.toggle('active', b.dataset.place === name));
+}
+function goTo(name, instant = false, fromTour = false) {
+  let v = VIEWS[name];
   if (!v) return;
+  if (name === 'fireside' && innerWidth / innerHeight < .8) {
+    const fy = terrainHeight(FIRE_SITE.x, FIRE_SITE.z);
+    v = {
+      pos: new THREE.Vector3(-37.5, fy + 5.2, -17.5),
+      target: new THREE.Vector3(-14.9, fy + 1.6, -25.7),
+      fov: 64,
+    };
+  }
+  const meta = PLACE_META[name];
   const fov = v.fov || 48;
-  if (Math.abs(camera.fov - fov) > 0.01) {
+  if (instant) {
+    flying = null;
     camera.fov = fov;
     camera.updateProjectionMatrix();
-  }
-  if (instant) {
     camera.position.copy(v.pos);
     controls.target.copy(v.target);
     controls.update();
-    return;
+  } else {
+    const dist = camera.position.distanceTo(v.pos);
+    flying = {
+      t: 0,
+      dur: Math.max(0.85, Math.min(2.1, 0.8 + dist / 950)),
+      lift: Math.min(58, dist * 0.055),
+      fromFov: camera.fov,
+      toFov: fov,
+      fromPos: camera.position.clone(),
+      fromTarget: controls.target.clone(),
+      toPos: v.pos.clone(),
+      toTarget: v.target.clone(),
+    };
   }
-  flying = {
-    t: 0,
-    fromPos: camera.position.clone(),
-    fromTarget: controls.target.clone(),
-    toPos: v.pos.clone(),
-    toTarget: v.target.clone(),
-  };
+  currentPlace = name;
+  setActivePlace(name);
+  if (meta) { setLocation(meta.label, true); setHeading(meta.heading, meta.hud); }
+  if (!instant && !fromTour) showToast(meta ? `Flying to ${meta.label}` : name);
 }
+// ---------------------------------------------------------------------------
+// Guided cinematic tour
+// ---------------------------------------------------------------------------
+const TOUR = ['world', 'hill', 'fireside', 'market', 'ice', 'lake'];
+const tour = { active: false, playing: true, index: 0, timer: 0, hold: 9.5 };
+function buildTourDots() {
+  if (!ui.tourDots) return;
+  ui.tourDots.innerHTML = TOUR.map((name, i) =>
+    `<button type="button" data-tour="${i}" title="${PLACE_META[name].title}" aria-label="Stop ${i + 1}: ${PLACE_META[name].title}"></button>`
+  ).join('');
+  ui.tourDots.querySelectorAll('button').forEach((b) =>
+    b.addEventListener('click', () => { if (tour.active) { tour.playing = true; goTourStop(Number(b.dataset.tour)); } })
+  );
+}
+function updateTourUI() {
+  if (!ui.tourbar) return;
+  const name = TOUR[tour.index], meta = PLACE_META[name];
+  ui.tourCount.textContent = `Tour · ${tour.index + 1} / ${TOUR.length}`;
+  ui.tourTitle.textContent = meta.title;
+  ui.tourBlurb.textContent = meta.blurb;
+  ui.tourPlay.textContent = tour.playing ? '❚❚' : '▶';
+  ui.tourPlay.setAttribute('aria-label', tour.playing ? 'Pause tour' : 'Resume tour');
+  ui.tourPlay.title = tour.playing ? 'Pause tour' : 'Resume tour';
+  ui.tourDots.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === tour.index));
+}
+function goTourStop(i, instant = false) {
+  tour.index = (i + TOUR.length) % TOUR.length;
+  tour.timer = 0;
+  goTo(TOUR[tour.index], instant, true);
+  updateTourUI();
+}
+function startTour() {
+  if (tour.active) return;
+  if (walk.on) walk.exit(true);
+  if (photoMode) setPhoto(false);
+  tour.active = true; tour.playing = true; tour.index = 0; tour.timer = 0;
+  ui.tourbar?.classList.remove('hidden');
+  goTourStop(0);
+  syncModeUI();
+  showToast('Guided tour · T to stop, drag to pause');
+}
+function stopTour(quiet = false) {
+  if (!tour.active) return;
+  tour.active = false; tour.playing = false;
+  ui.tourbar?.classList.add('hidden');
+  syncModeUI();
+  if (!quiet) showToast('Tour ended · explore freely');
+}
+function toggleTour() { if (tour.active) stopTour(); else startTour(); }
+
+ui.btnWalk?.addEventListener('click', () => walk.toggle());
+ui.btnTour?.addEventListener('click', toggleTour);
+ui.btnPhoto?.addEventListener('click', () => setPhoto(!photoMode));
+ui.btnHelp?.addEventListener('click', () => setHelp(!helpOpen));
+ui.photoExit?.addEventListener('click', () => setPhoto(false));
+document.getElementById('helpClose')?.addEventListener('click', () => setHelp(false));
+ui.help?.addEventListener('click', (e) => { if (e.target === ui.help) setHelp(false); });
+document.getElementById('tourPlay')?.addEventListener('click', () => {
+  if (!tour.active) return;
+  tour.playing = !tour.playing;
+  if (tour.playing && tour.timer >= tour.hold) tour.timer = 0;
+  updateTourUI();
+});
+document.getElementById('tourNext')?.addEventListener('click', () => { if (tour.active) goTourStop(tour.index + 1); });
+document.getElementById('tourPrev')?.addEventListener('click', () => { if (tour.active) goTourStop(tour.index - 1); });
+document.getElementById('tourClose')?.addEventListener('click', () => stopTour());
+buildTourDots();
 
 document.querySelectorAll('#places button').forEach((b) =>
-  b.addEventListener('click', () => goTo(b.dataset.place))
+  b.addEventListener('click', () => {
+    if (walk.on) walk.exit(true);
+    if (tour.active) stopTour(true);
+    goTo(b.dataset.place);
+  })
 );
+
+// Cancel scripted camera motion the moment the visitor takes the controls.
+const cancelScriptedCamera = () => {
+  if (flying) flying = null;
+  if (tour.active && tour.playing) { tour.playing = false; updateTourUI(); }
+};
+renderer.domElement.addEventListener('pointerdown', cancelScriptedCamera);
+renderer.domElement.addEventListener('wheel', cancelScriptedCamera, { passive: true });
 
 const keys = new Set();
 addEventListener('keydown', (e) => {
-  keys.add(e.key.toLowerCase());
-  if (e.key.toLowerCase() === 'e') {
+  const k = e.key.toLowerCase();
+  keys.add(k);
+  if (k === 'e' && !e.repeat) {
     life.fireOn = !life.fireOn;
     if (life.flames) life.flames.visible = life.fireOn;
+    if (life.smoke) life.smoke.visible = life.fireOn;
+    showToast(life.fireOn ? 'Campfire lit' : 'Campfire out', 1500);
     updateHud();
   }
-  if (e.key === '1') goTo('world');
-  if (e.key === '2') goTo('candy');
-  if (e.key === '3') goTo('ice');
-  if (e.key === '4') goTo('hill');
+  const placeKeys = { '1': 'world', '2': 'hill', '3': 'candy', '4': 'ice', '5': 'fireside', '6': 'lake' };
+  if (placeKeys[k] && !e.repeat) {
+    if (walk.on) walk.exit(true);
+    if (tour.active) stopTour(true);
+    goTo(placeKeys[k]);
+  }
+  if (k === 't' && !e.repeat) toggleTour();
+  if (k === 'p' && !e.repeat) setPhoto(!photoMode);
+  if ((k === 'h' || k === '?') && !e.repeat) setHelp(!helpOpen);
+  if (k === 'escape' && !e.repeat) {
+    if (helpOpen) { setHelp(false); return; }
+    if (photoMode) { setPhoto(false); return; }
+    if (tour.active) stopTour();
+  }
 });
 addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+addEventListener('blur', () => keys.clear());
 
 // ---------------------------------------------------------------------------
 // Animate
 // ---------------------------------------------------------------------------
 const clock = new THREE.Clock();
 const tmp = new THREE.Vector3();
+const camDirTmp = new THREE.Vector3();
+const focusTmp = new THREE.Vector3();
 
 function animate() {
   requestAnimationFrame(animate);
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.elapsedTime;
 
+  // Guided tour timing / caption progress.
+  if (tour.active) {
+    if (tour.playing && !flying) {
+      tour.timer += dt;
+      if (tour.timer >= tour.hold) goTourStop(tour.index + 1);
+    }
+    if (ui.tourProgress) ui.tourProgress.style.width = `${Math.min(100, (tour.timer / tour.hold) * 100)}%`;
+  }
+
   if (flying) {
-    flying.t = Math.min(1, flying.t + dt * 1.1);
+    flying.t = Math.min(1, flying.t + dt / flying.dur);
     const k = smooth(flying.t);
     camera.position.lerpVectors(flying.fromPos, flying.toPos, k);
+    camera.position.y += Math.sin(Math.PI * k) * flying.lift;
     controls.target.lerpVectors(flying.fromTarget, flying.toTarget, k);
-    if (flying.t >= 1) flying = null;
+    camera.fov = flying.fromFov + (flying.toFov - flying.fromFov) * k;
+    camera.updateProjectionMatrix();
+    if (flying.t >= 1) {
+      camera.position.copy(flying.toPos);
+      controls.target.copy(flying.toTarget);
+      camera.fov = flying.toFov;
+      camera.updateProjectionMatrix();
+      flying = null;
+    }
   }
 
   if (walk.on) {
     updateWalk(dt);
-  } else if (keys.size) {
+  } else {
+    // Orbit-mode keyboard controls: WASD glides along the ground, arrows orbit
+    // around the look-at point, +/- zooms. All are additive with the mouse.
+    let mapChanged = false;
     const speed = 240 * dt;
     const fwd = tmp.copy(controls.target).sub(camera.position).setY(0).normalize();
     const right = new THREE.Vector3(-fwd.z, 0, fwd.x);
@@ -6907,46 +8948,111 @@ function animate() {
     if (keys.has('d')) move.add(right);
     if (keys.has('a')) move.sub(right);
     if (move.lengthSq() > 0) {
-      move.normalize().multiplyScalar(speed);
+      move.normalize().multiplyScalar(speed * (keys.has('shift') ? 2.2 : 1));
       controls.target.add(move);
       camera.position.add(move);
+      mapChanged = true;
     }
+    const orbitKeys = keys.has('arrowleft') || keys.has('arrowright') || keys.has('arrowup') || keys.has('arrowdown');
+    if (orbitKeys && !flying) {
+      const offset = new THREE.Vector3().subVectors(camera.position, controls.target);
+      const sph = new THREE.Spherical().setFromVector3(offset);
+      if (keys.has('arrowleft')) sph.theta -= dt * 1.25;
+      if (keys.has('arrowright')) sph.theta += dt * 1.25;
+      if (keys.has('arrowup')) sph.phi -= dt * 0.8;
+      if (keys.has('arrowdown')) sph.phi += dt * 0.8;
+      sph.phi = Math.max(0.12, Math.min(controls.maxPolarAngle - 0.01, sph.phi));
+      offset.setFromSpherical(sph);
+      camera.position.copy(controls.target).add(offset);
+      mapChanged = true;
+    }
+    if ((keys.has('+') || keys.has('=') || keys.has('-') || keys.has('_')) && !flying) {
+      const offset = new THREE.Vector3().subVectors(camera.position, controls.target);
+      const d = offset.length();
+      const nd = Math.max(controls.minDistance, Math.min(controls.maxDistance, d * (keys.has('-') || keys.has('_') ? 1.025 : 0.975)));
+      offset.setLength(nd);
+      camera.position.copy(controls.target).add(offset);
+      mapChanged = true;
+    }
+    if (mapChanged) cancelScriptedCamera();
   }
 
   // painted sky follows the eye, and the key light stays low and warm from
   // the sunward side so the shadow frustum stays on what we are looking at
   sky.position.copy(camera.position);
   sky.material.uniforms.uTime.value = t;
-  sun.position.copy(controls.target).addScaledVector(sunDir, 600);
-  sun.target.position.copy(controls.target);
+  // In walk mode the shadow focus follows the walker instead of the old orbit
+  // target, so late-afternoon shadows stay crisp wherever the visitor roams.
+  if (walk.on) focusTmp.set(
+    walk.pos.x - Math.sin(walk.yaw) * Math.cos(walk.pitch) * 26,
+    walk.pos.y + 1.5 + Math.sin(walk.pitch) * 26,
+    walk.pos.z - Math.cos(walk.yaw) * Math.cos(walk.pitch) * 26
+  );
+  else focusTmp.copy(controls.target);
+  sun.position.copy(focusTmp).addScaledVector(sunDir, 600);
+  sun.target.position.copy(focusTmp);
   sun.target.updateMatrixWorld();
+  const wantSpan = Math.max(88, Math.min(360, camera.position.distanceTo(focusTmp) * 0.95 + 24));
+  if (Math.abs(wantSpan - sunShadowSpan) > 0.5) {
+    sunShadowSpan = wantSpan;
+    const sc = sun.shadow.camera;
+    sc.left = -wantSpan; sc.right = wantSpan; sc.top = wantSpan; sc.bottom = -wantSpan;
+    sc.updateProjectionMatrix();
+  }
 
-  for (const a of actors) a.mixer.update(dt);
+  for (const wm of WATER_MATS) wm.uniforms.uTime.value = t;
+  updateAmbient(dt, t);
+  updateResidents(dt, t);
 
   for (const b of life.birds) {
     const d = b.userData;
     const a = t * d.speed + d.phase;
     b.position.set(Math.cos(a) * d.radius, d.height + Math.sin(a * 2) * 8, Math.sin(a) * d.radius);
-    b.rotation.y = -a + Math.PI / 2;
-    const flap = Math.sin(t * 3 + d.phase) * 0.4;
-    d.l.rotation.z = 0.3 + flap;
-    d.r.rotation.z = -0.3 - flap;
+    b.rotation.y = -a; // nose along the tangent of the circling flight
+    const flap = Math.sin(t * 3.2 + d.phase) * 0.38;
+    d.l.rotation.z = -(0.12 + flap);
+    d.r.rotation.z = 0.12 + flap;
   }
 
   if (life.fireLight) {
-    life.fireLight.intensity = life.fireOn ? 38 + Math.sin(t * 11) * 6 + Math.sin(t * 23) * 3 : 0;
+    life.fireLight.intensity = life.fireOn ? 27 + Math.sin(t * 10.4) * 4.6 + Math.sin(t * 23.3) * 2.2 + Math.sin(t * 37.1) * 1.1 : 0;
   }
   if (life.flames) {
     life.flames.visible = life.fireOn;
     life.flames.children.forEach((m, i) => {
       const ph = m.userData.phase;
-      const pulse = 0.84 + 0.17 * Math.sin(t * (6.0 + i * 0.37) + ph) + 0.07 * Math.sin(t * 13.3 + i * 1.9);
+      const pulse = 0.9 + 0.1 * Math.sin(t * (5.7 + i * 0.31) + ph) + 0.045 * Math.sin(t * 12.9 + i * 1.9);
       m.scale.y = pulse;
-      m.scale.x = 0.9 + 0.12 * Math.sin(t * 4.2 + ph * 1.7);
-      m.position.x = m.userData.baseX + Math.sin(t * 3.1 + ph) * 0.1;
-      m.rotation.y += dt * (0.7 + (i % 3) * 0.25);
-      m.material.opacity = 0.72 + 0.22 * Math.sin(t * (5.4 + i * 0.51) + ph);
+      m.scale.x = 0.92 + 0.09 * Math.sin(t * 4.0 + ph * 1.7);
+      m.position.x = m.userData.baseX + Math.sin(t * 2.7 + ph) * 0.07;
+      m.position.y = m.userData.baseY + Math.sin(t * 3.4 + ph * 2.1) * 0.035;
+      m.material.uniforms.uTime.value = t;
     });
+  }
+  if (life.smoke) {
+    life.smoke.visible = life.fireOn;
+    life.smoke.children.forEach((sm, i) => {
+      const d = sm.userData;
+      const age = (t * 0.075 + d.phase + 1) % 1;
+      const rise = age * 5.6;
+      sm.position.set(
+        Math.sin(age * 6.2 + i * 1.7) * d.swirl * (0.25 + age) + d.drift * age * 1.7,
+        1.72 + rise,
+        Math.cos(age * 5.1 + i * 2.3) * d.swirl * (0.2 + age) + 0.14 * age
+      );
+      const s = 0.48 + age * 1.9;
+      sm.scale.set(s * (0.92 + 0.14 * Math.sin(i * 2.1)), s, 1);
+      sm.material.rotation = Math.sin(i * 1.9) * 0.6 + age * 0.35 * (i % 2 ? 1 : -1);
+      // Ease in above the flame tips, then thin out as the plume disperses.
+      sm.material.opacity = Math.pow(Math.sin(Math.PI * Math.min(1, age * 1.04)), 1.15) * (0.255 + 0.055 * Math.sin(t * 1.3 + i));
+    });
+  }
+
+  // Compass dial: rotate the card so the heading always sits at the pointer.
+  if (ui.compass) {
+    camera.getWorldDirection(camDirTmp);
+    const heading = Math.atan2(camDirTmp.x, -camDirTmp.z);
+    ui.compass.style.transform = `rotate(${-heading}rad)`;
   }
 
   if (!walk.on) controls.update();
@@ -6962,20 +9068,22 @@ addEventListener('resize', () => {
   composer.setSize(innerWidth, innerHeight);
 });
 
-// The 2026 remake uses rigid bone-parented meshes (no skin weights), so the old
-// black-shell issue does not apply. Characters are on by default; ?chars=0
-// hides them for screenshots or debugging.
-if (new URLSearchParams(location.search).get('chars') !== '0') buildCharacters();
 setupWalk();
 updateHud();
+syncModeUI();
 
 goTo('hill', true);
 
 // Small handle for local inspection / regression checks in the console.
 window.__atlasDebug = {
-  THREE, scene, camera, renderer, controls, actors, walk, VIEWS, MODELS, terrainHeight, goTo,
-  composer, gradePass, bloomPass,
+  THREE, scene, camera, renderer, controls, walk, VIEWS, MODELS, terrainHeight, goTo,
+  composer, gradePass, bloomPass, tour, TOUR, startTour, stopTour, setPhoto, setHelp,
+  get photoMode() { return photoMode; }, get helpOpen() { return helpOpen; },
+  waterMats: WATER_MATS, ambient: life.ambient,
   life,
+  hillResidents, residentState, reactToResident, residentParticles, residentRouteClear, residentExcursionClear,
+  get flying() { return flying; },
+  stepResidents: updateResidents,
   env: ENV, trails: TRAILS, physicsClasses: PHYSICS, getAssetInfo, footprintsOverlap,
   candyFloorAt, candyFloorLocal, nearestOnPolyline, polylinePoint, sampleTerrainFootprint, groundUnder,
   manifest: MANIFEST, missingAssets, fireSite: FIRE_SITE, world: WORLD,

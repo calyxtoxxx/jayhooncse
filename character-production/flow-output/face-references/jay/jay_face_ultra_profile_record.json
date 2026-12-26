@@ -1,0 +1,41 @@
+{
+  "startedAt": "2026-12-25T06:59:47.827Z",
+  "name": "jay_face_ultra_profile",
+  "prompt": "Use the attached image as the exact same approved character design of MARSHALL LEE (Jay) from Adventure Time and strict facial identity reference: the SAME young man, identical face shape, jawline, straight dark eyebrows, brown eyes, nose, lips, small white vampire fangs on the upper lip, warm pale skin with a subtle cool vampire undertone, black medium-length layered curtain-parted hair in silky inky locks, subtle silver ear cuffs. Ignore the plaid shirt, the guitar neck and the dark red background; replace them with a plain dark charcoal crew-neck top and a plain mid-grey #9A9A9A seamless studio background. Create a square 1:1 ULTRA-DETAILED face reference portrait, head-and-shoulders, exact 90-degree side profile facing right, one eye visible in profile, calm neutral closed-mouth expression. Show crisp lash line, eyebrow shape, nose and lip profile, jaw and ear anatomy, fine hair strands along the temple and nape, ear cuff. Premium stylized 3D collectible figure, semi-realistic anime-influenced CG character, high-end lookdev. Plain mid-grey #9A9A9A seamless studio background, soft even flat studio light from the front, 85mm lens, sharp focus, ultra-high-resolution detail, same head size and eye line. No text, no labels, no watermark, no border, no guitar, no plaid shirt.",
+  "reference": "F:/jayhooncse/character-production/flow-output/selected/jay_closeup_approved.jpg",
+  "aspect": "1:1",
+  "model": "Flow Agent / Nano Banana via flow.google.com",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\face-references\\jay\\jay_face_ultra_profile_v1.jpg",
+      "bytes": 2217527,
+      "suggested": "Character_design_reference_portrait_3f6505ab.jpg",
+      "sha256": "86dd41c04e446bd440905adb58317de75b2beb9e05bcc5410b1d6238e1b5a7f6"
+    },
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\face-references\\jay\\jay_face_ultra_profile_v2.jpg",
+      "bytes": 2137330,
+      "suggested": "Young_man_side_profile_portrait_e4fbe52a.jpg",
+      "sha256": "336bd18fa3d2bef322192bb48fdaedb85a74568d6fd76bd5e173fae2f35190c1"
+    }
+  ],
+  "project": "https://flow.google.com/project/78eb6eb9-5ae9-4607-a245-cac59995683a",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHfVBhZvyhoJEy33FN8e2J3BYkRssxLMydy_6xbyQJU31fxHddnnOxxCQo2Ng1Sa79MTIoMbWghKAksI_06TqJwYbY4-zVj3E0anjRJwLwe11cmWTLP7vP8Y6eOqYYynkUEgoM083fwyHD4o7ilSV_3XnTIKBAJA-Q2kGfHJ=s512-rw",
+      "w": 512,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHczziv95G57O3E332L004ypt9pi_t1GL_yGPLB8VCAHYJtg2HErVy6YcQcepDJ9foWljw_slpW-55r88r5R2PvvOoht_dRFvOi5ZphpUE7iWH6LWkF3G6ngWA504717LnV8-hVQc7LPsTsett1SxRNWQEq3gVXYaBntudyy=s512-rw",
+      "w": 512,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHeNAcjZBgmQKNwal_Cq24hlqwD4yL2SqQ9bbe_EDkTzdIoJgYk5TWtl9rwdavUsLdBJNX6Y9z5lasvndYMvZciqYbRY-4lRA9snJTBhVgogUJuglm3pd1KSqvbVvbo6w41u_XL005tJhvDY2B6kZBzJvTGkZQlHrnwCuM5Kew=s512-rw",
+      "w": 384,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-25T07:01:12.392Z"
+}

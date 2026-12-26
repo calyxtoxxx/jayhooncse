@@ -1,0 +1,41 @@
+{
+  "startedAt": "2026-12-24T10:52:03.099Z",
+  "name": "sunghoon_head_back",
+  "prompt": "Use the attached image as the exact same approved character design. Keep the SAME young man, identical dark voluminous swept-up hair with off-centre part, tilted gold crown with blue sapphires and pearls, colours and proportions; do not redesign or restyle. Show the head and shoulders directly from behind in a large beauty portrait back view, facing away from the camera: the back of the dark hair, the crown, the nape of the neck, and the back of the purple brocade high collar with gold piping. Deep royal-violet studio gradient background, soft rose-gold rim light, sharp focus on hair strands, crown and fabric. High-end semi-realistic stylized 3D collectible figure. No text, no watermark.",
+  "reference": "F:/jayhooncse/character-production/flow-output/approved/sunghoon_gumball_front.jpg",
+  "aspect": "3:4",
+  "model": "Flow Agent / Nano Banana via flow.google.com",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\head-references\\sunghoon\\sunghoon_head_back_v1.jpg",
+      "bytes": 2687041,
+      "suggested": "Character_design_back_view_portrait_ad4b6989.jpg",
+      "sha256": "3174daee1fdcba27686e75fe569c7fe1e8b350b49199f9b3dae48fcdb1bbb4a2"
+    },
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\head-references\\sunghoon\\sunghoon_head_back_v2.jpg",
+      "bytes": 2712757,
+      "suggested": "Young_man_wearing_golden_crown_08f387fd.jpg",
+      "sha256": "48af6942b600aab01d5cfd5b68aa5a5c8b28c4a2d60b6057cf6b68c3068457bd"
+    }
+  ],
+  "project": "https://flow.google.com/project/fc1cbba8-467a-4e10-af3e-a9c3bad30ae2",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHc_Ga-jWS_y7MWu0kcNvSZinrpf78c6a7oItIoMmkNNq6O1r5vi754NLQelF3TBg0uaFM73lhk9_6Qb75YVOofj58-u_z6FrF7biSPb18VwIt8BT6QpnTsxeMxTXODus0aOyQhtSClaaAGnXIHrRJ_KvzfEvq6GnGidNI2zQg=s512-rw",
+      "w": 384,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHd6m36zQdWqxDJirQ1E5fzDi6QCJTbpjGyG_fCADBjlVV81TtzH7ED2wIP3aTuGYKMFx3JuxKSwUMCniYNS9s2P2BCCwu4WUPn0CP1w0e0jb-QMRMx1bsMyBUCYtS8Vlm_zCcWsdbah0Kvi5C-qYkSzvBdBAMmgjThXNwMqAw=s512-rw",
+      "w": 384,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHcdKFGRz9EN8r7unH3HlnEXt1HOYjjwT1cbn-aCHys93wvCD6KnkJulg8uUn6wbDgOsxq1hsF7alur6YuOL4ecpnU5ZViDjDT07B1wYoddccdIyo7mC8c2EDubbapcNskO0XF5fIWQxqIExvV3oKfIuNS6h7TzuvkrURP2Otw=s512-rw",
+      "w": 288,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-24T10:53:17.611Z"
+}

@@ -22,8 +22,8 @@ try {
     const hz=d.scene.getObjectByName('phase4_authored_horizon_ranges');
     const lake=R.find(r=>r.kind==='ice-lake'), gs=d.world;
     const lolli=R.filter(r=>r.kind==='candy-lollipop'), ridge=R.filter(r=>r.kind==='rock-candy');
-    const waterMat=[]; let poolWaterBasic=0;
-    d.scene.traverse(o=>{ if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.parent&&o.name.includes('P4_Ice_Water')) poolWaterBasic++; });
+    const waterMat=[]; let poolWaterLive=0;
+    d.scene.traverse(o=>{ if(o.isMesh&&o.material&&d.waterMats.includes(o.material)&&o.parent&&o.name.includes('P4_Ice_Water')) poolWaterLive++; });
     const terrainAt=(lx,lz)=>d.terrainHeight(gs.ice.x+lx,gs.ice.z+lz);
     const dress=d.scene.getObjectByName('phase4_ice_pool_marsh_dressing');
     let tri=0,draw=0,meshes=0,inst=0;
@@ -34,7 +34,7 @@ try {
       ridge:{ total:ridge.length, authored:ridge.filter(r=>(r.assetKey||'').startsWith('Phase4_CandyRockCandy')).length, keys:[...new Set(ridge.map(r=>r.assetKey))], bad:ridge.filter(r=>!(r.assetKey||'').startsWith('Phase4_CandyRockCandy')).length },
       lake:{ key:lake?.assetKey, minY:+lake?.bounds.min.y.toFixed(2), maxY:+lake?.bounds.max.y.toFixed(2), spanY:+(lake?.bounds.max.y-lake?.bounds.min.y).toFixed(2),
         baseY:d.terrainHeight(gs.ice.x,gs.ice.z), centerTerrain:d.terrainHeight(gs.ice.x+155,gs.ice.z-92),
-        westBed:d.terrainHeight(gs.ice.x+110,gs.ice.z-92), waterBasicMeshes:poolWaterBasic, dressingChildren:dress?dress.children.length:0, phase4:!!lake?.phase4 },
+        westBed:d.terrainHeight(gs.ice.x+110,gs.ice.z-92), waterLiveMeshes:poolWaterLive, dressingChildren:dress?dress.children.length:0, phase4:!!lake?.phase4 },
       scene:{triangles:Math.round(tri),drawCalls:draw,meshes,instancedMeshes:inst,records:R.length,manifest:d.manifest.length,geometries:d.renderer.info.memory.geometries,textures:d.renderer.info.memory.textures}
     };
   })())`));
@@ -45,7 +45,7 @@ try {
   check('all Candy avenue lollipop trees use authored A/B/C designs (no primitive pole trees)', b.lolli.total >= 11 && b.lolli.bad === 0 && b.lolli.keys.length === 3, JSON.stringify(b.lolli));
   check('all 12 Rock Candy ridge formations use authored multi-peak crystal mountains', b.ridge.total === 12 && b.ridge.bad === 0 && b.ridge.authored === 12 && b.ridge.keys.length === 3, JSON.stringify(b.ridge));
   check('Ice pool is the authored frozen-marsh sheet, not the flat cylinder lake', b.lake.key === 'Phase4_IcePoolIceSheet' && b.lake.spanY > 1.5 && b.lake.minY < b.lake.baseY - 1.0 && b.lake.phase4, `key=${b.lake.key} spanY=${b.lake.spanY} minY=${b.lake.minY} maxY=${b.lake.maxY}`);
-  check('Ice pool has a carved basin under the sheet and graded unlit water leads', b.lake.centerTerrain < b.lake.baseY - 0.9 && b.lake.waterBasicMeshes >= 1, `centerTerrain=${b.lake.centerTerrain.toFixed(2)} (shelf ${b.lake.baseY.toFixed(2)}), waterBasicMeshes=${b.lake.waterBasicMeshes}`);
+  check('Ice pool has a carved basin under the sheet and animated living-water leads', b.lake.centerTerrain < b.lake.baseY - 0.9 && b.lake.waterLiveMeshes >= 1, `centerTerrain=${b.lake.centerTerrain.toFixed(2)} (shelf ${b.lake.baseY.toFixed(2)}), waterLiveMeshes=${b.lake.waterLiveMeshes}`);
   check('Ice marsh dressing present (shore banks, frozen reeds, dead-tree snags)', b.lake.dressingChildren >= 70, `dressingChildren=${b.lake.dressingChildren}`);
   const frames = JSON.parse(await ev(`new Promise(res=>{const ts=[];function step(t){ts.push(t);if(ts.length<121)requestAnimationFrame(step);else{const d=ts.slice(1).map((v,i)=>v-ts[i]).sort((a,b)=>a-b);const avg=d.reduce((a,v)=>a+v,0)/d.length;res(JSON.stringify({avgMs:+avg.toFixed(2),p50Ms:+d[Math.floor(d.length*.5)].toFixed(2),p95Ms:+d[Math.floor(d.length*.95)].toFixed(2),minMs:+d[0].toFixed(2),maxMs:+d[d.length-1].toFixed(2),fps:+(1000/avg).toFixed(1)}));}}requestAnimationFrame(step);})`));
   check('world remains interactive under real frame pacing', frames.avgMs <= 60, `avg=${frames.avgMs}ms (${frames.fps} fps), p50=${frames.p50Ms}, p95=${frames.p95Ms}, boot-to-ready≈${bootMs}ms`);

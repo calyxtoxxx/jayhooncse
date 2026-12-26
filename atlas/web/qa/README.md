@@ -118,7 +118,8 @@ Evidence is in [`reports/current/`](reports/current/): `world-audit.json/.md`, `
   32 authored horizon range instances (18 near + 14 far); 11/11 avenue lollipop
   trees authored A/B/C; 12/12 authored Rock Candy formations; Ice lake is the
   authored `Phase4_IcePoolIceSheet` (not flat cylinders), with carved basin and
-  graded unlit water leads; 72 authored marsh dressing objects; real rAF pacing
+  a water mesh running the animated living-water shader (ripples, Fresnel sky
+  reflection and sun glints); 72 authored marsh dressing objects; real rAF pacing
   and scene cost. Final: **11/11**, 22,037,077 triangles / 6,042 draw units /
   6,042 meshes at 1600×900 in the audit overview, avg 16.67 ms (60 fps),
   p95 16.8 ms, boot-to-ready ≈11.1 s on this host.
@@ -134,4 +135,3 @@ Evidence is in [`reports/current/`](reports/current/): `world-audit.json/.md`, `
   plates + **16** Phase 4 evidence plates, zero page/console errors.
 - Sources, scripts, renders, texture-budget optimizer, QA metrics and limitations:
   `atlas/benchmark/phase4/README.md`.
-

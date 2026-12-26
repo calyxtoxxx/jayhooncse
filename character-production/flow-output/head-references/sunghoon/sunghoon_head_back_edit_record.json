@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-24T11:17:09.193Z",
+  "name": "sunghoon_head_back_edit",
+  "prompt": "Using this image as the exact identity, hair, crown and style reference, show the SAME young man from directly behind, facing away from the camera: head-and-shoulders back view showing the back of his dark voluminous swept-up hair, the tilted gold crown set with blue sapphires and pearls on top of his head, the nape of the neck, both ears slightly visible at the sides, and the same plain dark charcoal crew-neck top. Same plain mid-grey #9A9A9A background, same soft even flat studio light, same 85mm lens, same head size and eye line. High-end realistic 3D character head reference. No text, no labels, no watermark, no border.",
+  "reference": "F:/jayhooncse/character-production/flow-output/head-references/sunghoon/sunghoon_headturn_grid_edit_v1.jpg",
+  "aspect": "1:1",
+  "mode": "Edit Image",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\head-references\\sunghoon\\sunghoon_head_back_edit_v1.jpg",
+      "bytes": 2503530,
+      "suggested": "sunghoon_headturn_grid_edit_v1.jpg_4306defb.jpg",
+      "sha256": "fd983035ee0782c05506bf8f80216d072d238ad7c0236276bc0dbbf112011ad9"
+    }
+  ],
+  "project": "https://flow.google.com/project/447e176c-25e5-4a9a-9e0d-31fe2e2d7225",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHfiFgDNc7-ITF5itDeNLSXM4bbAtJmi1ftMupfbKY9xjFZUARk6icVFRb0c5doYbDT828AhJIRGvFgNLVpLnU5ZokgYVLjaY7H9bzxkXYGJk3T-M7CQ6_bV55rfmYNAnFaNsMrgazvv2ksFa9EJbt8nMse8Quxg9eX8II3jhA=s512-rw",
+      "w": 512,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-24T11:18:18.581Z"
+}

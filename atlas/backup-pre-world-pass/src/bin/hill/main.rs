@@ -1,7 +1,5 @@
-mod adventurers;
 mod world;
 
-use adventurers::{AdventureClock, AdventureStatus};
 use bevy::{
     core_pipeline::{
         bloom::Bloom,
@@ -88,12 +86,6 @@ fn main() {
         Mode::Plate
     };
 
-    let story_offset = args
-        .iter()
-        .find_map(|arg| arg.strip_prefix("--story="))
-        .and_then(|value| value.parse::<f32>().ok())
-        .unwrap_or(0.0);
-
     let mut player = Player::start();
     if args.iter().any(|arg| arg == "--stairs") {
         player.pos = world::stairs_start();
@@ -167,10 +159,6 @@ fn main() {
             ignore_mouse: args.iter().any(|arg| arg == "--no-mouse"),
         })
         .insert_resource(player)
-        .insert_resource(AdventureClock {
-            offset: story_offset,
-        })
-        .insert_resource(AdventureStatus::default())
         .insert_resource(Orbit {
             target: Vec3::new(-6.0, 7.2, -7.0),
             yaw: 0.35,
@@ -207,7 +195,6 @@ fn main() {
                 animate_falling_leaves,
                 animate_embers,
                 animate_dragonflies,
-                adventurers::animate_adventurers,
             ),
         )
         .run();
@@ -224,8 +211,6 @@ fn setup(
     asset_server: Res<AssetServer>,
 ) {
     let collisions = world::build_world(&mut commands, &mut meshes, &mut materials, &asset_server);
-    let day = adventurers::spawn_adventurers(&mut commands, &asset_server, &mut meshes, &mut materials);
-    commands.insert_resource(day);
     commands.insert_resource(collisions);
 
     commands.spawn((

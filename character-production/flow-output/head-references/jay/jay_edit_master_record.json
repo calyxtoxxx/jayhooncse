@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-24T10:58:39.401Z",
+  "name": "jay_edit_master",
+  "prompt": "Edit this portrait photo of this young Korean man. Keep his face, facial features, bone structure, eye shape, eyebrows, nose, lips, jawline, skin tone, expression and proportions EXACTLY unchanged — do not beautify, slim, age, or stylize his face. Change only: his hair to black medium-length layered curtain-parted hair falling in silky inky locks to his collar (keep the same hairline), add subtle silver ear cuffs, replace the white shirt and tie with a plain dark charcoal crew-neck top, and replace the light-grey background with a plain mid-grey #9A9A9A seamless studio background. Keep the same soft even studio lighting, 85mm lens, sharp focus on eyes and skin texture. High-end realistic 3D character head reference. No text, no watermark, no border.",
+  "reference": "F:/jayhooncse/character-production/references-2026/jay_base.jpg",
+  "aspect": "Auto",
+  "mode": "Edit Image",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\head-references\\jay\\jay_edit_master_v1.jpg",
+      "bytes": 2364150,
+      "suggested": "jay_base.jpg_40c9a7fe.jpg",
+      "sha256": "2a9157e3fd2099946f4f950c73c59e1ca1fe5f1e71f821f621511387e725d4df"
+    }
+  ],
+  "project": "https://flow.google.com/project/eb5b4b6c-14f1-4bc7-9a5d-094164bfbbca",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHeeyWKvBQFNGA-xmFLzGNMOXo6_XCtW2aLugnzJ_wCYs_auzp5_4GALQ0iapltdjVSlttSPYCKQtG0CR4HgH3ETOZKJOaP-6On9lDC-dqnEoCzNG0lECFPhii5IuDA8CCwtkeTWuf5ikzXTd4vbfD9hGizKqQDD8mHhhhHF=s512-rw",
+      "w": 384,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-24T10:59:28.148Z"
+}

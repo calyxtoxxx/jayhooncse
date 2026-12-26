@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-24T11:08:09.309Z",
+  "name": "jay_headturn_grid_edit",
+  "prompt": "Using this image as the exact identity reference, create a square 1:1 head-turn reference sheet of the SAME person in a 2x2 grid, as if the camera moved around him: top left, straight-on front view; top right, left three-quarter view with the face turned toward the viewer's right; bottom left, right three-quarter view with the face turned toward the viewer's left; bottom right, exact side profile facing right. Keep his exact face, narrow sharp slightly upturned eyes, exact eye size and eye shape, straight dark eyebrows, nose, lips, jawline, skin tone, black medium-length layered curtain-parted hair, subtle silver ear cuffs and plain dark charcoal crew-neck top unchanged — do not enlarge or round his eyes, do not beautify or stylize his face. Same calm neutral closed-mouth expression, same head size and eye line in every panel, same plain dark charcoal crew-neck top in every panel. Plain mid-grey #9A9A9A background, soft even flat studio light from the front, 85mm lens, sharp focus, realistic skin, high-end realistic 3D character head reference. No text, no labels, no watermark, no border.",
+  "reference": "F:/jayhooncse/character-production/flow-output/head-references/jay/jay_edit_master_press_v1.jpg",
+  "aspect": "1:1",
+  "mode": "Edit Image",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\head-references\\jay\\jay_headturn_grid_edit_v1.jpg",
+      "bytes": 2406354,
+      "suggested": "jay_edit_master_press_v1.jpg_23e9f79b.jpg",
+      "sha256": "62a9db5ef7fc26eb68820384597dfab6ee6cb975ec4cb180f2698a6c6c2344f5"
+    }
+  ],
+  "project": "https://flow.google.com/project/143fee95-f9db-4995-a2fa-bd107686237c",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHeGqOrNyc6FRqFZj-Go9Jjp8XWCNWVuGGDQPkpurWmdEc8_6TKjq_qKidmedZwWNwy3Uu-P8eiD_f_JJkBT-4FGpdTuhmCCJnU8K_sZzGdidHF63BtiMxVhaTOhLthkotV6Pneuz5IC-qczqB7_9Qyp6dSy_g2lJw4lUrGs=s512-rw",
+      "w": 512,
+      "h": 384
+    }
+  ],
+  "finishedAt": "2026-12-24T11:08:53.978Z"
+}

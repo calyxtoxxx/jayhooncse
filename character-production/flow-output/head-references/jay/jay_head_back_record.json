@@ -1,0 +1,41 @@
+{
+  "startedAt": "2026-12-24T10:45:31.472Z",
+  "name": "jay_head_back",
+  "prompt": "Use the attached image as the exact same approved character design. Keep the SAME young man, identical black layered curtain-parted collar-length hair, colours and proportions; do not redesign or restyle. Show the head and shoulders directly from behind in a large beauty portrait back view, facing away from the camera: the back of the black layered collar-length hair with visible strands and layers, the nape of the neck, the back of the crimson tartan collar and the black leather strap crossing the shoulder. Rich deep wine-red studio gradient background, soft rose-gold rim light, sharp focus on hair strands and fabric. High-end semi-realistic stylized 3D collectible figure. No text, no watermark.",
+  "reference": "F:/jayhooncse/character-production/flow-output/approved/jay_marshall_front.jpg",
+  "aspect": "3:4",
+  "model": "Flow Agent / Nano Banana via flow.google.com",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\head-references\\jay\\jay_head_back_v1.jpg",
+      "bytes": 2663608,
+      "suggested": "Character_design_back_view_portrait_8db13e31.jpg",
+      "sha256": "6ddef5fef8ab160707e4987240337fa02bff8345552c6c9ce35fd7373935f325"
+    },
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\head-references\\jay\\jay_head_back_v2.jpg",
+      "bytes": 2673411,
+      "suggested": "Character_design_back_view_portrait_b9bc87f7.jpg",
+      "sha256": "ada6039450b4bb96dff41b506c66a3e7912e0b0d78cf1d057f249f9f1c382f3a"
+    }
+  ],
+  "project": "https://flow.google.com/project/3a60a86b-56bb-4c50-9785-13cbc010916e",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHefixTCgDfyF1eCxD4r6i0QD-4hGH3ELeQTfgqepyd4Puy1ZEWm6D8qoZmMCQFeCzaQaWEPwi1HvUHzNRMpBiKhNBkdqEdukfnd5Sacw8x2_ARXNY8s39zY9uNtrUeBhf65ogahzvCYMPB6qaogBSXx8O1Hrv_kk51vf9_TEQ=s512-rw",
+      "w": 384,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHeL4MNpzmJtUi13LTWBd5Ab-v6GC_73YzOJQuL0zZ1327i6mVx9wUxzpaRVG7UFmBO1RWm5J-buY8yPSYQtQ9I1uPOmZS0PB7KvobewBf6FQsTJtJO7VNSmOtia_xlGwBa0wbNv6nayo5QlrTDcrlZQx-OPdcyQZdKNLo9jmg=s512-rw",
+      "w": 384,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHdrsQeQP_fjAZ-_v38BEK37BP854Dy-cwONX4UWR7uBNQHpqYE9lN71l68wNPLTwsnWbnb-iive1zf6st8Bey2Fo47QKMTAzDFPyMuPT-mNVRHyD3IE0Oz2y73l0rGJi1m7JFlT7H7uPvylHV8x84dPTRBMdFjbaD-_N3Inzg=s512-rw",
+      "w": 288,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-24T10:46:45.227Z"
+}

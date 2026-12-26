@@ -12,15 +12,15 @@ tools/
 atlas/renders/
 atlas/screenshots/
 atlas/web/assets/
+atlas/web/reports/
+reports/
 atlas/remake/out/
 
 # Large binary assets (kept local; GitHub blocks files >100 MB).
-# The four remade hero GLBs are small and are tracked so they are not lost again.
+# The two remade environment GLBs are small and are tracked so they are not lost again.
 atlas/assets/models/*
 !atlas/assets/models/treehouse.glb
 !atlas/assets/models/gnarled_tree.glb
-!atlas/assets/models/jay.glb
-!atlas/assets/models/sunghoon.glb
 # Authored benchmark building exports (sources/scripts/textures in atlas/benchmark/).
 !atlas/assets/models/benchmarks/
 !atlas/assets/models/benchmarks/*.glb
@@ -34,10 +34,3 @@ adventure-time-3d/film/
 adventure-time-3d/renders/
 adventure-time-3d/flow-shots/
 adventure-time-3d/archive/
-
-# Character-production local-only state. Never commit browser profiles (session
-# cookies), installed third-party packages, virtual environments, or model weights.
-character-production/flow-worker/profile/
-character-production/runtime/server_lib/
-character-production/reconstruction/
-character-production/**/*.blend1

@@ -6,52 +6,256 @@
 <title>The Hill Above — Three.js remake</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
 <style>
-  :root { color-scheme: dark; }
+  :root { color-scheme: dark; --ink:#fff7ec; --muted:rgba(255,247,236,.72); --glass:rgba(24,14,31,.52); --edge:rgba(255,240,220,.22); --warm:#ffd290; --rose:#ff9dbb; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1020; }
-  canvas { display: block; }
-  #hud {
-    position: fixed; left: 18px; bottom: 16px; z-index: 10;
-    font: 500 13px/1.5 "Segoe UI", system-ui, sans-serif;
-    color: #f4efe6; text-shadow: 0 1px 3px rgba(0,0,0,.6);
-    pointer-events: none;
-  }
-  #hud .name { font: 600 20px/1.2 Georgia, serif; letter-spacing: .3px; }
-  #hud .keys { margin-top: 6px; opacity: .85; }
-  kbd {
-    background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.25);
-    border-radius: 4px; padding: 0 5px; font: inherit;
-  }
-  #places {
-    position: fixed; right: 18px; bottom: 16px; z-index: 10; display: flex; gap: 8px;
-  }
-  #places button {
-    font: 500 12px/1 "Segoe UI", system-ui, sans-serif; color: #f4efe6;
-    background: rgba(20,12,26,.55); border: 1px solid rgba(255,255,255,.22);
-    padding: 9px 12px; border-radius: 999px; cursor: pointer; backdrop-filter: blur(6px);
-  }
-  #places button:hover { background: rgba(60,30,70,.7); }
-  #loading {
-    position: fixed; inset: 0; display: grid; place-items: center; z-index: 20;
-    background: #1a1020; color: #f4efe6; font: 500 14px/1.4 "Segoe UI", system-ui, sans-serif;
-    transition: opacity .5s ease; letter-spacing: .4px;
-  }
+  body { font: 500 13px/1.5 "Segoe UI", system-ui, sans-serif; color: var(--ink); }
+  canvas { display: block; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  body.walking canvas { cursor: crosshair; }
+  button { font: inherit; color: inherit; }
+  .ui { transition: opacity .35s ease, transform .35s ease; }
+  .hidden { display: none !important; }
+
+  /* Cinematic edge shading — purely cosmetic, never blocks the pointer. */
+  #vignette { position: fixed; inset: 0; z-index: 2; pointer-events: none;
+    background: radial-gradient(120% 95% at 50% 42%, transparent 58%, rgba(16,7,22,.22) 82%, rgba(12,5,18,.48) 100%); }
+
+  /* Top-left identity + live location. */
+  #topbar { position: fixed; left: 20px; top: 18px; z-index: 10; pointer-events: none; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  #brand { display: flex; flex-direction: column; gap: 1px; text-shadow: 0 2px 12px rgba(0,0,0,.45); }
+  #brand .eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 2.4px; color: var(--warm); opacity: .92; }
+  #brand .title { font: 600 24px/1.1 Georgia, "Times New Roman", serif; letter-spacing: .3px; text-shadow: 0 2px 16px rgba(0,0,0,.72), 0 1px 3px rgba(0,0,0,.6); }
+  #statusbar { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: var(--glass); border: 1px solid var(--edge); backdrop-filter: blur(8px); font-size: 11px; letter-spacing: .3px; color: var(--muted); white-space: nowrap; }
+  .chip b { color: var(--ink); font-weight: 600; }
+  .chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--warm); box-shadow: 0 0 8px var(--warm); }
+  .chip.mode .dot { background: #a9e8c6; box-shadow: 0 0 8px #7fe0b0; }
+
+  /* Small brass-style compass. */
+  #compass { position: fixed; left: 24px; top: 118px; z-index: 10; width: 50px; height: 50px; pointer-events: none; border-radius: 50%; background: radial-gradient(circle at 40% 35%, rgba(62,39,48,.62), rgba(18,10,24,.62)); border: 1px solid rgba(255,224,180,.32); box-shadow: 0 4px 18px rgba(0,0,0,.28), inset 0 0 0 3px rgba(255,230,196,.05); backdrop-filter: blur(6px); }
+  #compass .dial { position: absolute; inset: 0; will-change: transform; }
+  #compass .dial span { position: absolute; left: 50%; top: 50%; font-size: 8px; font-weight: 700; letter-spacing: .4px; color: var(--muted); line-height: 1; }
+  #compass .dial .n { color: #ffc78f; transform: translate(-50%,-50%) translateY(-16px); }
+  #compass .dial .e { transform: translate(-50%,-50%) translateX(16px); }
+  #compass .dial .s { transform: translate(-50%,-50%) translateY(16px); }
+  #compass .dial .w { transform: translate(-50%,-50%) translateX(-16px); }
+  #compass .needle { position: absolute; left: 50%; top: 7px; width: 0; height: 0; transform: translateX(-50%); border-left: 3px solid transparent; border-right: 3px solid transparent; border-bottom: 8px solid var(--warm); filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+  #compass::after { content: ""; position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; border-radius: 50%; background: rgba(255,240,220,.8); transform: translate(-50%,-50%); }
+
+  /* Top-right viewing modes. */
+  #toolbar { position: fixed; right: 20px; top: 18px; z-index: 12; display: flex; gap: 7px; align-items: center; }
+  #toolbar button { display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; border-radius: 12px; cursor: pointer; background: var(--glass); border: 1px solid var(--edge); backdrop-filter: blur(10px); color: var(--ink); font-size: 12px; font-weight: 600; letter-spacing: .2px; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+  #toolbar button:hover { background: rgba(72,42,68,.68); border-color: rgba(255,224,180,.42); transform: translateY(-1px); }
+  #toolbar button:focus-visible, #places button:focus-visible, #tourbar button:focus-visible, #help button:focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
+  #toolbar button[aria-pressed="true"], #toolbar button.live { background: rgba(255,178,107,.24); border-color: rgba(255,201,140,.72); color: #fff3de; }
+  #toolbar button .ico { font-size: 14px; line-height: 1; opacity: .95; }
+  #toolbar button kbd { background: rgba(0,0,0,.24); border-color: rgba(255,255,255,.18); color: var(--muted); font-size: 10px; padding: 1px 4px; }
+  @media (max-width: 900px) { #toolbar button span.label { display: none; } #toolbar button { padding: 9px 10px; } }
+
+  /* Bottom-left key hints. */
+  #hud { position: fixed; left: 20px; bottom: 18px; z-index: 10; max-width: min(720px, 52vw); pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.65); }
+  #hud .name { font: 600 20px/1.2 Georgia, "Times New Roman", serif; letter-spacing: .3px; text-shadow: 0 2px 14px rgba(0,0,0,.7), 0 1px 3px rgba(0,0,0,.62); }
+  #hud .keys { margin-top: 7px; opacity: .88; font-size: 12px; line-height: 1.9; color: var(--muted); }
+  kbd { display: inline-block; background: rgba(0,0,0,.34); border: 1px solid rgba(255,255,255,.24); border-radius: 4px; padding: 0 5px; margin: 0 1px; font: inherit; font-size: .92em; line-height: 1.45; color: var(--ink); }
+
+  /* Bottom-right destination rail. */
+  #places { position: fixed; right: 20px; bottom: 18px; z-index: 12; display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end; max-width: 68vw; }
+  #places button { font: 600 12px/1 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--glass); border: 1px solid var(--edge); padding: 10px 13px; border-radius: 999px; cursor: pointer; backdrop-filter: blur(10px); letter-spacing: .25px; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+  #places button:hover { background: rgba(72,42,68,.7); transform: translateY(-1px); }
+  #places button.active { background: rgba(255,188,124,.25); border-color: rgba(255,207,150,.78); color: #fff6e7; }
+  #places button .num { opacity: .52; margin-right: 5px; font-weight: 500; }
+
+  /* Guided tour caption card. */
+  #tourbar { position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%); z-index: 14; width: min(560px, calc(100vw - 32px)); padding: 15px 17px 13px; border-radius: 18px; background: rgba(23,13,29,.72); border: 1px solid rgba(255,224,184,.28); box-shadow: 0 16px 46px rgba(0,0,0,.42); backdrop-filter: blur(16px); }
+  #tourbar .tour-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  #tourbar .tour-count { font-size: 10px; font-weight: 700; letter-spacing: 1.8px; color: var(--warm); text-transform: uppercase; }
+  #tourbar h2 { margin: 4px 0 3px; font: 600 23px/1.15 Georgia, "Times New Roman", serif; }
+  #tourbar p { margin: 0 0 11px; color: var(--muted); font-size: 12px; }
+  #tourbar .tour-buttons { display: flex; gap: 6px; }
+  #tourbar .tour-buttons button { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: var(--ink); font-size: 13px; }
+  #tourbar .tour-buttons button:hover { background: rgba(255,188,124,.24); }
+  #tourbar .tour-progress { height: 3px; border-radius: 4px; background: rgba(255,255,255,.13); overflow: hidden; }
+  #tourbar .tour-progress i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #ffb26b, #ffd9a3); border-radius: inherit; box-shadow: 0 0 10px rgba(255,196,128,.6); }
+  #tourbar .tour-dots { display: flex; gap: 5px; margin-top: 10px; justify-content: center; }
+  #tourbar .tour-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.24); cursor: pointer; transition: background .18s ease, transform .18s ease; }
+  #tourbar .tour-dots button:hover { background: rgba(255,255,255,.55); transform: scale(1.25); }
+  #tourbar .tour-dots button.on { background: var(--warm); box-shadow: 0 0 7px var(--warm); transform: scale(1.2); }
+
+  /* Transient centre toast. */
+  #toast { position: fixed; left: 50%; top: 86px; transform: translate(-50%, -8px); z-index: 16; padding: 9px 16px; border-radius: 999px; background: rgba(23,13,29,.72); border: 1px solid rgba(255,224,184,.28); backdrop-filter: blur(12px); color: var(--ink); font-size: 12px; letter-spacing: .25px; opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* First-person crosshair. */
+  #crosshair { position: fixed; left: 50%; top: 50%; z-index: 9; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: rgba(255,248,235,.92); box-shadow: 0 0 0 1px rgba(20,10,24,.38), 0 0 10px rgba(255,220,170,.5); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  body.walking #crosshair { opacity: .86; }
+  #photoExit { display: none; position: fixed; right: 20px; top: 18px; z-index: 35; padding: 9px 13px; border-radius: 999px; cursor: pointer; background: rgba(23,13,29,.55); border: 1px solid rgba(255,224,184,.28); backdrop-filter: blur(10px); color: var(--ink); font-size: 12px; font-weight: 600; opacity: .55; transition: opacity .2s ease, background .2s ease; }
+  #photoExit:hover { opacity: 1; background: rgba(72,42,68,.72); }
+  body.photo-mode #photoExit { display: block; }
+
+  /* Help sheet. */
+  #help { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 20px; background: rgba(11,6,16,.58); backdrop-filter: blur(7px); }
+  #help .sheet { width: min(720px, 100%); max-height: min(82vh, 700px); overflow: auto; border-radius: 22px; padding: 24px 26px; background: linear-gradient(160deg, rgba(45,27,48,.96), rgba(23,14,29,.97)); border: 1px solid rgba(255,224,184,.28); box-shadow: 0 28px 80px rgba(0,0,0,.55); }
+  #help .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
+  #help h2 { margin: 0; font: 600 27px/1.15 Georgia, "Times New Roman", serif; }
+  #help .lede { margin: 6px 0 18px; color: var(--muted); font-size: 12.5px; }
+  #help .close { width: 34px; height: 34px; flex: none; border-radius: 50%; cursor: pointer; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); font-size: 16px; }
+  #help .close:hover { background: rgba(255,188,124,.24); }
+  #help .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 620px) { #help .grid { grid-template-columns: 1fr; } }
+  #help .card { border-radius: 14px; padding: 13px 14px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09); }
+  #help .card h3 { margin: 0 0 7px; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--warm); }
+  #help dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; font-size: 12px; align-items: baseline; }
+  #help dt { white-space: nowrap; color: var(--ink); }
+  #help dd { margin: 0; color: var(--muted); }
+  #help .foot { margin-top: 14px; font-size: 11.5px; color: var(--muted); }
+
+  /* Photo mode strips the interface away without changing the camera. */
+  body.photo-mode #topbar, body.photo-mode #compass, body.photo-mode #toolbar, body.photo-mode #hud, body.photo-mode #places, body.photo-mode #tourbar, body.photo-mode #toast, body.photo-mode #crosshair, body.photo-mode #vignette { opacity: 0 !important; pointer-events: none !important; }
+  body.photo-mode #toolbar { pointer-events: none; }
+  body.photo-mode canvas { cursor: default; }
+
+  /* Loading veil. */
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; z-index: 40; background: #1a1020; color: var(--ink); font: 500 14px/1.4 "Segoe UI", system-ui, sans-serif; transition: opacity .6s ease; letter-spacing: .5px; }
+  #loading .load-inner { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  #loading .load-mark { font: 600 26px/1.1 Georgia, "Times New Roman", serif; }
+  #loading .load-sub { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--warm); }
+  #loading .load-bar { width: 120px; height: 2px; overflow: hidden; border-radius: 2px; background: rgba(255,255,255,.12); }
+  #loading .load-bar::after { content: ""; display: block; width: 45%; height: 100%; background: var(--warm); animation: load-slide 1.3s ease-in-out infinite alternate; }
+  @keyframes load-slide { from { transform: translateX(-20%); } to { transform: translateX(150%); } }
   #loading.gone { opacity: 0; pointer-events: none; }
+
+  @media (max-width: 760px) {
+    #brand { display: none; }
+    #topbar { left: 14px; top: 58px; }
+    #toolbar { right: 10px; top: 12px; gap: 5px; }
+    #toolbar button { padding: 8px 9px; }
+    #compass { left: 14px; top: 104px; width: 44px; height: 44px; }
+    #hud { max-width: calc(100vw - 40px); bottom: 76px; }
+    #hud .name { font-size: 17px; }
+    #places { left: 12px; right: 12px; bottom: 12px; max-width: none; justify-content: center; }
+    #places button { padding: 9px 10px; font-size: 11px; }
+    #tourbar { bottom: 128px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ui, #toolbar button, #places button, #toast, #crosshair, #loading { transition: none !important; }
+  }
 </style>
 </head>
 <body>
-<div id="loading">building the hill…</div>
+<div id="loading"><div class="load-inner"><div class="load-mark">The Hill Above</div><div class="load-sub">building the world</div><div class="load-bar"></div></div></div>
+<div id="vignette"></div>
+
+<header id="topbar" class="ui">
+  <div id="brand">
+    <span class="eyebrow">ADVENTURE TIME · WORLD PREVIEW</span>
+    <span class="title">The Hill Above</span>
+  </div>
+  <div id="statusbar">
+    <span class="chip" id="location-chip"><i class="dot"></i><b id="location-name">The Hill</b></span>
+    <span class="chip mode" id="mode-chip"><i class="dot"></i><span id="mode-name">Orbit</span></span>
+  </div>
+</header>
+
+<div id="compass" class="ui" aria-hidden="true"><div class="dial" id="compassDial"><span class="n">N</span><span class="e">E</span><span class="s">S</span><span class="w">W</span></div><div class="needle"></div></div>
+
+<nav id="toolbar" class="ui" aria-label="Viewing modes">
+  <button type="button" data-action="walk" aria-pressed="false" title="First-person walk mode (V)"><span class="ico">◈</span><span class="label">Walk</span><kbd>V</kbd></button>
+  <button type="button" data-action="tour" aria-pressed="false" title="Start the guided tour (T)"><span class="ico">▶</span><span class="label">Tour</span><kbd>T</kbd></button>
+  <button type="button" data-action="photo" aria-pressed="false" title="Hide the interface (P)"><span class="ico">◉</span><span class="label">Photo</span><kbd>P</kbd></button>
+  <button type="button" data-action="help" aria-pressed="false" title="Controls and shortcuts (H)"><span class="ico">?</span><span class="label">Help</span><kbd>H</kbd></button>
+</nav>
+
 <div id="hud">
   <div class="name">The Hill Above — a world, not a diorama</div>
-  <div class="keys">
-    drag to orbit · scroll to zoom · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> places
+  <div class="keys"></div>
+</div>
+
+<nav id="places" class="ui" aria-label="Destinations">
+  <button type="button" data-place="world"><span class="num">1</span>World</button>
+  <button type="button" data-place="hill"><span class="num">2</span>The Hill</button>
+  <button type="button" data-place="candy"><span class="num">3</span>Candy Kingdom</button>
+  <button type="button" data-place="ice"><span class="num">4</span>Ice Kingdom</button>
+  <button type="button" data-place="fireside"><span class="num">5</span>Fireside</button>
+  <button type="button" data-place="lake"><span class="num">6</span>Frozen Lake</button>
+</nav>
+
+<section id="tourbar" class="ui hidden" aria-live="polite">
+  <div class="tour-top">
+    <div>
+      <div class="tour-count" id="tourCount">Tour · 1 / 6</div>
+      <h2 id="tourTitle">The whole world</h2>
+    </div>
+    <div class="tour-buttons">
+      <button type="button" id="tourPrev" title="Previous stop" aria-label="Previous stop">‹</button>
+      <button type="button" id="tourPlay" title="Pause tour" aria-label="Pause tour">❚❚</button>
+      <button type="button" id="tourNext" title="Next stop" aria-label="Next stop">›</button>
+      <button type="button" id="tourClose" title="End tour (T)" aria-label="End tour">✕</button>
+    </div>
+  </div>
+  <p id="tourBlurb"></p>
+  <div class="tour-progress"><i id="tourProgress"></i></div>
+  <div class="tour-dots" id="tourDots"></div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="crosshair" aria-hidden="true"></div>
+<button type="button" id="photoExit" title="Bring the interface back (P)">◉ Photo mode · <kbd>P</kbd> exit</button>
+
+<div id="help" class="hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="helpTitle">Wander, look, linger.</h2><p class="lede">A small walkable world at golden hour. Orbit for the postcard, step in for the details, or let the tour carry you between kingdoms.</p></div>
+      <button type="button" class="close" id="helpClose" aria-label="Close help">✕</button>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Orbit &amp; view</h3>
+        <dl>
+          <dt>Drag</dt><dd>Orbit around what you are looking at</dd>
+          <dt>Right-drag</dt><dd>Pan the view across the world</dd>
+          <dt>Scroll / pinch</dt><dd>Zoom toward the cursor</dd>
+          <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Glide across the world</dd>
+          <dt><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Orbit with the keyboard</dd>
+          <dt><kbd>+</kbd> <kbd>-</kbd></dt><dd>Zoom in / out</dd>
+          <dt><kbd>1</kbd>–<kbd>6</kbd></dt><dd>Jump to a destination</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>Walk the world</h3>
+        <dl>
+          <dt><kbd>V</kbd> / <kbd>F</kbd></dt><dd>Enter or leave first-person walk mode</dd>
+          <dt>Click</dt><dd>Capture the mouse to look around</dd>
+          <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Walk; hold <kbd>Shift</kbd> to run</dd>
+          <dt><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Look with the arrow keys</dd>
+          <dt><kbd>Space</kbd></dt><dd>Jump (edges, stairs, the rope bridge)</dd>
+          <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Lower / raise mouse sensitivity</dd>
+          <dt><kbd>R</kbd></dt><dd>Return to the hill path</dd>
+          <dt><kbd>Esc</kbd></dt><dd>Release the mouse or leave walk mode</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>Guided tour &amp; photo</h3>
+        <dl>
+          <dt><kbd>T</kbd></dt><dd>Start or stop the cinematic tour</dd>
+          <dt>Tour bar</dt><dd>Pause, skip back / forward, or jump to a dot</dd>
+          <dt><kbd>P</kbd></dt><dd>Photo mode — tuck the whole interface away</dd>
+          <dt><kbd>H</kbd> / <kbd>?</kbd></dt><dd>Open or close this guide</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>Little things to try</h3>
+        <dl>
+          <dt><kbd>E</kbd></dt><dd>Light or smother the campfire</dd>
+          <dt>Fireside</dt><dd>Look for sparks, fireflies and butterflies in the meadow</dd>
+          <dt>Candy street</dt><dd>Follow the bunting and balloons toward Sugarspire</dd>
+          <dt>Frozen lake</dt><dd>Watch the open water ripple beneath the ice</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="foot">Tip: during a tour, drag or scroll to pause and borrow the camera. Press <kbd>P</kbd> for a clean, interface-free frame.</div>
   </div>
 </div>
-<div id="places">
-  <button data-place="world">World</button>
-  <button data-place="hill">The Hill</button>
-  <button data-place="candy">Candy Kingdom</button>
-  <button data-place="ice">Ice Kingdom</button>
-</div>
+
 <script type="importmap">
 {
   "imports": {
@@ -60,6 +264,6 @@
   }
 }
 </script>
-<script type="module" src="./app.js?v=20261222-asset-craft"></script>
+<script type="module" src="./app.js?v=20261226-livingworld"></script>
 </body>
 </html>

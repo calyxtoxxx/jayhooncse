@@ -1,0 +1,41 @@
+{
+  "startedAt": "2026-12-24T10:44:19.080Z",
+  "name": "jay_head_profile",
+  "prompt": "Use the attached image as the exact same approved character design and strict facial identity reference. Keep the SAME young man, identical face, hairstyle, colours and proportions; do not redesign or change his identity. Marshall Lee Jay: warm pale skin, black layered curtain-parted collar-length hair, silver ear cuff, crimson tartan collar and black leather strap visible at the shoulders. Large head-and-shoulders beauty portrait in an exact side profile view, facing the right edge of the frame, head upright and level, showing the nose bridge, lips, chin, jawline, ear and layered black hair silhouette. Rich deep wine-red studio gradient background, soft rose-gold rim light, sharp focus on profile edge, skin and individual hair strands. High-end semi-realistic stylized 3D collectible figure. No text, no watermark.",
+  "reference": "F:/jayhooncse/character-production/flow-output/approved/jay_marshall_front.jpg",
+  "aspect": "3:4",
+  "model": "Flow Agent / Nano Banana via flow.google.com",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\head-references\\jay\\jay_head_profile_v1.jpg",
+      "bytes": 2485892,
+      "suggested": "Man_profile_portrait_character_d…_dd33ba86.jpg",
+      "sha256": "382d338a01fa75c22239367111153f64fce1a2bd94e485d6ac7146b387466372"
+    },
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\head-references\\jay\\jay_head_profile_v2.jpg",
+      "bytes": 2453042,
+      "suggested": "Young_man_side_profile_portrait_c51d928f.jpg",
+      "sha256": "4adcefce03f7691b2fa152bbb882d5a2aea2d011af115d12052ea8352ff942b0"
+    }
+  ],
+  "project": "https://flow.google.com/project/0cdb31b1-71b5-4fb1-b0e2-5abc534b9ee3",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHeiLCoacMKeT3LsYCbXFIuJp_wALJVjGRsNrnCESQcM8oge8kO4zYWUHBrTK8ycPGH9PWxUyjLuOqnskFciIS-T6wXYPBqbIRbyO4b5HF0WCWaGTbHf3xqxbpFZQO7ybVVYWgTa79uRYytr-ogjb-BSl6d8PhanvgyTZCM77Q=s512-rw",
+      "w": 384,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHd817cYjVA2xypwrq1XRIdQfKUqi0x5e_4Ci8IvH6UFFVSNSy2TWvdVDzzHMNBN2RwGaIH65r3ErGae5MvPeIJHApRfWPOI2f17Ej_FzGyJp1eV9JCO2yvatNESaAWXWRbgaRV2cVFi93L1NDpEetKLOFO8rb9fbK26ZmKujw=s512-rw",
+      "w": 384,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHfEG8dwpeqOBrSIDtul0ZTNO0GLoehdVbH-6Bz0E8S-mCJGrT-GswyyWW6IMj5DxSb9GA91A2KO1Abtrqcj9dQEff5RNmu86XzyeUdLaqXIENkcN2YFfNW9KwLi2OeapeobTHteHjrefusjyo07R_m54NqbLXPFfScf3iRL=s512-rw",
+      "w": 288,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-24T10:45:30.474Z"
+}

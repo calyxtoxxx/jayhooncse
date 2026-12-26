@@ -42,7 +42,6 @@
     };
   }
   const usedAssets = new Set(env.records.map((r) => r.assetKey).filter(Boolean));
-  for (const a of ['jay', 'sunghoon']) usedAssets.add(a);
   const unusedModels = manifestKeys.filter((k) => d.MODELS[k] && !usedAssets.has(k));
   out.sections.models = {
     manifestCount: manifestKeys.length, loadedCount: manifestKeys.filter((k) => d.MODELS[k]).length,
