@@ -7,26 +7,31 @@ This file is generated from the local Git trees; do not edit the numbers by hand
 ## Revisions
 
 - Baseline (`main`): `2d65f6fe2f3ac5fcea13cd8323abf73c67a3ca16`
-- Current (`HEAD`): `d137a9d339c82ad3283dc7ef31f00df011ab4d7f`
+- Current (`HEAD` at generation time): `5c87cf5b24e18c27e1bd55d9f9c52437170c6f00`
+
+This inventory is committed on top of the revision above; regenerate after any commit with `node scripts/repo-inventory.mjs`.
 
 ## Totals
 
 | Metric | Baseline | Current | Change |
 |---|---:|---:|---:|
 | Tracked files | 8,255 | 3,387 | -4,868 |
-| Tracked blob bytes | 1,885,054,709 | 2,370,885,317 | 485,830,608 |
-| Net reduction | | | 4,868 files, -485,830,608 bytes |
+| Tracked blob bytes | 1,885,054,709 | 2,369,770,215 | 484,715,506 |
+| Net change | | | -4,868 files, 484,715,506 bytes |
+
+Tracked files decreased by 4,868; tracked blob bytes increased by 484,715,506 (the restored historical character-production archive adds more bytes than the removed duplicate/unused files).
 
 ## Top-level directories (current)
 
 | Directory | Files |
 |---|---:|
-| `atlas` | 2,632 |
+| `atlas` | 2,631 |
 | `archive` | 614 |
 | `adventure-time-3d` | 62 |
 | `visual-direction` | 62 |
 | `comfy-tatami` | 13 |
 | `(root)` | 4 |
+| `scripts` | 1 |
 
 ## File extensions (current)
 
@@ -44,7 +49,7 @@ This file is generated from the local Git trees; do not edit the numbers by hand
 | `.js` | 14 |
 | `.txt` | 13 |
 | `.log` | 12 |
-| `.mjs` | 11 |
+| `.mjs` | 12 |
 | `.html` | 8 |
 | `.rs` | 7 |
 | `.hdr` | 4 |
@@ -61,7 +66,6 @@ This file is generated from the local Git trees; do not edit the numbers by hand
 | `.svg` | 1 |
 | `.toml` | 1 |
 | `.wgsl` | 1 |
-| `.yaml` | 1 |
 
 ## Exact duplicate files (identical Git blob SHA)
 
@@ -88,7 +92,7 @@ This file is generated from the local Git trees; do not edit the numbers by hand
 
 ## Branch comparison
 
-Comparing `main` (2d65f6fe2f3ac5fcea13cd8323abf73c67a3ca16) to `HEAD` (d137a9d339c82ad3283dc7ef31f00df011ab4d7f): 653 added, 5521 removed, 17 modified.
+Comparing `main` (2d65f6fe2f3ac5fcea13cd8323abf73c67a3ca16) to `HEAD` (5c87cf5b24e18c27e1bd55d9f9c52437170c6f00): 654 added, 5522 removed, 73 modified.
 
 ### Added files
 
@@ -745,6 +749,7 @@ Comparing `main` (2d65f6fe2f3ac5fcea13cd8323abf73c67a3ca16) to `HEAD` (d137a9d33
 - `atlas/web/world/ice.js`
 - `atlas/web/world/terrain.js`
 - `inventory.md`
+- `scripts/repo-inventory.mjs`
 
 ### Removed files
 
@@ -6269,6 +6274,7 @@ Comparing `main` (2d65f6fe2f3ac5fcea13cd8323abf73c67a3ca16) to `HEAD` (d137a9d33
 - `atlas/src/bin/hill/main.rs`
 - `atlas/src/bin/hill/world.rs`
 - `atlas/src/main.rs`
+- `atlas/web/pnpm-lock.yaml`
 
 ### Modified files
 
@@ -6278,16 +6284,72 @@ Comparing `main` (2d65f6fe2f3ac5fcea13cd8323abf73c67a3ca16) to `HEAD` (d137a9d33
 - `atlas/assets/characters/sunghoon_gumball_v47.glb`
 - `atlas/web/app.js`
 - `atlas/web/index.html`
+- `atlas/web/qa/README.md`
+- `atlas/web/qa/reports/current/inspection-shots.json`
 - `atlas/web/qa/reports/current/phase2-audit.json`
 - `atlas/web/qa/reports/current/phase2-audit.md`
 - `atlas/web/qa/reports/current/phase3-audit.json`
 - `atlas/web/qa/reports/current/phase3-audit.md`
 - `atlas/web/qa/reports/current/phase4-audit.json`
 - `atlas/web/qa/reports/current/phase4-audit.md`
+- `atlas/web/qa/reports/current/shots/01-world-overview.jpg`
+- `atlas/web/qa/reports/current/shots/02-world-alt-angle.jpg`
+- `atlas/web/qa/reports/current/shots/03-hill-hero.jpg`
+- `atlas/web/qa/reports/current/shots/04-treehouse-portrait.jpg`
+- `atlas/web/qa/reports/current/shots/05-treehouse-ground.jpg`
+- `atlas/web/qa/reports/current/shots/06-fireside-ground.jpg`
+- `atlas/web/qa/reports/current/shots/07-campfire-close.jpg`
+- `atlas/web/qa/reports/current/shots/08-grasslands-cottage.jpg`
+- `atlas/web/qa/reports/current/shots/09-grasslands-hamlet-wide.jpg`
+- `atlas/web/qa/reports/current/shots/10-candy-gate-approach.jpg`
+- `atlas/web/qa/reports/current/shots/11-candy-main-street.jpg`
+- `atlas/web/qa/reports/current/shots/12-candy-market-closeup.jpg`
+- `atlas/web/qa/reports/current/shots/13-candy-town-from-wall.jpg`
+- `atlas/web/qa/reports/current/shots/14-candy-hamlet.jpg`
+- `atlas/web/qa/reports/current/shots/15-ice-entrance-ground.jpg`
+- `atlas/web/qa/reports/current/shots/16-ice-gate-portrait.jpg`
+- `atlas/web/qa/reports/current/shots/17-ice-mountain-flank.jpg`
+- `atlas/web/qa/reports/current/shots/18-ice-jetty-ground.jpg`
+- `atlas/web/qa/reports/current/shots/19-ice-lake-east.jpg`
+- `atlas/web/qa/reports/current/shots/20-forest-fir-close.jpg`
+- `atlas/web/qa/reports/current/shots/21-grasslands-well.jpg`
+- `atlas/web/qa/reports/current/shots/22-benchmark-cottage-full.jpg`
+- `atlas/web/qa/reports/current/shots/23-benchmark-cottage-gameplay.jpg`
+- `atlas/web/qa/reports/current/shots/24-benchmark-cottage-detail.jpg`
+- `atlas/web/qa/reports/current/shots/25-benchmark-shop-full.jpg`
+- `atlas/web/qa/reports/current/shots/26-benchmark-shop-gameplay.jpg`
+- `atlas/web/qa/reports/current/shots/27-benchmark-shop-detail.jpg`
+- `atlas/web/qa/reports/current/shots/28-benchmark-shop-skyline.jpg`
+- `atlas/web/qa/reports/current/shots/29-benchmark-gate-full.jpg`
+- `atlas/web/qa/reports/current/shots/30-benchmark-gate-gameplay.jpg`
+- `atlas/web/qa/reports/current/shots/31-benchmark-gate-arch-detail.jpg`
+- `atlas/web/qa/reports/current/shots/32-benchmark-gate-crown.jpg`
+- `atlas/web/qa/reports/current/shots/33-benchmark-gate-materials.jpg`
+- `atlas/web/qa/reports/current/shots/34-phase2-grass-inn-full.jpg`
+- `atlas/web/qa/reports/current/shots/35-phase2-grass-inn-bakery-detail.jpg`
+- `atlas/web/qa/reports/current/shots/36-phase2-grass-apothecary-full.jpg`
+- `atlas/web/qa/reports/current/shots/37-phase2-grass-bridge-brook.jpg`
+- `atlas/web/qa/reports/current/shots/38-phase2-grass-village-wide.jpg`
+- `atlas/web/qa/reports/current/shots/39-phase2-grass-tree-close.jpg`
+- `atlas/web/qa/reports/current/shots/40-phase2-candy-fountain-full.jpg`
+- `atlas/web/qa/reports/current/shots/41-phase2-candy-fountain-plaza.jpg`
+- `atlas/web/qa/reports/current/shots/42-phase2-candy-clocktower.jpg`
+- `atlas/web/qa/reports/current/shots/43-phase2-candy-market-street.jpg`
+- `atlas/web/qa/reports/current/shots/44-phase2-candy-carriage-close.jpg`
+- `atlas/web/qa/reports/current/shots/45-phase2-candy-display-cart.jpg`
+- `atlas/web/qa/reports/current/shots/46-phase2-ice-palace-full.jpg`
+- `atlas/web/qa/reports/current/shots/47-phase2-ice-palace-gameplay.jpg`
+- `atlas/web/qa/reports/current/shots/48-phase2-ice-palace-portal.jpg`
+- `atlas/web/qa/reports/current/shots/49-phase2-ice-bridge-approach.jpg`
+- `atlas/web/qa/reports/current/shots/50-phase2-ice-bridge-landing.jpg`
+- `atlas/web/qa/reports/current/shots/51-phase2-ice-crystal-garden.jpg`
+- `atlas/web/qa/reports/current/shots/52-phase2-ice-sentinel-statue.jpg`
+- `atlas/web/qa/reports/current/shots/53-phase2-ice-skyline-crystals.jpg`
 - `atlas/web/qa/reports/current/traversal-audit.json`
 - `atlas/web/qa/reports/current/traversal-audit.md`
 - `atlas/web/qa/reports/current/world-audit.json`
 - `atlas/web/qa/reports/current/world-audit.md`
+- `atlas/web/qa/run-all.mjs`
 - `atlas/web/stage-assets.mjs`
 
 ## Repository directories
