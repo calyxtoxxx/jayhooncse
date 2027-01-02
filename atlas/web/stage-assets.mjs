@@ -49,7 +49,8 @@ function removeEntry(p) {
 }
 
 function verify() {
-  const srcs = ['app.js', 'scanned-upgrade.js'].map(f => fs.readFileSync(path.join(webDir, f), 'utf8')).join('\n');
+  const srcs = ['core/scene.js', 'core/assets.js', 'world/terrain.js', 'characters/residents.js', 'scanned-upgrade.js']
+    .map(f => fs.readFileSync(path.join(webDir, f), 'utf8')).join('\n');
   const wanted = [...new Set([...srcs.matchAll(/'(assets\/(?:models|kenney|characters|textures)\/[^']+)'/g)].map((m) => m[1]))];
   const hdr = wanted.filter((rel) => rel.includes('/hdri/'));
   const missing = wanted.filter((rel) => !fs.existsSync(path.join(webDir, rel)));
