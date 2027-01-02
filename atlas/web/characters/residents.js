@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { camera, renderer, scene, uiState, walk } from '../core/scene.js';
 import { FIRE_SITE, colliders, terrainHeight } from '../world/terrain.js';
 import { life } from '../world/environment.js';
@@ -234,6 +235,8 @@ async function buildResidents() {
   const params = new URLSearchParams(location.search);
   if (params.get('residents') === '0' || params.get('duo') === '0') return;
   const gltfLoader = new GLTFLoader();
+  // Runtime GLBs use EXT_meshopt_compression + KHR_mesh_quantization.
+  gltfLoader.setMeshoptDecoder(MeshoptDecoder);
   let jayAsset, sunAsset;
   try {
     const [jayGltf, sunGltf] = await Promise.all([
