@@ -10,9 +10,10 @@ node qa/run-traversal-audit.mjs    # real keyboard traversal and physics
 node qa/run-phase2-audit.mjs       # Phase 2 asset groups, compositions and bridge crossings
 node qa/run-phase3-audit.mjs       # Phase 3 authored replacements and scene pacing
 node qa/run-phase4-audit.mjs       # Phase 4 horizon, candy ridge, lollipop trees and Ice marsh
+node qa/run-resident-smoke.mjs     # both real rigged GLBs, skins, joints and animation clips
 node qa/capture-inspection.mjs     # 53 multi-angle inspection plates (JPEG)
-node qa/run-all.mjs --no-shots      # all five audits, no inspection captures
-node qa/run-all.mjs                 # all five audits + inspection captures
+node qa/run-all.mjs --no-shots      # five audits + resident smoke, no inspection captures
+node qa/run-all.mjs                 # five audits + resident smoke + inspection captures
 ```
 
 `run-all.mjs` exits non-zero if any step fails. Edge defaults to `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`; override with `EDGE_PATH`. Each runner binds an ephemeral `127.0.0.1` port, so it never collides with a preview server. Reports and plates are written to `qa/reports/current/`.
@@ -24,11 +25,12 @@ node qa/run-all.mjs                 # all five audits + inspection captures
 - **`run-phase2-audit.mjs`** — verifies all Phase 2 asset groups load, Grass/Candy/Ice compositions exist, hamlet cottages are replaced, and both authored arch bridges can be crossed with real keyboard input.
 - **`run-phase3-audit.mjs`** — verifies in-world Phase 3 replacements (Candy castle/towers/gate/wall, townhouses, cotton trees, Ice mountain/wall/igloos/penguins/golems/flags/banners, authored firs and well, swamp kit), and reports scene triangles, draw units and rAF frame pacing.
 - **`run-phase4-audit.mjs`** — verifies the 15 Phase 4 assets, 32 authored horizon range instances, authored avenue lollipop trees and Rock Candy formations, the authored frozen-marsh sheet with living-water leads and marsh dressing, plus scene cost and frame pacing.
+- **`run-resident-smoke.mjs`** — opens the app with characters enabled and waits for both residents to load. It fails if either falls back to a 2D cutout, lacks a model/holder/mixer, lacks a skinned mesh or 22-joint skeleton, has the wrong clip count (Jay 14, Sunghoon 15), or has no running animation. It also checks for page exceptions and console errors.
 - **`capture-inspection.mjs`** — captures 53 JPEG inspection plates to `qa/reports/current/shots/` and writes `inspection-shots.json` (21 base views, 12 benchmark views, 20 Phase 2 views). Optional Python/Pillow scripts compose contact sheets (`make-*-sheet.py`); Python is not required for the audits.
 
 ## Current results
 
-Latest full run on this branch (`node qa/run-all.mjs --no-shots`, then the capture suite):
+Last recorded full audit/capture run (reports generated at 2027-01-02 06:32–06:35 UTC, before the dedicated resident-smoke runner was added):
 
 | Check | Result |
 |---|---:|
@@ -41,7 +43,17 @@ Latest full run on this branch (`node qa/run-all.mjs --no-shots`, then the captu
 | Inspection captures | 53 plates |
 | Page exceptions / console errors | 0 / 0 |
 
-See the generated `reports/current/*.md` files for exact per-run counts (colliders, triangles, draw units, frame pacing, boot time). The manifest QA checks cover the 147 runtime models loaded by the app; `node stage-assets.mjs --check` additionally verifies staged textures and reports 153/153 files. The HDR sky is tracked at `atlas/web/assets/textures/hdri/kloppenheim_06_puresky_4k.hdr` and preserved by staging; if it is missing the app falls back to its painted sky.
+These committed reports document the previous full run; they do not claim that the newly added resident-smoke check has passed. Run `node qa/run-all.mjs --no-shots` on the latest commit to produce a fresh result for all six checks. See the generated `reports/current/*.md` files for exact per-run counts (colliders, triangles, draw units, frame pacing, boot time). The manifest QA checks cover the 147 runtime models loaded by the app; `node stage-assets.mjs --check` additionally verifies staged textures and reports 153/153 files. The HDR sky is tracked at `atlas/web/assets/textures/hdri/kloppenheim_06_puresky_4k.hdr` and preserved by staging; if it is missing the app falls back to its painted sky.
+
+## Fresh-clone validation
+
+From the repository root on Windows, run:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/fresh-clone-smoke.ps1
+```
+
+The script clones the selected branch into a new temporary directory rather than reusing the current checkout. It records the cloned commit, Node/npm versions and Edge executable, then runs `npm ci`, `node stage-assets.mjs`, `node stage-assets.mjs --check`, and the complete QA runner including the resident smoke check. It writes a JSON execution record under `%TEMP%`. This check requires Git, Windows PowerShell, Node.js 22+, npm and Microsoft Edge. It is a reproducible test procedure; a pass is established only by running the script and inspecting its generated result record.
 
 ### Performance measurement note
 

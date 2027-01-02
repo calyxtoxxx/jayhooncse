@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Stage the web world's gitignored asset folder from the repo's tracked assets.
+// Stage selected runtime assets from the repository's canonical asset library.
 //
 // Usage (from anywhere):
 //   node atlas/web/stage-assets.mjs
@@ -36,8 +36,8 @@ const treeExtras = [
   ['free/packs/kenney/nature-kit/Models/GLTF format/tree_default.glb', 'kenney/nature-kit/tree_default.glb'],
 ];
 
-// If the hero models are restored later, stage them too. They live outside git
-// (atlas/assets/models/ is ignored) and are currently absent from this clone.
+// The treehouse and gnarled-tree source GLBs are tracked under
+// atlas/assets/models/. Copy them into the runtime models folder when present.
 const heroModels = ['treehouse.glb', 'gnarled_tree.glb'];
 
 function removeEntry(p) {
@@ -69,9 +69,9 @@ if (!checkOnly) {
 
   // Replace any old links/copies with a fresh plain copy, then overlay the packs.
   removeEntry(path.join(destDir, 'kenney'));
-  // Keep destDir/textures in place: the tracked HDR sky lives under
-  // assets/textures/hdri and must not be wiped by a re-stage. The adventure
-  // textures below are simply overwritten in place.
+  // Preserve the existing textures directory: the HDR sky at
+  // atlas/web/assets/textures/hdri/ is already tracked. Overwrite only the
+  // four adventure textures copied below.
   fs.cpSync(path.join(assetsDir, 'free', 'kenney'), path.join(destDir, 'kenney'), { recursive: true });
   for (const [from, to] of treeExtras) {
     fs.mkdirSync(path.dirname(path.join(destDir, to)), { recursive: true });
