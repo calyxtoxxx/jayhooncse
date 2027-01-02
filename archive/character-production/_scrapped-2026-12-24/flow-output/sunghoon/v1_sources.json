@@ -1,0 +1,22 @@
+{
+  "project": "https://flow.google.com/project/cf214953-acc9-4c20-906c-ad338b5eeeac",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHfmMRZJx9A4xG_RMlpsrPV8-tAUz5TbAgtEHPS0MRK42BRxtkp96w8QFdWoUrLm6CLIq6Lpt4cANASuKWhJN6L9qenjpgG32sT_HGVpedqBHHPMnq-zisHSdPzLsWMGM38cSX_Xji8mtqzZunMhEjENUGOY2WHfCskhNG3jwA=s512-rw",
+      "w": 288,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHfmXzznrot7NH7MkWdUo25cgvIKbe6ALlQHKFJi8lezUH3Pnh9Xa5IhSPTV1ZlPzKmsz8X6hnb84HHivsG8LVc2Gz0LAAFV5uVcW-YxwB46ebs4iVvZm4gjGMs4ip77AKvr8-9jP-Cl1yL_kagS4FoUwPChP-y-nV8M49scgA=s512-rw",
+      "w": 288,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHdBaTtRwS7bgDcznRxDGbmob5U6qhEINhKflvhZN2cXPzq-uRfBJY0ePOYsni_Uf99rvgt-4foAwpagD7dtiKUsv0bZDo-3F8JufzhDTJ8XhePKu_Bk8iQgxj8mWzrfUMp8SnH_Sg6tX0Fe__BgnAmzPuoklTiTDBTshhaoHA=s512-rw",
+      "w": 383,
+      "h": 512
+    }
+  ],
+  "model": "Google Flow agent / Nano Banana 3",
+  "promptFile": "prompt-sunghoon-v1.txt"
+}

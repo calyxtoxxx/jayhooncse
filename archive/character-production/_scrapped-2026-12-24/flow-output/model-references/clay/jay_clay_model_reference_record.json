@@ -1,0 +1,41 @@
+{
+  "startedAt": "2026-12-22T19:47:58.126Z",
+  "name": "jay_clay_model_reference",
+  "prompt": "Use the attached 3D character turnaround sheet as the exact approved design lock. Create a matching untextured clay geometry reference for a character modeller. Keep the SAME man, exact same face, hairstyle, body proportions, pose, silhouette, garment construction, strap, rings, boots and axe-shaped bass guitar from the attached sheet. Show the same FOUR full-body views arranged left to right at identical scale with heads and feet aligned: (1) straight-on front, (2) three-quarter front, (3) right side profile, (4) directly behind. Render the entire character and all props as one uniform matte neutral-gray clay sculpt: no colour, no plaid, no patterns, no metal finishes, no textures, no painted details. Use only soft studio shading and subtle ambient occlusion to reveal the forms, seams, folds and construction. Solid dark charcoal-gray background, orthographic-like long lens, no perspective distortion, full body head to toe with margin, even soft lighting. No text, no labels, no numbers, no watermark, no border, no extra objects.",
+  "reference": "F:/jayhooncse/character-production/flow-output/model-references/jay_model_reference_v1.jpg",
+  "aspect": "16:9",
+  "model": "Flow Agent / Nano Banana via flow.google.com",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\model-references\\clay\\jay_clay_model_reference_v1.jpg",
+      "bytes": 1845267,
+      "suggested": "Creating_clay_character_turnarou…_b639c57d.jpg",
+      "sha256": "71679d58e8186bfc59bf8bd2142e292833461676a2892ecc2ec27f151cb91500"
+    },
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\model-references\\clay\\jay_clay_model_reference_v2.jpg",
+      "bytes": 1729122,
+      "suggested": "Create_clay_character_turnaround…_23b6e923.jpg",
+      "sha256": "92ce708ac9dd98ef52494ab9d54d866e5a78914d2b22805e6ff8502aa9b5c7eb"
+    }
+  ],
+  "project": "https://flow.google.com/project/550af1bb-d245-4568-9913-6a03e11b8921",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHdyb1gLdhtWExx6ENwTEEGU1F-JcIOJuF3x9A08MXw-6MD25qSixXBJHU1cT1S3-nHhBIj5kv4BSCkpTXFqYJ6-dEpppxosjgpnW61ueVrXx54abET2JvqEEwhyd8bgCLV9L2ggNRpB4VpVu33Iu5dGLJp51nYEE2L6ReINEQ=s1600-rw",
+      "w": 1600,
+      "h": 900
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHcuMqRIEVB1t4Wzgq_t-XlJnAdffz_gS2W59AzQUGID93s2RkwiUYa_DYq54a1mBgFBLLUDBZSKnX4VALHwMejCSyXTmf6nBFIaHvwbFSaZNVN1CPassxD3sX9bFX9JmkZlkgk3mtfnOcbbgbglrqActFxuqxkF4gKNNi6I1Q=s1600-rw",
+      "w": 1600,
+      "h": 900
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHeussipgP9qy67jtqqZdXENUsIRl-4ObiWD3oLvHBs84rAm0wAeK_CfO94uGXpGj3Ntdz4LhxyOrS3tJLSXnNhJDtl3gGRsIS6tuD3RWex94HInxgbkZ0n6DrPgMiBtO2C0Ltf3kAWNac0AWKcug4gK6vu2itflHqErAopLRg=s1600-rw",
+      "w": 1600,
+      "h": 900
+    }
+  ],
+  "finishedAt": "2026-12-22T19:49:12.690Z"
+}

@@ -1,0 +1,41 @@
+{
+  "startedAt": "2026-12-24T10:28:08.014Z",
+  "name": "jay_threequarter",
+  "prompt": "Use the attached image as the exact same approved character design. Keep the SAME young man, identical face, hair, colors, clothing and proportions; do not redesign or change his identity. Marshall Lee Jay: handsome Korean vampire rocker, warm pale skin, dark brown eyes, straight brows, black layered curtain-parted collar-length hair, crimson-red, charcoal and ivory tartan plaid button-up with rolled sleeves and dark buttons, black leather guitar strap, slim faded indigo jeans with rolled cuffs, oxblood leather lace-up boots, silver rings and ear cuffs, and a worn crimson-and-black double-cut axe-shaped bass guitar with steel plate edging hanging on his back. Show him in a full-body three-quarter view, body and face turned about 35 degrees toward the right side of the frame. Arms relaxed at his sides in a natural neutral A-pose, feet fully visible, the axe bass remains slung on his back, same deep wine-red studio gradient, soft cinematic rose rim light. High-end semi-realistic stylized 3D collectible figure, crisp fabric and hair detail. No text, no watermark.",
+  "reference": "F:/jayhooncse/character-production/flow-output/approved/jay_marshall_front.jpg",
+  "aspect": "9:16",
+  "model": "Flow Agent / Nano Banana via flow.google.com",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\jay\\jay_threequarter_v1.jpg",
+      "bytes": 2211697,
+      "suggested": "Vampire_rocker_holding_bass_guitar_4dd04780.jpg",
+      "sha256": "122fc8da783a6a680ea2ec0d06f6f488196054d5c112de51fb2340dcd28ab0d7"
+    },
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\jay\\jay_threequarter_v2.jpg",
+      "bytes": 2198717,
+      "suggested": "Man_holding_axe_bass_guitar_dcb82119.jpg",
+      "sha256": "49b093727fe730fdcf17fba4dc36590a475f827a13b19ca134b4b24fb32bc72b"
+    }
+  ],
+  "project": "https://flow.google.com/project/894a75c1-f79e-48e0-9567-6e500fc90075",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHeKKyveJqGRLAmJJHehd7mtJEy2eIgk2s_EytVkXTUqsGHhu5mU7fWLlxQxp065ryOEltM4VPq4m-wMvvC1FgsPW_w0d_XdFm82c8GGo9lwCW5C7c_9W8Rd5A5-mNsl9eHgFE_PEv0vMmxhOBfNaY-ZdJ0bSkBpTwz7Uvi5=s512-rw",
+      "w": 288,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHexXvSj2f0XOko352KvQwU3jFXr-XQXLmkIwqObPHbQoM1_6CdEnklGmGjWqfWO57QlHaSKE9bAyqu5CR3lgbjynHPQQy2rsQfkA7QBc0eNiu_ofUs3oh0QNy2awnYi4muCWilct6eoeXhvLjI11BlGBXNJKjdXTgsRjxTg=s512-rw",
+      "w": 288,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHd08FnFeIfhfbI2_Hgw4m0mC4dbpEvyS5TzoRiXxxDcEP-jdAHsIfMYWCSwPVWV1XYeCY-p00BS1JJKVB1Yq4AIdeXm34-TWJyBwOfmIR71Z2XxOw7jQ20g8y3ptys9yI-oaw4b2Oh4ARPSdQ04Ee0PjWRNMCH85Ou7wAOHNA=s512-rw",
+      "w": 288,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-24T10:29:23.537Z"
+}

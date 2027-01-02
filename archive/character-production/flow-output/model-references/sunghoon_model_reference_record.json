@@ -1,0 +1,41 @@
+{
+  "startedAt": "2026-12-24T10:40:06.129Z",
+  "name": "sunghoon_model_reference",
+  "prompt": "Use the attached image as the exact approved final character design and sole reference. Create a clean 3D character model turnaround reference sheet for a game artist. Preserve the SAME man, strictly identical face, facial identity, long elegant V-line jaw, cool dark eyes, fair porcelain skin, structured dark swept-up hair with an off-centre part and silky side locks, exact body proportions, height, costume, colours, materials and props; do not redesign, restyle, simplify, add or remove anything. Character: Prince Gumball Sunghoon — tilted gold crown set with blue sapphires and pearls; hot-pink and raspberry royal tunic with a purple brocade yoke and high embroidered collar, ornate gold piping and filigree, sapphire-and-gold chest brooch, pale pink satin puff sleeves with magenta slash insets and ribbon bows, fitted magenta under-sleeves with gold embroidered bell cuffs, dark pink fitted trousers with purple side stripes, tall indigo-violet leather boots with gold trim and buckles; and the tall ornate gold royal scepter topped with a faceted blue sapphire star, held upright in the same right hand as the approved reference. Present the exact same character as a 3D CG model in a neutral model pose, free arm slightly away from the torso, feet shoulder-width apart, expression neutral and calm. Show FOUR full-body views arranged left to right at identical scale, with heads and feet aligned: (1) straight-on front view, (2) three-quarter front view, (3) right side profile, (4) directly behind. Camera at chest height with an orthographic-like long lens, no perspective distortion, full body from head to toe with margin. Even soft neutral studio lighting, solid flat medium-gray background, subtle contact shadows only. Crisp readable silhouette and clean material separation for 3D modelling. No text, no labels, no numbers, no watermark, no border, no extra characters or objects.",
+  "reference": "F:/jayhooncse/character-production/flow-output/approved/sunghoon_gumball_front.jpg",
+  "aspect": "16:9",
+  "model": "Flow Agent / Nano Banana via flow.google.com",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\model-references\\sunghoon_model_reference_v1.jpg",
+      "bytes": 2148450,
+      "suggested": "3D_character_model_turnaround_sheet_11a05445.jpg",
+      "sha256": "d7a81366aeeddd8647376bcf5c5b87ffc39bf9145c56b8bad3c653a77f8d039c"
+    },
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\model-references\\sunghoon_model_reference_v2.jpg",
+      "bytes": 2168084,
+      "suggested": "Character_model_turnaround_sheet_746a1497.jpg",
+      "sha256": "df1f9329b2375afe6c354072da55c916922dd70ffeb21b17b9bb463fbaea11f3"
+    }
+  ],
+  "project": "https://flow.google.com/project/c7bb704c-c4c4-4d2f-8f46-3d3093ec25ef",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHf00s4kP05Q7WFuiZyoaG9JgYUVWsm2Xkv1BLYy4oshbh2svk5OK-oOgjAt7WYfGN2vtxLxQ_JvI7YMDCkz6bm12hvnZ5MoDORULIfBNwSLLC2by-1ZvuNC2B_ocvyzzy0GzCmwzHAh8NA3eECRu7wftR-Wb370r07j_XEkmg=s1600-rw",
+      "w": 1600,
+      "h": 900
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHd97vn04xNs4fMOh263_y7FW3tQSUcG-HTNTQVxCg57W7PPr-iHEC0GLLQNB7UhIGCo8oOMDfu5_bVm3B3iTJebFUd2gfMmb97xDkH0Y4pleD11ObFazl8rbelmlPrOrwacBLmzSRt5-SYUMZfN9SnnexetJ60lebaKXps1JQ=s1600-rw",
+      "w": 1600,
+      "h": 900
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHeMB2vvBGq-EvFfPpmiIn3TSsqME5VELS0bpVqGpbxEFalTYvbzElDVXkeDBFn-2zG6j9EFkneasRyX0B0Pcb4fYtK2GtVuHJlUHPUZuj_XOkymXlcxKVfMpuvrUgE42cVr7BQ_SyZa76IPtI7lxLgb47g05BjMRgHZIni1uA=s512-rw",
+      "w": 288,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-24T10:41:12.136Z"
+}

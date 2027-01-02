@@ -1,0 +1,41 @@
+{
+  "startedAt": "2026-12-24T10:39:00.147Z",
+  "name": "sunghoon_closeup",
+  "prompt": "Use the attached image as the exact same approved character design and strict facial identity reference. Keep the SAME young man, identical face, hair, colors, clothing and proportions; do not redesign or change his identity. Prince Gumball Sunghoon: elegant Korean candy prince, fair porcelain skin with warm peach undertone, cool dark almond eyes, straight dark brows, soft full lips, dark voluminous swept-up hair with an off-centre part and silky side locks, tilted gold crown with blue sapphires and pearls, regal hot-pink and raspberry brocade tunic with purple embroidered yoke and high collar, gold filigree scrollwork, sapphire brooch, light-pink satin puff sleeves with magenta slash insets and ribbon bows, fitted magenta under-sleeves with ornate gold cuffs, dark pink trousers, tall indigo-violet leather boots with gold buckles and trim, holding his ornate golden star scepter with a faceted sapphire crystal. Create a large head-and-shoulders beauty portrait close-up. Show the exact same face with elegant long V-line jaw, cool dark almond eyes, straight dark brows, refined nose, soft full lips and small beauty marks, dark voluminous swept-up quiff with off-centre part and silky side locks, tilted jeweled gold crown, tall purple embroidered collar, gold filigree and sapphire brooch visible. Rich deep violet studio bokeh background, soft rose-gold rim light, sharp focus on eyes, skin texture and hair strands. High-end semi-realistic stylized 3D collectible figure. No text, no watermark.",
+  "reference": "F:/jayhooncse/character-production/flow-output/approved/sunghoon_gumball_front.jpg",
+  "aspect": "3:4",
+  "model": "Flow Agent / Nano Banana via flow.google.com",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\sunghoon\\sunghoon_closeup_v1.jpg",
+      "bytes": 2649667,
+      "suggested": "Prince_Gumball_portrait_close-up_f7debd04.jpg",
+      "sha256": "db3251b257d50d2676abd0c53857345d8ff78ae2cafe133a3bb09f87cbe4137c"
+    },
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\sunghoon\\sunghoon_closeup_v2.jpg",
+      "bytes": 2674314,
+      "suggested": "Prince_Gumball_portrait_close_up_d1bd703f.jpg",
+      "sha256": "8cc83e164442dd63ff271dcf5b9f1aafd9ef973188064ce0fa87a6780d66e67e"
+    }
+  ],
+  "project": "https://flow.google.com/project/681636ca-c6b5-4769-a20d-604ee0b00ffc",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHf0lZ0g0IySj4bQFh4goubG24FWvVapqzRTmBKfrhBLp4Y4SMEQP9Js5BzwxlnMgEw0GGtl1cCXQ-4hcPM0Vl-ALxBtrk3keCYJjn8zG5XgSipBY_MXRe5nJXMSExPX1Kgt0kXUgRlpAaFh5cxhB-H8KCVjllmVh2bBqJFZ2A=s512-rw",
+      "w": 384,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHfKyHN9aKkc-cOA5WYLKqRqUCrkB_2m_u2fQdSHgkkQgpl77NGzVcgS3TJHf7ezM3Ffa3WOmWhkA9dFeSBd26VJK-iIo0k5guBTRIlH7HrtPQ7XW96t0GRl5u8FU2LCZkJMwgHrqpJc00OWs7fAaz8OLDA69UVhc4UcdRp7rg=s512-rw",
+      "w": 384,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHfXSAcYxmCYmr4OLwKMA_Wu5FMwfR6FgWpf7VHQS-8UAx_1oTqbZAffBYnNWAW5cOiBa-vE7AT8DTcfN6E2u-2CgZO2vhzfvCAd793sO5Y6bCGT4K8Rad-A-wN0eg4v6JUBxukTr9fw_ynS1-kFwvIzDppiLpALZhbJcA2w=s512-rw",
+      "w": 288,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-24T10:40:05.508Z"
+}

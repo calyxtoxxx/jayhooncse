@@ -1,0 +1,30 @@
+{
+  "startedAt": "2026-12-25T10:36:23.304Z",
+  "name": "gumball_3d_fullbody_v1",
+  "prompt": "Use the attached two-panel reference. LEFT PANEL is the STRICT IDENTITY LOCK: the exact face of Sunghoon, the young Korean man in the photo — long elegant V-line jaw, clean jaw angle and chin, high cheekbones, straight thick dark eyebrows, calm narrow almond eyes with dark brown irises, high straight nose with a softly rounded tip, thin upper lip and fuller lower lip with a clear cupid's bow, fair porcelain skin, and his two small beauty marks (one beside the nose bridge near the inner eye, one on the cheek below the eye). Keep his exact face shape, feature spacing and facial proportions: he must be instantly recognizable as Sunghoon, not a generic handsome man. Ignore the blue shirt, the photo backdrop and any text in that panel. RIGHT PANEL is the exact approved Prince Gumball full-body design: keep the same costume, colours, materials, prop, body proportions and height, and ignore the dark purple studio backdrop. Create ONE ultra-detailed full-body 3D CG character model render of the SAME man as Prince Gumball (Adventure Time), alone, standing straight in a neutral relaxed three-quarter hero pose, body turned about 25 degrees toward the viewer's left while his head and eyes look straight into the camera, at eye level: right hand holding the tall gold scepter upright beside him, left arm relaxed slightly away from his side, feet about shoulder-width apart, calm neutral closed-mouth expression. Premium semi-realistic stylized 3D CG character model: collectible-figure and cinematic CG-film style, crisp PBR materials, soft studio lighting, ultra-sharp detail, not a photograph and not a clay render. Outfit and prop: Tilted gold crown set with blue sapphires and pearls on structured black hair with an off-centre part and silky side locks; hot-pink raspberry royal tunic with a purple brocade yoke, high gold-embroidered collar, ornate gold filigree piping, sapphire-and-gold chest brooch and belt buckle; pale-pink satin puff sleeves with magenta slash insets and ribbon bows, fitted magenta under-sleeves with gold embroidered cuffs; dark-pink fitted trousers with purple side stripes; tall indigo-violet leather boots with gold trim and buckles; tall ornate gold scepter topped with a faceted blue sapphire star, held upright in his right hand (viewer's left in the front view). Full body from crown to boot soles, centered, occupying about 88% of the image height with small even margins. 85mm orthographic-like long lens, no perspective distortion. Solid flat neutral medium-light gray seamless studio background, soft even neutral lighting, subtle contact shadows only, crisp silhouette, clean material separation. No text, labels, numbers, watermark, border, duplicate staff, extra objects or characters.",
+  "reference": "F:/jayhooncse/character-production/prince-gumball-wholebody/flow-inputs/ref_identity_costume_full.jpg",
+  "aspect": "3:4",
+  "model": "Google Flow / Nano Banana 3",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\prince-gumball-wholebody\\flow-output\\refs-v1\\gumball_3d_fullbody_v1_v1.jpg",
+      "bytes": 1879337,
+      "suggested": "Man_rendering_as_Prince_Gumball_7bc967ce.jpg",
+      "sha256": "d09aa8e657b6c4fca7d37323d37a5ee6be3d2cc0b5545a7ea86e4e6b6d9a4e49"
+    }
+  ],
+  "project": "https://flow.google.com/project/2e9bf485-6025-4b05-be10-67586a8539d3",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHd7_5ZofOABw1i2_ND8F6tTq7G9y-hJZnHkcGwzYWNNaH6haR8BCT-5KbrODVdB-GdmaLprnlHfwHg9XNpcB00KF_Pdlw8NrK0Ypz2acCfWdwCBy5g5e-WP4TjXARjkQWi76TKAqwXXO7_3N3guxvDqN0swuQSkeYjrr3aTcQ=s512-rw",
+      "w": 384,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHdok7TuR8QYYuLadVRSZDieapvfQPXfnVEvLk9oUf3KkxOk6a_z9YB6OM8e6RYqbP1SPvTXLXMWOvVNTn8ApQDfzf6ZWILnuE2p13mCXK6tpC8TXLUMc9Y9Os8Im2-vn3cE6QXN4vKkIzpEbVwxt3oDXvDhIGEicEXZqgym5g=s1600-rw",
+      "w": 1600,
+      "h": 900
+    }
+  ],
+  "finishedAt": "2026-12-25T10:37:53.671Z"
+}

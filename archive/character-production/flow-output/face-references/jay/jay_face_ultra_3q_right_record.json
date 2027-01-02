@@ -1,0 +1,41 @@
+{
+  "startedAt": "2026-12-25T06:58:33.908Z",
+  "name": "jay_face_ultra_3q_right",
+  "prompt": "Use the attached image as the exact same approved character design of MARSHALL LEE (Jay) from Adventure Time and strict facial identity reference: the SAME young man, identical face shape, jawline, straight dark eyebrows, brown eyes, nose, lips, small white vampire fangs on the upper lip, warm pale skin with a subtle cool vampire undertone, black medium-length layered curtain-parted hair in silky inky locks, subtle silver ear cuffs. Ignore the plaid shirt, the guitar neck and the dark red background; replace them with a plain dark charcoal crew-neck top and a plain mid-grey #9A9A9A seamless studio background. Create a square 1:1 ULTRA-DETAILED face reference portrait, head-and-shoulders, right three-quarter view with the face turned toward the viewer's left, face turned about 35 degrees, both eyes visible, calm neutral closed-mouth expression with the tips of the small white vampire fangs just visible on the upper lip. Show crisp individual eyelashes, detailed brown irises and catchlights, individual eyebrow hairs, realistic skin micro-texture and pores, lip texture, fine hair strands and hairline part, ears and silver ear cuffs. Premium stylized 3D collectible figure, semi-realistic anime-influenced CG character, high-end lookdev. Plain mid-grey #9A9A9A seamless studio background, soft even flat studio light from the front, 85mm lens, sharp focus, ultra-high-resolution detail, same head size and eye line. No text, no labels, no watermark, no border, no guitar, no plaid shirt.",
+  "reference": "F:/jayhooncse/character-production/flow-output/selected/jay_closeup_approved.jpg",
+  "aspect": "1:1",
+  "model": "Flow Agent / Nano Banana via flow.google.com",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\face-references\\jay\\jay_face_ultra_3q_right_v1.jpg",
+      "bytes": 2220258,
+      "suggested": "Character_portrait_design_reference_00788803.jpg",
+      "sha256": "3ad73a67777ae266cc4a60265e0553536a437e55f73efa6fc27fffb5a70fe414"
+    },
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\face-references\\jay\\jay_face_ultra_3q_right_v2.jpg",
+      "bytes": 2309086,
+      "suggested": "Character_design_reference_portrait_759a5621.jpg",
+      "sha256": "bfd03b1d8195e630bc54082d8f877200ce9046ae4bf0ffe0ca5f616f998e6e24"
+    }
+  ],
+  "project": "https://flow.google.com/project/0378b46b-4681-4d12-a228-bba0f35e365b",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHdy-j74K-W_UL5_3jG2fKKuhzsS_xL6r7yynjdM5U1YCAmL9pUU8P3HlncYdVCKlYIrBTO8WhDL7ApRO_WsdMSPyfwKyu3ojsokOtDpqdhUkBbMpeKDJ1YopmYHsT5FbcAXwqMtal9Flltk7Mz6ZTqO8VoaeBqb-JDa5XAYDA=s512-rw",
+      "w": 512,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHe3uj085v9Bo686sfs8CRwDDKU2O5KQGitWWwIkkmaJ38iHyQj_IjkK_qGUOdUcUzB5clv-m3t2sGE5GnbTqOWn53OBn2kwOHkW4SyqfuuDMr_EwQgZ1xugpIS7oiNL5P__FQpRbzJcybVb68JnwKCJnakDp1JR86ttJdJldA=s512-rw",
+      "w": 512,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHffHm5swFB9etw54_VEpwBUP2p4TE0--qIW2l95RXZj0I0jzNWBObuf6PT7sRTLUwYT67BUlTL6cVsbre3P3NAgNr-wVW3--uqNLFzF9raB-D1iMYstSy4fuzSap2SfWrpqO0fYxywrFGhKPxGn-i15qUY4WoeUHSqvj9r2=s512-rw",
+      "w": 384,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-25T06:59:47.597Z"
+}

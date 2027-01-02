@@ -1,0 +1,41 @@
+{
+  "startedAt": "2026-12-24T10:48:00.878Z",
+  "name": "sunghoon_head_front",
+  "prompt": "Use the attached portrait photo as the STRICT, SOLE facial identity reference for this young Korean man. Preserve his exact recognizable face: sharp slender V-line jaw, straight dark eyebrows, cool almond-shaped dark eyes with subtle double eyelids, straight high nose bridge, soft full lips, fair porcelain skin and natural proportions. Ignore the blue checked shirt, grey studio backdrop and the '2026 ENniversary' text/watermark in the corner. Reimagine this exact man as PRINCE GUMBALL (Sunghoon) from Adventure Time as a premium stylized 3D character head reference, semi-realistic anime-influenced collectible figure: fair porcelain skin with a soft warm peach undertone, dark structured voluminous swept-up quiff with an off-centre part and silky side locks framing his face, a tilted gold crown set with blue sapphires and pearls on the top of his head, and only the top of the regal purple brocade high embroidered collar with gold piping and the sapphire-and-gold chest brooch visible at the shoulders. High-end semi-realistic stylized 3D collectible figure, ultra-detailed face, eyes, lips, hair and metalwork. No text, no logos, no watermark, no border. Head-and-shoulders beauty portrait, dead-on straight front view, eye level, centered symmetrical head, both eyes visible, calm neutral expression. Deep studio gradient background, soft cinematic rim light, sharp focus on eyes and skin texture.",
+  "reference": "F:/jayhooncse/character-production/references-2026/sunghoon_base.jpg",
+  "aspect": "3:4",
+  "model": "Flow Agent / Nano Banana via flow.google.com",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\head-references\\sunghoon\\sunghoon_head_front_v1.jpg",
+      "bytes": 2545116,
+      "suggested": "Man_reimagined_as_Prince_Gumball_3d2ac71b.jpg",
+      "sha256": "63f8f1db06f568e96b5a4dac866353617f5a3ee3ee682e2d3147392ff535b560"
+    },
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\head-references\\sunghoon\\sunghoon_head_front_v2.jpg",
+      "bytes": 2679523,
+      "suggested": "Man_reimagined_as_fictional_char…_dc1aff91.jpg",
+      "sha256": "111807c7721e0213bab6ae5a5a84f7e3281a848b786f44354f33f142294fa1aa"
+    }
+  ],
+  "project": "https://flow.google.com/project/f2ef9268-3080-4835-ac78-a91afcab93e9",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHfhAd2JRgoyXTRcqhKMI0fvqThT1nDpAawym7ypvehzrv2frMdIEpJUEjf8QFZq9FFHX13CUrj6HZXi5Oz2NBUOPVj170D7Wr4J8hhoeuJ-UXmGuR-qKY4d99laSkzK9mWsdDbx_J9eFrrRfBLZEeKWYmBRThsku76pLuJEbw=s512-rw",
+      "w": 384,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHd29iVdFxRIe0GICp8QyV3_RtLeusVlIi0MfOVT5ExsKmOigMCnTWzrJbZV0mLrmaEFXDYXDY9v1nwnv1TphsMyjDKJMkY7vXMvION43F3azFtYbv1VRvkwlniCwUJLIK5mCtBmPOuIU2s0MwB8GpndU1QgjdwDT13Ud5kt=s512-rw",
+      "w": 384,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHc29gcm3ieDVpNih9TQtUUnb3XS9TxqXZ7XJdqQ_2YGFwPHRRmtUXcPGJgchzu67lv-lohbpiydOL7hWfy3lEZiRhmTdVJsZgSB3z2wY2lcHqWPYBlrKofdf9GS8hngzflEkNZ3Sryf7Ez1MgLakFw4CM5_m7FpMaH_0ux2Ow=s512-rw",
+      "w": 427,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-24T10:49:05.726Z"
+}

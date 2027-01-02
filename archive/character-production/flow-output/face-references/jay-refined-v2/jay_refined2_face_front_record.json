@@ -1,0 +1,41 @@
+{
+  "startedAt": "2026-12-25T08:53:30.173Z",
+  "name": "jay_refined2_face_front",
+  "prompt": "Use the attached portrait photo as the STRICT facial identity and bone-structure reference for this young Korean man: keep his exact eyes, eyelids, straight thick eyebrows, nose bridge, nostril shape, lips, chin, jawline, cheekbones, face length and proportions unchanged. Transfer that exact identity onto MARSHALL LEE (Jay) from Adventure Time as a premium stylized 3D collectible figure: semi-realistic anime-influenced CG character, warm golden-beige skin with a subtle cool vampire undertone, black medium-length layered curtain-parted hair falling in silky inky locks to his collar, subtle silver ear cuffs, plain dark charcoal crew-neck top. Ignore the white shirt, tie, grey-blue backdrop and the '2026 ENniversary' text/watermark in the photo. CRITICAL EYE SHAPE: the eyes must be SMALL, NARROW and almond-shaped, relaxed and slightly hooded with a calm single-lid look and restrained iris exposure — exactly the photo's eye size, height and shape. Do NOT enlarge, widen or round the eyes; no big anime eyes, no wide-eyed stare, no exaggerated lashes. Create a square 1:1 ULTRA-DETAILED face identity reference portrait, head-and-shoulders, dead-on straight front view, eye level, centered symmetrical head, both eyes visible, calm neutral closed-mouth expression with only the tiny tips of small white vampire fangs barely peeking on the upper lip. Keep the face long and sculpted with a defined jawline and cheekbones, not round or childish. Natural eyebrow hairs, skin micro-texture, lip texture, fine hair strands. Plain mid-grey #9A9A9A seamless studio background, soft even flat studio light from the front, 85mm lens, sharp focus, ultra-high-resolution detail. No text, no labels, no watermark, no border.",
+  "reference": "F:/jayhooncse/character-production/references-2026/jay_base.jpg",
+  "aspect": "1:1",
+  "model": "Flow Agent / Nano Banana via flow.google.com",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\face-references\\jay-refined-v2\\jay_refined2_face_front_v1.jpg",
+      "bytes": 2110553,
+      "suggested": "Man_portrait_3D_figure_design_91462c3e.jpg",
+      "sha256": "ca3cdca225ba1537b75cf6901665ed067db1f4b6fb5778a34f4e9c816c972e4b"
+    },
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\face-references\\jay-refined-v2\\jay_refined2_face_front_v2.jpg",
+      "bytes": 2170972,
+      "suggested": "Generating_3D_character_portrait_c2dba04a.jpg",
+      "sha256": "142fe0f0447e79419c1da8234ca4c2f1c2bb2ac43fe352648759b3ddecdd00fc"
+    }
+  ],
+  "project": "https://flow.google.com/project/30917a5d-584a-4031-af48-4fb7bb0f4cb0",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHfYZ4ubeGBts1rJJO-_LoJ_rI7SEazXA8fj4MnQ8RHCB2mGdQjochqlXIZXSqEMSP6J2jk0rQHVdGMy5Kjiw9FYwHZUxx9BQ8Ueabcyjwsx8Q40kMWshgNXCEta2ysHmO7uJo1G_kfkTXgNwAZyF35FZwg49nqWhJVsOuaNFA=s512-rw",
+      "w": 512,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHcLWibY2nFHX8VqGfD4Hfaec1fucf9Q7ppUQldG26gg2Ddu6QjpQyHrw8G6aetYjsDpWN8v9CIKNDwSXOA2ybcxm2AqHYTlq-BczFgzo6YRSxrn7f2CKuGfcEj-PJ-pkD4Fn0V8gqiSnX5W0_huNgEN_E5Rqwfj8pBiavkRTA=s512-rw",
+      "w": 512,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHfF6lF9tOqzWlvq8f2qaSoo0KX6I91g8pBjgyv1fGtIIQqymRR8JBqfPE7a0NsPgp1BNZS-pJyGOKzi7lE36mkhkeCCcExg1B9di0Ys1pOSRgFUZZnCLRdUYezu2ZFWrdIzSCaC2bvZjBVJUG3E1YoPhy1_wL5MgwSddq_d=s512-rw",
+      "w": 427,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-25T08:55:01.588Z"
+}

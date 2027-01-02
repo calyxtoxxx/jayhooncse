@@ -1,0 +1,41 @@
+{
+  "startedAt": "2026-12-24T10:36:08.981Z",
+  "name": "sunghoon_side",
+  "prompt": "Use the attached image as the exact same approved character design. Keep the SAME young man, identical face, hair, colors, clothing and proportions; do not redesign or change his identity. Prince Gumball Sunghoon: elegant Korean candy prince, fair porcelain skin with warm peach undertone, cool dark almond eyes, straight dark brows, soft full lips, dark voluminous swept-up hair with an off-centre part and silky side locks, tilted gold crown with blue sapphires and pearls, regal hot-pink and raspberry brocade tunic with purple embroidered yoke and high collar, gold filigree scrollwork, sapphire brooch, light-pink satin puff sleeves with magenta slash insets and ribbon bows, fitted magenta under-sleeves with ornate gold cuffs, dark pink trousers, tall indigo-violet leather boots with gold buckles and trim, holding his ornate golden star scepter with a faceted sapphire crystal. Show him in a full-body exact side profile view facing the right edge of the frame, standing upright in a regal pose, holding the ornate star scepter upright. His quiff, tilted crown, profile of the puffed sleeve, fitted tunic, trousers and tall violet boots are all visible. Same deep royal-violet studio gradient background, soft rose-gold rim light. High-end semi-realistic stylized 3D collectible figure. No text, no watermark.",
+  "reference": "F:/jayhooncse/character-production/flow-output/approved/sunghoon_gumball_front.jpg",
+  "aspect": "9:16",
+  "model": "Flow Agent / Nano Banana via flow.google.com",
+  "downloads": [
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\sunghoon\\sunghoon_side_v1.jpg",
+      "bytes": 2109123,
+      "suggested": "Character_design_guide_for_figure_b1468200.jpg",
+      "sha256": "7afe79bc81a4e3c4f58e7629cf0727e320a951b4788a1c753866ee0e4d1be3c7"
+    },
+    {
+      "file": "F:\\jayhooncse\\character-production\\flow-output\\sunghoon\\sunghoon_side_v2.jpg",
+      "bytes": 2116848,
+      "suggested": "Character_design_of_young_prince_7ef32d4d.jpg",
+      "sha256": "0cafc66ef266faa5ee4b4f82ebaf5ea9e4d554cf616072ab8625373768645e64"
+    }
+  ],
+  "project": "https://flow.google.com/project/e079c6e5-a140-4907-bdb4-f8fd9ac7d4b7",
+  "images": [
+    {
+      "src": "https://flow.google.com/asb/AEOJRHfcctbxdv3ohOst8T9lIEvVpf50jUMIUrH5AMyDZ8ablGp6R4bht0IHM_QmJf58cDLyxIhzskptLfPu4CFOrumVyuDfrR3O53xDUrvwjfdeF4eMuWiXlOHbvNGWufYYhhu1-qeUxbQM8fJ72xT1e9pnrFKZkbh_pcs2v15n5Q=s512-rw",
+      "w": 288,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHdwsRI9Am2lN6jrXhaH_hexXmg4LbuItIA6zm2_XmDKSAFHLxUPFME-z3WsRqM2dJ5G4z_UgtMOXDqiX-jg0G-ve-njf2vXgImOnw6u629zLrfxXWxwqQbvvaOGNyPsTbdBVjoFUuq1iCTpMMZ1JweSB5WWlPSVcafIxbGJ=s512-rw",
+      "w": 288,
+      "h": 512
+    },
+    {
+      "src": "https://flow.google.com/asb/AEOJRHefTFiPpeETdJn1hDb_tkvGNk4ndUbfWrRaUJSaAmMVNbDw6HJMkQKhTwjMBgtCjCJ9zEtmd82Zica85xJZlh4pPUjobKzFZtEnLd4BVnIWhaWH5VaIF7okySvAouHLi0jMP7Ek42qn5sYdE5X1sFyT5shnCrAkADt_FWJRZg=s512-rw",
+      "w": 288,
+      "h": 512
+    }
+  ],
+  "finishedAt": "2026-12-24T10:37:50.897Z"
+}
