@@ -9,6 +9,7 @@ tools/
 .venv/
 
 # Generated render/preview output
+dist/
 atlas/renders/
 atlas/screenshots/
 atlas/web/assets/

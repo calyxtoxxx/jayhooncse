@@ -3,10 +3,14 @@
 // existing authored landmarks. Layout, controls, residents and HUD are untouched.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
 export async function installScannedWorldAssets({ scene, terrainHeight, WORLD, mulberry32, renderer, env }) {
   const BASE = 'assets/photoreal';
   const scanLoader = new GLTFLoader();
+  const scanDraco = new DRACOLoader();
+  scanDraco.setDecoderPath(new URL('./node_modules/three/examples/jsm/libs/draco/gltf/', import.meta.url).href);
+  scanLoader.setDRACOLoader(scanDraco);
   const texLoader = new THREE.TextureLoader();
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const loadTex = async (path, srgb) => {

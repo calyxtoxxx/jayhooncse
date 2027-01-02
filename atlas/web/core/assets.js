@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { detailMaps, renderer, scene, waterMaterial } from '../core/scene.js';
 import {
   PHASE2_BRIDGES, addAssetSurface, addBoxCollider, addCircleCollider, clearPlacement,
@@ -9,6 +10,9 @@ import {
 } from '../world/terrain.js';
 
 const loader = new GLTFLoader();
+const draco = new DRACOLoader();
+draco.setDecoderPath(new URL('../node_modules/three/examples/jsm/libs/draco/gltf/', import.meta.url).href);
+loader.setDRACOLoader(draco);
 
 const MODELS = {};
 

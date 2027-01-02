@@ -1,0 +1,8 @@
+{
+  "name": "jayhooncse",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-web.mjs"
+  }
+}
