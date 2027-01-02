@@ -1,0 +1,1032 @@
+{
+  "generatedAt": "2027-01-02T05:24:23.950Z",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "baseline": "2d65f6fe2f3ac5fcea13cd8323abf73c67a3ca16",
+  "after": "7f638129565bd79bd95b1d658e266e8a4e3e51cd",
+  "hillGroundY": 24.573272137282636,
+  "captures": {
+    "after": {
+      "boot": {
+        "bootMs": 14304.800000000745,
+        "heap": {
+          "used": 1192261948,
+          "total": 1235437832,
+          "limit": 4395630592
+        },
+        "residents": [],
+        "missing": []
+      },
+      "firesideMs": {
+        "timeout": false,
+        "ms": 3976.800000000745
+      },
+      "frames": {
+        "frames": 60,
+        "avgMs": 16.669999999999952,
+        "medianMs": 16.69999999999709,
+        "minMs": 16.5,
+        "maxMs": 16.80000000000291
+      },
+      "heap": {
+        "used": 1292675951,
+        "total": 1342277199
+      },
+      "shots": [
+        {
+          "id": "05-fireside",
+          "file": "05-fireside-after.jpg",
+          "camera": {
+            "position": [
+              -27.4,
+              26.6,
+              -18.799999999999997
+            ],
+            "target": [
+              -14.999999999999998,
+              24.25,
+              -25.699999999999996
+            ],
+            "fov": 43
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -9.2,
+                "z": -23.2
+              }
+            ],
+            "missing": [],
+            "heap": 1272785756
+          }
+        },
+        {
+          "id": "01-world",
+          "file": "01-world-after.jpg",
+          "camera": {
+            "position": [
+              344.99999999999994,
+              193.99999999999997,
+              450.0000000000001
+            ],
+            "target": [
+              10,
+              35.00000000000001,
+              -49.99999999999999
+            ],
+            "fov": 65
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -9.2,
+                "z": -23.2
+              }
+            ],
+            "missing": [],
+            "heap": 1262635072
+          }
+        },
+        {
+          "id": "02-hill",
+          "file": "02-hill-after.jpg",
+          "camera": {
+            "position": [
+              53.99999999999999,
+              38,
+              70
+            ],
+            "target": [
+              0,
+              29,
+              0
+            ],
+            "fov": 48
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -9.2,
+                "z": -23.2
+              }
+            ],
+            "missing": [],
+            "heap": 1278857478
+          }
+        },
+        {
+          "id": "03-treehouse",
+          "file": "03-treehouse-after.jpg",
+          "camera": {
+            "position": [
+              29,
+              36,
+              44
+            ],
+            "target": [
+              0,
+              33,
+              0
+            ],
+            "fov": 44
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -9.2,
+                "z": -23.2
+              }
+            ],
+            "missing": [],
+            "heap": 1272541670
+          }
+        },
+        {
+          "id": "04-hill-ground",
+          "file": "04-hill-ground-after.jpg",
+          "camera": {
+            "position": [
+              17.7347757759079,
+              36.743845249963954,
+              31.231829977257362
+            ],
+            "target": [
+              0,
+              36.2,
+              1.5
+            ],
+            "fov": 56
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -9.2,
+                "z": -23.2
+              }
+            ],
+            "missing": [],
+            "heap": 1271001834
+          }
+        },
+        {
+          "id": "06-candy",
+          "file": "06-candy-after.jpg",
+          "camera": {
+            "position": [
+              663,
+              152,
+              -98.99999999999997
+            ],
+            "target": [
+              455,
+              58,
+              -325.00000000000006
+            ],
+            "fov": 48
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -9.2,
+                "z": -23.2
+              }
+            ],
+            "missing": [],
+            "heap": 1292386278
+          }
+        },
+        {
+          "id": "07-candy-market",
+          "file": "07-candy-market-after.jpg",
+          "camera": {
+            "position": [
+              353.9868269759354,
+              34.47996030937523,
+              -324.79988238371374
+            ],
+            "target": [
+              410.00000000000006,
+              33.6,
+              -325.3
+            ],
+            "fov": 60
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -9.2,
+                "z": -23.2
+              }
+            ],
+            "missing": [],
+            "heap": 1293134180
+          }
+        },
+        {
+          "id": "08-ice",
+          "file": "08-ice-after.jpg",
+          "camera": {
+            "position": [
+              -233.99999999999994,
+              158.00000000000003,
+              422
+            ],
+            "target": [
+              -469.99999999999994,
+              53.99999999999999,
+              189.99999999999997
+            ],
+            "fov": 48
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -9.2,
+                "z": -23.2
+              }
+            ],
+            "missing": [],
+            "heap": 1281903936
+          }
+        },
+        {
+          "id": "09-ice-palace",
+          "file": "09-ice-palace-after.jpg",
+          "camera": {
+            "position": [
+              -377.9005006429014,
+              57.99427266245206,
+              262.0776094985369
+            ],
+            "target": [
+              -478,
+              56,
+              184
+            ],
+            "fov": 52
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -9.059458340254078,
+                "z": -22.848645850635197
+              }
+            ],
+            "missing": [],
+            "heap": 1297660244
+          }
+        },
+        {
+          "id": "10-lake",
+          "file": "10-lake-after.jpg",
+          "camera": {
+            "position": [
+              -244,
+              40,
+              128
+            ],
+            "target": [
+              -312,
+              24,
+              98
+            ],
+            "fov": 48
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -8.777314328990759,
+                "z": -22.143285822476898
+              }
+            ],
+            "missing": [],
+            "heap": 1279835136
+          }
+        }
+      ],
+      "errors": [],
+      "consoleErrors": []
+    },
+    "before": {
+      "boot": {
+        "bootMs": 16174.599999997765,
+        "heap": {
+          "used": 1028570091,
+          "total": 1093951119,
+          "limit": 4395630592
+        },
+        "residents": [
+          {
+            "id": "jay",
+            "holder": true,
+            "sprite": false
+          },
+          {
+            "id": "sunghoon",
+            "holder": true,
+            "sprite": false
+          }
+        ],
+        "missing": []
+      },
+      "firesideMs": null,
+      "frames": {
+        "frames": 60,
+        "avgMs": 18.610000000000035,
+        "medianMs": 16.700000000000728,
+        "minMs": 16.5,
+        "maxMs": 33.400000000001455
+      },
+      "heap": {
+        "used": 1061237004,
+        "total": 1126852156
+      },
+      "shots": [
+        {
+          "id": "05-fireside",
+          "file": "05-fireside-before.jpg",
+          "camera": {
+            "position": [
+              -27.4,
+              26.6,
+              -18.799999999999997
+            ],
+            "target": [
+              -14.999999999999998,
+              24.25,
+              -25.699999999999996
+            ],
+            "fov": 43
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -9.2,
+                "z": -23.2
+              }
+            ],
+            "missing": [],
+            "heap": 1052054636
+          }
+        },
+        {
+          "id": "01-world",
+          "file": "01-world-before.jpg",
+          "camera": {
+            "position": [
+              344.99999999999994,
+              193.99999999999997,
+              450.0000000000001
+            ],
+            "target": [
+              10,
+              35.00000000000001,
+              -49.99999999999999
+            ],
+            "fov": 65
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -9.2,
+                "z": -23.2
+              }
+            ],
+            "missing": [],
+            "heap": 1044774225
+          }
+        },
+        {
+          "id": "02-hill",
+          "file": "02-hill-before.jpg",
+          "camera": {
+            "position": [
+              53.99999999999999,
+              38,
+              70
+            ],
+            "target": [
+              0,
+              29,
+              0
+            ],
+            "fov": 48
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -9.2,
+                "z": -23.2
+              }
+            ],
+            "missing": [],
+            "heap": 1058361792
+          }
+        },
+        {
+          "id": "03-treehouse",
+          "file": "03-treehouse-before.jpg",
+          "camera": {
+            "position": [
+              29,
+              36,
+              44
+            ],
+            "target": [
+              0,
+              33,
+              0
+            ],
+            "fov": 44
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -9.2,
+                "z": -23.2
+              }
+            ],
+            "missing": [],
+            "heap": 1054104784
+          }
+        },
+        {
+          "id": "04-hill-ground",
+          "file": "04-hill-ground-before.jpg",
+          "camera": {
+            "position": [
+              17.7347757759079,
+              36.743845249963954,
+              31.231829977257362
+            ],
+            "target": [
+              0,
+              36.2,
+              1.5
+            ],
+            "fov": 56
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -9.2,
+                "z": -23.2
+              }
+            ],
+            "missing": [],
+            "heap": 1054934560
+          }
+        },
+        {
+          "id": "06-candy",
+          "file": "06-candy-before.jpg",
+          "camera": {
+            "position": [
+              663,
+              152,
+              -98.99999999999997
+            ],
+            "target": [
+              455,
+              58,
+              -325.00000000000006
+            ],
+            "fov": 48
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -9.2,
+                "z": -23.2
+              }
+            ],
+            "missing": [],
+            "heap": 1081937876
+          }
+        },
+        {
+          "id": "07-candy-market",
+          "file": "07-candy-market-before.jpg",
+          "camera": {
+            "position": [
+              353.9868269759354,
+              34.47996030937523,
+              -324.79988238371374
+            ],
+            "target": [
+              410.00000000000006,
+              33.6,
+              -325.3
+            ],
+            "fov": 60
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -9.2,
+                "z": -23.2
+              }
+            ],
+            "missing": [],
+            "heap": 1081820885
+          }
+        },
+        {
+          "id": "08-ice",
+          "file": "08-ice-before.jpg",
+          "camera": {
+            "position": [
+              -233.99999999999994,
+              158.00000000000003,
+              422
+            ],
+            "target": [
+              -469.99999999999994,
+              53.99999999999999,
+              189.99999999999997
+            ],
+            "fov": 48
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -9.2,
+                "z": -23.2
+              }
+            ],
+            "missing": [],
+            "heap": 1071125217
+          }
+        },
+        {
+          "id": "09-ice-palace",
+          "file": "09-ice-palace-before.jpg",
+          "camera": {
+            "position": [
+              -377.9005006429014,
+              57.99427266245206,
+              262.0776094985369
+            ],
+            "target": [
+              -478,
+              56,
+              184
+            ],
+            "fov": 52
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -9.2,
+                "z": -23.2
+              }
+            ],
+            "missing": [],
+            "heap": 1058425045
+          }
+        },
+        {
+          "id": "10-lake",
+          "file": "10-lake-before.jpg",
+          "camera": {
+            "position": [
+              -244,
+              40,
+              128
+            ],
+            "target": [
+              -312,
+              24,
+              98
+            ],
+            "fov": 48
+          },
+          "state": {
+            "residents": [
+              {
+                "id": "jay",
+                "holder": true,
+                "visible": true,
+                "x": -19.3,
+                "z": -28.8
+              },
+              {
+                "id": "sunghoon",
+                "holder": true,
+                "visible": true,
+                "x": -8.968769193776145,
+                "z": -22.621922984440364
+              }
+            ],
+            "missing": [],
+            "heap": 1073381821
+          }
+        }
+      ],
+      "errors": [],
+      "consoleErrors": []
+    }
+  },
+  "metrics": {
+    "before": [
+      {
+        "boot": {
+          "bootMs": 16174.599999997765,
+          "heap": {
+            "used": 1028570091,
+            "total": 1093951119,
+            "limit": 4395630592
+          },
+          "residents": [
+            {
+              "id": "jay",
+              "holder": true,
+              "sprite": false
+            },
+            {
+              "id": "sunghoon",
+              "holder": true,
+              "sprite": false
+            }
+          ],
+          "missing": []
+        },
+        "firesideMs": null,
+        "frames": {
+          "frames": 60,
+          "avgMs": 18.610000000000035,
+          "medianMs": 16.700000000000728,
+          "minMs": 16.5,
+          "maxMs": 33.400000000001455
+        },
+        "heap": {
+          "used": 1061237004,
+          "total": 1126852156
+        }
+      },
+      {
+        "boot": {
+          "bootMs": 15903.699999999255,
+          "heap": {
+            "used": 1053661664,
+            "total": 1092902104,
+            "limit": 4395630592
+          },
+          "residents": [
+            {
+              "id": "jay",
+              "holder": true,
+              "sprite": false
+            },
+            {
+              "id": "sunghoon",
+              "holder": true,
+              "sprite": false
+            }
+          ],
+          "missing": []
+        },
+        "firesideMs": null,
+        "frames": {
+          "frames": 60,
+          "avgMs": 19.170000000000012,
+          "medianMs": 16.700000000000728,
+          "minMs": 16.5,
+          "maxMs": 33.400000000001455
+        },
+        "heap": {
+          "used": 1033131485,
+          "total": 1097882869
+        },
+        "errors": [],
+        "consoleErrors": []
+      },
+      {
+        "boot": {
+          "bootMs": 16193.5,
+          "heap": {
+            "used": 1055629979,
+            "total": 1094999003,
+            "limit": 4395630592
+          },
+          "residents": [
+            {
+              "id": "jay",
+              "holder": true,
+              "sprite": false
+            },
+            {
+              "id": "sunghoon",
+              "holder": true,
+              "sprite": false
+            }
+          ],
+          "missing": []
+        },
+        "firesideMs": null,
+        "frames": {
+          "frames": 60,
+          "avgMs": 20.003333333333345,
+          "medianMs": 16.700000000000728,
+          "minMs": 16.599999999998545,
+          "maxMs": 33.400000000001455
+        },
+        "heap": {
+          "used": 1031676632,
+          "total": 1098406904
+        },
+        "errors": [],
+        "consoleErrors": []
+      }
+    ],
+    "after": [
+      {
+        "boot": {
+          "bootMs": 14304.800000000745,
+          "heap": {
+            "used": 1192261948,
+            "total": 1235437832,
+            "limit": 4395630592
+          },
+          "residents": [],
+          "missing": []
+        },
+        "firesideMs": {
+          "timeout": false,
+          "ms": 3976.800000000745
+        },
+        "frames": {
+          "frames": 60,
+          "avgMs": 16.669999999999952,
+          "medianMs": 16.69999999999709,
+          "minMs": 16.5,
+          "maxMs": 16.80000000000291
+        },
+        "heap": {
+          "used": 1292675951,
+          "total": 1342277199
+        }
+      },
+      {
+        "boot": {
+          "bootMs": 13737.300000000745,
+          "heap": {
+            "used": 1092854832,
+            "total": 1153977884,
+            "limit": 4395630592
+          },
+          "residents": [],
+          "missing": []
+        },
+        "firesideMs": {
+          "timeout": false,
+          "ms": 4114.900000002235
+        },
+        "frames": {
+          "frames": 60,
+          "avgMs": 27.78166666666663,
+          "medianMs": 33.29999999999927,
+          "minMs": 16.599999999998545,
+          "maxMs": 33.400000000001455
+        },
+        "heap": {
+          "used": 1179206046,
+          "total": 1237612026
+        },
+        "errors": [],
+        "consoleErrors": []
+      },
+      {
+        "boot": {
+          "bootMs": 13672.099999997765,
+          "heap": {
+            "used": 1092928358,
+            "total": 1155813002,
+            "limit": 4395630592
+          },
+          "residents": [],
+          "missing": []
+        },
+        "firesideMs": {
+          "timeout": false,
+          "ms": 4032.300000000745
+        },
+        "frames": {
+          "frames": 60,
+          "avgMs": 29.169999999999952,
+          "medianMs": 33.29999999999927,
+          "minMs": 16.599999999998545,
+          "maxMs": 33.400000000001455
+        },
+        "heap": {
+          "used": 1181722636,
+          "total": 1237610728
+        },
+        "errors": [],
+        "consoleErrors": []
+      }
+    ]
+  },
+  "characterBytes": {
+    "before": {
+      "jay_marshall_v6.glb": 29492320,
+      "sunghoon_gumball_v47.glb": 43142676
+    },
+    "after": {
+      "jay_marshall_v6.glb": 6781196,
+      "sunghoon_gumball_v47.glb": 7054288
+    }
+  }
+}
