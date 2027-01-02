@@ -1,6 +1,6 @@
 # Jay & Sunghoon: living at the fireside
 
-Marshall Lee (Jay) and Prince Gumball (Sunghoon) are now **ambient residents of the Hill world**. They are humanoid cutout characters with Jay's and Sunghoon's faces, built from the project's reference-derived character art. They are not a feature panel: there is no Meet Duo button, nameplate, ring, prompt, dialogue box or special mode for them.
+Marshall Lee (Jay) and Prince Gumball (Sunghoon) are **ambient residents of the Hill world**. They are the real full-body 3D character models — **Jay Complete V6** (SnapHead likeness head + lob hair on the remade costume body) and **Sunghoon Complete V47** (calibrated reference-face projection on the V46.2 costume body) — rigged with 21-bone humanoid skeletons and animated with real skeletal clips, living on the terrain at the fireside. They are not a feature panel: there is no Meet Duo button, nameplate, ring, prompt, dialogue box or special mode for them, and the old Midnight Duet studio platform has been removed from the repo.
 
 They spend their time on the actual fireside terrace: making music, warming up, resting, practising with the staff, looking out from the brow, walking their favourite stretches and heading back to the fire. Everything happens in the world and continues while you orbit, walk, tour or take photos.
 
@@ -28,7 +28,11 @@ Choose **Fireside** in the usual destination rail, or press `5`. `?residents=0` 
 - **They react to one another naturally.** When Jay makes music within sight of Sunghoon, Sunghoon gently keeps time; when Sunghoon practises his staff flourishes nearby, Jay taps along. No text or social meter is involved.
 - **They greet a visitor without UI.** If you walk up within about 4.6 m, the nearest resident pauses for a small riff or a courtly twirl, with a personal cooldown so it does not repeat endlessly.
 - **Clicking one is wordless.** In Orbit view, a short click (not a drag) makes Jay play a quick riff or Sunghoon perform a flourish. Notes or star glints appear in the scene and the character resumes what it was doing. The camera does not cut away, no panel opens, and no mode changes. A pointer cursor over a figure is the only browser affordance.
-- **They are ordinary world motion.** Each stands on the terrain height, has a soft ground shadow, faces its screen-space direction of travel, bobs while walking, and keeps moving during photo mode and the guided tour.
+- **They are ordinary world motion.** Each rigged model stands on the terrain height at its own feet, has a soft ground shadow, turns to face the direction of travel while walking, the campfire while acting, the visitor when greeting, and the other resident when listening/admiring; they keep living during photo mode and the guided tour.
+- **Real skeletal animation (AnimationMixer).** Every state plays a clip from the baked library with crossfades:
+  - Jay: Guitar (music / riff), Idle (rest), Warm (hands to the fire), View (scanning the horizon), Wave (greeting), Walk, plus ambient Nod / Shrug / Laugh / Talk / ShakeHead gestures and the full retargeted library (Point, Run, Sit, Surprise).
+  - Sunghoon: StaffFlourish (sweeping scepter arcs), Twirl (360° happy spin with hop), Wave (free-hand greeting), Warm, View, Idle, Walk, plus ambient Nod / Shrug / Laugh / Talk / ShakeHead / Surprise gestures and Run / Sit.
+  - While resting / warming / looking / listening they occasionally play a short one-shot gesture on their own, so they never freeze into a pose.
 
 ## Safe routes
 
@@ -42,18 +46,22 @@ If an excursion fails a check it is omitted from that resident's day. Home loops
 
 ## Likeness and assets
 
-Only two in-world sprites are needed:
+Two in-world 3D model GLBs are used (plus the old cutouts as a load fallback):
 
-- `atlas/assets/characters/jay.webp` — Marshall Lee / Jay: fangs, soft black hair, red tartan, axe bass, dark jeans and cherry boots.
-- `atlas/assets/characters/sunghoon.webp` — Prince Gumball / Sunghoon: crown, jewel-and-gold rose coat, raspberry trousers, purple boots and blue-star staff.
+- `atlas/assets/characters/source/` — the static web exports (rig inputs): `jay_marshall_v6_static.glb` (welded + decimated to 300k tris from `F:\jhcse\flow-character-rebuild\jay_complete\Jay_Complete_V6.glb` by `atlas/web/tools/make_character_glbs.py`) and `sunghoon_gumball_v47_static.glb` (V47 copied unchanged from `F:\jhcse\jay-sunghoon-head-reconstruction\sunghoon\final_fit\complete_v47_face\`).
+- `atlas/assets/characters/jay_marshall_v6.glb` — **rigged + animated** web model (29 MB): 22-joint skin, 14 clips. Built by `atlas/web/tools/rig_characters.py`: a 21-bone rig is fitted to the model, the old humanoid clips are retargeted with world-space rotation deltas (scale 0.9), the axe-bass islands are pinned rigidly to the chest, the SnapHead face/hair is pinned to the head, and the body is skinned with a deterministic arm-capsule distance solver (bone-heat fails on welded scans).
+- `atlas/assets/characters/sunghoon_gumball_v47.glb` — **rigged + animated** web model (41 MB): 22-joint skin, 15 clips. Same rig script: leg/head clips retargeted (scale 0.89), scepter meshes rigidly bound to the right hand, crown + face parts to the head, body/collar skinned with island-aware weights (coat skirts never bind to arm bones), plus authored clips `StaffFlourish`, `Twirl`, `Wave`, `Warm`, `View`.
+- `atlas/assets/characters/jay.webp` / `sunghoon.webp` — the previous RGBA cutout sprites, kept only as an automatic fallback if the GLBs fail to load.
 
-They were background-matted, trimmed and exported as small RGBA WebPs from `character-production/flow-output/approved/jay_marshall_front.jpg` and `sunghoon_gumball_front.jpg`. `atlas/web/stage-assets.mjs` copies the `characters` folder to `atlas/web/assets/characters/` with the rest of the world assets. No heavy GLBs are required.
+`atlas/web/stage-assets.mjs` copies the `characters` folder (including `.glb`) to `atlas/web/assets/characters/` with the rest of the world assets.
 
 ## Code map
 
 | Area | Location |
 |---|---|
-| Residents, plans, route checks, motion and particles | `atlas/web/app.js`, section `Marshall Lee (Jay) & Prince Gumball (Sunghoon): living at the fireside` |
+| Residents, plans, route checks, motion and particles | `atlas/web/app.js`, section `Marshall Lee (Jay) & Prince Gumball (Sunghoon): living at the fireside` (`prepareResidentModel`, `createResident`, `createCutoutResident` fallback) |
+| Web model export (static) | `atlas/web/tools/make_character_glbs.py` |
+| Rig + retarget + custom clips + skinning | `atlas/web/tools/rig_characters.py` |
 | Per-frame update | `updateResidents(dt, t)` called from `animate()` |
 | Wordless click and hover raycast | immediately after `await buildResidents()` in `app.js` |
 | Fireside camera and mobile pull-back | `VIEWS.fireside` and the portrait override in `goTo()` |

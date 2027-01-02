@@ -7870,10 +7870,12 @@ await installScannedWorldAssets({ scene, terrainHeight, WORLD, mulberry32, rende
 // ---------------------------------------------------------------------------
 // Marshall Lee (Jay) & Prince Gumball (Sunghoon): living at the fireside
 // ---------------------------------------------------------------------------
-// Two quiet residents, built as reference-derived cutout sprites. There is no
-// nameplate, prompt, menu or dialogue for them: they follow their own small
-// routine (make music, warm up, practise a flourish, watch the hill), keep one
-// another company, and simply react when a visitor clicks or walks up to them.
+// Two quiet residents, built from the real 3D character models (Jay Complete
+// V6 and Sunghoon Complete V47, web-ready exports) with the old cutout sprites
+// kept only as a load fallback. There is no nameplate, prompt, menu or dialogue
+// for them: they follow their own small routine (make music, warm up, practise
+// a flourish, watch the hill), keep one another company, and simply react when
+// a visitor clicks or walks up to them.
 const hillResidents = [];
 const residentParticles = [];
 const residentParticleTex = {};
@@ -7923,7 +7925,7 @@ function residentParticleTexture(kind) {
   return residentParticleTex[kind];
 }
 
-function createResident(spec, texture) {
+function createCutoutResident(spec, texture) {
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const aspect = texture.image.width / texture.image.height;
@@ -7954,6 +7956,95 @@ function createResident(spec, texture) {
     hovered: false, phase: spec.phase || 0,
   };
   group.position.set(actor.x, terrainHeight(actor.x, actor.z), actor.z);
+  residentBeginBeat(actor);
+  hillResidents.push(actor);
+  return actor;
+}
+
+// Real 3D residents: a static GLB (no rig) standing on the terrain at its own
+// origin, scaled to the resident's world height and animated as a whole figure.
+function prepareResidentModel(root, id, clips = []) {
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(root);
+  const nativeHeight = Math.max(.5, box.max.y - Math.min(0, box.min.y));
+  const pickMeshes = [];
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    o.castShadow = false; o.receiveShadow = false;
+    o.userData.residentId = id;
+    pickMeshes.push(o);
+  });
+  return { kind: 'model', root, nativeHeight, pickMeshes, clips };
+}
+
+// Clip library mapping for the rigged residents (clips baked into the GLBs).
+const RESIDENT_CLIPS = {
+  jay: { music: 'Guitar', rest: 'Idle', warm: 'Warm', view: 'View' },
+  sunghoon: { staff: 'StaffFlourish', rest: 'Idle', look: 'Idle', view: 'View' },
+};
+const RESIDENT_GESTURES = {
+  jay: ['Nod', 'Shrug', 'Laugh', 'Talk', 'ShakeHead'],
+  sunghoon: ['Nod', 'Shrug', 'Laugh', 'Talk', 'ShakeHead', 'Surprise'],
+};
+
+function playResidentClip(a, name, opts = {}) {
+  const next = a.actions && a.actions[name];
+  if (!next) return;
+  if (a.currentClip === name) {
+    if (opts.timeScale != null) next.timeScale = opts.timeScale;
+    return;
+  }
+  const prev = a.currentAction;
+  const loop = opts.loop !== false;
+  const fade = opts.fade ?? .28;
+  next.reset();
+  next.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce, loop ? Infinity : 1);
+  next.clampWhenFinished = !!opts.clamp;
+  next.timeScale = opts.timeScale ?? 1;
+  next.enabled = true;
+  next.setEffectiveWeight(1);
+  next.play();
+  if (prev && prev !== next) {
+    prev.fadeOut(fade);
+    next.fadeIn(fade);
+  }
+  a.currentClip = name;
+  a.currentAction = next;
+}
+
+function createResident(spec, asset) {
+  if (asset.kind === 'cutout') return createCutoutResident(spec, asset.texture);
+  const group = new THREE.Group();
+  const shadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(spec.h * .92, spec.h * .46),
+    new THREE.MeshBasicMaterial({ map: residentShadowTex, transparent: true, opacity: .72, depthWrite: false, fog: false })
+  );
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = .03; shadow.renderOrder = 2;
+  group.add(shadow);
+  const holder = new THREE.Group();
+  asset.root.scale.setScalar(spec.h / asset.nativeHeight);
+  asset.root.position.y = .02;
+  holder.add(asset.root);
+  group.add(holder);
+  scene.add(group);
+  const fireHeading = Math.atan2(FIRE_SITE.x - spec.x, FIRE_SITE.z - spec.z);
+  let mixer = null, actions = null;
+  if (asset.clips && asset.clips.length) {
+    mixer = new THREE.AnimationMixer(asset.root);
+    actions = {};
+    for (const clip of asset.clips) actions[clip.name] = mixer.clipAction(clip);
+  }
+  const actor = {
+    ...spec, group, holder, shadow, model: asset.root, pickMeshes: asset.pickMeshes,
+    mixer, actions, currentClip: null, currentAction: null, gesture: null, gestureTimer: 3 + Math.random() * 6,
+    x: spec.x, z: spec.z, facing: 1, heading: fireHeading,
+    planIndex: 0, state: 'act', action: null, beatElapsed: 0, beatDuration: 1,
+    tx: spec.x, tz: spec.z, speed: .68,
+    reaction: null, ackCooldown: 0, emitTimer: 0, listening: false, admiring: false,
+    hovered: false, hoverMix: 0, phase: spec.phase || 0,
+  };
+  group.position.set(actor.x, terrainHeight(actor.x, actor.z), actor.z);
+  group.rotation.y = actor.heading;
   residentBeginBeat(actor);
   hillResidents.push(actor);
   return actor;
@@ -8005,16 +8096,29 @@ function residentExcursionClear(home, outer) {
 async function buildResidents() {
   const params = new URLSearchParams(location.search);
   if (params.get('residents') === '0' || params.get('duo') === '0') return;
-  const texLoader = new THREE.TextureLoader();
-  let jayTex, sunTex;
+  const gltfLoader = new GLTFLoader();
+  let jayAsset, sunAsset;
   try {
-    [jayTex, sunTex] = await Promise.all([
-      texLoader.loadAsync('assets/characters/jay.webp'),
-      texLoader.loadAsync('assets/characters/sunghoon.webp'),
+    const [jayGltf, sunGltf] = await Promise.all([
+      gltfLoader.loadAsync('assets/characters/jay_marshall_v6.glb'),
+      gltfLoader.loadAsync('assets/characters/sunghoon_gumball_v47.glb'),
     ]);
+    jayAsset = prepareResidentModel(jayGltf.scene, 'jay', jayGltf.animations || []);
+    sunAsset = prepareResidentModel(sunGltf.scene, 'sunghoon', sunGltf.animations || []);
   } catch (e) {
-    console.warn('Fireside residents unavailable', e);
-    return;
+    console.warn('Fireside resident 3D models unavailable, falling back to cutouts', e);
+    const texLoader = new THREE.TextureLoader();
+    try {
+      const [jayTex, sunTex] = await Promise.all([
+        texLoader.loadAsync('assets/characters/jay.webp'),
+        texLoader.loadAsync('assets/characters/sunghoon.webp'),
+      ]);
+      jayAsset = { kind: 'cutout', texture: jayTex };
+      sunAsset = { kind: 'cutout', texture: sunTex };
+    } catch (e2) {
+      console.warn('Fireside residents unavailable', e2);
+      return;
+    }
   }
   // Real, unhurried days: music, resting, warming up, practising, taking in the
   // view, and now-and-then a wander out to the edge of the terrace and back.
@@ -8027,63 +8131,63 @@ async function buildResidents() {
   const sunHomeOk = residentRouteClear([sunHome, [-8.6, -21.7], [-9.6, -22.3], [-8.4, -24.4], sunHome], .72);
   const jayPlan = jayHomeOk ? [
     { do: 'act', action: 'music', dur: 11 },
-    { do: 'walk', to: [-20.2, -30.0], speed: .38 },
+    { do: 'walk', to: [-20.2, -30.0], speed: .62 },
     { do: 'act', action: 'rest', dur: 8 },
-    { do: 'walk', to: [-18.55, -30.75], speed: .42 },
-    { do: 'walk', to: [-16.8, -31.15], speed: .44 },
+    { do: 'walk', to: [-18.55, -30.75], speed: .68 },
+    { do: 'walk', to: [-16.8, -31.15], speed: .7 },
     { do: 'act', action: 'warm', dur: 9 },
-    { do: 'walk', to: [-17.75, -29.65], speed: .4 },
+    { do: 'walk', to: [-17.75, -29.65], speed: .65 },
     { do: 'act', action: 'music', dur: 10 },
-    { do: 'walk', to: jayHome, speed: .4 },
+    { do: 'walk', to: jayHome, speed: .65 },
     { do: 'act', action: 'rest', dur: 5 },
   ] : [
     { do: 'act', action: 'music', dur: 11 }, { do: 'act', action: 'rest', dur: 9 }, { do: 'act', action: 'warm', dur: 9 },
   ];
   if (jayHomeOk && residentExcursionClear(jayHome, jayOuter)) {
     jayPlan.push(
-      { do: 'walk', to: jayOuter[0], speed: .5 },
-      { do: 'walk', to: jayOuter[1], speed: .5 },
-      { do: 'walk', to: jayOuter[2], speed: .48 },
+      { do: 'walk', to: jayOuter[0], speed: .8 },
+      { do: 'walk', to: jayOuter[1], speed: .8 },
+      { do: 'walk', to: jayOuter[2], speed: .77 },
       { do: 'act', action: 'view', dur: 8 },
-      { do: 'walk', to: jayOuter[1], speed: .48 },
-      { do: 'walk', to: jayOuter[0], speed: .5 },
-      { do: 'walk', to: jayHome, speed: .5 },
+      { do: 'walk', to: jayOuter[1], speed: .77 },
+      { do: 'walk', to: jayOuter[0], speed: .8 },
+      { do: 'walk', to: jayHome, speed: .8 },
       { do: 'act', action: 'rest', dur: 4 },
     );
   }
   const sunPlan = sunHomeOk ? [
     { do: 'act', action: 'staff', dur: 9 },
-    { do: 'walk', to: [-8.6, -21.7], speed: .42 },
+    { do: 'walk', to: [-8.6, -21.7], speed: .68 },
     { do: 'act', action: 'rest', dur: 7 },
-    { do: 'walk', to: [-9.6, -22.3], speed: .42 },
+    { do: 'walk', to: [-9.6, -22.3], speed: .68 },
     { do: 'act', action: 'look', dur: 10 },
-    { do: 'walk', to: [-8.4, -24.4], speed: .4 },
+    { do: 'walk', to: [-8.4, -24.4], speed: .65 },
     { do: 'act', action: 'rest', dur: 6 },
-    { do: 'walk', to: sunHome, speed: .4 },
+    { do: 'walk', to: sunHome, speed: .65 },
     { do: 'act', action: 'staff', dur: 7 },
   ] : [
     { do: 'act', action: 'staff', dur: 9 }, { do: 'act', action: 'rest', dur: 8 }, { do: 'act', action: 'look', dur: 9 },
   ];
   if (sunHomeOk && residentExcursionClear(sunHome, sunOuter)) {
     sunPlan.push(
-      { do: 'walk', to: sunOuter[0], speed: .48 },
-      { do: 'walk', to: sunOuter[1], speed: .48 },
-      { do: 'walk', to: sunOuter[2], speed: .46 },
-      { do: 'walk', to: sunOuter[3], speed: .46 },
+      { do: 'walk', to: sunOuter[0], speed: .77 },
+      { do: 'walk', to: sunOuter[1], speed: .77 },
+      { do: 'walk', to: sunOuter[2], speed: .74 },
+      { do: 'walk', to: sunOuter[3], speed: .74 },
       { do: 'act', action: 'view', dur: 8 },
-      { do: 'walk', to: sunOuter[2], speed: .46 },
-      { do: 'walk', to: sunOuter[1], speed: .46 },
-      { do: 'walk', to: sunOuter[0], speed: .48 },
-      { do: 'walk', to: sunHome, speed: .48 },
+      { do: 'walk', to: sunOuter[2], speed: .74 },
+      { do: 'walk', to: sunOuter[1], speed: .74 },
+      { do: 'walk', to: sunOuter[0], speed: .77 },
+      { do: 'walk', to: sunHome, speed: .77 },
       { do: 'act', action: 'look', dur: 5 },
     );
   }
   createResident({
     id: 'jay', h: 2.82, x: jayHome[0], z: jayHome[1], phase: .4, plan: jayPlan,
-  }, jayTex);
+  }, jayAsset);
   createResident({
     id: 'sunghoon', h: 2.68, x: sunHome[0], z: sunHome[1], phase: 2.1, plan: sunPlan,
-  }, sunTex);
+  }, sunAsset);
 }
 
 function residentBeginBeat(a) {
@@ -8136,7 +8240,7 @@ function reactToResident(actor, greeting = false) {
   actor.reaction = {
     type: jay ? 'riff' : 'twirl',
     elapsed: 0,
-    duration: greeting ? (jay ? 2.8 : 2.6) : (jay ? 4.4 : 3.8),
+    duration: greeting ? 2.05 : (jay ? 4.4 : 2.05),
     emitTimer: .08,
     greeting,
   };
@@ -8288,11 +8392,76 @@ function updateResidents(dt, t) {
       rot += Math.sin(t * 2.35 + a.phase) * .012;
     }
 
-    a.sprite.position.y = .045 + bounce;
-    a.sprite.scale.set(a.baseW * sx * a.facing * spinX, a.baseH * sy, 1);
-    a.sprite.material.rotation = rot;
-    const wantColor = residentState.hover === a.id ? 0xffffff : 0xfff5eb;
-    a.sprite.material.color.lerp(new THREE.Color(wantColor), Math.min(1, dt * 8));
+    if (a.holder) {
+      // Real 3D resident: face the campfire while acting (or the walker when
+      // greeting, or the other resident when listening/admiring) and face the
+      // direction of travel while walking.
+      const other = a.id === 'jay' ? sun : jay;
+      let targetHeading = a.heading;
+      if (react && react.greeting && walk.on) {
+        targetHeading = Math.atan2(walk.pos.x - a.x, walk.pos.z - a.z);
+      } else if (moved) {
+        targetHeading = Math.atan2(mx, mz);
+      } else if ((a.listening || a.admiring) && other) {
+        targetHeading = Math.atan2(other.x - a.x, other.z - a.z);
+      } else {
+        targetHeading = Math.atan2(FIRE_SITE.x - a.x, FIRE_SITE.z - a.z);
+      }
+      let dh = targetHeading - a.heading;
+      dh = Math.atan2(Math.sin(dh), Math.cos(dh));
+      a.heading += dh * Math.min(1, dt * 5);
+      a.group.rotation.y = a.heading;
+      a.hoverMix += ((residentState.hover === a.id ? 1 : 0) - a.hoverMix) * Math.min(1, dt * 8);
+      const hov = 1 + a.hoverMix * .025;
+      if (a.mixer) {
+        // Rigged resident: the GLB clips drive the whole body.
+        a.holder.position.y = 0;
+        a.holder.rotation.z = 0;
+        a.holder.scale.setScalar(hov);
+        let desired = null, loop = true, clamp = false, ts = 1;
+        if (react) {
+          if (react.greeting) { desired = 'Wave'; loop = false; clamp = true; }
+          else if (action === 'riff') { desired = 'Guitar'; loop = true; }
+          else { desired = 'Twirl'; loop = false; clamp = true; }
+        } else if (a.state === 'walk') {
+          desired = 'Walk'; loop = true; ts = Math.max(.55, Math.min(1.3, a.speed / .95));
+        } else if (a.state === 'act') {
+          desired = (RESIDENT_CLIPS[a.id] && RESIDENT_CLIPS[a.id][a.action]) || 'Idle';
+          // Ambient little gestures while resting / warming / looking / listening
+          const calm = a.action === 'rest' || a.action === 'look' || a.action === 'warm' || a.action === 'view' || a.listening || a.admiring;
+          if (calm && a.actions) {
+            if (a.gesture) {
+              a.gesture.elapsed += dt;
+              if (a.gesture.elapsed >= a.gesture.dur) { a.gesture = null; a.gestureTimer = 4 + Math.random() * 6; }
+              else { desired = a.gesture.name; loop = false; clamp = true; }
+            } else {
+              a.gestureTimer -= dt;
+              if (a.gestureTimer <= 0) {
+                const pool = a.listening || a.admiring ? ['Nod', 'Laugh', 'Nod'] : RESIDENT_GESTURES[a.id];
+                const pick = pool[Math.floor(Math.random() * pool.length)];
+                const clip = a.actions[pick] && a.actions[pick].getClip();
+                if (clip) {
+                  a.gesture = { name: pick, elapsed: 0, dur: clip.duration };
+                  desired = pick; loop = false; clamp = true;
+                } else a.gestureTimer = 5;
+              }
+            }
+          }
+        }
+        if (desired) playResidentClip(a, desired, { loop, clamp, timeScale: ts });
+        a.mixer.update(dt);
+      } else {
+        a.holder.position.y = bounce;
+        a.holder.rotation.z = rot;
+        a.holder.scale.set(sx * hov, sy * hov, hov);
+      }
+    } else {
+      a.sprite.position.y = .045 + bounce;
+      a.sprite.scale.set(a.baseW * sx * a.facing * spinX, a.baseH * sy, 1);
+      a.sprite.material.rotation = rot;
+      const wantColor = residentState.hover === a.id ? 0xffffff : 0xfff5eb;
+      a.sprite.material.color.lerp(new THREE.Color(wantColor), Math.min(1, dt * 8));
+    }
   }
   updateResidentParticles(dt);
 }
@@ -8308,8 +8477,15 @@ function residentPickAt(e) {
   if (!hillResidents.length) return null;
   residentNdc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   residentRay.setFromCamera(residentNdc, camera);
-  const hits = residentRay.intersectObjects(hillResidents.map((a) => a.sprite), false);
+  const targets = [];
+  for (const a of hillResidents) {
+    if (a.holder) targets.push(...a.pickMeshes);
+    else if (a.sprite) targets.push(a.sprite);
+  }
+  const hits = residentRay.intersectObjects(targets, false);
   if (!hits.length) return null;
+  const id = hits[0].object.userData.residentId;
+  if (id) return hillResidents.find((a) => a.id === id) || null;
   return hillResidents.find((a) => a.sprite === hits[0].object) || null;
 }
 renderer.domElement.addEventListener('pointerdown', (e) => {

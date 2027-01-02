@@ -67,7 +67,9 @@ if (!checkOnly) {
 
   // Replace any old links/copies with a fresh plain copy, then overlay the packs.
   removeEntry(path.join(destDir, 'kenney'));
-  removeEntry(path.join(destDir, 'textures'));
+  // Keep destDir/textures in place: the tracked HDR sky lives under
+  // assets/textures/hdri and must not be wiped by a re-stage. The adventure
+  // textures below are simply overwritten in place.
   fs.cpSync(path.join(assetsDir, 'free', 'kenney'), path.join(destDir, 'kenney'), { recursive: true });
   for (const [from, to] of treeExtras) {
     fs.mkdirSync(path.dirname(path.join(destDir, to)), { recursive: true });
@@ -95,15 +97,15 @@ if (!checkOnly) {
       if (f.toLowerCase().endsWith('.glb')) fs.copyFileSync(path.join(benchSrc, f), path.join(benchDst, f));
     }
   }
-  // Lightweight in-world character cutouts (Marshall Lee / Jay and Prince
-  // Gumball / Sunghoon). They are plain RGBA WebPs used by camera-facing
-  // sprites at the fireside, not heavy rigged GLBs.
+  // In-world fireside residents (Marshall Lee / Jay and Prince Gumball /
+  // Sunghoon): web-ready 3D model GLBs plus the old cutout WebPs kept as a
+  // load fallback.
   const charSrc = path.join(assetsDir, 'characters');
   const charDst = path.join(destDir, 'characters');
   if (fs.existsSync(charSrc)) {
     fs.mkdirSync(charDst, { recursive: true });
     for (const f of fs.readdirSync(charSrc)) {
-      if (/\.(webp|png|jpg)$/i.test(f)) fs.copyFileSync(path.join(charSrc, f), path.join(charDst, f));
+      if (/\.(webp|png|jpg|glb)$/i.test(f)) fs.copyFileSync(path.join(charSrc, f), path.join(charDst, f));
     }
   }
   console.log('Staged recoverable assets into ' + destDir);
