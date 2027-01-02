@@ -23,7 +23,7 @@ for (const f of ['index.html', 'favicon.svg', 'app.js', 'scanned-upgrade.js']) {
 for (const d of ['core', 'world', 'characters', 'controls', 'interface', 'assets']) {
   fs.cpSync(path.join(WEB, d), path.join(DIST, d), { recursive: true });
 }
-fs.cpSync(path.join(WEB, 'node_modules', 'three'), path.join(DIST, 'node_modules', 'three'), { recursive: true });
+fs.cpSync(path.join(WEB, 'node_modules', 'three'), path.join(DIST, 'vendor', 'three'), { recursive: true });
 
 let files = 0, bytes = 0;
 const walk = (p) => {

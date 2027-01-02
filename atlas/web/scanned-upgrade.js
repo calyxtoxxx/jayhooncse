@@ -9,7 +9,7 @@ export async function installScannedWorldAssets({ scene, terrainHeight, WORLD, m
   const BASE = 'assets/photoreal';
   const scanLoader = new GLTFLoader();
   const scanDraco = new DRACOLoader();
-  scanDraco.setDecoderPath(new URL('./node_modules/three/examples/jsm/libs/draco/gltf/', import.meta.url).href);
+  scanDraco.setDecoderPath(new URL('./vendor/three/examples/jsm/libs/draco/gltf/', import.meta.url).href);
   scanLoader.setDRACOLoader(scanDraco);
   const texLoader = new THREE.TextureLoader();
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());

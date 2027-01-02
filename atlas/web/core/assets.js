@@ -11,7 +11,7 @@ import {
 
 const loader = new GLTFLoader();
 const draco = new DRACOLoader();
-draco.setDecoderPath(new URL('../node_modules/three/examples/jsm/libs/draco/gltf/', import.meta.url).href);
+draco.setDecoderPath(new URL('../vendor/three/examples/jsm/libs/draco/gltf/', import.meta.url).href);
 loader.setDRACOLoader(draco);
 
 const MODELS = {};
