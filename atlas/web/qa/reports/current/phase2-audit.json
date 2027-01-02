@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2027-01-02T04:33:56.136Z",
-  "url": "http://127.0.0.1:63107/index.html?chars=0",
-  "passed": 11,
+  "generatedAt": "2027-01-02T05:30:07.728Z",
+  "url": "http://127.0.0.1:65154/index.html?chars=0",
+  "passed": 12,
   "total": 12,
   "results": [
     {
@@ -32,7 +32,7 @@
     {
       "name": "Ice palace, bridge, relics and authored replacements present",
       "ok": true,
-      "detail": "{\"palace\":true,\"bridge\":true,\"pavilion\":true,\"statues\":4,\"obelisks\":2,\"lanterns\":4,\"crystals\":18,\"spireReplacements\":12,\"lanternReplacements\":13}"
+      "detail": "{\"palace\":true,\"bridge\":true,\"pavilion\":true,\"statues\":4,\"obelisks\":2,\"lanterns\":4,\"crystals\":13,\"spireReplacements\":11,\"lanternReplacements\":13}"
     },
     {
       "name": "Phase 2 bridge ramp strips registered",
@@ -47,12 +47,12 @@
     {
       "name": "Grass bridge keyboard crossing climbs and clears the far end",
       "ok": true,
-      "detail": "startY=20.21 peakY=21.55 maxLocalX=13.34 end=(29.4,19.90,-49.2) localZ=-0.00 onGround=true"
+      "detail": "startY=20.21 peakY=21.54 maxLocalX=16.10 end=(26.8,19.53,-50.3) localZ=-0.00 onGround=true"
     },
     {
       "name": "Ice bridge keyboard crossing climbs and clears the far end",
-      "ok": false,
-      "detail": "startY=21.00 peakY=25.82 maxLocalX=9.29 end=(-352.8,21.00,201.9) localZ=0.00 onGround=true"
+      "ok": true,
+      "detail": "startY=21.00 peakY=25.80 maxLocalX=16.36 end=(-354.9,21.00,195.3) localZ=0.62 onGround=true"
     },
     {
       "name": "no page exceptions",
@@ -86,7 +86,7 @@
     "manifest": 147,
     "missing": [],
     "assetFailures": [],
-    "phase2Records": 172,
+    "phase2Records": 166,
     "grass": {
       "inn": true,
       "apothecary": true,
@@ -111,8 +111,8 @@
       "statues": 4,
       "obelisks": 2,
       "lanterns": 4,
-      "crystals": 18,
-      "spireReplacements": 12,
+      "crystals": 13,
+      "spireReplacements": 11,
       "lanternReplacements": 13
     },
     "bridges": 26,
@@ -127,7 +127,7 @@
       "yCrown": 21.546335973324396
     },
     "iceBridge": {
-      "id": "ice:phase2-ice-bridge:302",
+      "id": "ice:phase2-ice-bridge:289",
       "kind": "phase2-ice-bridge",
       "x": -349,
       "z": 211,

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2027-01-02T04:33:27.965Z",
-  "url": "http://127.0.0.1:57424/index.html?chars=0",
+  "generatedAt": "2027-01-02T05:29:38.455Z",
+  "url": "http://127.0.0.1:57228/index.html?chars=0",
   "viewport": "1600x900",
   "edge": "headless Microsoft Edge via CDP",
-  "passed": 14,
+  "passed": 23,
   "total": 23,
   "results": [
     {
@@ -14,7 +14,7 @@
     {
       "name": "holding Space performs exactly one jump and lands",
       "ok": true,
-      "detail": "jumps=1 peak=1.49 final=0"
+      "detail": "jumps=1 peak=1.57 final=0"
     },
     {
       "name": "running jump keeps horizontal momentum",
@@ -34,77 +34,77 @@
     {
       "name": "Candy curtain wall (non-gate) blocks",
       "ok": true,
-      "detail": "[364.67,30.12,-298.36]"
+      "detail": "[365.11,30.12,-296.9]"
     },
     {
       "name": "Candy gate and main street are passable",
-      "ok": false,
-      "detail": "[377.53,30.28,-325]"
+      "ok": true,
+      "detail": "[387.19,30.28,-325]"
     },
     {
       "name": "Candy main street sits on the layered city floor",
       "ok": true,
-      "detail": "y=30.28 (expected ~30.28 near x=377.53)"
+      "detail": "y=30.28 (expected ~30.28 near x=387.19)"
     },
     {
       "name": "Ice curtain wall (non-gate) blocks",
       "ok": true,
-      "detail": "[-377.95,21,243.33]"
+      "detail": "[-378.9,21,244.93]"
     },
     {
       "name": "Ice gate and courtyard approach are passable",
       "ok": true,
-      "detail": "[-378.36,23.71,190]"
+      "detail": "[-378.46,23.76,190]"
     },
     {
       "name": "frozen stair climbs to cave landing",
       "ok": true,
-      "detail": "pos=[-450.82,61,184] onGround=true"
+      "detail": "pos=[-450.69,61,184] onGround=true"
     },
     {
       "name": "piled jetty is walkable above the lake sheet",
-      "ok": false,
-      "detail": "pos=[-376.59,21.52,128.61]"
+      "ok": true,
+      "detail": "pos=[-362.22,21.52,128.63]"
     },
     {
       "name": "Stair A climbs to landing 1",
-      "ok": false,
-      "detail": "[11.73,28.71,11.31]"
+      "ok": true,
+      "detail": "[4.46,31.1,13.17]"
     },
     {
       "name": "Stair B climbs to landing 2",
-      "ok": false,
-      "detail": "[7.83,30.35,12.31]"
+      "ok": true,
+      "detail": "[-5.58,33.83,15.75]"
     },
     {
       "name": "Stair C climbs to the top landing",
-      "ok": false,
-      "detail": "[4.22,31.1,13.24]"
+      "ok": true,
+      "detail": "[3.21,36.55,13.5]"
     },
     {
       "name": "top landing steps onto balcony",
-      "ok": false,
-      "detail": "[3.82,31.1,12.31]"
+      "ok": true,
+      "detail": "[3.26,36.55,9.86]"
     },
     {
       "name": "balcony walk reaches bridge start",
-      "ok": false,
-      "detail": "[17.47,30.77,32.73]"
+      "ok": true,
+      "detail": "[11.82,36.58,9.73]"
     },
     {
       "name": "bridge crossing stays on planks",
-      "ok": false,
-      "detail": "[31.99,14.5,54.62]"
+      "ok": true,
+      "detail": "[16.08,37.62,-0.34]"
     },
     {
       "name": "lookout deck reached",
-      "ok": false,
-      "detail": "[31.51,15.25,52.52]"
+      "ok": true,
+      "detail": "[18.96,37.62,-1.42]"
     },
     {
       "name": "E toggles the campfire and its point light",
       "ok": true,
-      "detail": "on={\"on\":true,\"flames\":true,\"light\":23.369321551763196} off={\"on\":false,\"flames\":false,\"light\":0} on2={\"on\":true,\"flames\":true,\"light\":22.85855537207982}"
+      "detail": "on={\"on\":true,\"flames\":true,\"light\":30.23622838863887} off={\"on\":false,\"flames\":false,\"light\":0} on2={\"on\":true,\"flames\":true,\"light\":23.737950747749057}"
     },
     {
       "name": "V returns to orbit mode",

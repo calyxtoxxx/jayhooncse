@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2027-01-02T04:34:19.064Z",
-  "url": "http://127.0.0.1:53900/index.html?chars=0",
-  "passed": 13,
+  "generatedAt": "2027-01-02T05:30:26.948Z",
+  "url": "http://127.0.0.1:60377/index.html?chars=0",
+  "passed": 14,
   "total": 14,
-  "bootMs": 13930,
+  "bootMs": 15745,
   "frames": {
-    "avgMs": 64.31,
-    "p50Ms": 66.6,
-    "p95Ms": 100.1,
+    "avgMs": 17.36,
+    "p50Ms": 16.7,
+    "p95Ms": 16.8,
     "minMs": 16.5,
-    "maxMs": 500.1,
-    "fps": 15.5
+    "maxMs": 33.4,
+    "fps": 57.6
   },
   "groups": {
     "req": 47,
@@ -18,8 +18,8 @@
     "manifest": 147,
     "missing": [],
     "assetFailures": [],
-    "records": 916,
-    "phase3Records": 480,
+    "records": 852,
+    "phase3Records": 481,
     "loadedCount": 47,
     "candy": {
       "castle": "Phase3_CandyCastle",
@@ -53,8 +53,8 @@
       "wall": "Phase3_IceWallTower",
       "jetty": "Phase3_IceJetty",
       "floes": "Phase3",
-      "penguins": 21,
-      "penguinsAuth": 21,
+      "penguins": 22,
+      "penguinsAuth": 22,
       "penguinEvery": true,
       "golems": 8,
       "golemsAuth": 8,
@@ -98,14 +98,14 @@
     },
     "otherPh3": [],
     "scene": {
-      "triangles": 34369111,
-      "drawCalls": 5100,
-      "meshes": 5100,
-      "instancedMeshes": 145,
+      "triangles": 34346449,
+      "drawCalls": 4775,
+      "meshes": 4775,
+      "instancedMeshes": 146,
       "visibleLights": 5,
-      "geometries": 549,
+      "geometries": 550,
       "textures": 307,
-      "records": 916,
+      "records": 852,
       "manifest": 147
     }
   },
@@ -148,7 +148,7 @@
     {
       "name": "all Ice igloos, penguins and snow golems are authored models",
       "ok": true,
-      "detail": "{\"igloos\":\"9/9\",\"penguins\":\"21/21\",\"golems\":\"8/8\"}"
+      "detail": "{\"igloos\":\"9/9\",\"penguins\":\"22/22\",\"golems\":\"8/8\"}"
     },
     {
       "name": "Ice flags and wall banners replaced with authored cloth",
@@ -167,8 +167,8 @@
     },
     {
       "name": "world remains interactive under real frame pacing",
-      "ok": false,
-      "detail": "avg=64.31ms (15.5 fps), p50=66.6, p95=100.1, boot-to-ready≈13930ms"
+      "ok": true,
+      "detail": "avg=17.36ms (57.6 fps), p50=16.7, p95=16.8, boot-to-ready≈15745ms"
     },
     {
       "name": "no page exceptions",

@@ -1,18 +1,18 @@
 # World geometry, placement, collision & navigation audit
 
-Generated: 2027-01-02T04:32:21.846Z
-URL: `http://127.0.0.1:62473/index.html?chars=1` at 1600x900 · headless Microsoft Edge via CDP
+Generated: 2027-01-02T05:28:32.542Z
+URL: `http://127.0.0.1:52931/index.html?chars=1` at 1600x900 · headless Microsoft Edge via CDP
 
 ## Result
 
-- **Environment records inspected:** 916
+- **Environment records inspected:** 852
 - **Asset manifest:** 147/147 loaded; missing: none
 - **Runtime:** page exceptions 0, console errors 0
-- **Colliders:** 738 player colliders + 2 curtain rings
-- **Scene:** 6754 meshes, 37,712,296 triangles
+- **Colliders:** 709 player colliders + 2 curtain rings
+- **Scene:** 6362 meshes, 37,568,640 triangles
 - **Failure groups:** none
 
-Physical classes: static-solid 723 · interactive 1 · decorative-non-solid 188 · walkable-surface 4
+Physical classes: static-solid 694 · interactive 1 · decorative-non-solid 153 · walkable-surface 4
 
 ## 1. Asset bounds, pivots and missing assets
 
@@ -170,14 +170,14 @@ Legacy manifest models not instantiated in this build: Phase2_CandyPlanter, Phas
 
 ## 2. Grounding and support
 
-- Terrain-seated records checked with dense footprint sampling: **795** (795 pass / 0 fail).
+- Terrain-seated records checked with dense footprint sampling: **731** (731 pass / 0 fail).
 - Cottage foundations checked: **9** — failures: 0.
 - Asset-surface items (market food / log-top breakfast): **30** checked — failures: 0.
 - Wall-mounted hanging lanterns: failures: 0.
 
 ## 3. Collider integrity
 
-- Collider issues: 0; static solids with a collider: 721/723; interactive with a collider: 1/1; missing: 0; footprint/height mismatches: 0.
+- Collider issues: 0; static solids with a collider: 692/694; interactive with a collider: 1/1; missing: 0; footprint/height mismatches: 0.
 
 ## 4. Unintended object intersections
 

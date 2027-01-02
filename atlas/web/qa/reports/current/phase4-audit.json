@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2027-01-02T04:34:43.993Z",
-  "url": "http://127.0.0.1:55969/index.html?chars=0",
+  "generatedAt": "2027-01-02T05:30:48.147Z",
+  "url": "http://127.0.0.1:58713/index.html?chars=0",
   "passed": 11,
   "total": 11,
-  "bootMs": 17266,
+  "bootMs": 18627,
   "frames": {
-    "avgMs": 58.48,
-    "p50Ms": 50.1,
-    "p95Ms": 83.3,
-    "minMs": 16.7,
-    "maxMs": 116.8,
-    "fps": 17.1
+    "avgMs": 16.67,
+    "p50Ms": 16.7,
+    "p95Ms": 16.8,
+    "minMs": 16.5,
+    "maxMs": 16.8,
+    "fps": 60
   },
   "groups": {
     "reqCount": 15,
@@ -62,13 +62,13 @@
       "phase4": true
     },
     "scene": {
-      "triangles": 34369111,
-      "drawCalls": 5100,
-      "meshes": 5100,
-      "instancedMeshes": 145,
-      "records": 916,
+      "triangles": 34346449,
+      "drawCalls": 4775,
+      "meshes": 4775,
+      "instancedMeshes": 146,
+      "records": 852,
       "manifest": 147,
-      "geometries": 549,
+      "geometries": 550,
       "textures": 309
     }
   },
@@ -116,7 +116,7 @@
     {
       "name": "world remains interactive under real frame pacing",
       "ok": true,
-      "detail": "avg=58.48ms (17.1 fps), p50=50.1, p95=83.3, boot-to-ready≈17266ms"
+      "detail": "avg=16.67ms (60 fps), p50=16.7, p95=16.8, boot-to-ready≈18627ms"
     },
     {
       "name": "no page exceptions",
