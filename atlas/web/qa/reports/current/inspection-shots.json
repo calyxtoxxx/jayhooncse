@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22T07:32:26.497Z",
-  "url": "http://127.0.0.1:59545/index.html?chars=1",
+  "generatedAt": "2027-01-02T06:35:22.623Z",
+  "url": "http://127.0.0.1:59849/index.html?chars=1",
   "viewport": "1600x900",
   "shots": [
     {
@@ -577,14 +577,14 @@
       "name": "39-phase2-grass-tree-close",
       "file": "shots/39-phase2-grass-tree-close.jpg",
       "pos": [
-        82.97,
-        16.36,
-        18.93
+        9.86,
+        31.95,
+        31.17
       ],
       "target": [
-        76.47,
-        16.56,
-        11.43
+        3.36,
+        32.15,
+        23.67
       ],
       "fov": 46
     },
@@ -772,14 +772,14 @@
       "name": "52-phase2-ice-sentinel-statue",
       "file": "shots/52-phase2-ice-sentinel-statue.jpg",
       "pos": [
-        -346.21,
+        -349.57,
         24.6,
-        209.2
+        216.89
       ],
       "target": [
-        -340.56,
+        -357,
         24.4,
-        216.22
+        222
       ],
       "fov": 44
     },

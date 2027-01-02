@@ -1,6 +1,6 @@
 # Phase 2 asset production acceptance
 
-Generated: 2027-01-02T05:30:07.728Z
+Generated: 2027-01-02T06:34:22.707Z
 Summary: **12/12 checks passed**
 
 | Result | Check | Measurement |
@@ -13,7 +13,7 @@ Summary: **12/12 checks passed**
 | PASS | Ice palace, bridge, relics and authored replacements present | {"palace":true,"bridge":true,"pavilion":true,"statues":4,"obelisks":2,"lanterns":4,"crystals":13,"spireReplacements":11,"lanternReplacements":13} |
 | PASS | Phase 2 bridge ramp strips registered | strips=26 |
 | PASS | walk mode enters for bridge traversal |  |
-| PASS | Grass bridge keyboard crossing climbs and clears the far end | startY=20.21 peakY=21.54 maxLocalX=16.10 end=(26.8,19.53,-50.3) localZ=-0.00 onGround=true |
-| PASS | Ice bridge keyboard crossing climbs and clears the far end | startY=21.00 peakY=25.80 maxLocalX=16.36 end=(-354.9,21.00,195.3) localZ=0.62 onGround=true |
+| PASS | Grass bridge keyboard crossing climbs and clears the far end | startY=20.21 peakY=21.54 maxLocalX=16.11 end=(26.8,19.53,-50.3) localZ=-0.00 onGround=true |
+| PASS | Ice bridge keyboard crossing climbs and clears the far end | startY=21.00 peakY=25.80 maxLocalX=16.60 end=(-355.0,21.00,195.1) localZ=0.62 onGround=true |
 | PASS | no page exceptions | [] |
 | PASS | no console errors | [] |

@@ -1,6 +1,6 @@
 # Phase 3 legacy repair acceptance & performance
 
-Generated: 2027-01-02T05:30:26.948Z
+Generated: 2027-01-02T06:34:42.024Z
 Summary: **14/14 checks passed**
 
 | Result | Check | Measurement |
@@ -16,7 +16,7 @@ Summary: **14/14 checks passed**
 | PASS | Ice flags and wall banners replaced with authored cloth | {"flags":"12/12","banners":8} |
 | PASS | Grass village well/banners are authored and every conifer uses authored firs (near master / far decimated LOD) | {"well":"Phase3_GrassWell","banners":2,"hillFirsAuthored":"184/184","iceFirsAuthored":"148/148"} |
 | PASS | Grass swamp pool, dock/punt, reeds, lilies, log, boulders and willow are in-world | {"x":48.43,"z":-59.52,"assets":["Phase3_SwampDock","Phase3_SwampReeds","Phase3_SwampLilies","Phase3_GrassRockA","Phase3_GrassRockB","Phase3_SwampLog","Phase3_SwampWillow"],"dock":true,"willow":true,"poolMesh":true,"lobeMesh":true} |
-| PASS | world remains interactive under real frame pacing | avg=17.36ms (57.6 fps), p50=16.7, p95=16.8, boot-to-ready≈15745ms |
+| PASS | world remains interactive under real frame pacing | avg=16.95ms (59 fps), p50=16.7, p95=16.8, boot-to-ready≈15926ms |
 | PASS | no page exceptions | [] |
 | PASS | no console errors | [] |
 
@@ -24,4 +24,4 @@ Summary: **14/14 checks passed**
 
 - Scene graph: **34,346,449 triangles across 4,775 rendered meshes** (146 instanced mesh groups → 4,775 material draw units).
 - GPU resources: 550 geometries, 307 textures; environment records 852; manifest 147.
-- rAF frame pacing over 120 frames: avg **17.36 ms (57.6 fps)**, p50 16.7 ms, p95 16.8 ms, worst 33.4 ms. Boot-to-ready ≈ 15745 ms (Node launch + asset download + world build).
+- rAF frame pacing over 120 frames: avg **16.95 ms (59 fps)**, p50 16.7 ms, p95 16.8 ms, worst 33.4 ms. Boot-to-ready ≈ 15926 ms (Node launch + asset download + world build).

@@ -1,6 +1,6 @@
 # Phase 4 follow-up repair acceptance & performance
 
-Generated: 2027-01-02T05:30:48.147Z
+Generated: 2027-01-02T06:35:03.350Z
 Summary: **11/11 checks passed**
 
 | Result | Check | Measurement |
@@ -13,11 +13,11 @@ Summary: **11/11 checks passed**
 | PASS | Ice pool is the authored frozen-marsh sheet, not the flat cylinder lake | key=Phase4_IcePoolIceSheet spanY=2.18 minY=19.31 maxY=21.5 |
 | PASS | Ice pool has a carved basin under the sheet and animated living-water leads | centerTerrain=19.50 (shelf 21.00), waterLiveMeshes=1 |
 | PASS | Ice marsh dressing present (shore banks, frozen reeds, dead-tree snags) | dressingChildren=72 |
-| PASS | world remains interactive under real frame pacing | avg=16.67ms (60 fps), p50=16.7, p95=16.8, boot-to-ready≈18627ms |
+| PASS | world remains interactive under real frame pacing | avg=16.81ms (59.5 fps), p50=16.7, p95=16.8, boot-to-ready≈18746ms |
 | PASS | no page exceptions | [] |
 | PASS | no console errors | [] |
 
 ## Live scene cost (default overview, 1600×900 headless Edge)
 
 - Scene graph: 34,346,449 triangles across 4,775 rendered meshes (146 instanced mesh groups → 4,775 material draw units).
-- rAF pacing over 120 frames: avg 16.67 ms (60 fps), p50 16.7 ms, p95 16.8 ms, worst 16.8 ms; boot-to-ready ≈ 18627 ms.
+- rAF pacing over 120 frames: avg 16.81 ms (59.5 fps), p50 16.7 ms, p95 16.8 ms, worst 33.4 ms; boot-to-ready ≈ 18746 ms.

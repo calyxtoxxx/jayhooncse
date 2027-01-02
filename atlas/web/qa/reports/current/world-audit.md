@@ -1,7 +1,7 @@
 # World geometry, placement, collision & navigation audit
 
-Generated: 2027-01-02T05:28:32.542Z
-URL: `http://127.0.0.1:52931/index.html?chars=1` at 1600x900 · headless Microsoft Edge via CDP
+Generated: 2027-01-02T06:32:47.573Z
+URL: `http://127.0.0.1:56078/index.html?chars=1` at 1600x900 · headless Microsoft Edge via CDP
 
 ## Result
 

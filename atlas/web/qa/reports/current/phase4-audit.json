@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2027-01-02T05:30:48.147Z",
-  "url": "http://127.0.0.1:58713/index.html?chars=0",
+  "generatedAt": "2027-01-02T06:35:03.350Z",
+  "url": "http://127.0.0.1:53790/index.html?chars=0",
   "passed": 11,
   "total": 11,
-  "bootMs": 18627,
+  "bootMs": 18746,
   "frames": {
-    "avgMs": 16.67,
+    "avgMs": 16.81,
     "p50Ms": 16.7,
     "p95Ms": 16.8,
-    "minMs": 16.5,
-    "maxMs": 16.8,
-    "fps": 60
+    "minMs": 16.6,
+    "maxMs": 33.4,
+    "fps": 59.5
   },
   "groups": {
     "reqCount": 15,
@@ -116,7 +116,7 @@
     {
       "name": "world remains interactive under real frame pacing",
       "ok": true,
-      "detail": "avg=16.67ms (60 fps), p50=16.7, p95=16.8, boot-to-ready≈18627ms"
+      "detail": "avg=16.81ms (59.5 fps), p50=16.7, p95=16.8, boot-to-ready≈18746ms"
     },
     {
       "name": "no page exceptions",

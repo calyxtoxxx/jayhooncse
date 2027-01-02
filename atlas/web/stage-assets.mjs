@@ -6,8 +6,8 @@
 //   node atlas/web/stage-assets.mjs --check   # report only, change nothing
 //
 // Hero models and benchmark GLBs are tracked in atlas/assets/. The HDR sky is
-// preserved in place in atlas/web/assets/textures/hdri/ (gitignored) and the
-// app falls back to a painted sky if it is absent.
+// tracked at atlas/web/assets/textures/hdri/ and preserved in place by staging;
+// the app falls back to a painted sky if it is absent.
 
 import fs from 'node:fs';
 import path from 'node:path';

@@ -41,11 +41,13 @@ Latest full run on this branch (`node qa/run-all.mjs --no-shots`, then the captu
 | Inspection captures | 53 plates |
 | Page exceptions / console errors | 0 / 0 |
 
-See the generated `reports/current/*.md` files for exact per-run counts (colliders, triangles, draw units, frame pacing, boot time). The manifest QA checks cover the 147 runtime models loaded by the app; `node ../web/stage-assets.mjs --check` additionally verifies staged textures and reports 153/153 files. The HDR sky is optional and not tracked: a fresh clone stages without it and the app uses its painted-sky fallback.
+See the generated `reports/current/*.md` files for exact per-run counts (colliders, triangles, draw units, frame pacing, boot time). The manifest QA checks cover the 147 runtime models loaded by the app; `node stage-assets.mjs --check` additionally verifies staged textures and reports 153/153 files. The HDR sky is tracked at `atlas/web/assets/textures/hdri/kloppenheim_06_puresky_4k.hdr` and preserved by staging; if it is missing the app falls back to its painted sky.
 
 ### Performance measurement note
 
-Automated audits run with characters disabled (`?chars=0`) except the world audit, which loads them; frame pacing in headless Edge is quantized and noisy, not a real-hardware FPS claim. Character-enabled vs disabled boot timing and before/after cleanup measurements are recorded in `../qa-cleanup/metrics.json` and `../qa-cleanup/README.md`.
+Automated audits run with characters disabled (`?chars=0`), except the world audit which loads them. Frame pacing in headless Edge is quantized and noisy and is not a real-hardware FPS claim.
+
+Final branch measurements in headless Edge at 1600×900 (2 runs each): boot-to-ready was 14.66–15.25 s with residents disabled (`?residents=0`) and 14.51–14.58 s with residents enabled; with characters enabled both rigged residents were ready at 16.81–16.95 s after navigation. After both characters finished loading, 120-frame rAF pacing averaged 16.53–16.93 ms (p50 16.7 ms, p95 16.7–16.8 ms), JS heap 1,165–1,210 MB; with residents disabled it averaged 16.48–16.84 ms, heap 1,117–1,124 MB. Boot timing is dominated by world construction and is not blocked by character loading. Cleanup before/after measurements are in `../qa-cleanup/metrics.json` and `../qa-cleanup/README.md`.
 
 ## Historical baseline — December 22, 2026
 

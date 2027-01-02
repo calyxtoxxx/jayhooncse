@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T05:28:32.542Z",
+  "generatedAt": "2027-01-02T06:32:47.573Z",
   "sections": {
     "models": {
       "manifestCount": 147,
@@ -33630,7 +33630,7 @@
     "sceneTriangles": 37568640
   },
   "runtime": {
-    "url": "http://127.0.0.1:52931/index.html?chars=1",
+    "url": "http://127.0.0.1:56078/index.html?chars=1",
     "viewport": "1600x900",
     "pageExceptions": [],
     "consoleErrors": [],

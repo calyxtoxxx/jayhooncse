@@ -15,7 +15,7 @@ python -m http.server 8123 --bind 127.0.0.1
 
 Open `http://127.0.0.1:8123/`.
 
-The HDR sky is optional and not tracked; when absent the app uses its painted-sky fallback. `node stage-assets.mjs --check` verifies all required runtime assets.
+The HDR sky is tracked at `atlas/web/assets/textures/hdri/kloppenheim_06_puresky_4k.hdr` and preserved by staging; if it is absent the app uses its painted-sky fallback. `node stage-assets.mjs --check` verifies all required runtime assets.
 
 Destinations: World (`1`), The Hill (`2`), Candy Kingdom (`3`), Ice Kingdom (`4`). Controls: orbit (drag), walk (`V`/`F`), photo (`P`), help (`H`/`?`), campfire (`E`). Full list in the in-app Help sheet.
 
