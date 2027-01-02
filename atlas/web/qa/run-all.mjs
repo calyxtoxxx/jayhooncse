@@ -1,5 +1,7 @@
 // Reproducible QA entry point. Starts its own static server for every step, so
 // it does not depend on the preview server being up on any particular port.
+// Runs: world audit, traversal audit, phase2 audit, phase3 audit, phase4 audit,
+// then inspection capture unless --no-shots is passed.
 // Usage (from atlas/web):  node qa/run-all.mjs [--no-shots]
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';

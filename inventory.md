@@ -1,52 +1,6305 @@
-# Repository inventory (baseline 2d65f6f)
+# Repository inventory
 
-Tracked files: 8858
-Tracked bytes: 2812503889
+Generated: 2027-01-02 by `scripts/repo-inventory.mjs`
 
-## By top-level directory
+This file is generated from the local Git trees; do not edit the numbers by hand.
 
-- atlas: 8116
-- archive: 603
-- adventure-time-3d: 62
-- visual-direction: 60
-- comfy-tatami: 13
-- "visual-direction: 2
-- .gitattributes: 1
-- .gitignore: 1
+## Revisions
 
-## By extension (top 20)
+- Baseline (`main`): `2d65f6fe2f3ac5fcea13cd8323abf73c67a3ca16`
+- Current (`HEAD`): `d137a9d339c82ad3283dc7ef31f00df011ab4d7f`
 
-- .png: 3079
-- .glb: 1041
-- .fbx: 871
-- .mtl: 871
-- .obj: 871
-- .jpg: 820
-- .dae: 329
-- .stl: 329
-- .json: 202
-- .py: 163
-- .blend: 109
-- .md: 31
-- .bin: 19
-- .gltf: 19
-- .url: 15
-- .txt: 13
-- .log: 12
-- .html: 12
-- .mjs: 11
-- .rs: 7
+## Totals
 
-## Duplicate .blend hashes
+| Metric | Baseline | Current | Change |
+|---|---:|---:|---:|
+| Tracked files | 8,255 | 3,387 | -4,868 |
+| Tracked blob bytes | 1,885,054,709 | 2,370,885,317 | 485,830,608 |
+| Net reduction | | | 4,868 files, -485,830,608 bytes |
 
-- atlas/benchmark/phase2/sources/Phase2_CandyTownhouseA.blend <-> atlas/benchmark/sources/Phase2_CandyTownhouseA.blend
-- atlas/benchmark/phase2/sources/Phase2_CandyTownhouseB.blend <-> atlas/benchmark/sources/Phase2_CandyTownhouseB.blend
-- atlas/benchmark/phase2/sources/Phase2_CandyTownhouseC.blend <-> atlas/benchmark/sources/Phase2_CandyTownhouseC.blend
-- atlas/benchmark/phase2/sources/Phase2_CandyTownhouseD.blend <-> atlas/benchmark/sources/Phase2_CandyTownhouseD.blend
+## Top-level directories (current)
 
-## Notes
-- atlas/web/assets/, tools/ and reports/ are gitignored/generated.
-- character-production (603 files) restored to archive/character-production/ from 8acb58e.
-- Runtime: atlas/web/app.js, atlas/web/index.html, atlas/web/stage-assets.mjs.
-- Characters: atlas/assets/characters/*.glb (runtime), atlas/assets/characters/source/ (static sources).
-- Bevy prototype: atlas/src/, atlas/Cargo.toml.
+| Directory | Files |
+|---|---:|
+| `atlas` | 2,632 |
+| `archive` | 614 |
+| `adventure-time-3d` | 62 |
+| `visual-direction` | 62 |
+| `comfy-tatami` | 13 |
+| `(root)` | 4 |
+
+## File extensions (current)
+
+| Extension | Files |
+|---|---:|
+| `.glb` | 1,043 |
+| `.png` | 865 |
+| `.jpg` | 844 |
+| `.json` | 199 |
+| `.py` | 163 |
+| `.blend` | 105 |
+| `.md` | 36 |
+| `.bin` | 19 |
+| `.gltf` | 19 |
+| `.js` | 14 |
+| `.txt` | 13 |
+| `.log` | 12 |
+| `.mjs` | 11 |
+| `.html` | 8 |
+| `.rs` | 7 |
+| `.hdr` | 4 |
+| `.inc` | 3 |
+| `.ttf` | 3 |
+| `.wav` | 3 |
+| `.woff2` | 3 |
+| `.ps1` | 2 |
+| `.webp` | 2 |
+| `(none)` | 2 |
+| `.css` | 1 |
+| `.jpeg` | 1 |
+| `.lock` | 1 |
+| `.svg` | 1 |
+| `.toml` | 1 |
+| `.wgsl` | 1 |
+| `.yaml` | 1 |
+
+## Exact duplicate files (identical Git blob SHA)
+
+- Baseline: 273 duplicate group(s) covering 1064 redundant file(s).
+- Current: 210 duplicate group(s) covering 259 redundant file(s).
+
+### Duplicate Blender files (baseline)
+
+- `atlas/benchmark/phase2/sources/Phase2_CandyTownhouseA.blend` <-> `atlas/benchmark/sources/Phase2_CandyTownhouseA.blend`
+- `atlas/benchmark/phase2/sources/Phase2_CandyTownhouseB.blend` <-> `atlas/benchmark/sources/Phase2_CandyTownhouseB.blend`
+- `atlas/benchmark/phase2/sources/Phase2_CandyTownhouseC.blend` <-> `atlas/benchmark/sources/Phase2_CandyTownhouseC.blend`
+- `atlas/benchmark/phase2/sources/Phase2_CandyTownhouseD.blend` <-> `atlas/benchmark/sources/Phase2_CandyTownhouseD.blend`
+
+### Known duplicate Candy Townhouse sources (baseline)
+
+- `atlas/benchmark/phase2/sources/Phase2_CandyTownhouseA.blend` <-> `atlas/benchmark/sources/Phase2_CandyTownhouseA.blend`
+- `atlas/benchmark/phase2/sources/Phase2_CandyTownhouseB.blend` <-> `atlas/benchmark/sources/Phase2_CandyTownhouseB.blend`
+- `atlas/benchmark/phase2/sources/Phase2_CandyTownhouseC.blend` <-> `atlas/benchmark/sources/Phase2_CandyTownhouseC.blend`
+- `atlas/benchmark/phase2/sources/Phase2_CandyTownhouseD.blend` <-> `atlas/benchmark/sources/Phase2_CandyTownhouseD.blend`
+
+### Duplicate Blender files (current)
+
+- None.
+
+## Branch comparison
+
+Comparing `main` (2d65f6fe2f3ac5fcea13cd8323abf73c67a3ca16) to `HEAD` (d137a9d339c82ad3283dc7ef31f00df011ab4d7f): 653 added, 5521 removed, 17 modified.
+
+### Added files
+
+- `README.md`
+- `archive/bevy-prototype/Cargo.lock`
+- `archive/bevy-prototype/Cargo.toml`
+- `archive/bevy-prototype/README.md`
+- `archive/bevy-prototype/src/bin/hill/cel.rs`
+- `archive/bevy-prototype/src/bin/hill/districts.rs.inc`
+- `archive/bevy-prototype/src/bin/hill/kenney.rs.inc`
+- `archive/bevy-prototype/src/bin/hill/kingdoms.rs.inc`
+- `archive/bevy-prototype/src/bin/hill/main.rs`
+- `archive/bevy-prototype/src/bin/hill/world.rs`
+- `archive/bevy-prototype/src/main.rs`
+- `archive/character-production/README.md`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/README.md`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/approved/jay_marshall_front.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/approved/sunghoon_gumball_front.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/boards/hero_bases_diptych.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/boards/jay_turnaround_sheet.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/boards/sunghoon_turnaround_sheet.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_back_detail1.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_back_detail2.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_back_record.json`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_back_result.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_back_v1.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_back_v2.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_closeup_detail1.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_closeup_detail2.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_closeup_record.json`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_closeup_result.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_closeup_v1.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_closeup_v2.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_marshall_v1_candidate1.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_marshall_v1_candidate2.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_side_detail1.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_side_detail2.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_side_record.json`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_side_result.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_side_v1.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_side_v2.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_threequarter_detail1.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_threequarter_detail2.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_threequarter_record.json`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_threequarter_result.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_threequarter_v1.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/jay_threequarter_v2.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/prompt-front-v1.txt`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/v1_candidate1.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/v1_candidate2.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay/v1_sources.json`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay_back.log`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay_closeup.log`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay_side.log`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/jay_threequarter.log`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/README.md`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/clay/jay_clay_model_reference_detail1.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/clay/jay_clay_model_reference_detail2.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/clay/jay_clay_model_reference_record.json`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/clay/jay_clay_model_reference_result.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/clay/jay_clay_model_reference_v1.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/clay/jay_clay_model_reference_v2.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/clay/sunghoon_clay_model_reference_detail1.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/clay/sunghoon_clay_model_reference_detail2.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/clay/sunghoon_clay_model_reference_record.json`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/clay/sunghoon_clay_model_reference_result.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/clay/sunghoon_clay_model_reference_v1.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/clay/sunghoon_clay_model_reference_v2.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/jay_model_reference_detail1.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/jay_model_reference_detail2.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/jay_model_reference_record.json`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/jay_model_reference_result.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/jay_model_reference_v1.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/jay_model_reference_v2.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/selected/jay_clay_turnaround.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/selected/jay_model_turnaround.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/selected/manifest.json`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/selected/sunghoon_clay_turnaround.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/selected/sunghoon_model_turnaround.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/sunghoon_model_reference_detail1.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/sunghoon_model_reference_detail2.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/sunghoon_model_reference_record.json`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/sunghoon_model_reference_result.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/sunghoon_model_reference_v1.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/model-references/sunghoon_model_reference_v2.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/selected/jay_back_approved.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/selected/jay_closeup_approved.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/selected/jay_front_approved.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/selected/jay_side_approved.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/selected/jay_threequarter_approved.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/selected/manifest.json`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/selected/sunghoon_back_approved.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/selected/sunghoon_closeup_approved.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/selected/sunghoon_front_approved.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/selected/sunghoon_side_approved.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/selected/sunghoon_threequarter_approved.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/prompt-front-v1.txt`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_back_detail1.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_back_record.json`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_back_result.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_back_v1.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_closeup_detail1.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_closeup_detail2.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_closeup_record.json`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_closeup_result.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_closeup_v1.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_closeup_v2.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_gumball_v1_candidate1.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_gumball_v1_candidate2.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_side_detail1.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_side_detail2.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_side_record.json`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_side_result.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_side_v1.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_side_v2.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_threequarter_detail1.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_threequarter_detail2.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_threequarter_record.json`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_threequarter_result.png`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_threequarter_v1.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/sunghoon_threequarter_v2.jpg`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon/v1_sources.json`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon_back.log`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon_closeup.log`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon_side.log`
+- `archive/character-production/_scrapped-2026-12-24/flow-output/sunghoon_threequarter.log`
+- `archive/character-production/_scrapped-2026-12-24/references/README.md`
+- `archive/character-production/_scrapped-2026-12-24/references/RESEARCH.md`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/20250213134822525.html`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/20250328090711185.html`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/alts.py`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/articles-batch1.txt`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/build_assets.py`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/contact.py`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/daum_search.py`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/elle-cover.html`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/extract_links.py`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/fetch_article.py`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/grab_articles.py`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/jay-download-log.txt`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/parse_search.py`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/sunghoon-download-log.txt`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/validate_final.py`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/validation_report.json`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/vogue.html`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/vogue_google.html`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/wkorea.html`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/www.vogue.co.kr-api.json`
+- `archive/character-production/_scrapped-2026-12-24/references/_research/www.wkorea.com-api.json`
+- `archive/character-production/_scrapped-2026-12-24/references/boards/identity_reference_overview.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/boards/jay_reference_board.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/boards/sunghoon_reference_board.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/jay/Narrative.md`
+- `archive/character-production/_scrapped-2026-12-24/references/jay/README.md`
+- `archive/character-production/_scrapped-2026-12-24/references/jay/jay_01_vogue_2026_beige_cover.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/jay/jay_02_vogue_2026_car_cover.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/jay/jay_03_vogue_2026_grass_cover.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/jay/jay_04_vogue_2026_bw_umbrella.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/jay/jay_05_vogue_2026_bw_bar_profile.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/jay/jay_06_vogue_2026_multiview.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/jay/jay_07_elle_2025_cover.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/jay/jay_08_elle_2025_seated.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/jay/jay_09_wkorea_2025_white_shirt.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/jay/jay_10_airport_2025_green_polo.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/jay/manifest.json`
+- `archive/character-production/_scrapped-2026-12-24/references/jay/official_belift_profile.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/sunghoon/Narrative.md`
+- `archive/character-production/_scrapped-2026-12-24/references/sunghoon/README.md`
+- `archive/character-production/_scrapped-2026-12-24/references/sunghoon/manifest.json`
+- `archive/character-production/_scrapped-2026-12-24/references/sunghoon/official_belift_profile.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/sunghoon/sunghoon_01_elle_2025_cover.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/sunghoon/sunghoon_02_elle_2025_keyboard.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/sunghoon/sunghoon_03_dazed_2024_orange.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/sunghoon/sunghoon_04_esquire_2025_trench.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/sunghoon/sunghoon_05_hince_2024_blue_closeup.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/sunghoon/sunghoon_06_cosmopolitan_2023_black.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/sunghoon/sunghoon_07_cosmopolitan_2023_white.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/sunghoon/sunghoon_08_loreal_2024_red_closeup.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/sunghoon/sunghoon_09_loreal_2025_gold_silk.jpg`
+- `archive/character-production/_scrapped-2026-12-24/references/sunghoon/sunghoon_10_press_2026_closeup.jpg`
+- `archive/character-production/blender-model/public-repo/references/views/jay/ref_head_back.png`
+- `archive/character-production/blender-model/public-repo/references/views/jay/ref_head_front.png`
+- `archive/character-production/blender-model/public-repo/references/views/jay/ref_head_side.png`
+- `archive/character-production/blender-model/public-repo/references/views/jay/ref_head_threequarter.png`
+- `archive/character-production/blender-model/public-repo/references/views/sunghoon/ref_head_back.png`
+- `archive/character-production/blender-model/public-repo/references/views/sunghoon/ref_head_front.png`
+- `archive/character-production/blender-model/public-repo/references/views/sunghoon/ref_head_side.png`
+- `archive/character-production/blender-model/public-repo/references/views/sunghoon/ref_head_threequarter.png`
+- `archive/character-production/blender-model/references/views/head_crops_montage.png`
+- `archive/character-production/blender-model/references/views/jay/1_front.png`
+- `archive/character-production/blender-model/references/views/jay/2_threequarter.png`
+- `archive/character-production/blender-model/references/views/jay/3_side.png`
+- `archive/character-production/blender-model/references/views/jay/4_back.png`
+- `archive/character-production/blender-model/references/views/jay/grid_front.png`
+- `archive/character-production/blender-model/references/views/jay/grid_side.png`
+- `archive/character-production/blender-model/references/views/jay/grid_threequarter.png`
+- `archive/character-production/blender-model/references/views/jay/ref_front_landmarks_mp.png`
+- `archive/character-production/blender-model/references/views/jay/ref_head_back.png`
+- `archive/character-production/blender-model/references/views/jay/ref_head_front.png`
+- `archive/character-production/blender-model/references/views/jay/ref_head_side.png`
+- `archive/character-production/blender-model/references/views/jay/ref_head_threequarter.png`
+- `archive/character-production/blender-model/references/views/sunghoon/1_front.png`
+- `archive/character-production/blender-model/references/views/sunghoon/2_threequarter.png`
+- `archive/character-production/blender-model/references/views/sunghoon/3_side.png`
+- `archive/character-production/blender-model/references/views/sunghoon/4_back.png`
+- `archive/character-production/blender-model/references/views/sunghoon/grid_front.png`
+- `archive/character-production/blender-model/references/views/sunghoon/grid_side.png`
+- `archive/character-production/blender-model/references/views/sunghoon/grid_threequarter.png`
+- `archive/character-production/blender-model/references/views/sunghoon/ref_front_landmarks_mp.png`
+- `archive/character-production/blender-model/references/views/sunghoon/ref_head_back.png`
+- `archive/character-production/blender-model/references/views/sunghoon/ref_head_front.png`
+- `archive/character-production/blender-model/references/views/sunghoon/ref_head_side.png`
+- `archive/character-production/blender-model/references/views/sunghoon/ref_head_threequarter.png`
+- `archive/character-production/flow-output/approved/jay_marshall_front.jpg`
+- `archive/character-production/flow-output/approved/sunghoon_gumball_front.jpg`
+- `archive/character-production/flow-output/face-references/jay-refined-v2/jay_refined2_face_3q_right_error.png`
+- `archive/character-production/flow-output/face-references/jay-refined-v2/jay_refined2_face_3q_right_record.json`
+- `archive/character-production/flow-output/face-references/jay-refined-v2/jay_refined2_face_3q_right_result.png`
+- `archive/character-production/flow-output/face-references/jay-refined-v2/jay_refined2_face_front_detail1.png`
+- `archive/character-production/flow-output/face-references/jay-refined-v2/jay_refined2_face_front_detail2.png`
+- `archive/character-production/flow-output/face-references/jay-refined-v2/jay_refined2_face_front_error.png`
+- `archive/character-production/flow-output/face-references/jay-refined-v2/jay_refined2_face_front_record.json`
+- `archive/character-production/flow-output/face-references/jay-refined-v2/jay_refined2_face_front_result.png`
+- `archive/character-production/flow-output/face-references/jay-refined-v2/jay_refined2_face_front_v1.jpg`
+- `archive/character-production/flow-output/face-references/jay-refined-v2/jay_refined2_face_front_v2.jpg`
+- `archive/character-production/flow-output/face-references/jay-refined/jay_refined_face_3q_right_error.png`
+- `archive/character-production/flow-output/face-references/jay-refined/jay_refined_face_3q_right_record.json`
+- `archive/character-production/flow-output/face-references/jay-refined/jay_refined_face_3q_right_result.png`
+- `archive/character-production/flow-output/face-references/jay-refined/jay_refined_face_front_detail1.png`
+- `archive/character-production/flow-output/face-references/jay-refined/jay_refined_face_front_detail2.png`
+- `archive/character-production/flow-output/face-references/jay-refined/jay_refined_face_front_record.json`
+- `archive/character-production/flow-output/face-references/jay-refined/jay_refined_face_front_result.png`
+- `archive/character-production/flow-output/face-references/jay-refined/jay_refined_face_front_v1.jpg`
+- `archive/character-production/flow-output/face-references/jay-refined/jay_refined_face_front_v2.jpg`
+- `archive/character-production/flow-output/face-references/jay/_contact_sheet.jpg`
+- `archive/character-production/flow-output/face-references/jay/jay_face_clay_grid_2x2_detail1.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_clay_grid_2x2_record.json`
+- `archive/character-production/flow-output/face-references/jay/jay_face_clay_grid_2x2_result.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_clay_grid_2x2_v1.jpg`
+- `archive/character-production/flow-output/face-references/jay/jay_face_grid_2x2_ultra_detail1.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_grid_2x2_ultra_detail2.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_grid_2x2_ultra_record.json`
+- `archive/character-production/flow-output/face-references/jay/jay_face_grid_2x2_ultra_result.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_grid_2x2_ultra_v1.jpg`
+- `archive/character-production/flow-output/face-references/jay/jay_face_grid_2x2_ultra_v2.jpg`
+- `archive/character-production/flow-output/face-references/jay/jay_face_macro_eyes_detail1.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_macro_eyes_detail2.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_macro_eyes_record.json`
+- `archive/character-production/flow-output/face-references/jay/jay_face_macro_eyes_result.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_macro_eyes_v1.jpg`
+- `archive/character-production/flow-output/face-references/jay/jay_face_macro_eyes_v2.jpg`
+- `archive/character-production/flow-output/face-references/jay/jay_face_macro_mouth_detail1.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_macro_mouth_detail2.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_macro_mouth_record.json`
+- `archive/character-production/flow-output/face-references/jay/jay_face_macro_mouth_result.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_macro_mouth_v1.jpg`
+- `archive/character-production/flow-output/face-references/jay/jay_face_macro_mouth_v2.jpg`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_3q_left_detail1.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_3q_left_detail2.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_3q_left_record.json`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_3q_left_result.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_3q_left_v1.jpg`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_3q_left_v2.jpg`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_3q_right_detail1.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_3q_right_detail2.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_3q_right_record.json`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_3q_right_result.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_3q_right_v1.jpg`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_3q_right_v2.jpg`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_front_detail1.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_front_record.json`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_front_result.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_front_v1.jpg`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_profile_detail1.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_profile_detail2.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_profile_record.json`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_profile_result.png`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_profile_v1.jpg`
+- `archive/character-production/flow-output/face-references/jay/jay_face_ultra_profile_v2.jpg`
+- `archive/character-production/flow-output/face-references/jay/selected/jay_clay_front.jpg`
+- `archive/character-production/flow-output/face-references/jay/selected/jay_clay_profile_right.jpg`
+- `archive/character-production/flow-output/face-references/jay/selected/jay_clay_threequarter_left.jpg`
+- `archive/character-production/flow-output/face-references/jay/selected/jay_clay_threequarter_right.jpg`
+- `archive/character-production/flow-output/face-references/jay/selected/jay_face_front.jpg`
+- `archive/character-production/flow-output/face-references/jay/selected/jay_face_profile_right.jpg`
+- `archive/character-production/flow-output/face-references/jay/selected/jay_face_threequarter_left.jpg`
+- `archive/character-production/flow-output/face-references/jay/selected/jay_face_threequarter_right.jpg`
+- `archive/character-production/flow-output/head-references/jay/jay_edit_master_detail1.png`
+- `archive/character-production/flow-output/head-references/jay/jay_edit_master_press_detail1.png`
+- `archive/character-production/flow-output/head-references/jay/jay_edit_master_press_record.json`
+- `archive/character-production/flow-output/head-references/jay/jay_edit_master_press_result.png`
+- `archive/character-production/flow-output/head-references/jay/jay_edit_master_press_v1.jpg`
+- `archive/character-production/flow-output/head-references/jay/jay_edit_master_record.json`
+- `archive/character-production/flow-output/head-references/jay/jay_edit_master_result.png`
+- `archive/character-production/flow-output/head-references/jay/jay_edit_master_v1.jpg`
+- `archive/character-production/flow-output/head-references/jay/jay_head_back_detail1.png`
+- `archive/character-production/flow-output/head-references/jay/jay_head_back_detail2.png`
+- `archive/character-production/flow-output/head-references/jay/jay_head_back_edit_detail1.png`
+- `archive/character-production/flow-output/head-references/jay/jay_head_back_edit_record.json`
+- `archive/character-production/flow-output/head-references/jay/jay_head_back_edit_result.png`
+- `archive/character-production/flow-output/head-references/jay/jay_head_back_edit_v1.jpg`
+- `archive/character-production/flow-output/head-references/jay/jay_head_back_record.json`
+- `archive/character-production/flow-output/head-references/jay/jay_head_back_result.png`
+- `archive/character-production/flow-output/head-references/jay/jay_head_back_v1.jpg`
+- `archive/character-production/flow-output/head-references/jay/jay_head_back_v2.jpg`
+- `archive/character-production/flow-output/head-references/jay/jay_head_front_detail1.png`
+- `archive/character-production/flow-output/head-references/jay/jay_head_front_detail2.png`
+- `archive/character-production/flow-output/head-references/jay/jay_head_front_record.json`
+- `archive/character-production/flow-output/head-references/jay/jay_head_front_result.png`
+- `archive/character-production/flow-output/head-references/jay/jay_head_front_v1.jpg`
+- `archive/character-production/flow-output/head-references/jay/jay_head_front_v2.jpg`
+- `archive/character-production/flow-output/head-references/jay/jay_head_profile_detail1.png`
+- `archive/character-production/flow-output/head-references/jay/jay_head_profile_detail2.png`
+- `archive/character-production/flow-output/head-references/jay/jay_head_profile_record.json`
+- `archive/character-production/flow-output/head-references/jay/jay_head_profile_result.png`
+- `archive/character-production/flow-output/head-references/jay/jay_head_profile_v1.jpg`
+- `archive/character-production/flow-output/head-references/jay/jay_head_profile_v2.jpg`
+- `archive/character-production/flow-output/head-references/jay/jay_head_threequarter_detail1.png`
+- `archive/character-production/flow-output/head-references/jay/jay_head_threequarter_detail2.png`
+- `archive/character-production/flow-output/head-references/jay/jay_head_threequarter_record.json`
+- `archive/character-production/flow-output/head-references/jay/jay_head_threequarter_result.png`
+- `archive/character-production/flow-output/head-references/jay/jay_head_threequarter_v1.jpg`
+- `archive/character-production/flow-output/head-references/jay/jay_head_threequarter_v2.jpg`
+- `archive/character-production/flow-output/head-references/jay/jay_head_turnaround_detail1.png`
+- `archive/character-production/flow-output/head-references/jay/jay_head_turnaround_detail2.png`
+- `archive/character-production/flow-output/head-references/jay/jay_head_turnaround_record.json`
+- `archive/character-production/flow-output/head-references/jay/jay_head_turnaround_result.png`
+- `archive/character-production/flow-output/head-references/jay/jay_head_turnaround_v1.jpg`
+- `archive/character-production/flow-output/head-references/jay/jay_head_turnaround_v2.jpg`
+- `archive/character-production/flow-output/head-references/jay/jay_headturn_grid_detail1.png`
+- `archive/character-production/flow-output/head-references/jay/jay_headturn_grid_detail2.png`
+- `archive/character-production/flow-output/head-references/jay/jay_headturn_grid_edit_detail1.png`
+- `archive/character-production/flow-output/head-references/jay/jay_headturn_grid_edit_record.json`
+- `archive/character-production/flow-output/head-references/jay/jay_headturn_grid_edit_result.png`
+- `archive/character-production/flow-output/head-references/jay/jay_headturn_grid_edit_v1.jpg`
+- `archive/character-production/flow-output/head-references/jay/jay_headturn_grid_newref_detail1.png`
+- `archive/character-production/flow-output/head-references/jay/jay_headturn_grid_newref_detail2.png`
+- `archive/character-production/flow-output/head-references/jay/jay_headturn_grid_newref_record.json`
+- `archive/character-production/flow-output/head-references/jay/jay_headturn_grid_newref_result.png`
+- `archive/character-production/flow-output/head-references/jay/jay_headturn_grid_newref_v1.jpg`
+- `archive/character-production/flow-output/head-references/jay/jay_headturn_grid_newref_v2.jpg`
+- `archive/character-production/flow-output/head-references/jay/jay_headturn_grid_record.json`
+- `archive/character-production/flow-output/head-references/jay/jay_headturn_grid_result.png`
+- `archive/character-production/flow-output/head-references/jay/jay_headturn_grid_v1.jpg`
+- `archive/character-production/flow-output/head-references/jay/jay_headturn_grid_v2.jpg`
+- `archive/character-production/flow-output/head-references/jay/selected/jay_head_back.jpg`
+- `archive/character-production/flow-output/head-references/jay/selected/jay_head_front.jpg`
+- `archive/character-production/flow-output/head-references/jay/selected/jay_head_profile_right.jpg`
+- `archive/character-production/flow-output/head-references/jay/selected/jay_head_threequarter_left.jpg`
+- `archive/character-production/flow-output/head-references/jay/selected/jay_head_threequarter_right.jpg`
+- `archive/character-production/flow-output/head-references/jay/selected/jay_head_turnaround_sheet.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/selected/sunghoon_head_back.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/selected/sunghoon_head_front.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/selected/sunghoon_head_profile_right.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/selected/sunghoon_head_threequarter_left.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/selected/sunghoon_head_threequarter_right.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/selected/sunghoon_head_turnaround_sheet.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_edit_master_press_detail1.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_edit_master_press_record.json`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_edit_master_press_result.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_edit_master_press_v1.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_back_detail1.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_back_detail2.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_back_edit_detail1.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_back_edit_record.json`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_back_edit_result.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_back_edit_v1.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_back_record.json`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_back_result.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_back_v1.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_back_v2.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_front_detail1.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_front_detail2.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_front_record.json`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_front_result.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_front_v1.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_front_v2.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_profile_detail1.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_profile_detail2.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_profile_record.json`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_profile_result.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_profile_v1.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_profile_v2.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_threequarter_detail1.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_threequarter_detail2.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_threequarter_record.json`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_threequarter_result.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_threequarter_v1.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_head_threequarter_v2.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_headturn_grid_detail1.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_headturn_grid_detail2.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_headturn_grid_edit_detail1.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_headturn_grid_edit_record.json`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_headturn_grid_edit_result.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_headturn_grid_edit_v1.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_headturn_grid_record.json`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_headturn_grid_result.png`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_headturn_grid_v1.jpg`
+- `archive/character-production/flow-output/head-references/sunghoon/sunghoon_headturn_grid_v2.jpg`
+- `archive/character-production/flow-output/jay/jay_back_detail1.png`
+- `archive/character-production/flow-output/jay/jay_back_detail2.png`
+- `archive/character-production/flow-output/jay/jay_back_record.json`
+- `archive/character-production/flow-output/jay/jay_back_result.png`
+- `archive/character-production/flow-output/jay/jay_back_v1.jpg`
+- `archive/character-production/flow-output/jay/jay_back_v2.jpg`
+- `archive/character-production/flow-output/jay/jay_closeup_detail1.png`
+- `archive/character-production/flow-output/jay/jay_closeup_detail2.png`
+- `archive/character-production/flow-output/jay/jay_closeup_record.json`
+- `archive/character-production/flow-output/jay/jay_closeup_result.png`
+- `archive/character-production/flow-output/jay/jay_closeup_v1.jpg`
+- `archive/character-production/flow-output/jay/jay_closeup_v2.jpg`
+- `archive/character-production/flow-output/jay/jay_front_detail1.png`
+- `archive/character-production/flow-output/jay/jay_front_detail2.png`
+- `archive/character-production/flow-output/jay/jay_front_record.json`
+- `archive/character-production/flow-output/jay/jay_front_result.png`
+- `archive/character-production/flow-output/jay/jay_front_v1.jpg`
+- `archive/character-production/flow-output/jay/jay_front_v2.jpg`
+- `archive/character-production/flow-output/jay/jay_side_detail1.png`
+- `archive/character-production/flow-output/jay/jay_side_detail2.png`
+- `archive/character-production/flow-output/jay/jay_side_record.json`
+- `archive/character-production/flow-output/jay/jay_side_result.png`
+- `archive/character-production/flow-output/jay/jay_side_v1.jpg`
+- `archive/character-production/flow-output/jay/jay_side_v2.jpg`
+- `archive/character-production/flow-output/jay/jay_threequarter_detail1.png`
+- `archive/character-production/flow-output/jay/jay_threequarter_detail2.png`
+- `archive/character-production/flow-output/jay/jay_threequarter_record.json`
+- `archive/character-production/flow-output/jay/jay_threequarter_result.png`
+- `archive/character-production/flow-output/jay/jay_threequarter_v1.jpg`
+- `archive/character-production/flow-output/jay/jay_threequarter_v2.jpg`
+- `archive/character-production/flow-output/model-references/jay_model_reference_detail1.png`
+- `archive/character-production/flow-output/model-references/jay_model_reference_detail2.png`
+- `archive/character-production/flow-output/model-references/jay_model_reference_record.json`
+- `archive/character-production/flow-output/model-references/jay_model_reference_result.png`
+- `archive/character-production/flow-output/model-references/jay_model_reference_v1.jpg`
+- `archive/character-production/flow-output/model-references/jay_model_reference_v2.jpg`
+- `archive/character-production/flow-output/model-references/selected/jay_model_turnaround.jpg`
+- `archive/character-production/flow-output/model-references/selected/sunghoon_model_turnaround.jpg`
+- `archive/character-production/flow-output/model-references/sunghoon_model_reference_detail1.png`
+- `archive/character-production/flow-output/model-references/sunghoon_model_reference_detail2.png`
+- `archive/character-production/flow-output/model-references/sunghoon_model_reference_record.json`
+- `archive/character-production/flow-output/model-references/sunghoon_model_reference_result.png`
+- `archive/character-production/flow-output/model-references/sunghoon_model_reference_v1.jpg`
+- `archive/character-production/flow-output/model-references/sunghoon_model_reference_v2.jpg`
+- `archive/character-production/flow-output/selected/jay_back_approved.jpg`
+- `archive/character-production/flow-output/selected/jay_closeup_approved.jpg`
+- `archive/character-production/flow-output/selected/jay_front_approved.jpg`
+- `archive/character-production/flow-output/selected/jay_side_approved.jpg`
+- `archive/character-production/flow-output/selected/jay_threequarter_approved.jpg`
+- `archive/character-production/flow-output/selected/sunghoon_back_approved.jpg`
+- `archive/character-production/flow-output/selected/sunghoon_closeup_approved.jpg`
+- `archive/character-production/flow-output/selected/sunghoon_front_approved.jpg`
+- `archive/character-production/flow-output/selected/sunghoon_side_approved.jpg`
+- `archive/character-production/flow-output/selected/sunghoon_threequarter_approved.jpg`
+- `archive/character-production/flow-output/sunghoon/sunghoon_back_detail1.png`
+- `archive/character-production/flow-output/sunghoon/sunghoon_back_detail2.png`
+- `archive/character-production/flow-output/sunghoon/sunghoon_back_record.json`
+- `archive/character-production/flow-output/sunghoon/sunghoon_back_result.png`
+- `archive/character-production/flow-output/sunghoon/sunghoon_back_v1.jpg`
+- `archive/character-production/flow-output/sunghoon/sunghoon_back_v2.jpg`
+- `archive/character-production/flow-output/sunghoon/sunghoon_closeup_detail1.png`
+- `archive/character-production/flow-output/sunghoon/sunghoon_closeup_detail2.png`
+- `archive/character-production/flow-output/sunghoon/sunghoon_closeup_record.json`
+- `archive/character-production/flow-output/sunghoon/sunghoon_closeup_result.png`
+- `archive/character-production/flow-output/sunghoon/sunghoon_closeup_v1.jpg`
+- `archive/character-production/flow-output/sunghoon/sunghoon_closeup_v2.jpg`
+- `archive/character-production/flow-output/sunghoon/sunghoon_front_detail1.png`
+- `archive/character-production/flow-output/sunghoon/sunghoon_front_detail2.png`
+- `archive/character-production/flow-output/sunghoon/sunghoon_front_record.json`
+- `archive/character-production/flow-output/sunghoon/sunghoon_front_result.png`
+- `archive/character-production/flow-output/sunghoon/sunghoon_front_v1.jpg`
+- `archive/character-production/flow-output/sunghoon/sunghoon_front_v2.jpg`
+- `archive/character-production/flow-output/sunghoon/sunghoon_side_detail1.png`
+- `archive/character-production/flow-output/sunghoon/sunghoon_side_detail2.png`
+- `archive/character-production/flow-output/sunghoon/sunghoon_side_record.json`
+- `archive/character-production/flow-output/sunghoon/sunghoon_side_result.png`
+- `archive/character-production/flow-output/sunghoon/sunghoon_side_v1.jpg`
+- `archive/character-production/flow-output/sunghoon/sunghoon_side_v2.jpg`
+- `archive/character-production/flow-output/sunghoon/sunghoon_threequarter_detail1.png`
+- `archive/character-production/flow-output/sunghoon/sunghoon_threequarter_detail2.png`
+- `archive/character-production/flow-output/sunghoon/sunghoon_threequarter_record.json`
+- `archive/character-production/flow-output/sunghoon/sunghoon_threequarter_result.png`
+- `archive/character-production/flow-output/sunghoon/sunghoon_threequarter_v1.jpg`
+- `archive/character-production/flow-output/sunghoon/sunghoon_threequarter_v2.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/flow-face/_contact_sheet.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/flow-face/jay_face_clay_grid_2x2_v1.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/flow-face/jay_face_grid_2x2_ultra_v1.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/flow-face/jay_face_grid_2x2_ultra_v2.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/flow-face/jay_face_macro_eyes_v1.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/flow-face/jay_face_macro_eyes_v2.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/flow-face/jay_face_macro_mouth_v1.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/flow-face/jay_face_macro_mouth_v2.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/flow-face/jay_face_ultra_3q_left_v1.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/flow-face/jay_face_ultra_3q_left_v2.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/flow-face/jay_face_ultra_3q_right_v1.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/flow-face/jay_face_ultra_3q_right_v2.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/flow-face/jay_face_ultra_front_v1.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/flow-face/jay_face_ultra_profile_v1.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/flow-face/jay_face_ultra_profile_v2.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/jay_closeup_approved.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/jay_refined2_face_front_v1.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/selected/jay_clay_front.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/selected/jay_clay_profile_right.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/selected/jay_clay_threequarter_left.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/selected/jay_clay_threequarter_right.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/selected/jay_face_front.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/selected/jay_face_profile_right.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/selected/jay_face_threequarter_left.jpg`
+- `archive/character-production/merge-work/pixal3d-face-refinement/references/selected/jay_face_threequarter_right.jpg`
+- `archive/character-production/merge-work/references/views/jay/ref_head_back.png`
+- `archive/character-production/merge-work/references/views/jay/ref_head_front.png`
+- `archive/character-production/merge-work/references/views/jay/ref_head_side.png`
+- `archive/character-production/merge-work/references/views/jay/ref_head_threequarter.png`
+- `archive/character-production/merge-work/references/views/sunghoon/ref_head_back.png`
+- `archive/character-production/merge-work/references/views/sunghoon/ref_head_front.png`
+- `archive/character-production/merge-work/references/views/sunghoon/ref_head_side.png`
+- `archive/character-production/merge-work/references/views/sunghoon/ref_head_threequarter.png`
+- `archive/character-production/prince-gumball-wholebody/flow-inputs/ref_identity_3d_turnaround.jpg`
+- `archive/character-production/prince-gumball-wholebody/flow-inputs/ref_identity_costume_closeup.jpg`
+- `archive/character-production/prince-gumball-wholebody/flow-inputs/ref_identity_costume_full.jpg`
+- `archive/character-production/prince-gumball-wholebody/flow-output/job1_try1.log`
+- `archive/character-production/prince-gumball-wholebody/flow-output/job1_try2.log`
+- `archive/character-production/prince-gumball-wholebody/flow-output/job2.log`
+- `archive/character-production/prince-gumball-wholebody/flow-output/job3.log`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_closeup_v1_detail1.png`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_closeup_v1_detail2.png`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_closeup_v1_record.json`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_closeup_v1_result.png`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_closeup_v1_setup.png`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_closeup_v1_v1.jpg`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_closeup_v1_v2.jpg`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_fullbody_v1_detail1.png`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_fullbody_v1_record.json`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_fullbody_v1_result.png`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_fullbody_v1_setup.png`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_fullbody_v1_v1.jpg`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_turnaround_v1_detail1.png`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_turnaround_v1_detail2.png`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_turnaround_v1_error.png`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_turnaround_v1_record.json`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_turnaround_v1_result.png`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_turnaround_v1_setup.png`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_turnaround_v1_v1.jpg`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/gumball_3d_turnaround_v1_v2.jpg`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/selected/gumball_3d_closeup_selected.jpg`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/selected/gumball_3d_fullbody_selected.jpg`
+- `archive/character-production/prince-gumball-wholebody/flow-output/refs-v1/selected/gumball_3d_turnaround_selected.jpg`
+- `archive/character-production/prince-gumball-wholebody/references/design/approved_prince_gumball_closeup.jpg`
+- `archive/character-production/prince-gumball-wholebody/references/design/approved_prince_gumball_full.jpg`
+- `archive/character-production/prince-gumball-wholebody/references/design/previous_3d_turnaround.jpg`
+- `archive/character-production/prince-gumball-wholebody/references/identity/sunghoon_base.jpg`
+- `archive/character-production/prince-gumball-wholebody/references/identity/sunghoon_smile.jpg`
+- `archive/character-production/references-2026/jay-candidates/_sheet.jpg`
+- `archive/character-production/references-2026/jay-candidates/_sheet2.jpg`
+- `archive/character-production/references-2026/jay-candidates/dbk_jay_1.jpg`
+- `archive/character-production/references-2026/jay-candidates/dbk_jay_3.jpg`
+- `archive/character-production/references-2026/jay-candidates/etnews_20260515.jpg`
+- `archive/character-production/references-2026/jay-candidates/etnews_20260515b.jpg`
+- `archive/character-production/references-2026/jay-candidates/kprofiles_2020.jpg`
+- `archive/character-production/references-2026/jay-candidates/kstyle_2276548_a.jpg`
+- `archive/character-production/references-2026/jay-candidates/kstyle_2276548_b.jpg`
+- `archive/character-production/references-2026/jay-candidates/kstyle_2276548_c.jpg`
+- `archive/character-production/references-2026/jay-candidates/kstyle_2276548_d.jpg`
+- `archive/character-production/references-2026/jay-candidates/kstyle_2276548_e.jpg`
+- `archive/character-production/references-2026/jay-candidates/kstyle_2286372_a.jpg`
+- `archive/character-production/references-2026/jay-candidates/kstyle_2286372_b.jpg`
+- `archive/character-production/references-2026/jay-candidates/kstyle_2286372_c.jpg`
+- `archive/character-production/references-2026/jay-candidates/kstyle_2286372_d.jpg`
+- `archive/character-production/references-2026/jay-candidates/nc_202603_a.jpg`
+- `archive/character-production/references-2026/jay-candidates/nc_202603_b.jpg`
+- `archive/character-production/references-2026/jay-candidates/nc_202603_c.jpg`
+- `archive/character-production/references-2026/jay-candidates/nc_202603_d.jpg`
+- `archive/character-production/references-2026/jay-candidates/nc_202603_e.jpg`
+- `archive/character-production/references-2026/jay-candidates/nc_202608_a.jpg`
+- `archive/character-production/references-2026/jay-candidates/nc_202608_b.jpg`
+- `archive/character-production/references-2026/jay-candidates/nc_202608_c.jpg`
+- `archive/character-production/references-2026/jay-candidates/sbs_20250730.jpg`
+- `archive/character-production/references-2026/jay-candidates/sbs_20260820.jpg`
+- `archive/character-production/references-2026/jay-candidates/sbs_20260915.jpg`
+- `archive/character-production/references-2026/jay-candidates/starnews_20260313.jpg`
+- `archive/character-production/references-2026/jay-candidates/starnews_20260619.jpg`
+- `archive/character-production/references-2026/jay-candidates/starnews_20261113.jpg`
+- `archive/character-production/references-2026/jay-candidates/uhd_manifesto.jpg`
+- `archive/character-production/references-2026/jay-candidates/wwd_2023.jpg`
+- `archive/character-production/references-2026/jay-face/jay_face_2020_closeup.jpg`
+- `archive/character-production/references-2026/jay-face/jay_face_2020_profile_3q.jpg`
+- `archive/character-production/references-2026/jay-face/jay_face_2026_prada_3q_left.jpg`
+- `archive/character-production/references-2026/jay-face/jay_face_2026_prada_3q_right.jpg`
+- `archive/character-production/references-2026/jay-face/jay_face_2026_prada_front.jpg`
+- `archive/character-production/references-2026/jay-face/jay_face_2026_prada_full.jpg`
+- `archive/character-production/references-2026/jay-face/jay_face_2026_press_closeup.jpg`
+- `archive/character-production/references-2026/jay-face/jay_face_2026_sbs_teal.jpg`
+- `archive/character-production/references-2026/jay_base.jpg`
+- `archive/character-production/references-2026/jay_smile.jpg`
+- `archive/character-production/references-2026/sunghoon-candidates/_sheet.jpg`
+- `archive/character-production/references-2026/sunghoon-candidates/ajunews_20261203.jpg`
+- `archive/character-production/references-2026/sunghoon-candidates/chosun_20261203.jpg`
+- `archive/character-production/references-2026/sunghoon-candidates/dbk_sunghoon_1.jpg`
+- `archive/character-production/references-2026/sunghoon-candidates/dbk_sunghoon_3.jpg`
+- `archive/character-production/references-2026/sunghoon-candidates/etnews_20261203.jpg`
+- `archive/character-production/references-2026/sunghoon-candidates/imbc_20261224.jpg`
+- `archive/character-production/references-2026/sunghoon-candidates/kstyle_20260312_c.jpg`
+- `archive/character-production/references-2026/sunghoon-candidates/kstyle_20260312_d.jpg`
+- `archive/character-production/references-2026/sunghoon-candidates/sportschosun_20261224.jpg`
+- `archive/character-production/references-2026/sunghoon-candidates/starnews_20260313.jpg`
+- `archive/character-production/references-2026/sunghoon-candidates/starnews_20260429_a.jpg`
+- `archive/character-production/references-2026/sunghoon-candidates/starnews_20260429_b.jpg`
+- `archive/character-production/references-2026/sunghoon-candidates/topstar_20261203.jpg`
+- `archive/character-production/references-2026/sunghoon-face/sunghoon_face_2020_closeup.jpg`
+- `archive/character-production/references-2026/sunghoon-face/sunghoon_face_2020_profile_3q.jpg`
+- `archive/character-production/references-2026/sunghoon-face/sunghoon_face_2026_boucheron_front.jpg`
+- `archive/character-production/references-2026/sunghoon-face/sunghoon_face_2026_boucheron_heart.jpg`
+- `archive/character-production/references-2026/sunghoon-face/sunghoon_face_2026_detail.jpg`
+- `archive/character-production/references-2026/sunghoon-face/sunghoon_face_2026_prada_3q.jpg`
+- `archive/character-production/references-2026/sunghoon-face/sunghoon_face_2026_prada_front.jpg`
+- `archive/character-production/references-2026/sunghoon-face/sunghoon_face_2026_press_front.jpg`
+- `archive/character-production/references-2026/sunghoon-face/sunghoon_face_2026_sbs_front.jpg`
+- `archive/character-production/references-2026/sunghoon_base.jpg`
+- `archive/character-production/references-2026/sunghoon_smile.jpg`
+- `atlas/assets/characters/originals/jay_marshall_v6.original.glb`
+- `atlas/assets/characters/originals/sunghoon_gumball_v47.original.glb`
+- `atlas/qa-cleanup/01-world-after.jpg`
+- `atlas/qa-cleanup/01-world-before.jpg`
+- `atlas/qa-cleanup/02-hill-after.jpg`
+- `atlas/qa-cleanup/02-hill-before.jpg`
+- `atlas/qa-cleanup/03-treehouse-after.jpg`
+- `atlas/qa-cleanup/03-treehouse-before.jpg`
+- `atlas/qa-cleanup/04-hill-ground-after.jpg`
+- `atlas/qa-cleanup/04-hill-ground-before.jpg`
+- `atlas/qa-cleanup/05-fireside-after.jpg`
+- `atlas/qa-cleanup/05-fireside-before.jpg`
+- `atlas/qa-cleanup/06-candy-after.jpg`
+- `atlas/qa-cleanup/06-candy-before.jpg`
+- `atlas/qa-cleanup/07-candy-market-after.jpg`
+- `atlas/qa-cleanup/07-candy-market-before.jpg`
+- `atlas/qa-cleanup/08-ice-after.jpg`
+- `atlas/qa-cleanup/08-ice-before.jpg`
+- `atlas/qa-cleanup/09-ice-palace-after.jpg`
+- `atlas/qa-cleanup/09-ice-palace-before.jpg`
+- `atlas/qa-cleanup/10-lake-after.jpg`
+- `atlas/qa-cleanup/10-lake-before.jpg`
+- `atlas/qa-cleanup/README.md`
+- `atlas/qa-cleanup/contact-sheet-after.jpg`
+- `atlas/qa-cleanup/contact-sheet-before.jpg`
+- `atlas/qa-cleanup/metrics.json`
+- `atlas/web/characters/residents.js`
+- `atlas/web/controls/camera.js`
+- `atlas/web/controls/walking.js`
+- `atlas/web/core/assets.js`
+- `atlas/web/core/scene.js`
+- `atlas/web/interface/ui.js`
+- `atlas/web/world/candy.js`
+- `atlas/web/world/environment.js`
+- `atlas/web/world/hill.js`
+- `atlas/web/world/ice.js`
+- `atlas/web/world/terrain.js`
+- `inventory.md`
+
+### Removed files
+
+- `atlas/Cargo.lock`
+- `atlas/Cargo.toml`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/Textures/colormap.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/bridge-draw.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/bridge-straight-pillar.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/bridge-straight.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/door.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/flag-banner-long.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/flag-banner-short.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/flag-pennant.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/flag-wide.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/flag.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/gate.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/ground-hills.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/ground.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/metal-gate.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/rocks-large.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/rocks-small.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/siege-ballista-demolished.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/siege-ballista.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/siege-catapult-demolished.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/siege-catapult.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/siege-ram-demolished.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/siege-ram.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/siege-tower-demolished.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/siege-tower.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/siege-trebuchet-demolished.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/siege-trebuchet.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/stairs-stone-square.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/stairs-stone.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-base.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-hexagon-base.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-hexagon-mid.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-hexagon-roof-secondary.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-hexagon-roof.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-hexagon-top-wood.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-hexagon-top.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-slant-roof.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-square-arch.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-square-base-border.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-square-base-color.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-square-base.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-square-mid-color.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-square-mid-door.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-square-mid-open-simple.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-square-mid-open.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-square-mid-windows.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-square-mid.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-square-roof.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-square-top-color.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-square-top-roof-high-windows.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-square-top-roof-high.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-square-top-roof-rounded.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-square-top-roof.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-square-top.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-square.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tower-top.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tree-large.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tree-log.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tree-small.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/tree-trunk.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/wall-corner-half-tower.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/wall-corner-half.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/wall-corner-slant.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/wall-corner.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/wall-doorway.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/wall-half-modular.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/wall-half.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/wall-narrow-corner.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/wall-narrow-gate.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/wall-narrow-stairs-rail.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/wall-narrow-stairs.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/wall-narrow-wood-fence.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/wall-narrow-wood.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/wall-narrow.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/wall-pillar.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/wall-stud.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/wall-to-narrow.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/FBX format/wall.fbx`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/GLB format/Textures/colormap.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/Textures/colormap.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/bridge-draw.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/bridge-draw.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/bridge-straight-pillar.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/bridge-straight-pillar.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/bridge-straight.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/bridge-straight.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/door.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/door.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/flag-banner-long.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/flag-banner-long.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/flag-banner-short.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/flag-banner-short.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/flag-pennant.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/flag-pennant.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/flag-wide.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/flag-wide.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/flag.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/flag.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/gate.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/gate.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/ground-hills.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/ground-hills.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/ground.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/ground.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/metal-gate.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/metal-gate.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/rocks-large.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/rocks-large.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/rocks-small.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/rocks-small.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-ballista-demolished.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-ballista-demolished.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-ballista.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-ballista.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-catapult-demolished.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-catapult-demolished.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-catapult.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-catapult.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-ram-demolished.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-ram-demolished.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-ram.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-ram.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-tower-demolished.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-tower-demolished.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-tower.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-tower.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-trebuchet-demolished.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-trebuchet-demolished.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-trebuchet.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/siege-trebuchet.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/stairs-stone-square.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/stairs-stone-square.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/stairs-stone.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/stairs-stone.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-base.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-base.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-hexagon-base.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-hexagon-base.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-hexagon-mid.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-hexagon-mid.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-hexagon-roof-secondary.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-hexagon-roof-secondary.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-hexagon-roof.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-hexagon-roof.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-hexagon-top-wood.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-hexagon-top-wood.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-hexagon-top.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-hexagon-top.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-slant-roof.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-slant-roof.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-arch.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-arch.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-base-border.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-base-border.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-base-color.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-base-color.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-base.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-base.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-mid-color.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-mid-color.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-mid-door.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-mid-door.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-mid-open-simple.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-mid-open-simple.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-mid-open.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-mid-open.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-mid-windows.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-mid-windows.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-mid.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-mid.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-roof.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-roof.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-top-color.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-top-color.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-top-roof-high-windows.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-top-roof-high-windows.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-top-roof-high.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-top-roof-high.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-top-roof-rounded.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-top-roof-rounded.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-top-roof.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-top-roof.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-top.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square-top.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-square.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-top.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tower-top.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tree-large.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tree-large.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tree-log.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tree-log.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tree-small.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tree-small.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tree-trunk.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/tree-trunk.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-corner-half-tower.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-corner-half-tower.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-corner-half.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-corner-half.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-corner-slant.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-corner-slant.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-corner.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-corner.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-doorway.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-doorway.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-half-modular.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-half-modular.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-half.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-half.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-narrow-corner.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-narrow-corner.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-narrow-gate.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-narrow-gate.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-narrow-stairs-rail.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-narrow-stairs-rail.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-narrow-stairs.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-narrow-stairs.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-narrow-wood-fence.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-narrow-wood-fence.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-narrow-wood.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-narrow-wood.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-narrow.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-narrow.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-pillar.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-pillar.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-stud.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-stud.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-to-narrow.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall-to-narrow.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall.mtl`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/OBJ format/wall.obj`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/Textures/variation-a.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/Textures/variation-b.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/Textures/variation-c.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/Textures/variation-d.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/Textures/variation-e.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/Textures/variation-f.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Models/Textures/variation-g.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Overview.html`
+- `atlas/assets/free/packs/kenney/castle-kit/Preview.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/bridge-draw.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/bridge-straight-pillar.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/bridge-straight.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/door.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/flag-banner-long.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/flag-banner-short.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/flag-pennant.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/flag-wide.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/flag.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/gate.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/ground-hills.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/ground.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/metal-gate.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/rocks-large.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/rocks-small.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/siege-ballista-demolished.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/siege-ballista.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/siege-catapult-demolished.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/siege-catapult.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/siege-ram-demolished.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/siege-ram.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/siege-tower-demolished.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/siege-tower.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/siege-trebuchet-demolished.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/siege-trebuchet.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/stairs-stone-square.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/stairs-stone.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-base.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-hexagon-base.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-hexagon-mid.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-hexagon-roof-secondary.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-hexagon-roof.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-hexagon-top-wood.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-hexagon-top.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-slant-roof.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-square-arch.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-square-base-border.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-square-base-color.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-square-base.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-square-mid-color.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-square-mid-door.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-square-mid-open-simple.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-square-mid-open.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-square-mid-windows.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-square-mid.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-square-roof.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-square-top-color.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-square-top-roof-high-windows.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-square-top-roof-high.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-square-top-roof-rounded.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-square-top-roof.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-square-top.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-square.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tower-top.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tree-large.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tree-log.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tree-small.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/tree-trunk.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/wall-corner-half-tower.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/wall-corner-half.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/wall-corner-slant.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/wall-corner.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/wall-doorway.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/wall-half-modular.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/wall-half.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/wall-narrow-corner.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/wall-narrow-gate.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/wall-narrow-stairs-rail.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/wall-narrow-stairs.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/wall-narrow-wood-fence.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/wall-narrow-wood.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/wall-narrow.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/wall-pillar.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/wall-stud.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/wall-to-narrow.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Previews/wall.png`
+- `atlas/assets/free/packs/kenney/castle-kit/Sample.png`
+- `atlas/assets/free/packs/kenney/castle-kit/View Documentation.url`
+- `atlas/assets/free/packs/kenney/castle-kit/Visit Kenney.url`
+- `atlas/assets/free/packs/kenney/castle-kit/Visit Patreon.url`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/Textures/colormap.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/balcony-wall-fence.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/balcony-wall.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/banner-green.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/banner-red.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/blade.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/cart-high.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/cart.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/chimney-base.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/chimney-top.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/chimney.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/fence-broken.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/fence-curved.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/fence-gate.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/fence.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/fountain-center.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/fountain-corner-inner-square.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/fountain-corner-inner.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/fountain-corner.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/fountain-curved.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/fountain-edge.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/fountain-round-detail.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/fountain-round.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/fountain-square-detail.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/fountain-square.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/hedge-curved.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/hedge-gate.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/hedge-large-curved.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/hedge-large-gate.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/hedge-large.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/hedge.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/lantern.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/overhang.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/pillar-stone.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/pillar-wood.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/planks-half.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/planks-opening.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/planks.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/poles-horizontal.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/poles.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/road-bend.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/road-corner-inner.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/road-corner.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/road-curb-end.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/road-curb.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/road-edge-slope.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/road-edge.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/road-slope.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/road.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/rock-large.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/rock-small.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/rock-wide.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-corner-inner.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-corner-round.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-corner.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-flat.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-gable-detail.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-gable-end.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-gable-top.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-gable.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-high-corner-round.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-high-corner.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-high-cornerinner.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-high-flat.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-high-gable-detail.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-high-gable-end.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-high-gable-top.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-high-gable.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-high-left.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-high-point.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-high-right.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-high-window.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-high.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-left.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-point.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-right.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof-window.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/roof.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/stairs-full-corner-inner.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/stairs-full-corner-outer.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/stairs-full.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/stairs-stone-corner.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/stairs-stone-handrail.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/stairs-stone-round.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/stairs-stone.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/stairs-wide-stone-handrail.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/stairs-wide-stone.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/stairs-wide-wood-handrail.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/stairs-wide-wood.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/stairs-wood-handrail.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/stairs-wood.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/stall-bench.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/stall-green.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/stall-red.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/stall-stool.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/stall.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/tree-crooked.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/tree-high-crooked.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/tree-high-round.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/tree-high.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/tree.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-arch-top-detail.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-arch-top.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-arch.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-block-half.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-block.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-broken.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-corner-detail.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-corner-diagonal-half.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-corner-diagonal.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-corner-edge.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-corner.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-curved.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-detail-cross.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-detail-diagonal.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-detail-horizontal.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-diagonal.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-door.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-doorway-base.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-doorway-round.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-doorway-square-wide-curved.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-doorway-square-wide.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-doorway-square.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-half.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-rounded.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-side.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-slope.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-window-glass.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-window-round.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-window-shutters.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-window-small.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-window-stone.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-arch-top-detail.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-arch-top.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-arch.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-block-half.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-block.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-broken.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-corner-diagonal-half.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-corner-diagonal.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-corner-edge.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-corner.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-curved.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-detail-cross.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-detail-diagonal.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-detail-horizontal.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-diagonal.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-door.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-doorway-base.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-doorway-round.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-doorway-square-wide-curved.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-doorway-square-wide.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-doorway-square.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-half.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-rounded.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-side.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-slope.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-window-glass.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-window-round.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-window-shutters.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-window-small.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood-window-stone.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall-wood.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wall.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/watermill-wide.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/watermill.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/wheel.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/FBX format/windmill.fbx`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/GLB format/Textures/colormap.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/Textures/colormap.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/balcony-wall-fence.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/balcony-wall-fence.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/balcony-wall.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/balcony-wall.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/banner-green.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/banner-green.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/banner-red.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/banner-red.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/blade.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/blade.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/cart-high.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/cart-high.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/cart.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/cart.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/chimney-base.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/chimney-base.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/chimney-top.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/chimney-top.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/chimney.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/chimney.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fence-broken.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fence-broken.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fence-curved.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fence-curved.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fence-gate.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fence-gate.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fence.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fence.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-center.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-center.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-corner-inner-square.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-corner-inner-square.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-corner-inner.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-corner-inner.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-corner.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-corner.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-curved.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-curved.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-edge.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-edge.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-round-detail.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-round-detail.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-round.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-round.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-square-detail.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-square-detail.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-square.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/fountain-square.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/hedge-curved.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/hedge-curved.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/hedge-gate.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/hedge-gate.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/hedge-large-curved.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/hedge-large-curved.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/hedge-large-gate.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/hedge-large-gate.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/hedge-large.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/hedge-large.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/hedge.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/hedge.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/lantern.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/lantern.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/overhang.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/overhang.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/pillar-stone.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/pillar-stone.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/pillar-wood.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/pillar-wood.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/planks-half.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/planks-half.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/planks-opening.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/planks-opening.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/planks.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/planks.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/poles-horizontal.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/poles-horizontal.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/poles.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/poles.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/road-bend.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/road-bend.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/road-corner-inner.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/road-corner-inner.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/road-corner.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/road-corner.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/road-curb-end.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/road-curb-end.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/road-curb.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/road-curb.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/road-edge-slope.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/road-edge-slope.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/road-edge.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/road-edge.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/road-slope.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/road-slope.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/road.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/road.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/rock-large.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/rock-large.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/rock-small.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/rock-small.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/rock-wide.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/rock-wide.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-corner-inner.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-corner-inner.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-corner-round.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-corner-round.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-corner.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-corner.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-flat.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-flat.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-gable-detail.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-gable-detail.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-gable-end.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-gable-end.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-gable-top.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-gable-top.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-gable.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-gable.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-corner-round.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-corner-round.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-corner.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-corner.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-cornerinner.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-cornerinner.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-flat.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-flat.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-gable-detail.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-gable-detail.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-gable-end.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-gable-end.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-gable-top.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-gable-top.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-gable.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-gable.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-left.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-left.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-point.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-point.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-right.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-right.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-window.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high-window.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-high.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-left.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-left.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-point.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-point.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-right.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-right.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-window.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof-window.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/roof.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-full-corner-inner.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-full-corner-inner.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-full-corner-outer.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-full-corner-outer.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-full.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-full.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-stone-corner.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-stone-corner.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-stone-handrail.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-stone-handrail.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-stone-round.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-stone-round.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-stone.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-stone.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-wide-stone-handrail.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-wide-stone-handrail.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-wide-stone.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-wide-stone.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-wide-wood-handrail.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-wide-wood-handrail.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-wide-wood.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-wide-wood.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-wood-handrail.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-wood-handrail.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-wood.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stairs-wood.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stall-bench.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stall-bench.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stall-green.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stall-green.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stall-red.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stall-red.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stall-stool.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stall-stool.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stall.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/stall.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/tree-crooked.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/tree-crooked.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/tree-high-crooked.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/tree-high-crooked.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/tree-high-round.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/tree-high-round.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/tree-high.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/tree-high.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/tree.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/tree.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-arch-top-detail.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-arch-top-detail.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-arch-top.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-arch-top.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-arch.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-arch.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-block-half.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-block-half.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-block.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-block.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-broken.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-broken.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-corner-detail.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-corner-detail.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-corner-diagonal-half.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-corner-diagonal-half.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-corner-diagonal.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-corner-diagonal.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-corner-edge.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-corner-edge.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-corner.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-corner.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-curved.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-curved.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-detail-cross.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-detail-cross.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-detail-diagonal.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-detail-diagonal.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-detail-horizontal.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-detail-horizontal.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-diagonal.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-diagonal.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-door.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-door.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-doorway-base.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-doorway-base.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-doorway-round.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-doorway-round.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-doorway-square-wide-curved.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-doorway-square-wide-curved.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-doorway-square-wide.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-doorway-square-wide.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-doorway-square.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-doorway-square.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-half.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-half.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-rounded.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-rounded.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-side.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-side.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-slope.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-slope.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-window-glass.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-window-glass.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-window-round.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-window-round.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-window-shutters.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-window-shutters.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-window-small.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-window-small.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-window-stone.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-window-stone.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-arch-top-detail.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-arch-top-detail.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-arch-top.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-arch-top.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-arch.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-arch.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-block-half.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-block-half.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-block.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-block.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-broken.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-broken.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-corner-diagonal-half.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-corner-diagonal-half.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-corner-diagonal.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-corner-diagonal.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-corner-edge.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-corner-edge.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-corner.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-corner.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-curved.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-curved.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-detail-cross.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-detail-cross.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-detail-diagonal.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-detail-diagonal.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-detail-horizontal.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-detail-horizontal.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-diagonal.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-diagonal.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-door.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-door.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-doorway-base.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-doorway-base.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-doorway-round.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-doorway-round.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-doorway-square-wide-curved.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-doorway-square-wide-curved.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-doorway-square-wide.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-doorway-square-wide.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-doorway-square.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-doorway-square.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-half.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-half.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-rounded.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-rounded.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-side.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-side.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-slope.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-slope.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-window-glass.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-window-glass.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-window-round.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-window-round.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-window-shutters.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-window-shutters.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-window-small.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-window-small.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-window-stone.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood-window-stone.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall-wood.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wall.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/watermill-wide.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/watermill-wide.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/watermill.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/watermill.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wheel.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/wheel.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/windmill.mtl`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/OBJ format/windmill.obj`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Models/Textures/variation-a.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Overview.html`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Preview (Variation A).png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Preview.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/balcony-wall-fence.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/balcony-wall.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/banner-green.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/banner-red.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/blade.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/cart-high.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/cart.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/chimney-base.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/chimney-top.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/chimney.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/fence-broken.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/fence-curved.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/fence-gate.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/fence.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/fountain-center.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/fountain-corner-inner-square.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/fountain-corner-inner.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/fountain-corner.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/fountain-curved.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/fountain-edge.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/fountain-round-detail.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/fountain-round.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/fountain-square-detail.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/fountain-square.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/hedge-curved.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/hedge-gate.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/hedge-large-curved.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/hedge-large-gate.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/hedge-large.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/hedge.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/lantern.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/overhang.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/pillar-stone.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/pillar-wood.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/planks-half.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/planks-opening.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/planks.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/poles-horizontal.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/poles.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/road-bend.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/road-corner-inner.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/road-corner.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/road-curb-end.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/road-curb.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/road-edge-slope.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/road-edge.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/road-slope.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/road.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/rock-large.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/rock-small.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/rock-wide.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-corner-inner.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-corner-round.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-corner.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-flat.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-gable-detail.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-gable-end.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-gable-top.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-gable.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-high-corner-round.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-high-corner.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-high-cornerinner.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-high-flat.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-high-gable-detail.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-high-gable-end.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-high-gable-top.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-high-gable.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-high-left.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-high-point.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-high-right.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-high-window.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-high.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-left.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-point.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-right.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof-window.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/roof.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/stairs-full-corner-inner.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/stairs-full-corner-outer.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/stairs-full.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/stairs-stone-corner.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/stairs-stone-handrail.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/stairs-stone-round.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/stairs-stone.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/stairs-wide-stone-handrail.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/stairs-wide-stone.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/stairs-wide-wood-handrail.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/stairs-wide-wood.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/stairs-wood-handrail.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/stairs-wood.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/stall-bench.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/stall-green.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/stall-red.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/stall-stool.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/stall.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/tree-crooked.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/tree-high-crooked.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/tree-high-round.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/tree-high.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/tree.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-arch-top-detail.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-arch-top.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-arch.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-block-half.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-block.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-broken.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-corner-detail.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-corner-diagonal-half.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-corner-diagonal.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-corner-edge.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-corner.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-curved.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-detail-cross.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-detail-diagonal.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-detail-horizontal.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-diagonal.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-door.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-doorway-base.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-doorway-round.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-doorway-square-wide-curved.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-doorway-square-wide.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-doorway-square.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-half.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-rounded.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-side.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-slope.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-window-glass.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-window-round.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-window-shutters.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-window-small.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-window-stone.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-arch-top-detail.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-arch-top.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-arch.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-block-half.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-block.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-broken.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-corner-diagonal-half.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-corner-diagonal.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-corner-edge.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-corner.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-curved.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-detail-cross.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-detail-diagonal.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-detail-horizontal.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-diagonal.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-door.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-doorway-base.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-doorway-round.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-doorway-square-wide-curved.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-doorway-square-wide.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-doorway-square.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-half.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-rounded.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-side.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-slope.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-window-glass.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-window-round.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-window-shutters.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-window-small.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood-window-stone.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall-wood.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wall.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/watermill-wide.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/watermill.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/wheel.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Previews/windmill.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Sample.png`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/View Documentation.url`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Visit Kenney.url`
+- `atlas/assets/free/packs/kenney/fantasy-town-kit/Visit Patreon.url`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/Textures/colormap.png`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/advocado-half.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/apple-half.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/apple.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/avocado.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/bacon-raw.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/bacon.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/bag-flat.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/bag.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/banana.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/barrel.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/beet.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/bottle-ketchup.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/bottle-musterd.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/bottle-oil.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/bowl-broth.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/bowl-cereal.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/bowl-soup.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/bowl.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/bread.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/broccoli.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/burger-cheese-double.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/burger-cheese.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/burger-double.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/burger.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cabbage.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cake-birthday.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cake-slicer.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cake.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/can-open.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/can-small.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/can.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/candy-bar-wrapper.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/candy-bar.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/carrot.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/carton-small.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/carton.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cauliflower.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/celery-stick.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cheese-cut.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cheese-slicer.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cheese.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cherries.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/chinese.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/chocolate-wrapper.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/chocolate.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/chopstic-decorative.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/chopstick.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cocktail.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/coconut-half.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/coconut.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cookie-chocolate.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cookie.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cooking-fork.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cooking-knife-chopping.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cooking-knife.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cooking-spatula.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cooking-spoon.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/corn-dog.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/corn.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/croissant.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cup-coffee.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cup-saucer.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cup-tea.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cup.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cupcake.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cutting-board-japanese.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cutting-board-round.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/cutting-board.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/dim-sum.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/donut-chocolate.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/donut-sprinkles.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/donut.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/egg-cooked.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/egg-cup.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/egg-half.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/egg.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/eggplant.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/fish-bones.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/fish.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/frappe.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/fries-empty.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/fries.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/frikandel-speciaal.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/frying-pan-lid.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/frying-pan.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/ginger-bread-cutter.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/ginger-bread.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/glass-wine.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/glass.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/grapes.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/honey.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/hot-dog-raw.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/hot-dog.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/ice-cream-cne.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/ice-cream-cup.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/ice-cream-scoop-chocolate.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/ice-cream-scoop-mint.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/ice-cream.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/knife-block.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/leek.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/lemon-half.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/lemon.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/loaf-baguette.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/loaf-round.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/loaf.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/lollypop.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/maki-roe.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/maki-salmon.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/maki-vegetable.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/meat-cooked.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/meat-patty.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/meat-raw.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/meat-ribs.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/meat-sausage.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/meat-tenderizer.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/mincemeat-pie.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/mortar-pestle.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/mortar.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/muffin.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/mug.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/mushroom-half.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/mushroom.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/mussel-open.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/mussel.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/onion-half.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/onion.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/orange.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pan-stew.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pan.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pancakes.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/paprika-slice.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/paprika.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/peanut-butter.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pear-half.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pear.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pepper-mill.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pepper.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pie.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pineapple.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pizza-box.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pizza-cutter.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pizza.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/plate-broken.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/plate-deep.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/plate-dinner.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/plate-rectangle.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/plate-sauerkraut.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/plate.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/popsicle-chocolate.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/popsicle-stick.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/popsicle.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pot-lid.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pot-stew-lid.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pot-stew.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pot.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pudding.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pumpkin-basic.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/pumpkin.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/radish.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/rice-ball.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/rollingPin.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/salad.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/sandwich.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/sausage-half.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/sausage.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/shaker-pepper.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/shaker-salt.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/skewer-vegetables.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/skewer.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/soda-bottle.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/soda-can-crushed.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/soda-can.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/soda-glass.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/soda.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/soy.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/steamer.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/strawberry.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/styrofoam-dinner.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/styrofoam.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/sub.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/sundae.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/sushi-egg.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/sushi-salmon.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/taco.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/tajine-lid.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/tajine.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/tomato-slice.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/tomato.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/turkey.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/utensil-fork.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/utensil-knife.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/utensil-spoon.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/waffle.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/watermelon.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/whipped-cream.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/whisk.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/whole-ham.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/wholer-ham.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/wine-red.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/FBX format/wine-white.fbx`
+- `atlas/assets/free/packs/kenney/food-kit/Models/GLB format/Textures/colormap.png`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/Textures/colormap.png`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/advocado-half.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/advocado-half.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/apple-half.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/apple-half.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/apple.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/apple.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/avocado.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/avocado.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bacon-raw.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bacon-raw.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bacon.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bacon.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bag-flat.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bag-flat.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bag.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bag.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/banana.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/banana.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/barrel.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/barrel.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/beet.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/beet.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bottle-ketchup.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bottle-ketchup.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bottle-musterd.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bottle-musterd.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bottle-oil.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bottle-oil.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bowl-broth.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bowl-broth.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bowl-cereal.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bowl-cereal.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bowl-soup.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bowl-soup.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bowl.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bowl.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bread.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/bread.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/broccoli.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/broccoli.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/burger-cheese-double.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/burger-cheese-double.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/burger-cheese.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/burger-cheese.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/burger-double.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/burger-double.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/burger.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/burger.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cabbage.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cabbage.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cake-birthday.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cake-birthday.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cake-slicer.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cake-slicer.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cake.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cake.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/can-open.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/can-open.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/can-small.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/can-small.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/can.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/can.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/candy-bar-wrapper.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/candy-bar-wrapper.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/candy-bar.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/candy-bar.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/carrot.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/carrot.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/carton-small.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/carton-small.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/carton.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/carton.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cauliflower.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cauliflower.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/celery-stick.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/celery-stick.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cheese-cut.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cheese-cut.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cheese-slicer.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cheese-slicer.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cheese.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cheese.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cherries.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cherries.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/chinese.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/chinese.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/chocolate-wrapper.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/chocolate-wrapper.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/chocolate.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/chocolate.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/chopstic-decorative.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/chopstic-decorative.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/chopstick.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/chopstick.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cocktail.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cocktail.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/coconut-half.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/coconut-half.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/coconut.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/coconut.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cookie-chocolate.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cookie-chocolate.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cookie.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cookie.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cooking-fork.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cooking-fork.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cooking-knife-chopping.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cooking-knife-chopping.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cooking-knife.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cooking-knife.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cooking-spatula.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cooking-spatula.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cooking-spoon.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cooking-spoon.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/corn-dog.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/corn-dog.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/corn.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/corn.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/croissant.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/croissant.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cup-coffee.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cup-coffee.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cup-saucer.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cup-saucer.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cup-tea.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cup-tea.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cup.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cup.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cupcake.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cupcake.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cutting-board-japanese.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cutting-board-japanese.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cutting-board-round.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cutting-board-round.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cutting-board.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/cutting-board.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/dim-sum.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/dim-sum.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/donut-chocolate.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/donut-chocolate.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/donut-sprinkles.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/donut-sprinkles.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/donut.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/donut.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/egg-cooked.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/egg-cooked.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/egg-cup.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/egg-cup.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/egg-half.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/egg-half.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/egg.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/egg.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/eggplant.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/eggplant.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/fish-bones.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/fish-bones.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/fish.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/fish.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/frappe.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/frappe.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/fries-empty.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/fries-empty.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/fries.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/fries.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/frikandel-speciaal.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/frikandel-speciaal.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/frying-pan-lid.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/frying-pan-lid.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/frying-pan.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/frying-pan.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/ginger-bread-cutter.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/ginger-bread-cutter.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/ginger-bread.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/ginger-bread.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/glass-wine.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/glass-wine.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/glass.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/glass.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/grapes.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/grapes.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/honey.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/honey.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/hot-dog-raw.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/hot-dog-raw.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/hot-dog.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/hot-dog.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/ice-cream-cne.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/ice-cream-cne.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/ice-cream-cup.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/ice-cream-cup.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/ice-cream-scoop-chocolate.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/ice-cream-scoop-chocolate.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/ice-cream-scoop-mint.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/ice-cream-scoop-mint.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/ice-cream.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/ice-cream.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/knife-block.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/knife-block.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/leek.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/leek.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/lemon-half.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/lemon-half.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/lemon.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/lemon.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/loaf-baguette.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/loaf-baguette.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/loaf-round.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/loaf-round.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/loaf.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/loaf.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/lollypop.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/lollypop.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/maki-roe.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/maki-roe.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/maki-salmon.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/maki-salmon.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/maki-vegetable.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/maki-vegetable.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/meat-cooked.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/meat-cooked.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/meat-patty.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/meat-patty.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/meat-raw.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/meat-raw.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/meat-ribs.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/meat-ribs.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/meat-sausage.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/meat-sausage.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/meat-tenderizer.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/meat-tenderizer.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/mincemeat-pie.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/mincemeat-pie.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/mortar-pestle.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/mortar-pestle.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/mortar.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/mortar.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/muffin.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/muffin.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/mug.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/mug.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/mushroom-half.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/mushroom-half.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/mushroom.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/mushroom.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/mussel-open.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/mussel-open.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/mussel.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/mussel.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/onion-half.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/onion-half.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/onion.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/onion.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/orange.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/orange.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pan-stew.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pan-stew.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pan.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pan.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pancakes.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pancakes.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/paprika-slice.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/paprika-slice.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/paprika.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/paprika.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/peanut-butter.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/peanut-butter.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pear-half.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pear-half.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pear.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pear.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pepper-mill.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pepper-mill.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pepper.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pepper.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pie.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pie.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pineapple.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pineapple.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pizza-box.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pizza-box.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pizza-cutter.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pizza-cutter.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pizza.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pizza.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/plate-broken.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/plate-broken.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/plate-deep.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/plate-deep.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/plate-dinner.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/plate-dinner.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/plate-rectangle.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/plate-rectangle.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/plate-sauerkraut.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/plate-sauerkraut.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/plate.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/plate.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/popsicle-chocolate.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/popsicle-chocolate.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/popsicle-stick.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/popsicle-stick.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/popsicle.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/popsicle.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pot-lid.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pot-lid.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pot-stew-lid.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pot-stew-lid.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pot-stew.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pot-stew.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pot.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pot.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pudding.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pudding.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pumpkin-basic.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pumpkin-basic.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pumpkin.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/pumpkin.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/radish.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/radish.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/rice-ball.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/rice-ball.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/rollingPin.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/rollingPin.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/salad.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/salad.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/sandwich.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/sandwich.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/sausage-half.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/sausage-half.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/sausage.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/sausage.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/shaker-pepper.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/shaker-pepper.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/shaker-salt.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/shaker-salt.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/skewer-vegetables.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/skewer-vegetables.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/skewer.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/skewer.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/soda-bottle.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/soda-bottle.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/soda-can-crushed.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/soda-can-crushed.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/soda-can.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/soda-can.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/soda-glass.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/soda-glass.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/soda.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/soda.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/soy.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/soy.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/steamer.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/steamer.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/strawberry.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/strawberry.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/styrofoam-dinner.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/styrofoam-dinner.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/styrofoam.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/styrofoam.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/sub.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/sub.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/sundae.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/sundae.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/sushi-egg.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/sushi-egg.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/sushi-salmon.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/sushi-salmon.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/taco.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/taco.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/tajine-lid.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/tajine-lid.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/tajine.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/tajine.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/tomato-slice.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/tomato-slice.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/tomato.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/tomato.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/turkey.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/turkey.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/utensil-fork.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/utensil-fork.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/utensil-knife.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/utensil-knife.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/utensil-spoon.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/utensil-spoon.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/waffle.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/waffle.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/watermelon.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/watermelon.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/whipped-cream.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/whipped-cream.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/whisk.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/whisk.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/whole-ham.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/whole-ham.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/wholer-ham.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/wholer-ham.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/wine-red.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/wine-red.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/wine-white.mtl`
+- `atlas/assets/free/packs/kenney/food-kit/Models/OBJ format/wine-white.obj`
+- `atlas/assets/free/packs/kenney/food-kit/Overview.html`
+- `atlas/assets/free/packs/kenney/food-kit/Preview.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/advocado-half.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/apple-half.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/apple.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/avocado.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/bacon-raw.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/bacon.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/bag-flat.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/bag.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/banana.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/barrel.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/beet.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/bottle-ketchup.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/bottle-musterd.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/bottle-oil.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/bowl-broth.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/bowl-cereal.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/bowl-soup.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/bowl.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/bread.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/broccoli.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/burger-cheese-double.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/burger-cheese.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/burger-double.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/burger.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cabbage.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cake-birthday.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cake-slicer.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cake.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/can-open.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/can-small.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/can.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/candy-bar-wrapper.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/candy-bar.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/carrot.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/carton-small.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/carton.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cauliflower.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/celery-stick.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cheese-cut.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cheese-slicer.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cheese.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cherries.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/chinese.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/chocolate-wrapper.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/chocolate.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/chopstic-decorative.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/chopstick.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cocktail.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/coconut-half.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/coconut.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cookie-chocolate.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cookie.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cooking-fork.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cooking-knife-chopping.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cooking-knife.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cooking-spatula.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cooking-spoon.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/corn-dog.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/corn.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/croissant.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cup-coffee.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cup-saucer.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cup-tea.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cup.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cupcake.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cutting-board-japanese.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cutting-board-round.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/cutting-board.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/dim-sum.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/donut-chocolate.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/donut-sprinkles.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/donut.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/egg-cooked.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/egg-cup.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/egg-half.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/egg.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/eggplant.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/fish-bones.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/fish.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/frappe.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/fries-empty.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/fries.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/frikandel-speciaal.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/frying-pan-lid.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/frying-pan.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/ginger-bread-cutter.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/ginger-bread.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/glass-wine.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/glass.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/grapes.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/honey.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/hot-dog-raw.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/hot-dog.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/ice-cream-cne.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/ice-cream-cup.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/ice-cream-scoop-chocolate.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/ice-cream-scoop-mint.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/ice-cream.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/knife-block.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/leek.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/lemon-half.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/lemon.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/loaf-baguette.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/loaf-round.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/loaf.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/lollypop.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/maki-roe.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/maki-salmon.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/maki-vegetable.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/meat-cooked.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/meat-patty.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/meat-raw.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/meat-ribs.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/meat-sausage.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/meat-tenderizer.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/mincemeat-pie.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/mortar-pestle.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/mortar.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/muffin.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/mug.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/mushroom-half.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/mushroom.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/mussel-open.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/mussel.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/onion-half.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/onion.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/orange.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pan-stew.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pan.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pancakes.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/paprika-slice.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/paprika.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/peanut-butter.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pear-half.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pear.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pepper-mill.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pepper.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pie.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pineapple.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pizza-box.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pizza-cutter.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pizza.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/plate-broken.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/plate-deep.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/plate-dinner.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/plate-rectangle.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/plate-sauerkraut.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/plate.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/popsicle-chocolate.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/popsicle-stick.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/popsicle.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pot-lid.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pot-stew-lid.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pot-stew.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pot.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pudding.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pumpkin-basic.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/pumpkin.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/radish.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/rice-ball.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/rollingPin.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/salad.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/sandwich.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/sausage-half.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/sausage.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/shaker-pepper.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/shaker-salt.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/skewer-vegetables.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/skewer.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/soda-bottle.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/soda-can-crushed.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/soda-can.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/soda-glass.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/soda.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/soy.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/steamer.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/strawberry.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/styrofoam-dinner.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/styrofoam.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/sub.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/sundae.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/sushi-egg.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/sushi-salmon.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/taco.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/tajine-lid.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/tajine.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/tomato-slice.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/tomato.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/turkey.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/utensil-fork.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/utensil-knife.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/utensil-spoon.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/waffle.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/watermelon.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/whipped-cream.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/whisk.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/whole-ham.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/wholer-ham.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/wine-red.png`
+- `atlas/assets/free/packs/kenney/food-kit/Previews/wine-white.png`
+- `atlas/assets/free/packs/kenney/food-kit/View Documentation.url`
+- `atlas/assets/free/packs/kenney/food-kit/Visit Kenney.url`
+- `atlas/assets/free/packs/kenney/food-kit/Visit Patreon.url`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/Textures/colormap.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/bench-short.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/bench.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-corner-bottom.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-corner-logs.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-corner.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-door-rotate.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-doorway-center.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-doorway-left.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-doorway-right.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-doorway.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-fence.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-overhang-door-rotate.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-overhang-doorway.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-roof-chimney.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-roof-corner.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-roof-dormer.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-roof-point.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-roof-snow-chimney.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-roof-snow-corner.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-roof-snow-dormer.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-roof-snow-point.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-roof-snow.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-roof-top.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-roof.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-wall-low.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-wall-roof-center.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-wall-roof.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-wall-wreath.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-wall.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-window-a.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-window-b.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-window-c.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/cabin-window-large.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/candy-cane-green.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/candy-cane-red.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/festivus-pole.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/floor-stone.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/floor-wood-snow.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/floor-wood.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/gingerbread-man.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/gingerbread-woman.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/hanukkah-dreidel.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/hanukkah-menorah-candles.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/hanukkah-menorah.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/kwanzaa-kikombe.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/kwanzaa-kinara-alternative.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/kwanzaa-kinara.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/lantern-hanging.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/lantern.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/lights-colored.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/lights-green.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/lights-red.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/nutcracker.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/present-a-cube.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/present-a-rectangle.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/present-a-round.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/present-b-cube.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/present-b-rectangle.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/present-b-round.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/reindeer.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/rocks-large.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/rocks-medium.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/rocks-small.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/sled-long.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/sled.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/snow-bunker.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/snow-flat-large.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/snow-flat.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/snow-pile.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/snowflake-a.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/snowflake-b.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/snowflake-c.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/snowman-hat.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/snowman.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/sock-green-cane.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/sock-green.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/sock-red-cane.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/sock-red.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/train-locomotive.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/train-tender.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/train-wagon-flat-short.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/train-wagon-flat.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/train-wagon-logs.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/train-wagon-short.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/train-wagon.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/trainset-rail-bend.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/trainset-rail-corner.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/trainset-rail-detailed-bend.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/trainset-rail-detailed-corner.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/trainset-rail-detailed-straight.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/trainset-rail-straight.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/tree-decorated-snow.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/tree-decorated.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/tree-snow-a.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/tree-snow-b.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/tree-snow-c.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/tree.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/wreath-decorated.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/FBX format/wreath.fbx`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/GLB format/Textures/colormap.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/Textures/colormap.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/bench-short.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/bench-short.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/bench.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/bench.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-corner-bottom.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-corner-bottom.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-corner-logs.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-corner-logs.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-corner.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-corner.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-door-rotate.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-door-rotate.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-doorway-center.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-doorway-center.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-doorway-left.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-doorway-left.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-doorway-right.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-doorway-right.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-doorway.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-doorway.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-fence.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-fence.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-overhang-door-rotate.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-overhang-door-rotate.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-overhang-doorway.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-overhang-doorway.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-chimney.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-chimney.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-corner.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-corner.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-dormer.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-dormer.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-point.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-point.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-snow-chimney.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-snow-chimney.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-snow-corner.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-snow-corner.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-snow-dormer.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-snow-dormer.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-snow-point.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-snow-point.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-snow.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-snow.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-top.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof-top.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-roof.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-wall-low.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-wall-low.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-wall-roof-center.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-wall-roof-center.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-wall-roof.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-wall-roof.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-wall-wreath.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-wall-wreath.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-wall.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-wall.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-window-a.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-window-a.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-window-b.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-window-b.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-window-c.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-window-c.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-window-large.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/cabin-window-large.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/candy-cane-green.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/candy-cane-green.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/candy-cane-red.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/candy-cane-red.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/festivus-pole.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/festivus-pole.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/floor-stone.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/floor-stone.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/floor-wood-snow.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/floor-wood-snow.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/floor-wood.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/floor-wood.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/gingerbread-man.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/gingerbread-man.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/gingerbread-woman.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/gingerbread-woman.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/hanukkah-dreidel.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/hanukkah-dreidel.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/hanukkah-menorah-candles.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/hanukkah-menorah-candles.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/hanukkah-menorah.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/hanukkah-menorah.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/kwanzaa-kikombe.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/kwanzaa-kikombe.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/kwanzaa-kinara-alternative.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/kwanzaa-kinara-alternative.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/kwanzaa-kinara.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/kwanzaa-kinara.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/lantern-hanging.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/lantern-hanging.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/lantern.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/lantern.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/lights-colored.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/lights-colored.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/lights-green.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/lights-green.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/lights-red.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/lights-red.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/nutcracker.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/nutcracker.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/present-a-cube.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/present-a-cube.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/present-a-rectangle.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/present-a-rectangle.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/present-a-round.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/present-a-round.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/present-b-cube.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/present-b-cube.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/present-b-rectangle.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/present-b-rectangle.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/present-b-round.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/present-b-round.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/reindeer.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/reindeer.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/rocks-large.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/rocks-large.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/rocks-medium.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/rocks-medium.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/rocks-small.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/rocks-small.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/sled-long.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/sled-long.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/sled.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/sled.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/snow-bunker.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/snow-bunker.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/snow-flat-large.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/snow-flat-large.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/snow-flat.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/snow-flat.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/snow-pile.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/snow-pile.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/snowflake-a.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/snowflake-a.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/snowflake-b.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/snowflake-b.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/snowflake-c.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/snowflake-c.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/snowman-hat.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/snowman-hat.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/snowman.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/snowman.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/sock-green-cane.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/sock-green-cane.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/sock-green.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/sock-green.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/sock-red-cane.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/sock-red-cane.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/sock-red.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/sock-red.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/train-locomotive.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/train-locomotive.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/train-tender.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/train-tender.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/train-wagon-flat-short.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/train-wagon-flat-short.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/train-wagon-flat.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/train-wagon-flat.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/train-wagon-logs.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/train-wagon-logs.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/train-wagon-short.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/train-wagon-short.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/train-wagon.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/train-wagon.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/trainset-rail-bend.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/trainset-rail-bend.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/trainset-rail-corner.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/trainset-rail-corner.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/trainset-rail-detailed-bend.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/trainset-rail-detailed-bend.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/trainset-rail-detailed-corner.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/trainset-rail-detailed-corner.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/trainset-rail-detailed-straight.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/trainset-rail-detailed-straight.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/trainset-rail-straight.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/trainset-rail-straight.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/tree-decorated-snow.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/tree-decorated-snow.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/tree-decorated.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/tree-decorated.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/tree-snow-a.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/tree-snow-a.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/tree-snow-b.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/tree-snow-b.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/tree-snow-c.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/tree-snow-c.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/tree.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/tree.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/wreath-decorated.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/wreath-decorated.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/wreath.mtl`
+- `atlas/assets/free/packs/kenney/holiday-kit/Models/OBJ format/wreath.obj`
+- `atlas/assets/free/packs/kenney/holiday-kit/Overview.html`
+- `atlas/assets/free/packs/kenney/holiday-kit/Preview (Large).png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Preview (Transparent).png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Preview.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/bench-short.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/bench.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-corner-bottom.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-corner-logs.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-corner.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-door-rotate.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-doorway-center.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-doorway-left.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-doorway-right.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-doorway.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-fence.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-overhang-door-rotate.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-overhang-doorway.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-roof-chimney.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-roof-corner.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-roof-dormer.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-roof-point.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-roof-snow-chimney.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-roof-snow-corner.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-roof-snow-dormer.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-roof-snow-point.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-roof-snow.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-roof-top.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-roof.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-wall-low.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-wall-roof-center.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-wall-roof.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-wall-wreath.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-wall.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-window-a.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-window-b.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-window-c.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/cabin-window-large.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/candy-cane-green.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/candy-cane-red.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/festivus-pole.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/floor-stone.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/floor-wood-snow.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/floor-wood.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/gingerbread-man.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/gingerbread-woman.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/hanukkah-dreidel.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/hanukkah-menorah-candles.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/hanukkah-menorah.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/kwanzaa-kikombe.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/kwanzaa-kinara-alternative.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/kwanzaa-kinara.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/lantern-hanging.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/lantern.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/lights-colored.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/lights-green.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/lights-red.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/nutcracker.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/present-a-cube.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/present-a-rectangle.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/present-a-round.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/present-b-cube.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/present-b-rectangle.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/present-b-round.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/reindeer.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/rocks-large.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/rocks-medium.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/rocks-small.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/sled-long.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/sled.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/snow-bunker.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/snow-flat-large.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/snow-flat.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/snow-pile.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/snowflake-a.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/snowflake-b.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/snowflake-c.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/snowman-hat.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/snowman.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/sock-green-cane.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/sock-green.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/sock-red-cane.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/sock-red.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/train-locomotive.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/train-tender.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/train-wagon-flat-short.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/train-wagon-flat.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/train-wagon-logs.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/train-wagon-short.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/train-wagon.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/trainset-rail-bend.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/trainset-rail-corner.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/trainset-rail-detailed-bend.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/trainset-rail-detailed-corner.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/trainset-rail-detailed-straight.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/trainset-rail-straight.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/tree-decorated-snow.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/tree-decorated.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/tree-snow-a.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/tree-snow-b.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/tree-snow-c.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/tree.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/wreath-decorated.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Previews/wreath.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Sample (Large Transparent).png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Sample (Large).png`
+- `atlas/assets/free/packs/kenney/holiday-kit/Sample.png`
+- `atlas/assets/free/packs/kenney/holiday-kit/View Documentation.url`
+- `atlas/assets/free/packs/kenney/holiday-kit/Visit Kenney.url`
+- `atlas/assets/free/packs/kenney/holiday-kit/Visit Patreon.url`
+- `atlas/assets/free/packs/kenney/nature-kit/Instructions.url`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bed_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bed_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bed_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bed_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bed_floor_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bed_floor_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bed_floor_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bed_floor_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_center_stoneRound_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_center_stoneRound_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_center_stoneRound_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_center_stoneRound_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_center_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_center_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_center_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_center_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_center_woodRound_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_center_woodRound_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_center_woodRound_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_center_woodRound_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_center_wood_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_center_wood_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_center_wood_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_center_wood_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_side_stoneRound_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_side_stoneRound_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_side_stoneRound_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_side_stoneRound_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_side_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_side_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_side_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_side_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_side_woodRound_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_side_woodRound_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_side_woodRound_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_side_woodRound_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_side_wood_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_side_wood_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_side_wood_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_side_wood_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_stoneNarrow_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_stoneNarrow_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_stoneNarrow_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_stoneNarrow_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_stoneRoundNarrow_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_stoneRoundNarrow_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_stoneRoundNarrow_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_stoneRoundNarrow_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_stoneRound_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_stoneRound_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_stoneRound_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_stoneRound_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_woodNarrow_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_woodNarrow_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_woodNarrow_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_woodNarrow_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_woodRoundNarrow_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_woodRoundNarrow_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_woodRoundNarrow_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_woodRoundNarrow_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_woodRound_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_woodRound_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_woodRound_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_woodRound_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_wood_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_wood_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_wood_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/bridge_wood_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cactus_short_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cactus_short_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cactus_short_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cactus_short_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cactus_tall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cactus_tall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cactus_tall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cactus_tall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/campfire_bricks_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/campfire_bricks_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/campfire_bricks_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/campfire_bricks_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/campfire_logs_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/campfire_logs_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/campfire_logs_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/campfire_logs_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/campfire_planks_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/campfire_planks_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/campfire_planks_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/campfire_planks_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/campfire_stones_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/campfire_stones_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/campfire_stones_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/campfire_stones_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/canoe_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/canoe_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/canoe_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/canoe_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/canoe_paddle_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/canoe_paddle_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/canoe_paddle_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/canoe_paddle_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockCave_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockCave_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockCave_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockCave_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockCave_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockCave_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockCave_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockCave_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockDiagonal_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockDiagonal_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockDiagonal_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockDiagonal_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockDiagonal_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockDiagonal_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockDiagonal_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockDiagonal_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockHalf_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockHalf_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockHalf_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockHalf_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockHalf_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockHalf_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockHalf_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockHalf_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockQuarter_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockQuarter_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockQuarter_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockQuarter_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockQuarter_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockQuarter_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockQuarter_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockQuarter_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlopeHalfWalls_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlopeHalfWalls_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlopeHalfWalls_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlopeHalfWalls_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlopeHalfWalls_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlopeHalfWalls_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlopeHalfWalls_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlopeHalfWalls_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlopeWalls_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlopeWalls_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlopeWalls_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlopeWalls_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlopeWalls_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlopeWalls_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlopeWalls_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlopeWalls_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlope_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlope_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlope_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlope_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlope_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlope_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlope_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_blockSlope_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_block_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_block_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_block_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_block_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_block_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_block_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_block_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_block_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cave_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cave_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cave_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cave_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cave_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cave_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cave_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cave_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInnerLarge_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInnerLarge_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInnerLarge_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInnerLarge_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInnerLarge_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInnerLarge_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInnerLarge_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInnerLarge_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInnerTop_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInnerTop_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInnerTop_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInnerTop_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInnerTop_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInnerTop_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInnerTop_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInnerTop_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInner_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInner_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInner_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInner_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInner_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInner_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInner_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerInner_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerLarge_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerLarge_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerLarge_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerLarge_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerLarge_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerLarge_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerLarge_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerLarge_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerTop_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerTop_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerTop_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerTop_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerTop_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerTop_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerTop_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_cornerTop_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_corner_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_corner_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_corner_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_corner_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_corner_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_corner_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_corner_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_corner_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_diagonal_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_diagonal_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_diagonal_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_diagonal_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_diagonal_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_diagonal_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_diagonal_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_diagonal_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_halfCornerInner_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_halfCornerInner_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_halfCornerInner_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_halfCornerInner_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_halfCornerInner_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_halfCornerInner_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_halfCornerInner_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_halfCornerInner_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_halfCorner_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_halfCorner_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_halfCorner_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_halfCorner_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_halfCorner_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_halfCorner_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_halfCorner_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_halfCorner_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_half_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_half_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_half_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_half_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_half_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_half_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_half_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_half_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_large_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_large_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_large_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_large_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_large_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_large_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_large_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_large_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stepsCornerInner_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stepsCornerInner_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stepsCornerInner_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stepsCornerInner_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stepsCornerInner_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stepsCornerInner_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stepsCornerInner_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stepsCornerInner_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stepsCorner_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stepsCorner_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stepsCorner_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stepsCorner_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stepsCorner_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stepsCorner_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stepsCorner_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stepsCorner_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_steps_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_steps_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_steps_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_steps_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_steps_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_steps_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_steps_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_steps_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_topDiagonal_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_topDiagonal_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_topDiagonal_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_topDiagonal_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_topDiagonal_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_topDiagonal_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_topDiagonal_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_topDiagonal_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_top_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_top_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_top_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_top_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_top_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_top_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_top_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_top_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_waterfallTop_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_waterfallTop_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_waterfallTop_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_waterfallTop_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_waterfallTop_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_waterfallTop_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_waterfallTop_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_waterfallTop_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_waterfall_rock_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_waterfall_rock_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_waterfall_rock_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_waterfall_rock_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_waterfall_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_waterfall_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_waterfall_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/cliff_waterfall_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crop_carrot_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crop_carrot_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crop_carrot_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crop_carrot_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crop_melon_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crop_melon_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crop_melon_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crop_melon_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crop_pumpkin_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crop_pumpkin_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crop_pumpkin_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crop_pumpkin_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crop_turnip_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crop_turnip_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crop_turnip_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crop_turnip_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_bambooStageA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_bambooStageA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_bambooStageA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_bambooStageA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_bambooStageB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_bambooStageB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_bambooStageB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_bambooStageB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_cornStageA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_cornStageA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_cornStageA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_cornStageA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_cornStageB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_cornStageB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_cornStageB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_cornStageB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_cornStageC_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_cornStageC_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_cornStageC_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_cornStageC_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_cornStageD_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_cornStageD_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_cornStageD_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_cornStageD_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtDoubleRowCorner_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtDoubleRowCorner_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtDoubleRowCorner_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtDoubleRowCorner_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtDoubleRowEnd_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtDoubleRowEnd_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtDoubleRowEnd_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtDoubleRowEnd_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtDoubleRow_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtDoubleRow_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtDoubleRow_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtDoubleRow_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtRowCorner_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtRowCorner_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtRowCorner_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtRowCorner_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtRowEnd_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtRowEnd_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtRowEnd_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtRowEnd_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtRow_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtRow_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtRow_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtRow_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtSingle_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtSingle_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtSingle_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_dirtSingle_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_leafsStageA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_leafsStageA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_leafsStageA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_leafsStageA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_leafsStageB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_leafsStageB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_leafsStageB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_leafsStageB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_wheatStageA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_wheatStageA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_wheatStageA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_wheatStageA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_wheatStageB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_wheatStageB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_wheatStageB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/crops_wheatStageB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_bendCenter_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_bendCenter_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_bendCenter_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_bendCenter_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_bend_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_bend_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_bend_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_bend_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_corner_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_corner_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_corner_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_corner_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_gate_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_gate_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_gate_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_gate_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_planksDouble_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_planksDouble_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_planksDouble_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_planksDouble_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_planks_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_planks_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_planks_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_planks_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleCenter_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleCenter_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleCenter_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleCenter_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleDiagonalCenter_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleDiagonalCenter_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleDiagonalCenter_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleDiagonalCenter_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleDiagonal_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleDiagonal_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleDiagonal_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleDiagonal_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleHigh_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleHigh_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleHigh_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleHigh_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleLow_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleLow_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleLow_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simpleLow_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simple_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simple_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simple_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/fence_simple_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_purpleA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_purpleA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_purpleA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_purpleA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_purpleB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_purpleB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_purpleB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_purpleB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_purpleC_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_purpleC_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_purpleC_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_purpleC_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_redA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_redA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_redA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_redA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_redB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_redB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_redB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_redB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_redC_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_redC_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_redC_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_redC_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_yellowA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_yellowA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_yellowA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_yellowA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_yellowB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_yellowB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_yellowB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_yellowB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_yellowC_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_yellowC_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_yellowC_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/flower_yellowC_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/grass_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/grass_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/grass_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/grass_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/grass_large_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/grass_large_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/grass_large_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/grass_large_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/grass_leafsLarge_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/grass_leafsLarge_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/grass_leafsLarge_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/grass_leafsLarge_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/grass_leafs_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/grass_leafs_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/grass_leafs_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/grass_leafs_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_grass_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_grass_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_grass_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_grass_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathBendBank_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathBendBank_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathBendBank_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathBendBank_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathBend_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathBend_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathBend_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathBend_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathCornerSmall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathCornerSmall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathCornerSmall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathCornerSmall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathCorner_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathCorner_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathCorner_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathCorner_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathCross_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathCross_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathCross_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathCross_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathEndClosed_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathEndClosed_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathEndClosed_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathEndClosed_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathEnd_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathEnd_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathEnd_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathEnd_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathOpen_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathOpen_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathOpen_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathOpen_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathRocks_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathRocks_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathRocks_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathRocks_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathSideOpen_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathSideOpen_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathSideOpen_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathSideOpen_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathSide_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathSide_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathSide_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathSide_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathSplit_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathSplit_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathSplit_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathSplit_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathStraight_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathStraight_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathStraight_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathStraight_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathTile_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathTile_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathTile_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_pathTile_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverBendBank_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverBendBank_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverBendBank_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverBendBank_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverBend_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverBend_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverBend_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverBend_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverCornerSmall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverCornerSmall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverCornerSmall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverCornerSmall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverCorner_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverCorner_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverCorner_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverCorner_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverCross_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverCross_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverCross_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverCross_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverEndClosed_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverEndClosed_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverEndClosed_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverEndClosed_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverEnd_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverEnd_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverEnd_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverEnd_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverOpen_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverOpen_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverOpen_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverOpen_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverRocks_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverRocks_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverRocks_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverRocks_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverSideOpen_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverSideOpen_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverSideOpen_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverSideOpen_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverSide_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverSide_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverSide_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverSide_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverSplit_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverSplit_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverSplit_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverSplit_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverStraight_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverStraight_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverStraight_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverStraight_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverTile_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverTile_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverTile_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/ground_riverTile_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/hanging_moss_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/hanging_moss_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/hanging_moss_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/hanging_moss_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/lily_large_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/lily_large_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/lily_large_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/lily_large_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/lily_small_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/lily_small_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/lily_small_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/lily_small_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/log_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/log_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/log_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/log_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/log_large_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/log_large_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/log_large_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/log_large_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/log_stackLarge_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/log_stackLarge_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/log_stackLarge_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/log_stackLarge_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/log_stack_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/log_stack_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/log_stack_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/log_stack_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_redGroup_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_redGroup_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_redGroup_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_redGroup_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_redTall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_redTall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_redTall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_redTall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_red_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_red_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_red_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_red_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_tanGroup_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_tanGroup_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_tanGroup_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_tanGroup_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_tanTall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_tanTall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_tanTall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_tanTall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_tan_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_tan_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_tan_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/mushroom_tan_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_stoneCircle_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_stoneCircle_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_stoneCircle_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_stoneCircle_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_stoneCorner_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_stoneCorner_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_stoneCorner_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_stoneCorner_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_stoneEnd_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_stoneEnd_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_stoneEnd_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_stoneEnd_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_woodCorner_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_woodCorner_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_woodCorner_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_woodCorner_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_woodEnd_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_woodEnd_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_woodEnd_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_woodEnd_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_wood_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_wood_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_wood_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/path_wood_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushDetailed_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushDetailed_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushDetailed_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushDetailed_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushLargeTriangle_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushLargeTriangle_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushLargeTriangle_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushLargeTriangle_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushLarge_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushLarge_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushLarge_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushLarge_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushSmall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushSmall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushSmall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushSmall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushTriangle_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushTriangle_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushTriangle_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bushTriangle_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bush_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bush_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bush_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_bush_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_flatShort_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_flatShort_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_flatShort_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_flatShort_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_flatTall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_flatTall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_flatTall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/plant_flatTall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/platform_beach_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/platform_beach_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/platform_beach_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/platform_beach_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/platform_grass_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/platform_grass_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/platform_grass_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/platform_grass_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/platform_stone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/platform_stone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/platform_stone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/platform_stone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/pot_large_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/pot_large_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/pot_large_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/pot_large_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/pot_small_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/pot_small_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/pot_small_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/pot_small_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeC_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeC_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeC_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeC_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeD_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeD_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeD_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeD_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeE_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeE_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeE_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeE_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeF_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeF_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeF_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_largeF_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallC_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallC_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallC_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallC_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallD_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallD_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallD_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallD_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallE_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallE_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallE_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallE_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallF_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallF_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallF_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallF_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallFlatA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallFlatA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallFlatA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallFlatA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallFlatB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallFlatB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallFlatB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallFlatB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallFlatC_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallFlatC_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallFlatC_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallFlatC_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallG_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallG_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallG_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallG_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallH_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallH_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallH_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallH_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallI_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallI_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallI_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallI_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallTopA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallTopA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallTopA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallTopA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallTopB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallTopB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallTopB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_smallTopB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallC_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallC_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallC_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallC_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallD_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallD_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallD_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallD_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallE_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallE_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallE_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallE_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallF_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallF_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallF_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallF_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallG_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallG_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallG_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallG_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallH_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallH_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallH_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallH_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallI_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallI_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallI_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallI_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallJ_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallJ_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallJ_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/rock_tallJ_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/sign_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/sign_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/sign_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/sign_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_block_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_block_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_block_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_block_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_columnDamaged_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_columnDamaged_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_columnDamaged_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_columnDamaged_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_column_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_column_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_column_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_column_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_head_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_head_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_head_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_head_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_obelisk_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_obelisk_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_obelisk_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_obelisk_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_ring_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_ring_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_ring_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/statue_ring_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeC_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeC_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeC_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeC_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeD_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeD_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeD_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeD_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeE_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeE_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeE_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeE_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeF_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeF_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeF_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_largeF_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallC_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallC_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallC_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallC_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallD_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallD_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallD_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallD_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallE_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallE_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallE_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallE_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallF_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallF_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallF_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallF_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallFlatA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallFlatA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallFlatA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallFlatA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallFlatB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallFlatB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallFlatB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallFlatB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallFlatC_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallFlatC_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallFlatC_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallFlatC_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallG_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallG_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallG_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallG_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallH_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallH_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallH_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallH_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallI_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallI_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallI_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallI_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallTopA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallTopA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallTopA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallTopA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallTopB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallTopB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallTopB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_smallTopB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallC_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallC_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallC_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallC_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallD_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallD_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallD_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallD_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallE_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallE_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallE_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallE_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallF_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallF_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallF_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallF_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallG_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallG_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallG_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallG_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallH_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallH_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallH_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallH_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallI_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallI_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallI_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallI_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallJ_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallJ_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallJ_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stone_tallJ_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_oldTall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_oldTall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_oldTall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_oldTall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_old_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_old_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_old_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_old_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_roundDetailed_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_roundDetailed_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_roundDetailed_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_roundDetailed_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_round_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_round_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_round_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_round_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_squareDetailedWide_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_squareDetailedWide_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_squareDetailedWide_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_squareDetailedWide_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_squareDetailed_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_squareDetailed_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_squareDetailed_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_squareDetailed_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_square_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_square_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_square_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/stump_square_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tent_detailedClosed_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tent_detailedClosed_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tent_detailedClosed_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tent_detailedClosed_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tent_detailedOpen_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tent_detailedOpen_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tent_detailedOpen_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tent_detailedOpen_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tent_smallClosed_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tent_smallClosed_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tent_smallClosed_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tent_smallClosed_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tent_smallOpen_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tent_smallOpen_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tent_smallOpen_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tent_smallOpen_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_blocks_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_blocks_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_blocks_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_blocks_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_blocks_dark_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_blocks_dark_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_blocks_dark_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_blocks_dark_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_blocks_fall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_blocks_fall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_blocks_fall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_blocks_fall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_cone_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_cone_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_cone_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_cone_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_cone_dark_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_cone_dark_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_cone_dark_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_cone_dark_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_cone_fall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_cone_fall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_cone_fall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_cone_fall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_default_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_default_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_default_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_default_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_default_dark_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_default_dark_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_default_dark_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_default_dark_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_default_fall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_default_fall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_default_fall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_default_fall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_detailed_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_detailed_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_detailed_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_detailed_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_detailed_dark_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_detailed_dark_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_detailed_dark_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_detailed_dark_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_detailed_fall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_detailed_fall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_detailed_fall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_detailed_fall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_fat_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_fat_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_fat_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_fat_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_fat_darkh_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_fat_darkh_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_fat_darkh_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_fat_darkh_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_fat_fall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_fat_fall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_fat_fall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_fat_fall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_oak_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_oak_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_oak_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_oak_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_oak_dark_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_oak_dark_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_oak_dark_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_oak_dark_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_oak_fall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_oak_fall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_oak_fall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_oak_fall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmBend_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmBend_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmBend_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmBend_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmDetailedShort_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmDetailedShort_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmDetailedShort_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmDetailedShort_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmDetailedTall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmDetailedTall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmDetailedTall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmDetailedTall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmShort_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmShort_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmShort_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmShort_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmTall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmTall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmTall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palmTall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palm_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palm_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palm_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_palm_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineDefaultA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineDefaultA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineDefaultA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineDefaultA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineDefaultB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineDefaultB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineDefaultB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineDefaultB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineGroundA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineGroundA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineGroundA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineGroundA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineGroundB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineGroundB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineGroundB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineGroundB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundC_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundC_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundC_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundC_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundD_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundD_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundD_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundD_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundE_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundE_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundE_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundE_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundF_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundF_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundF_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineRoundF_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineSmallA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineSmallA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineSmallA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineSmallA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineSmallB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineSmallB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineSmallB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineSmallB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineSmallC_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineSmallC_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineSmallC_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineSmallC_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineSmallD_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineSmallD_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineSmallD_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineSmallD_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallA_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallA_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallA_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallA_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallA_detailed_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallA_detailed_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallA_detailed_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallA_detailed_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallB_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallB_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallB_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallB_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallB_detailed_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallB_detailed_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallB_detailed_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallB_detailed_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallC_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallC_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallC_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallC_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallC_detailed_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallC_detailed_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallC_detailed_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallC_detailed_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallD_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallD_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallD_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallD_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallD_detailed_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallD_detailed_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallD_detailed_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_pineTallD_detailed_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_plateau_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_plateau_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_plateau_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_plateau_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_plateau_dark_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_plateau_dark_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_plateau_dark_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_plateau_dark_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_plateau_fall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_plateau_fall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_plateau_fall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_plateau_fall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_simple_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_simple_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_simple_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_simple_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_simple_dark_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_simple_dark_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_simple_dark_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_simple_dark_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_simple_fall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_simple_fall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_simple_fall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_simple_fall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_small_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_small_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_small_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_small_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_small_dark_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_small_dark_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_small_dark_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_small_dark_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_small_fall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_small_fall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_small_fall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_small_fall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_tall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_tall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_tall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_tall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_tall_dark_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_tall_dark_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_tall_dark_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_tall_dark_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_tall_fall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_tall_fall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_tall_fall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_tall_fall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_thin_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_thin_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_thin_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_thin_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_thin_dark_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_thin_dark_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_thin_dark_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_thin_dark_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_thin_fall_NE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_thin_fall_NW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_thin_fall_SE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Isometric/tree_thin_fall_SW.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Kenney.url`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/bed.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/bed_floor.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/bridge_center_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/bridge_center_stoneRound.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/bridge_center_wood.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/bridge_center_woodRound.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/bridge_side_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/bridge_side_stoneRound.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/bridge_side_wood.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/bridge_side_woodRound.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/bridge_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/bridge_stoneNarrow.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/bridge_stoneRound.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/bridge_stoneRoundNarrow.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/bridge_wood.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/bridge_woodNarrow.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/bridge_woodRound.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/bridge_woodRoundNarrow.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cactus_short.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cactus_tall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/campfire_bricks.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/campfire_logs.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/campfire_planks.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/campfire_stones.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/canoe.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/canoe_paddle.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_blockCave_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_blockCave_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_blockDiagonal_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_blockDiagonal_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_blockHalf_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_blockHalf_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_blockQuarter_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_blockQuarter_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_blockSlopeHalfWalls_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_blockSlopeHalfWalls_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_blockSlopeWalls_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_blockSlopeWalls_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_blockSlope_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_blockSlope_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_block_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_block_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_cave_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_cave_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_cornerInnerLarge_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_cornerInnerLarge_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_cornerInnerTop_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_cornerInnerTop_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_cornerInner_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_cornerInner_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_cornerLarge_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_cornerLarge_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_cornerTop_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_cornerTop_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_corner_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_corner_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_diagonal_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_diagonal_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_halfCornerInner_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_halfCornerInner_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_halfCorner_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_halfCorner_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_half_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_half_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_large_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_large_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_stepsCornerInner_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_stepsCornerInner_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_stepsCorner_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_stepsCorner_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_steps_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_steps_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_topDiagonal_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_topDiagonal_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_top_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_top_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_waterfallTop_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_waterfallTop_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_waterfall_rock.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/cliff_waterfall_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crop_carrot.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crop_melon.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crop_pumpkin.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crop_turnip.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crops_bambooStageA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crops_bambooStageB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crops_cornStageA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crops_cornStageB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crops_cornStageC.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crops_cornStageD.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crops_dirtDoubleRow.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crops_dirtDoubleRowCorner.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crops_dirtDoubleRowEnd.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crops_dirtRow.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crops_dirtRowCorner.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crops_dirtRowEnd.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crops_dirtSingle.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crops_leafsStageA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crops_leafsStageB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crops_wheatStageA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/crops_wheatStageB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/fence_bend.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/fence_bendCenter.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/fence_corner.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/fence_gate.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/fence_planks.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/fence_planksDouble.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/fence_simple.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/fence_simpleCenter.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/fence_simpleDiagonal.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/fence_simpleDiagonalCenter.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/fence_simpleHigh.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/fence_simpleLow.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/flower_purpleA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/flower_purpleB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/flower_purpleC.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/flower_redA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/flower_redB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/flower_redC.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/flower_yellowA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/flower_yellowB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/flower_yellowC.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/grass.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/grass_large.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/grass_leafs.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/grass_leafsLarge.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_grass.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_pathBend.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_pathBendBank.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_pathCorner.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_pathCornerSmall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_pathCross.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_pathEnd.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_pathEndClosed.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_pathOpen.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_pathRocks.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_pathSide.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_pathSideOpen.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_pathSplit.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_pathStraight.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_pathTile.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_riverBend.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_riverBendBank.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_riverCorner.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_riverCornerSmall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_riverCross.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_riverEnd.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_riverEndClosed.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_riverOpen.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_riverRocks.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_riverSide.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_riverSideOpen.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_riverSplit.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_riverStraight.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/ground_riverTile.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/hanging_moss.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/lily_large.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/lily_small.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/log.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/log_large.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/log_stack.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/log_stackLarge.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/mushroom_red.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/mushroom_redGroup.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/mushroom_redTall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/mushroom_tan.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/mushroom_tanGroup.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/mushroom_tanTall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/path_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/path_stoneCircle.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/path_stoneCorner.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/path_stoneEnd.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/path_wood.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/path_woodCorner.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/path_woodEnd.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/plant_bush.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/plant_bushDetailed.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/plant_bushLarge.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/plant_bushLargeTriangle.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/plant_bushSmall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/plant_bushTriangle.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/plant_flatShort.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/plant_flatTall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/platform_beach.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/platform_grass.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/platform_stone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/pot_large.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/pot_small.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_largeA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_largeB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_largeC.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_largeD.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_largeE.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_largeF.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_smallA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_smallB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_smallC.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_smallD.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_smallE.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_smallF.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_smallFlatA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_smallFlatB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_smallFlatC.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_smallG.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_smallH.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_smallI.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_smallTopA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_smallTopB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_tallA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_tallB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_tallC.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_tallD.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_tallE.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_tallF.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_tallG.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_tallH.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_tallI.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/rock_tallJ.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/sign.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/statue_block.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/statue_column.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/statue_columnDamaged.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/statue_head.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/statue_obelisk.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/statue_ring.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_largeA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_largeB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_largeC.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_largeD.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_largeE.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_largeF.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_smallA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_smallB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_smallC.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_smallD.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_smallE.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_smallF.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_smallFlatA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_smallFlatB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_smallFlatC.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_smallG.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_smallH.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_smallI.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_smallTopA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_smallTopB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_tallA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_tallB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_tallC.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_tallD.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_tallE.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_tallF.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_tallG.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_tallH.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_tallI.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stone_tallJ.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stump_old.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stump_oldTall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stump_round.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stump_roundDetailed.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stump_square.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stump_squareDetailed.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/stump_squareDetailedWide.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tent_detailedClosed.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tent_detailedOpen.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tent_smallClosed.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tent_smallOpen.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_blocks.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_blocks_dark.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_blocks_fall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_cone.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_cone_dark.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_cone_fall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_default.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_default_dark.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_default_fall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_detailed.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_detailed_dark.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_detailed_fall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_fat.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_fat_darkh.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_fat_fall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_oak.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_oak_dark.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_oak_fall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_palm.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_palmBend.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_palmDetailedShort.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_palmDetailedTall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_palmShort.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_palmTall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineDefaultA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineDefaultB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineGroundA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineGroundB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineRoundA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineRoundB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineRoundC.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineRoundD.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineRoundE.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineRoundF.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineSmallA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineSmallB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineSmallC.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineSmallD.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineTallA.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineTallA_detailed.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineTallB.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineTallB_detailed.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineTallC.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineTallC_detailed.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineTallD.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_pineTallD_detailed.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_plateau.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_plateau_dark.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_plateau_fall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_simple.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_simple_dark.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_simple_fall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_small.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_small_dark.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_small_fall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_tall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_tall_dark.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_tall_fall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_thin.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_thin_dark.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/DAE format/tree_thin_fall.dae`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/bed.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/bed_floor.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/bridge_center_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/bridge_center_stoneRound.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/bridge_center_wood.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/bridge_center_woodRound.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/bridge_side_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/bridge_side_stoneRound.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/bridge_side_wood.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/bridge_side_woodRound.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/bridge_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/bridge_stoneNarrow.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/bridge_stoneRound.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/bridge_stoneRoundNarrow.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/bridge_wood.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/bridge_woodNarrow.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/bridge_woodRound.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/bridge_woodRoundNarrow.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cactus_short.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cactus_tall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/campfire_bricks.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/campfire_logs.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/campfire_planks.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/campfire_stones.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/canoe.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/canoe_paddle.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_blockCave_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_blockCave_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_blockDiagonal_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_blockDiagonal_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_blockHalf_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_blockHalf_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_blockQuarter_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_blockQuarter_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_blockSlopeHalfWalls_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_blockSlopeHalfWalls_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_blockSlopeWalls_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_blockSlopeWalls_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_blockSlope_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_blockSlope_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_block_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_block_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_cave_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_cave_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_cornerInnerLarge_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_cornerInnerLarge_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_cornerInnerTop_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_cornerInnerTop_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_cornerInner_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_cornerInner_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_cornerLarge_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_cornerLarge_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_cornerTop_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_cornerTop_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_corner_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_corner_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_diagonal_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_diagonal_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_halfCornerInner_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_halfCornerInner_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_halfCorner_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_halfCorner_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_half_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_half_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_large_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_large_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_stepsCornerInner_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_stepsCornerInner_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_stepsCorner_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_stepsCorner_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_steps_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_steps_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_topDiagonal_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_topDiagonal_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_top_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_top_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_waterfallTop_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_waterfallTop_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_waterfall_rock.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/cliff_waterfall_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crop_carrot.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crop_melon.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crop_pumpkin.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crop_turnip.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crops_bambooStageA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crops_bambooStageB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crops_cornStageA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crops_cornStageB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crops_cornStageC.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crops_cornStageD.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crops_dirtDoubleRow.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crops_dirtDoubleRowCorner.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crops_dirtDoubleRowEnd.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crops_dirtRow.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crops_dirtRowCorner.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crops_dirtRowEnd.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crops_dirtSingle.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crops_leafsStageA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crops_leafsStageB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crops_wheatStageA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/crops_wheatStageB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/fence_bend.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/fence_bendCenter.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/fence_corner.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/fence_gate.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/fence_planks.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/fence_planksDouble.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/fence_simple.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/fence_simpleCenter.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/fence_simpleDiagonal.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/fence_simpleDiagonalCenter.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/fence_simpleHigh.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/fence_simpleLow.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/flower_purpleA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/flower_purpleB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/flower_purpleC.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/flower_redA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/flower_redB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/flower_redC.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/flower_yellowA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/flower_yellowB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/flower_yellowC.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/grass.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/grass_large.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/grass_leafs.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/grass_leafsLarge.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_grass.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_pathBend.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_pathBendBank.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_pathCorner.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_pathCornerSmall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_pathCross.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_pathEnd.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_pathEndClosed.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_pathOpen.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_pathRocks.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_pathSide.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_pathSideOpen.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_pathSplit.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_pathStraight.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_pathTile.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_riverBend.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_riverBendBank.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_riverCorner.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_riverCornerSmall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_riverCross.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_riverEnd.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_riverEndClosed.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_riverOpen.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_riverRocks.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_riverSide.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_riverSideOpen.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_riverSplit.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_riverStraight.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/ground_riverTile.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/hanging_moss.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/lily_large.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/lily_small.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/log.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/log_large.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/log_stack.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/log_stackLarge.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/mushroom_red.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/mushroom_redGroup.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/mushroom_redTall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/mushroom_tan.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/mushroom_tanGroup.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/mushroom_tanTall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/path_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/path_stoneCircle.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/path_stoneCorner.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/path_stoneEnd.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/path_wood.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/path_woodCorner.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/path_woodEnd.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/plant_bush.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/plant_bushDetailed.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/plant_bushLarge.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/plant_bushLargeTriangle.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/plant_bushSmall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/plant_bushTriangle.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/plant_flatShort.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/plant_flatTall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/platform_beach.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/platform_grass.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/platform_stone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/pot_large.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/pot_small.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_largeA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_largeB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_largeC.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_largeD.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_largeE.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_largeF.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_smallA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_smallB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_smallC.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_smallD.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_smallE.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_smallF.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_smallFlatA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_smallFlatB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_smallFlatC.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_smallG.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_smallH.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_smallI.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_smallTopA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_smallTopB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_tallA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_tallB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_tallC.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_tallD.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_tallE.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_tallF.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_tallG.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_tallH.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_tallI.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/rock_tallJ.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/sign.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/statue_block.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/statue_column.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/statue_columnDamaged.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/statue_head.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/statue_obelisk.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/statue_ring.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_largeA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_largeB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_largeC.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_largeD.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_largeE.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_largeF.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_smallA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_smallB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_smallC.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_smallD.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_smallE.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_smallF.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_smallFlatA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_smallFlatB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_smallFlatC.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_smallG.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_smallH.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_smallI.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_smallTopA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_smallTopB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_tallA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_tallB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_tallC.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_tallD.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_tallE.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_tallF.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_tallG.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_tallH.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_tallI.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stone_tallJ.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stump_old.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stump_oldTall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stump_round.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stump_roundDetailed.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stump_square.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stump_squareDetailed.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/stump_squareDetailedWide.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tent_detailedClosed.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tent_detailedOpen.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tent_smallClosed.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tent_smallOpen.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_blocks.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_blocks_dark.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_blocks_fall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_cone.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_cone_dark.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_cone_fall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_default.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_default_dark.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_default_fall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_detailed.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_detailed_dark.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_detailed_fall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_fat.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_fat_darkh.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_fat_fall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_oak.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_oak_dark.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_oak_fall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_palm.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_palmBend.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_palmDetailedShort.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_palmDetailedTall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_palmShort.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_palmTall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineDefaultA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineDefaultB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineGroundA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineGroundB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineRoundA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineRoundB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineRoundC.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineRoundD.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineRoundE.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineRoundF.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineSmallA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineSmallB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineSmallC.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineSmallD.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineTallA.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineTallA_detailed.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineTallB.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineTallB_detailed.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineTallC.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineTallC_detailed.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineTallD.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_pineTallD_detailed.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_plateau.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_plateau_dark.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_plateau_fall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_simple.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_simple_dark.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_simple_fall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_small.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_small_dark.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_small_fall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_tall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_tall_dark.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_tall_fall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_thin.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_thin_dark.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/FBX format/tree_thin_fall.fbx`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bed.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bed.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bed_floor.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bed_floor.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_center_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_center_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_center_stoneRound.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_center_stoneRound.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_center_wood.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_center_wood.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_center_woodRound.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_center_woodRound.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_side_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_side_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_side_stoneRound.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_side_stoneRound.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_side_wood.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_side_wood.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_side_woodRound.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_side_woodRound.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_stoneNarrow.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_stoneNarrow.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_stoneRound.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_stoneRound.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_stoneRoundNarrow.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_stoneRoundNarrow.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_wood.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_wood.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_woodNarrow.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_woodNarrow.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_woodRound.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_woodRound.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_woodRoundNarrow.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/bridge_woodRoundNarrow.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cactus_short.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cactus_short.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cactus_tall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cactus_tall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/campfire_bricks.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/campfire_bricks.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/campfire_logs.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/campfire_logs.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/campfire_planks.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/campfire_planks.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/campfire_stones.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/campfire_stones.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/canoe.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/canoe.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/canoe_paddle.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/canoe_paddle.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockCave_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockCave_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockCave_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockCave_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockDiagonal_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockDiagonal_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockDiagonal_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockDiagonal_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockHalf_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockHalf_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockHalf_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockHalf_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockQuarter_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockQuarter_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockQuarter_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockQuarter_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockSlopeHalfWalls_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockSlopeHalfWalls_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockSlopeHalfWalls_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockSlopeHalfWalls_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockSlopeWalls_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockSlopeWalls_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockSlopeWalls_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockSlopeWalls_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockSlope_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockSlope_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockSlope_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_blockSlope_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_block_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_block_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_block_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_block_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cave_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cave_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cave_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cave_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerInnerLarge_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerInnerLarge_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerInnerLarge_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerInnerLarge_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerInnerTop_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerInnerTop_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerInnerTop_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerInnerTop_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerInner_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerInner_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerInner_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerInner_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerLarge_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerLarge_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerLarge_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerLarge_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerTop_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerTop_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerTop_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_cornerTop_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_corner_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_corner_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_corner_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_corner_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_diagonal_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_diagonal_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_diagonal_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_diagonal_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_halfCornerInner_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_halfCornerInner_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_halfCornerInner_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_halfCornerInner_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_halfCorner_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_halfCorner_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_halfCorner_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_halfCorner_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_half_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_half_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_half_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_half_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_large_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_large_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_large_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_large_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_stepsCornerInner_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_stepsCornerInner_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_stepsCornerInner_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_stepsCornerInner_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_stepsCorner_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_stepsCorner_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_stepsCorner_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_stepsCorner_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_steps_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_steps_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_steps_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_steps_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_topDiagonal_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_topDiagonal_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_topDiagonal_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_topDiagonal_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_top_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_top_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_top_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_top_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_waterfallTop_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_waterfallTop_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_waterfallTop_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_waterfallTop_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_waterfall_rock.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_waterfall_rock.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_waterfall_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/cliff_waterfall_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crop_carrot.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crop_carrot.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crop_melon.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crop_melon.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crop_pumpkin.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crop_pumpkin.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crop_turnip.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crop_turnip.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_bambooStageA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_bambooStageA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_bambooStageB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_bambooStageB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_cornStageA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_cornStageA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_cornStageB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_cornStageB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_cornStageC.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_cornStageC.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_cornStageD.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_cornStageD.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_dirtDoubleRow.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_dirtDoubleRow.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_dirtDoubleRowCorner.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_dirtDoubleRowCorner.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_dirtDoubleRowEnd.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_dirtDoubleRowEnd.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_dirtRow.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_dirtRow.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_dirtRowCorner.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_dirtRowCorner.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_dirtRowEnd.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_dirtRowEnd.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_dirtSingle.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_dirtSingle.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_leafsStageA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_leafsStageA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_leafsStageB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_leafsStageB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_wheatStageA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_wheatStageA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_wheatStageB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/crops_wheatStageB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_bend.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_bend.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_bendCenter.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_bendCenter.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_corner.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_corner.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_gate.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_gate.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_planks.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_planks.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_planksDouble.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_planksDouble.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_simple.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_simple.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_simpleCenter.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_simpleCenter.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_simpleDiagonal.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_simpleDiagonal.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_simpleDiagonalCenter.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_simpleDiagonalCenter.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_simpleHigh.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_simpleHigh.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_simpleLow.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/fence_simpleLow.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/flower_purpleA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/flower_purpleA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/flower_purpleB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/flower_purpleB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/flower_purpleC.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/flower_purpleC.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/flower_redA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/flower_redA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/flower_redB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/flower_redB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/flower_redC.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/flower_redC.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/flower_yellowA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/flower_yellowA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/flower_yellowB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/flower_yellowB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/flower_yellowC.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/flower_yellowC.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/grass.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/grass.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/grass_large.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/grass_large.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/grass_leafs.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/grass_leafs.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/grass_leafsLarge.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/grass_leafsLarge.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_grass.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_grass.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathBend.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathBend.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathBendBank.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathBendBank.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathCorner.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathCorner.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathCornerSmall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathCornerSmall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathCross.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathCross.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathEnd.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathEnd.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathEndClosed.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathEndClosed.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathOpen.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathOpen.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathRocks.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathRocks.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathSide.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathSide.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathSideOpen.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathSideOpen.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathSplit.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathSplit.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathStraight.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathStraight.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathTile.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_pathTile.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverBend.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverBend.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverBendBank.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverBendBank.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverCorner.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverCorner.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverCornerSmall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverCornerSmall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverCross.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverCross.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverEnd.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverEnd.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverEndClosed.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverEndClosed.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverOpen.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverOpen.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverRocks.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverRocks.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverSide.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverSide.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverSideOpen.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverSideOpen.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverSplit.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverSplit.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverStraight.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverStraight.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverTile.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/ground_riverTile.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/hanging_moss.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/hanging_moss.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/lily_large.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/lily_large.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/lily_small.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/lily_small.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/log.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/log.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/log_large.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/log_large.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/log_stack.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/log_stack.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/log_stackLarge.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/log_stackLarge.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/mushroom_red.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/mushroom_red.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/mushroom_redGroup.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/mushroom_redGroup.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/mushroom_redTall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/mushroom_redTall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/mushroom_tan.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/mushroom_tan.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/mushroom_tanGroup.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/mushroom_tanGroup.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/mushroom_tanTall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/mushroom_tanTall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/path_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/path_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/path_stoneCircle.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/path_stoneCircle.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/path_stoneCorner.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/path_stoneCorner.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/path_stoneEnd.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/path_stoneEnd.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/path_wood.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/path_wood.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/path_woodCorner.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/path_woodCorner.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/path_woodEnd.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/path_woodEnd.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/plant_bush.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/plant_bush.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/plant_bushDetailed.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/plant_bushDetailed.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/plant_bushLarge.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/plant_bushLarge.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/plant_bushLargeTriangle.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/plant_bushLargeTriangle.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/plant_bushSmall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/plant_bushSmall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/plant_bushTriangle.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/plant_bushTriangle.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/plant_flatShort.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/plant_flatShort.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/plant_flatTall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/plant_flatTall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/platform_beach.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/platform_beach.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/platform_grass.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/platform_grass.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/platform_stone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/platform_stone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/pot_large.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/pot_large.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/pot_small.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/pot_small.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_largeA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_largeA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_largeB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_largeB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_largeC.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_largeC.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_largeD.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_largeD.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_largeE.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_largeE.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_largeF.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_largeF.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallC.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallC.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallD.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallD.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallE.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallE.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallF.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallF.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallFlatA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallFlatA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallFlatB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallFlatB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallFlatC.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallFlatC.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallG.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallG.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallH.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallH.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallI.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallI.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallTopA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallTopA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallTopB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_smallTopB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallC.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallC.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallD.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallD.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallE.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallE.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallF.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallF.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallG.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallG.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallH.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallH.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallI.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallI.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallJ.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/rock_tallJ.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/sign.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/sign.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/statue_block.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/statue_block.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/statue_column.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/statue_column.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/statue_columnDamaged.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/statue_columnDamaged.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/statue_head.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/statue_head.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/statue_obelisk.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/statue_obelisk.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/statue_ring.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/statue_ring.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_largeA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_largeA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_largeB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_largeB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_largeC.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_largeC.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_largeD.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_largeD.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_largeE.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_largeE.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_largeF.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_largeF.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallC.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallC.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallD.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallD.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallE.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallE.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallF.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallF.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallFlatA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallFlatA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallFlatB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallFlatB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallFlatC.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallFlatC.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallG.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallG.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallH.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallH.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallI.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallI.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallTopA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallTopA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallTopB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_smallTopB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallC.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallC.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallD.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallD.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallE.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallE.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallF.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallF.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallG.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallG.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallH.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallH.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallI.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallI.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallJ.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stone_tallJ.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stump_old.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stump_old.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stump_oldTall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stump_oldTall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stump_round.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stump_round.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stump_roundDetailed.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stump_roundDetailed.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stump_square.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stump_square.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stump_squareDetailed.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stump_squareDetailed.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stump_squareDetailedWide.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/stump_squareDetailedWide.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tent_detailedClosed.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tent_detailedClosed.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tent_detailedOpen.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tent_detailedOpen.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tent_smallClosed.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tent_smallClosed.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tent_smallOpen.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tent_smallOpen.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_blocks.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_blocks.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_blocks_dark.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_blocks_dark.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_blocks_fall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_blocks_fall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_cone.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_cone.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_cone_dark.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_cone_dark.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_cone_fall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_cone_fall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_default.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_default.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_default_dark.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_default_dark.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_default_fall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_default_fall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_detailed.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_detailed.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_detailed_dark.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_detailed_dark.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_detailed_fall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_detailed_fall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_fat.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_fat.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_fat_darkh.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_fat_darkh.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_fat_fall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_fat_fall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_oak.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_oak.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_oak_dark.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_oak_dark.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_oak_fall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_oak_fall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_palm.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_palm.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_palmBend.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_palmBend.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_palmDetailedShort.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_palmDetailedShort.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_palmDetailedTall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_palmDetailedTall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_palmShort.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_palmShort.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_palmTall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_palmTall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineDefaultA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineDefaultA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineDefaultB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineDefaultB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineGroundA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineGroundA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineGroundB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineGroundB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineRoundA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineRoundA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineRoundB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineRoundB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineRoundC.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineRoundC.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineRoundD.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineRoundD.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineRoundE.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineRoundE.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineRoundF.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineRoundF.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineSmallA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineSmallA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineSmallB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineSmallB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineSmallC.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineSmallC.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineSmallD.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineSmallD.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineTallA.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineTallA.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineTallA_detailed.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineTallA_detailed.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineTallB.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineTallB.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineTallB_detailed.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineTallB_detailed.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineTallC.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineTallC.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineTallC_detailed.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineTallC_detailed.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineTallD.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineTallD.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineTallD_detailed.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_pineTallD_detailed.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_plateau.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_plateau.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_plateau_dark.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_plateau_dark.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_plateau_fall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_plateau_fall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_simple.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_simple.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_simple_dark.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_simple_dark.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_simple_fall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_simple_fall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_small.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_small.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_small_dark.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_small_dark.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_small_fall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_small_fall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_tall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_tall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_tall_dark.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_tall_dark.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_tall_fall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_tall_fall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_thin.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_thin.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_thin_dark.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_thin_dark.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_thin_fall.mtl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/OBJ format/tree_thin_fall.obj`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/bed.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/bed_floor.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/bridge_center_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/bridge_center_stoneRound.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/bridge_center_wood.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/bridge_center_woodRound.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/bridge_side_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/bridge_side_stoneRound.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/bridge_side_wood.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/bridge_side_woodRound.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/bridge_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/bridge_stoneNarrow.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/bridge_stoneRound.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/bridge_stoneRoundNarrow.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/bridge_wood.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/bridge_woodNarrow.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/bridge_woodRound.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/bridge_woodRoundNarrow.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cactus_short.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cactus_tall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/campfire_bricks.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/campfire_logs.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/campfire_planks.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/campfire_stones.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/canoe.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/canoe_paddle.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_blockCave_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_blockCave_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_blockDiagonal_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_blockDiagonal_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_blockHalf_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_blockHalf_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_blockQuarter_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_blockQuarter_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_blockSlopeHalfWalls_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_blockSlopeHalfWalls_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_blockSlopeWalls_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_blockSlopeWalls_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_blockSlope_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_blockSlope_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_block_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_block_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_cave_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_cave_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_cornerInnerLarge_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_cornerInnerLarge_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_cornerInnerTop_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_cornerInnerTop_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_cornerInner_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_cornerInner_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_cornerLarge_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_cornerLarge_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_cornerTop_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_cornerTop_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_corner_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_corner_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_diagonal_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_diagonal_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_halfCornerInner_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_halfCornerInner_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_halfCorner_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_halfCorner_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_half_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_half_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_large_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_large_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_stepsCornerInner_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_stepsCornerInner_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_stepsCorner_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_stepsCorner_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_steps_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_steps_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_topDiagonal_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_topDiagonal_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_top_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_top_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_waterfallTop_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_waterfallTop_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_waterfall_rock.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/cliff_waterfall_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crop_carrot.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crop_melon.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crop_pumpkin.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crop_turnip.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crops_bambooStageA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crops_bambooStageB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crops_cornStageA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crops_cornStageB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crops_cornStageC.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crops_cornStageD.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crops_dirtDoubleRow.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crops_dirtDoubleRowCorner.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crops_dirtDoubleRowEnd.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crops_dirtRow.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crops_dirtRowCorner.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crops_dirtRowEnd.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crops_dirtSingle.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crops_leafsStageA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crops_leafsStageB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crops_wheatStageA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/crops_wheatStageB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/fence_bend.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/fence_bendCenter.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/fence_corner.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/fence_gate.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/fence_planks.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/fence_planksDouble.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/fence_simple.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/fence_simpleCenter.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/fence_simpleDiagonal.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/fence_simpleDiagonalCenter.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/fence_simpleHigh.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/fence_simpleLow.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/flower_purpleA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/flower_purpleB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/flower_purpleC.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/flower_redA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/flower_redB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/flower_redC.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/flower_yellowA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/flower_yellowB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/flower_yellowC.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/grass.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/grass_large.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/grass_leafs.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/grass_leafsLarge.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_grass.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_pathBend.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_pathBendBank.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_pathCorner.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_pathCornerSmall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_pathCross.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_pathEnd.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_pathEndClosed.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_pathOpen.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_pathRocks.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_pathSide.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_pathSideOpen.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_pathSplit.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_pathStraight.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_pathTile.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_riverBend.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_riverBendBank.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_riverCorner.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_riverCornerSmall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_riverCross.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_riverEnd.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_riverEndClosed.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_riverOpen.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_riverRocks.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_riverSide.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_riverSideOpen.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_riverSplit.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_riverStraight.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/ground_riverTile.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/hanging_moss.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/lily_large.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/lily_small.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/log.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/log_large.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/log_stack.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/log_stackLarge.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/mushroom_red.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/mushroom_redGroup.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/mushroom_redTall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/mushroom_tan.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/mushroom_tanGroup.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/mushroom_tanTall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/path_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/path_stoneCircle.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/path_stoneCorner.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/path_stoneEnd.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/path_wood.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/path_woodCorner.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/path_woodEnd.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/plant_bush.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/plant_bushDetailed.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/plant_bushLarge.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/plant_bushLargeTriangle.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/plant_bushSmall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/plant_bushTriangle.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/plant_flatShort.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/plant_flatTall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/platform_beach.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/platform_grass.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/platform_stone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/pot_large.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/pot_small.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_largeA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_largeB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_largeC.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_largeD.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_largeE.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_largeF.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_smallA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_smallB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_smallC.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_smallD.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_smallE.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_smallF.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_smallFlatA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_smallFlatB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_smallFlatC.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_smallG.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_smallH.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_smallI.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_smallTopA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_smallTopB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_tallA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_tallB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_tallC.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_tallD.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_tallE.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_tallF.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_tallG.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_tallH.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_tallI.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/rock_tallJ.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/sign.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/statue_block.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/statue_column.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/statue_columnDamaged.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/statue_head.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/statue_obelisk.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/statue_ring.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_largeA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_largeB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_largeC.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_largeD.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_largeE.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_largeF.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_smallA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_smallB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_smallC.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_smallD.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_smallE.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_smallF.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_smallFlatA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_smallFlatB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_smallFlatC.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_smallG.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_smallH.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_smallI.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_smallTopA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_smallTopB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_tallA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_tallB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_tallC.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_tallD.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_tallE.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_tallF.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_tallG.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_tallH.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_tallI.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stone_tallJ.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stump_old.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stump_oldTall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stump_round.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stump_roundDetailed.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stump_square.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stump_squareDetailed.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/stump_squareDetailedWide.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tent_detailedClosed.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tent_detailedOpen.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tent_smallClosed.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tent_smallOpen.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_blocks.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_blocks_dark.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_blocks_fall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_cone.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_cone_dark.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_cone_fall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_default.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_default_dark.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_default_fall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_detailed.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_detailed_dark.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_detailed_fall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_fat.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_fat_darkh.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_fat_fall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_oak.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_oak_dark.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_oak_fall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_palm.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_palmBend.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_palmDetailedShort.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_palmDetailedTall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_palmShort.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_palmTall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineDefaultA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineDefaultB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineGroundA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineGroundB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineRoundA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineRoundB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineRoundC.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineRoundD.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineRoundE.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineRoundF.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineSmallA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineSmallB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineSmallC.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineSmallD.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineTallA.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineTallA_detailed.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineTallB.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineTallB_detailed.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineTallC.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineTallC_detailed.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineTallD.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_pineTallD_detailed.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_plateau.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_plateau_dark.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_plateau_fall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_simple.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_simple_dark.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_simple_fall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_small.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_small_dark.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_small_fall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_tall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_tall_dark.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_tall_fall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_thin.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_thin_dark.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Models/STL format/tree_thin_fall.stl`
+- `atlas/assets/free/packs/kenney/nature-kit/Patreon.url`
+- `atlas/assets/free/packs/kenney/nature-kit/Preview.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Sample.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/bed.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/bed_floor.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/bridge_center_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/bridge_center_stoneRound.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/bridge_center_wood.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/bridge_center_woodRound.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/bridge_side_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/bridge_side_stoneRound.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/bridge_side_wood.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/bridge_side_woodRound.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/bridge_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/bridge_stoneNarrow.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/bridge_stoneRound.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/bridge_stoneRoundNarrow.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/bridge_wood.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/bridge_woodNarrow.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/bridge_woodRound.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/bridge_woodRoundNarrow.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cactus_short.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cactus_tall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/campfire_bricks.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/campfire_logs.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/campfire_planks.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/campfire_stones.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/canoe.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/canoe_paddle.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_blockCave_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_blockCave_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_blockDiagonal_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_blockDiagonal_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_blockHalf_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_blockHalf_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_blockQuarter_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_blockQuarter_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_blockSlopeHalfWalls_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_blockSlopeHalfWalls_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_blockSlopeWalls_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_blockSlopeWalls_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_blockSlope_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_blockSlope_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_block_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_block_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_cave_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_cave_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_cornerInnerLarge_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_cornerInnerLarge_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_cornerInnerTop_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_cornerInnerTop_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_cornerInner_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_cornerInner_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_cornerLarge_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_cornerLarge_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_cornerTop_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_cornerTop_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_corner_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_corner_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_diagonal_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_diagonal_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_halfCornerInner_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_halfCornerInner_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_halfCorner_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_halfCorner_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_half_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_half_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_large_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_large_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_stepsCornerInner_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_stepsCornerInner_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_stepsCorner_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_stepsCorner_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_steps_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_steps_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_topDiagonal_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_topDiagonal_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_top_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_top_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_waterfallTop_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_waterfallTop_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_waterfall_rock.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/cliff_waterfall_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crop_carrot.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crop_melon.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crop_pumpkin.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crop_turnip.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crops_bambooStageA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crops_bambooStageB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crops_cornStageA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crops_cornStageB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crops_cornStageC.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crops_cornStageD.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crops_dirtDoubleRow.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crops_dirtDoubleRowCorner.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crops_dirtDoubleRowEnd.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crops_dirtRow.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crops_dirtRowCorner.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crops_dirtRowEnd.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crops_dirtSingle.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crops_leafsStageA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crops_leafsStageB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crops_wheatStageA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/crops_wheatStageB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/fence_bend.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/fence_bendCenter.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/fence_corner.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/fence_gate.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/fence_planks.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/fence_planksDouble.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/fence_simple.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/fence_simpleCenter.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/fence_simpleDiagonal.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/fence_simpleDiagonalCenter.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/fence_simpleHigh.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/fence_simpleLow.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/flower_purpleA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/flower_purpleB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/flower_purpleC.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/flower_redA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/flower_redB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/flower_redC.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/flower_yellowA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/flower_yellowB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/flower_yellowC.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/grass.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/grass_large.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/grass_leafs.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/grass_leafsLarge.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_pathBend.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_pathBendBank.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_pathCorner.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_pathCross.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_pathEnd.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_pathEndClosed.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_pathRocks.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_pathSideOpen.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_pathSplit.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_pathStraight.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_pathTile.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_riverBend.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_riverBendBank.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_riverCorner.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_riverCross.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_riverEnd.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_riverEndClosed.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_riverRocks.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_riverSideOpen.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_riverSplit.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_riverStraight.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/ground_riverTile.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/hanging_moss.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/lily_large.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/lily_small.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/log.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/log_large.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/log_stack.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/log_stackLarge.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/mushroom_red.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/mushroom_redGroup.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/mushroom_redTall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/mushroom_tan.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/mushroom_tanGroup.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/mushroom_tanTall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/path_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/path_stoneCircle.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/path_stoneCorner.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/path_stoneEnd.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/path_wood.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/path_woodCorner.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/path_woodEnd.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/plant_bush.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/plant_bushDetailed.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/plant_bushLarge.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/plant_bushLargeTriangle.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/plant_bushSmall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/plant_bushTriangle.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/plant_flatShort.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/plant_flatTall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/platform_beach.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/platform_grass.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/platform_stone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/pot_large.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/pot_small.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_largeA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_largeB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_largeC.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_largeD.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_largeE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_largeF.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_smallA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_smallB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_smallC.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_smallD.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_smallE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_smallF.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_smallFlatA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_smallFlatB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_smallFlatC.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_smallG.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_smallH.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_smallI.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_smallTopA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_smallTopB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_tallA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_tallB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_tallC.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_tallD.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_tallE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_tallF.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_tallG.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_tallH.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_tallI.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/rock_tallJ.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/sign.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/statue_block.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/statue_column.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/statue_columnDamaged.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/statue_head.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/statue_obelisk.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/statue_ring.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_largeA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_largeB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_largeC.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_largeD.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_largeE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_largeF.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_smallA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_smallB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_smallC.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_smallD.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_smallE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_smallF.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_smallFlatA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_smallFlatB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_smallFlatC.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_smallG.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_smallH.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_smallI.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_smallTopA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_smallTopB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_tallA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_tallB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_tallC.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_tallD.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_tallE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_tallF.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_tallG.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_tallH.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_tallI.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stone_tallJ.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stump_old.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stump_oldTall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stump_round.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stump_roundDetailed.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stump_square.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stump_squareDetailed.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/stump_squareDetailedWide.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tent_detailedClosed.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tent_detailedOpen.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tent_smallClosed.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tent_smallOpen.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_blocks.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_blocks_dark.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_blocks_fall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_cone.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_cone_dark.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_cone_fall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_default.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_default_dark.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_default_fall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_detailed.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_detailed_dark.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_detailed_fall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_fat.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_fat_darkh.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_fat_fall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_oak.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_oak_dark.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_oak_fall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_palm.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_palmBend.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_palmDetailedShort.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_palmDetailedTall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_palmShort.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_palmTall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineDefaultA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineDefaultB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineGroundA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineGroundB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineRoundA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineRoundB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineRoundC.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineRoundD.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineRoundE.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineRoundF.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineSmallA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineSmallB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineSmallC.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineSmallD.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineTallA.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineTallA_detailed.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineTallB.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineTallB_detailed.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineTallC.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineTallC_detailed.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineTallD.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_pineTallD_detailed.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_plateau.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_plateau_dark.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_plateau_fall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_simple.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_simple_dark.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_simple_fall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_small.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_small_dark.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_small_fall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_tall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_tall_dark.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_tall_fall.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_thin.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_thin_dark.png`
+- `atlas/assets/free/packs/kenney/nature-kit/Side/tree_thin_fall.png`
+- `atlas/benchmark/phase2/sources/Phase2_CandyTownhouseA.blend`
+- `atlas/benchmark/phase2/sources/Phase2_CandyTownhouseA_stats.json`
+- `atlas/benchmark/phase2/sources/Phase2_CandyTownhouseB.blend`
+- `atlas/benchmark/phase2/sources/Phase2_CandyTownhouseB_stats.json`
+- `atlas/benchmark/phase2/sources/Phase2_CandyTownhouseC.blend`
+- `atlas/benchmark/phase2/sources/Phase2_CandyTownhouseC_stats.json`
+- `atlas/benchmark/phase2/sources/Phase2_CandyTownhouseD.blend`
+- `atlas/benchmark/phase2/sources/Phase2_CandyTownhouseD_stats.json`
+- `atlas/src/bin/hill/cel.rs`
+- `atlas/src/bin/hill/districts.rs.inc`
+- `atlas/src/bin/hill/kenney.rs.inc`
+- `atlas/src/bin/hill/kingdoms.rs.inc`
+- `atlas/src/bin/hill/main.rs`
+- `atlas/src/bin/hill/world.rs`
+- `atlas/src/main.rs`
+
+### Modified files
+
+- `atlas/FIRESIDE-DUO.md`
+- `atlas/README.md`
+- `atlas/assets/characters/jay_marshall_v6.glb`
+- `atlas/assets/characters/sunghoon_gumball_v47.glb`
+- `atlas/web/app.js`
+- `atlas/web/index.html`
+- `atlas/web/qa/reports/current/phase2-audit.json`
+- `atlas/web/qa/reports/current/phase2-audit.md`
+- `atlas/web/qa/reports/current/phase3-audit.json`
+- `atlas/web/qa/reports/current/phase3-audit.md`
+- `atlas/web/qa/reports/current/phase4-audit.json`
+- `atlas/web/qa/reports/current/phase4-audit.md`
+- `atlas/web/qa/reports/current/traversal-audit.json`
+- `atlas/web/qa/reports/current/traversal-audit.md`
+- `atlas/web/qa/reports/current/world-audit.json`
+- `atlas/web/qa/reports/current/world-audit.md`
+- `atlas/web/stage-assets.mjs`
+
+## Repository directories
+
+- `atlas/web/` — Primary Three.js runtime (index.html, app.js entry, ES modules, staging script, QA).
+- `atlas/assets/` — Authoritative runtime asset sources; atlas/web/assets is generated by staging and ignored by Git.
+- `atlas/benchmark/` — Blender source files, authored models, generation scripts and validation.
+- `atlas/research/` — Research material, reference images and HDR sources.
+- `archive/character-production/` — Historical Flow and Blender character-production material recovered from 8acb58e.
+- `archive/bevy-prototype/` — Previous Bevy/Rust implementation, archived unchanged.
+- `visual-direction/` — Visual references and art direction.
+- `adventure-time-3d/` — Character and world reference material.
+- `comfy-tatami/` — Workflow and related production material.
+- `scripts/` — Repository maintenance scripts, including this inventory generator.
+- `atlas/qa-cleanup/` — Before/after cleanup screenshots (baseline 2d65f6f vs cleanup branch).
