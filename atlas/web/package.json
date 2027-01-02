@@ -1,1 +1,11 @@
-{ "name": "hill-web", "private": true, "type": "module", "dependencies": { "three": "0.180.0" } }
+{
+  "name": "hill-web",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-web.mjs"
+  }
+}
