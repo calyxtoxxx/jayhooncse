@@ -767,7 +767,7 @@ function buildCandy() {
 
   // --- carts, barrels, benches and street lanterns: deterministic clearance --
   const cartRecords = [];
-  for (let i = 0, tries = 0; i < 6 && tries < 80; tries++) {
+  for (let i = 0, tries = 0; i < 4 && tries < 80; tries++) {
     const a = R(0, Math.PI * 2), r = R(33, 76);
     const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
     const key = rng() > 0.55 ? 'cartHigh' : 'cart';
@@ -775,14 +775,14 @@ function buildCandy() {
     if (rec) { cartRecords.push(rec); i++; }
   }
   const barrelRecords = [];
-  for (let i = 0, tries = 0; i < 14 && tries < 180; tries++) {
+  for (let i = 0, tries = 0; i < 9 && tries < 180; tries++) {
     const a = R(0, Math.PI * 2), r = R(32, 85);
     const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
     const rec = placeProp('barrel', lx, lz, R(1.0, 1.35), R(0, Math.PI * 2), { clearance: 0.55, pathCheck: true });
     if (rec) { barrelRecords.push(rec); i++; }
   }
   const lanternRecords = [];
-  for (let i = 0, tries = 0; i < 12 && tries < 70; tries++) {
+  for (let i = 0, tries = 0; i < 8 && tries < 70; tries++) {
     const a = R(0, Math.PI * 2), r = R(80.5, 86);
     const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
     if (Math.abs(Math.atan2(Math.sin(a - Math.PI), Math.cos(a - Math.PI))) < 0.28) continue;
@@ -792,7 +792,7 @@ function buildCandy() {
     if (rec) { lanternRecords.push(rec); i++; }
   }
   const benchRecords = [];
-  for (let i = 0, tries = 0; i < 8 && tries < 110; tries++) {
+  for (let i = 0, tries = 0; i < 6 && tries < 110; tries++) {
     const a = R(0, Math.PI * 2), r = R(70, 85);
     const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
     const rec = placeProp('hollyBench', lx, lz, R(1.7, 2.0), -a + Math.PI / 2, { clearance: 0.8, pathCheck: true });
@@ -997,7 +997,9 @@ function buildCandy() {
   const ridgeKeys = ['Phase4_CandyRockCandyA', 'Phase4_CandyRockCandyB', 'Phase4_CandyRockCandyC'].filter((k) => MODELS[k]);
   const rockAngles = [3.52, 3.78, 4.03, 4.29, 4.54, 4.80, 5.04, 5.25, 3.65, 4.16, 4.66, 5.12];
   for (let i = 0; i < rockAngles.length; i++) {
-    const a = rockAngles[i] + R(-0.035, 0.035), rad = R(305, 395);
+    for (let attempt = 0; attempt < 8; attempt++) {
+    const a = rockAngles[i] + R(-0.035, 0.035) + (attempt ? R(-0.14, 0.14) : 0);
+    const rad = R(305, 395) + (attempt ? R(-24, 24) : 0);
     const lx = Math.cos(a) * rad, lz = Math.sin(a) * rad;
     const wx = c.x + lx, wz = c.z + lz;
     const ridgeKey = ridgeKeys.length ? ridgeKeys[i % ridgeKeys.length] : null;
@@ -1051,6 +1053,8 @@ function buildCandy() {
       rec.qa.ground = { contactKind: 'crag', contactPlaneY: baseBottom, gapMax: 0, penetrationMax: ts.max - baseBottom, relief: ts.relief, sampleCount: ts.count, allowedGap: .02, allowedPenetration: h * .55 };
     }
     rockRecords.push(rec);
+    break;
+    }
   }
   window.__candySummary = {
     houses: houseRecords.length, stalls: stallRecords.length,

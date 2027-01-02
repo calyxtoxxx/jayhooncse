@@ -361,7 +361,7 @@ function scatterGrass() {
     })
   );
 
-  const total = 96000;
+  const total = 66000;
   const per = Math.floor(total / mats.length);
   const m = new THREE.Matrix4();
   const q = new THREE.Quaternion();
@@ -448,7 +448,7 @@ function scatterGrass() {
     metalness: 0.0, envMapIntensity: 0.65, side: THREE.DoubleSide,
   });
   const flowerCols = [0xfff5dd, 0xe98ca4, 0xffd05d, 0xba97df, 0xf5b7c9, 0xf4edf8, 0xef9a62];
-  const flowerCount = 5200;
+  const flowerCount = 3600;
   const flowers = new THREE.InstancedMesh(fgeo, fm, flowerCount);
   flowers.castShadow = false; flowers.receiveShadow = false; flowers.frustumCulled = false;
   let fn = 0;

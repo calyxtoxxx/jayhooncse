@@ -123,7 +123,7 @@ function buildHorizon() {
 const life = { motes: null, birds: [], flame: null, fireLight: null, flames: null, smoke: null, fireOn: true };
 
 function buildLife() {
-  const n = 720;
+  const n = 480;
   const pos = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) {
     const a = rnd() * Math.PI * 2;
@@ -478,7 +478,7 @@ function dressWorld() {
 
   // --- Hill meadow props ------------------------------------------------------
   let flowerCount = 0, flowerTries = 0;
-  while (flowerCount < 42 && flowerTries++ < 800) {
+  while (flowerCount < 28 && flowerTries++ < 800) {
     const a = R(0, TAU), r = R(36, 218);
     const x = Math.cos(a) * r, z = Math.sin(a) * r;
     if (Math.hypot(x - WORLD.candy.x, z - WORLD.candy.z) < 240 || Math.hypot(x - WORLD.ice.x, z - WORLD.ice.z) < 245) continue;
@@ -487,7 +487,7 @@ function dressWorld() {
     if (rec) flowerCount++;
   }
   let mushCount = 0, mushTries = 0;
-  while (mushCount < 40 && mushTries++ < 900) {
+  while (mushCount < 28 && mushTries++ < 900) {
     const a = R(0, TAU), r = R(38, 205);
     const x = Math.cos(a) * r, z = Math.sin(a) * r;
     if (Math.hypot(x - WORLD.candy.x, z - WORLD.candy.z) < 235 || Math.hypot(x - WORLD.ice.x, z - WORLD.ice.z) < 240) continue;
@@ -495,7 +495,7 @@ function dressWorld() {
     if (rec) mushCount++;
   }
   let rockCount = 0, rockTries = 0;
-  while (rockCount < 24 && rockTries++ < 1400) {
+  while (rockCount < 16 && rockTries++ < 1400) {
     const a = R(0, TAU), r = R(62, 275);
     const x = Math.cos(a) * r, z = Math.sin(a) * r;
     if (Math.hypot(x - WORLD.candy.x, z - WORLD.candy.z) < 240 || Math.hypot(x - WORLD.ice.x, z - WORLD.ice.z) < 250) continue;
@@ -513,7 +513,7 @@ function dressWorld() {
   // --- Candy approach: canes, gingerbread, then the working market ----------
   const candyTrail = TRAILS[0];
   for (const side of [-1, 1]) {
-    for (let k = 0; k < 6; k++) {
+    for (let k = 0; k < 4; k++) {
       const pt = polylinePoint(candyTrail.points, 0.79 + k * 0.029);
       const off = (9.4 + (k % 2) * 0.65) * side;
       const wx = pt.x + pt.nx * off, wz = pt.z + pt.nz * off;
@@ -527,7 +527,7 @@ function dressWorld() {
       });
     }
   }
-  for (let i = 0, tries = 0; i < 12 && tries < 220; tries++) {
+  for (let i = 0, tries = 0; i < 8 && tries < 220; tries++) {
     const a = R(0, TAU), r = R(106, 152);
     const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
     const rec = tryGLB(i % 2 ? 'gingerMan' : 'gingerWoman', WORLD.candy.x + lx, WORLD.candy.z + lz, R(2.15, 2.75), -a + R(-0.2, 0.2), { clearance: 0.55 });
@@ -536,7 +536,7 @@ function dressWorld() {
 
   // --- Ice dressing: snow piles/snowmen on the flat shelf, then snow forest --
   let pileCount = 0, pileTries = 0;
-  while (pileCount < 20 && pileTries++ < 450) {
+  while (pileCount < 14 && pileTries++ < 450) {
     const a = R(0, TAU), r = R(96, 188);
     const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
     if (insideIceLake(lx, lz)) continue;
@@ -544,7 +544,7 @@ function dressWorld() {
     if (rec) pileCount++;
   }
   let snowmanCount = 0, snowmanTries = 0;
-  while (snowmanCount < 8 && snowmanTries++ < 300) {
+  while (snowmanCount < 6 && snowmanTries++ < 300) {
     const a = R(0, TAU), r = R(42, 92);
     const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
     if (insideIceLake(lx, lz)) continue;
@@ -635,7 +635,7 @@ function buildAmbientDressing() {
       let s = 0; for (let i = 0; i < tr.points.length - 1; i++) s += Math.hypot(tr.points[i + 1][0] - tr.points[i][0], tr.points[i + 1][1] - tr.points[i][1]); return s;
     })() : 1;
     let side = 1, n = 0;
-    for (let d = 34; d < len - 16; d += 42) {
+    for (let d = 34; d < len - 16; d += 60) {
       const t = d / len;
       const pt = polylinePoint(tr.points, t);
       side = -side;
@@ -825,7 +825,7 @@ function buildAmbientDressing() {
     const wingGeo = new THREE.PlaneGeometry(0.3, 0.25);
     wingGeo.rotateX(-Math.PI / 2);
     const palette = [0xffd27a, 0xf5a6c8, 0xf7efe0, 0x9ed7ff, 0xffb07a, 0xd6b3ff];
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 12; i++) {
       const a = R(0, TAU), r = R(20, 108);
       const bx = Math.cos(a) * r, bz = Math.sin(a) * r;
       // Stay over open meadow, not under the treehouse stairs or roof.
@@ -881,7 +881,7 @@ function buildAmbientDressing() {
 
   // --- 6. Campfire sparks rising and fading above the flames ---------------
   {
-    const n = 64, pos = new Float32Array(n * 3), data = [];
+    const n = 44, pos = new Float32Array(n * 3), data = [];
     for (let i = 0; i < n; i++) {
       data.push({ ph: R(0, 1), sp: R(0.14, 0.34), rx: R(-1.1, 1.1), rz: R(-1.1, 1.1), sway: R(0, TAU) });
       pos[i * 3] = FIRE_SITE.x; pos[i * 3 + 1] = FIRE_SITE.y + 1; pos[i * 3 + 2] = FIRE_SITE.z;
@@ -904,9 +904,9 @@ function buildAmbientDressing() {
     const floorAt = (lx, lz) => candyFloorLocal(lx, lz);
     const poleTop = 5.55;
     let pairs = 0;
-    for (let lx = -98; lx <= -43.5 && pairs < 7; lx += 4.4) {
+    for (let lx = -98; lx <= -43.5 && pairs < 5; lx += 4.4) {
       for (const sideOffset of [0, 0.8, -0.8]) {
-        if (pairs >= 7) break;
+        if (pairs >= 5) break;
         const lz = 4.9 + sideOffset;
         let ok = true;
         for (const s of [-1, 1]) {
@@ -981,7 +981,7 @@ function buildAmbientDressing() {
     const balloonCands = [[-96.0, 7.2], [-92.4, -7.0], [-86.4, 6.9], [-82.0, -7.1], [-73.0, 7.2], [-66.5, -7.0], [-58.6, 7.2], [-52.4, -7.0], [-48.0, 7.1]];
     let bi = 0;
     for (const [lx, lz] of balloonCands) {
-      if (bi >= 9) break;
+      if (bi >= 5) break;
       const wx = c.x + lx, wz = c.z + lz;
       if (!clearPlacement({ shape: 'circle', x: wx, z: wz, r: 0.42 }, { margin: 0.3, path: false, full: true }).ok) continue;
       const fy = floorAt(lx, lz), h = R(4.2, 5.3);
@@ -1001,7 +1001,7 @@ function buildAmbientDressing() {
   //        across the whole Ice shelf. ---------------------------------------
   {
     const p = WORLD.ice, baseY = terrainHeight(p.x, p.z);
-    const lakeX = p.x + 155, lakeZ = p.z - 92, n = 84, pos = new Float32Array(n * 3), data = [];
+    const lakeX = p.x + 155, lakeZ = p.z - 92, n = 56, pos = new Float32Array(n * 3), data = [];
     for (let i = 0; i < n; i++) {
       const a = R(0, TAU), r = R(8, 56);
       const x = lakeX + Math.cos(a) * r, z = lakeZ + Math.sin(a) * r;

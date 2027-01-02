@@ -1219,15 +1219,15 @@ function buildPhase2Grass() {
           const rockKeys = ['Phase3_GrassRockA', 'Phase3_GrassRockB'].filter((k) => MODELS[k]);
           const srng = mulberry32(0x5A3A9);
           if (reedKey) {
-            for (let k = 0; k < 24; k++) {
-              const a = (k / 24) * Math.PI * 2 + srng() * 0.16;
+            for (let k = 0; k < 16; k++) {
+              const a = (k / 16) * Math.PI * 2 + srng() * 0.16;
               if (Math.cos(a) * dockDirX + Math.sin(a) * dockDirZ > 0.72) continue;
               const rw = 0.94 + srng() * 0.16;
               swampDeco(reedKey, swampX + Math.cos(a) * rxS * rw, swampZ + Math.sin(a) * rzS * rw, 0.82 + srng() * 0.5, srng() * Math.PI * 2);
             }
           }
           if (lilyKey) {
-            for (let k = 0; k < 11; k++) {
+            for (let k = 0; k < 7; k++) {
               const a = srng() * Math.PI * 2, rr = 0.18 + srng() * 0.64;
               const lx = swampX + Math.cos(a) * rxS * rr, lz = swampZ + Math.sin(a) * rzS * rr;
               const lm = phase2TemplateClone(lilyKey).clone(true);
@@ -1235,7 +1235,7 @@ function buildPhase2Grass() {
               summary.swamp.assets.push(lilyKey);
             }
           }
-          for (let k = 0; k < 9 && rockKeys.length; k++) {
+          for (let k = 0; k < 6 && rockKeys.length; k++) {
             const a = k * 0.69 + 0.3 + srng() * 0.22;
             if (Math.cos(a) * dockDirX + Math.sin(a) * dockDirZ > 0.78) continue;
             const rw = 1.06 + srng() * 0.12;

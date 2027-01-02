@@ -267,7 +267,7 @@ function buildPhase2Ice(p, baseY, gateRec) {
   const crystalKeys = ['Phase2_IceCrystalSpireA', 'Phase2_IceCrystalSpireB', 'Phase2_IceCrystalArch', 'Phase2_IceCrystalCluster', 'Phase2_IceGeode'].filter((k) => MODELS[k]);
   if (crystalKeys.length) {
     let made = 0;
-    for (let tries = 0; made < 11 && tries < 220; tries++) {
+    for (let tries = 0; made < 9 && tries < 220; tries++) {
       const a = r2(0, Math.PI * 2), rad = r2(17.5, 35);
       const lx = px + Math.cos(a) * rad, lz = pz + Math.sin(a) * rad;
       const [wx, wz] = W(lx, lz);
@@ -297,7 +297,7 @@ function buildPhase2Ice(p, baseY, gateRec) {
     }
     // Inner-courtyard crystal groves (placed before spires/igloos so those scatterers avoid them).
     let inner = 0;
-    for (let tries = 0; inner < 7 && tries < 260; tries++) {
+    for (let tries = 0; inner < 4 && tries < 260; tries++) {
       const a = r2(0, Math.PI * 2), rad = r2(38, 92);
       const lx = Math.cos(a) * rad, lz = Math.sin(a) * rad;
       const [wx, wz] = W(lx, lz);
