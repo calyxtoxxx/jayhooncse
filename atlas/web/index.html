@@ -46,7 +46,7 @@
   #toolbar { position: fixed; right: 20px; top: 18px; z-index: 12; display: flex; gap: 7px; align-items: center; }
   #toolbar button { display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; border-radius: 12px; cursor: pointer; background: var(--glass); border: 1px solid var(--edge); backdrop-filter: blur(10px); color: var(--ink); font-size: 12px; font-weight: 600; letter-spacing: .2px; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
   #toolbar button:hover { background: rgba(72,42,68,.68); border-color: rgba(255,224,180,.42); transform: translateY(-1px); }
-  #toolbar button:focus-visible, #places button:focus-visible, #tourbar button:focus-visible, #help button:focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
+  #toolbar button:focus-visible, #places button:focus-visible, #help button:focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
   #toolbar button[aria-pressed="true"], #toolbar button.live { background: rgba(255,178,107,.24); border-color: rgba(255,201,140,.72); color: #fff3de; }
   #toolbar button .ico { font-size: 14px; line-height: 1; opacity: .95; }
   #toolbar button kbd { background: rgba(0,0,0,.24); border-color: rgba(255,255,255,.18); color: var(--muted); font-size: 10px; padding: 1px 4px; }
@@ -64,22 +64,6 @@
   #places button:hover { background: rgba(72,42,68,.7); transform: translateY(-1px); }
   #places button.active { background: rgba(255,188,124,.25); border-color: rgba(255,207,150,.78); color: #fff6e7; }
   #places button .num { opacity: .52; margin-right: 5px; font-weight: 500; }
-
-  /* Guided tour caption card. */
-  #tourbar { position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%); z-index: 14; width: min(560px, calc(100vw - 32px)); padding: 15px 17px 13px; border-radius: 18px; background: rgba(23,13,29,.72); border: 1px solid rgba(255,224,184,.28); box-shadow: 0 16px 46px rgba(0,0,0,.42); backdrop-filter: blur(16px); }
-  #tourbar .tour-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  #tourbar .tour-count { font-size: 10px; font-weight: 700; letter-spacing: 1.8px; color: var(--warm); text-transform: uppercase; }
-  #tourbar h2 { margin: 4px 0 3px; font: 600 23px/1.15 Georgia, "Times New Roman", serif; }
-  #tourbar p { margin: 0 0 11px; color: var(--muted); font-size: 12px; }
-  #tourbar .tour-buttons { display: flex; gap: 6px; }
-  #tourbar .tour-buttons button { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: var(--ink); font-size: 13px; }
-  #tourbar .tour-buttons button:hover { background: rgba(255,188,124,.24); }
-  #tourbar .tour-progress { height: 3px; border-radius: 4px; background: rgba(255,255,255,.13); overflow: hidden; }
-  #tourbar .tour-progress i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #ffb26b, #ffd9a3); border-radius: inherit; box-shadow: 0 0 10px rgba(255,196,128,.6); }
-  #tourbar .tour-dots { display: flex; gap: 5px; margin-top: 10px; justify-content: center; }
-  #tourbar .tour-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.24); cursor: pointer; transition: background .18s ease, transform .18s ease; }
-  #tourbar .tour-dots button:hover { background: rgba(255,255,255,.55); transform: scale(1.25); }
-  #tourbar .tour-dots button.on { background: var(--warm); box-shadow: 0 0 7px var(--warm); transform: scale(1.2); }
 
   /* Transient centre toast. */
   #toast { position: fixed; left: 50%; top: 86px; transform: translate(-50%, -8px); z-index: 16; padding: 9px 16px; border-radius: 999px; background: rgba(23,13,29,.72); border: 1px solid rgba(255,224,184,.28); backdrop-filter: blur(12px); color: var(--ink); font-size: 12px; letter-spacing: .25px; opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; }
@@ -110,7 +94,7 @@
   #help .foot { margin-top: 14px; font-size: 11.5px; color: var(--muted); }
 
   /* Photo mode strips the interface away without changing the camera. */
-  body.photo-mode #topbar, body.photo-mode #compass, body.photo-mode #toolbar, body.photo-mode #hud, body.photo-mode #places, body.photo-mode #tourbar, body.photo-mode #toast, body.photo-mode #crosshair, body.photo-mode #vignette { opacity: 0 !important; pointer-events: none !important; }
+  body.photo-mode #topbar, body.photo-mode #compass, body.photo-mode #toolbar, body.photo-mode #hud, body.photo-mode #places, body.photo-mode #toast, body.photo-mode #crosshair, body.photo-mode #vignette { opacity: 0 !important; pointer-events: none !important; }
   body.photo-mode #toolbar { pointer-events: none; }
   body.photo-mode canvas { cursor: default; }
 
@@ -134,7 +118,6 @@
     #hud .name { font-size: 17px; }
     #places { left: 12px; right: 12px; bottom: 12px; max-width: none; justify-content: center; }
     #places button { padding: 9px 10px; font-size: 11px; }
-    #tourbar { bottom: 128px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .ui, #toolbar button, #places button, #toast, #crosshair, #loading { transition: none !important; }
@@ -142,7 +125,7 @@
 </style>
 </head>
 <body>
-<div id="loading"><div class="load-inner"><div class="load-mark">The Hill Above</div><div class="load-sub">building the world</div><div class="load-bar"></div></div></div>
+<div id="loading"><div class="load-inner"><div class="load-mark">The Hill Above</div><div class="load-sub">Loading</div><div class="load-bar"></div></div></div>
 <div id="vignette"></div>
 
 <header id="topbar" class="ui">
@@ -160,13 +143,12 @@
 
 <nav id="toolbar" class="ui" aria-label="Viewing modes">
   <button type="button" data-action="walk" aria-pressed="false" title="First-person walk mode (V)"><span class="ico">◈</span><span class="label">Walk</span><kbd>V</kbd></button>
-  <button type="button" data-action="tour" aria-pressed="false" title="Start the guided tour (T)"><span class="ico">▶</span><span class="label">Tour</span><kbd>T</kbd></button>
   <button type="button" data-action="photo" aria-pressed="false" title="Hide the interface (P)"><span class="ico">◉</span><span class="label">Photo</span><kbd>P</kbd></button>
   <button type="button" data-action="help" aria-pressed="false" title="Controls and shortcuts (H)"><span class="ico">?</span><span class="label">Help</span><kbd>H</kbd></button>
 </nav>
 
 <div id="hud">
-  <div class="name">The Hill Above — a world, not a diorama</div>
+  <div class="name">The Hill Above</div>
   <div class="keys"></div>
 </div>
 
@@ -175,27 +157,9 @@
   <button type="button" data-place="hill"><span class="num">2</span>The Hill</button>
   <button type="button" data-place="candy"><span class="num">3</span>Candy Kingdom</button>
   <button type="button" data-place="ice"><span class="num">4</span>Ice Kingdom</button>
-  <button type="button" data-place="fireside"><span class="num">5</span>Fireside</button>
-  <button type="button" data-place="lake"><span class="num">6</span>Frozen Lake</button>
 </nav>
 
-<section id="tourbar" class="ui hidden" aria-live="polite">
-  <div class="tour-top">
-    <div>
-      <div class="tour-count" id="tourCount">Tour · 1 / 6</div>
-      <h2 id="tourTitle">The whole world</h2>
-    </div>
-    <div class="tour-buttons">
-      <button type="button" id="tourPrev" title="Previous stop" aria-label="Previous stop">‹</button>
-      <button type="button" id="tourPlay" title="Pause tour" aria-label="Pause tour">❚❚</button>
-      <button type="button" id="tourNext" title="Next stop" aria-label="Next stop">›</button>
-      <button type="button" id="tourClose" title="End tour (T)" aria-label="End tour">✕</button>
-    </div>
-  </div>
-  <p id="tourBlurb"></p>
-  <div class="tour-progress"><i id="tourProgress"></i></div>
-  <div class="tour-dots" id="tourDots"></div>
-</section>
+
 
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="crosshair" aria-hidden="true"></div>
@@ -204,7 +168,7 @@
 <div id="help" class="hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
   <div class="sheet">
     <div class="sheet-head">
-      <div><h2 id="helpTitle">Wander, look, linger.</h2><p class="lede">A small walkable world at golden hour. Orbit for the postcard, step in for the details, or let the tour carry you between kingdoms.</p></div>
+      <div><h2 id="helpTitle">Controls</h2><p class="lede">Orbit, walk, photo and help.</p></div>
       <button type="button" class="close" id="helpClose" aria-label="Close help">✕</button>
     </div>
     <div class="grid">
@@ -234,10 +198,7 @@
         </dl>
       </div>
       <div class="card">
-        <h3>Guided tour &amp; photo</h3>
-        <dl>
-          <dt><kbd>T</kbd></dt><dd>Start or stop the cinematic tour</dd>
-          <dt>Tour bar</dt><dd>Pause, skip back / forward, or jump to a dot</dd>
+        <h3>Photo</h3><dl>
           <dt><kbd>P</kbd></dt><dd>Photo mode — tuck the whole interface away</dd>
           <dt><kbd>H</kbd> / <kbd>?</kbd></dt><dd>Open or close this guide</dd>
         </dl>
@@ -252,7 +213,7 @@
         </dl>
       </div>
     </div>
-    <div class="foot">Tip: during a tour, drag or scroll to pause and borrow the camera. Press <kbd>P</kbd> for a clean, interface-free frame.</div>
+    <div class="foot">Press <kbd>P</kbd> for a clean, interface-free frame.</div>
   </div>
 </div>
 

@@ -1,7 +1,7 @@
 # World geometry, placement, collision & navigation audit
 
-Generated: 2026-12-25T18:57:25.125Z
-URL: `http://127.0.0.1:52822/index.html?chars=1` at 1600x900 · headless Microsoft Edge via CDP
+Generated: 2027-01-02T04:32:21.846Z
+URL: `http://127.0.0.1:62473/index.html?chars=1` at 1600x900 · headless Microsoft Edge via CDP
 
 ## Result
 
@@ -9,7 +9,7 @@ URL: `http://127.0.0.1:52822/index.html?chars=1` at 1600x900 · headless Microso
 - **Asset manifest:** 147/147 loaded; missing: none
 - **Runtime:** page exceptions 0, console errors 0
 - **Colliders:** 738 player colliders + 2 curtain rings
-- **Scene:** 6464 meshes, 22,219,668 triangles
+- **Scene:** 6754 meshes, 37,712,296 triangles
 - **Failure groups:** none
 
 Physical classes: static-solid 723 · interactive 1 · decorative-non-solid 188 · walkable-surface 4
@@ -47,7 +47,7 @@ Physical classes: static-solid 723 · interactive 1 · decorative-non-solid 188 
 | Phase2_CandyTownhouseB | -0.27 | 12.12 | 7.807 × 12.39 × 8.145 | 0.033 / 5.925 / -0.493 | 12 | 68099 | above base (hanging/pivot) |
 | Phase2_CandyTownhouseC | -0.27 | 12.453 | 7.82 × 12.723 × 7.954 | 0.039 / 6.092 / -0.178 | 17 | 67178 | above base (hanging/pivot) |
 | Phase2_CandyTownhouseD | -0.27 | 10.84 | 7.94 × 11.11 × 7.745 | 0 / 5.285 / -0.303 | 18 | 68843 | above base (hanging/pivot) |
-| Phase2_IcePalace | 0 | 35.889 | 21.16 × 35.889 × 14.995 | -0.48 / 17.945 / -1.372 | 16 | 201808 | at base |
+| Phase2_IcePalace | 0 | 35.889 | 21.161 × 35.889 × 14.995 | -0.48 / 17.944 / -1.372 | 10 | 1732617 | at base |
 | Phase2_IceBridge | 0 | 8.519 | 16.274 × 8.519 × 5.197 | 0.015 / 4.259 / -0.004 | 11 | 86454 | at base |
 | Phase2_IcePavilion | 0 | 5.67 | 4.727 × 5.67 × 4.875 | -0.011 / 2.835 / -0.123 | 10 | 35640 | at base |
 | Phase2_IceLantern | -0.05 | 4.311 | 2.213 × 4.361 × 2.182 | -0.005 / 2.131 / -0.018 | 10 | 11776 | at base |
@@ -60,7 +60,7 @@ Physical classes: static-solid 723 · interactive 1 · decorative-non-solid 188 
 | Phase2_IceCrystalSpireB | -0.075 | 6.257 | 11.629 × 6.332 × 3.847 | -0.081 / 3.091 / 0.069 | 6 | 5519 | above base (hanging/pivot) |
 | Phase2_IceGeode | -0.156 | 3.505 | 4.535 × 3.661 × 3.786 | 0 / 1.675 / -0.163 | 6 | 12400 | above base (hanging/pivot) |
 | Phase3_CandyBanner | 0.061 | 3.263 | 2.492 × 3.202 × 0.344 | 0 / 1.662 / -0.001 | 13 | 13986 | offset |
-| Phase3_CandyCastle | 0 | 81.28 | 33.155 × 81.28 × 29.58 | 0.583 / 40.64 / -2.14 | 22 | 279826 | at base |
+| Phase3_CandyCastle | 0 | 81.28 | 33.155 × 81.28 × 29.58 | 0.582 / 40.64 / -2.14 | 142 | 2019016 | at base |
 | Phase3_CandyCottonTreeA | 0.004 | 10.198 | 8.166 × 10.194 × 6.422 | -0.048 / 5.101 / -0.201 | 15 | 34188 | at base |
 | Phase3_CandyCottonTreeB | 0.006 | 9.84 | 8.159 × 9.835 × 7.557 | -0.006 / 4.923 / 0.001 | 16 | 28978 | at base |
 | Phase3_CandyCottonTreeC | 0 | 11.17 | 8.402 × 11.17 × 8.307 | -0.013 / 5.585 / 0.008 | 15 | 34484 | at base |
@@ -97,7 +97,7 @@ Physical classes: static-solid 723 · interactive 1 · decorative-non-solid 188 
 | Phase3_IceIglooB | -0.07 | 4.968 | 9.804 × 5.038 × 9.046 | -0.431 / 2.449 / -0.483 | 31 | 26962 | above base (hanging/pivot) |
 | Phase3_IceIglooC | -0.102 | 5.34 | 6.758 × 5.442 × 7.738 | -0.001 / 2.619 / -0.454 | 14 | 17054 | above base (hanging/pivot) |
 | Phase3_IceJetty | -3.744 | 3.94 | 63.998 × 7.684 × 6.007 | 0 / 0.098 / 0.007 | 6 | 96102 | above base (hanging/pivot) |
-| Phase3_IceMountain | -0.185 | 114.704 | 92.027 × 114.889 × 89.627 | -2.709 / 57.26 / -1.529 | 18 | 228012 | above base (hanging/pivot) |
+| Phase3_IceMountain | -0.185 | 114.704 | 92.027 × 114.889 × 89.627 | -2.709 / 57.26 / -1.529 | 10 | 1712587 | above base (hanging/pivot) |
 | Phase3_IcePenguinA | 0 | 1.316 | 0.91 × 1.316 × 0.925 | 0.012 / 0.658 / -0.001 | 20 | 7840 | at base |
 | Phase3_IcePenguinB | 0.004 | 1.262 | 1.184 × 1.258 × 0.916 | 0.084 / 0.633 / -0.002 | 17 | 7064 | at base |
 | Phase3_IcePenguinC | 0 | 2 | 1.091 × 2 × 1.21 | 0.048 / 1 / -0.148 | 28 | 7824 | at base |
@@ -239,11 +239,11 @@ Legacy manifest models not instantiated in this build: Phase2_CandyPlanter, Phas
 |---|---:|---:|---|---|
 | treehouse | 1 | 10,421 | [-11.5,27.7,-11.7] | [24.9,58.9,17.3] |
 | firepit | 1 | 69,238 | [-19.3,22.1,-29.4] | [-12.5,24.9,-22.7] |
-| candy-castle | 1 | 279,826 | [438.1,30.3,-342.2] | [467.6,111.6,-309] |
+| candy-castle | 1 | 2,019,016 | [438.1,30.3,-342.2] | [467.6,111.6,-309] |
 | candy-tower | 6 | 533,192 | [409.9,30.3,-354.1] | [432.3,100.7,-331.9] |
 | candy-wall | 1 | 2,416,164 | [357.7,30,-421.9] | [552.2,62.6,-229.5] |
 | candy-floor | 1 | 6,588 | [357,30,-421] | [551,30.3,-229] |
-| ice-mountain | 1 | 228,012 | [-532.7,20.8,137.7] | [-440.7,135.7,227.3] |
+| ice-mountain | 1 | 1,712,587 | [-532.7,20.8,137.7] | [-440.7,135.7,227.3] |
 | ice-stair | 1 | 28,700 | [-458,19.8,175.3] | [-373.8,62.6,192.9] |
 | ice-lake | 1 | 63,921 | [-377.7,19.3,47.7] | [-252.7,21.5,148.5] |
 | ice-jetty | 1 | 96,102 | [-377.5,17.3,127] | [-313.5,24.9,133] |

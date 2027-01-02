@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T18:57:25.125Z",
+  "generatedAt": "2027-01-02T04:32:21.846Z",
   "sections": {
     "models": {
       "manifestCount": 147,
@@ -828,25 +828,25 @@
             -8.87
           ],
           "localMax": [
-            10.1,
+            10.101,
             35.889,
             6.125
           ],
           "size": [
-            21.16,
+            21.161,
             35.889,
             14.995
           ],
           "pivotToCenter": [
             -0.48,
-            17.945,
+            17.944,
             -1.372
           ],
           "originAtBase": true,
           "originAboveBase": false,
-          "meshes": 16,
-          "tris": 201808,
-          "verts": 400545
+          "meshes": 10,
+          "tris": 1732617,
+          "verts": 3193904
         },
         "Phase2_IceBridge": {
           "localMin": [
@@ -1189,15 +1189,15 @@
             29.58
           ],
           "pivotToCenter": [
-            0.583,
+            0.582,
             40.64,
             -2.14
           ],
           "originAtBase": true,
           "originAboveBase": false,
-          "meshes": 22,
-          "tris": 279826,
-          "verts": 343826
+          "meshes": 142,
+          "tris": 2019016,
+          "verts": 3149898
         },
         "Phase3_CandyCottonTreeA": {
           "localMin": [
@@ -2194,9 +2194,9 @@
           ],
           "originAtBase": false,
           "originAboveBase": true,
-          "meshes": 18,
-          "tris": 228012,
-          "verts": 449945
+          "meshes": 10,
+          "tris": 1712587,
+          "verts": 3345467
         },
         "Phase3_IcePenguinA": {
           "localMin": [
@@ -4131,10 +4131,10 @@
       "invalidClassifications": []
     },
     "transforms": {
-      "checkedObjects": 904,
-      "sceneMeshes": 6464,
-      "instancedMeshes": 117,
-      "sceneTriangles": 22219668,
+      "checkedObjects": 1013,
+      "sceneMeshes": 6754,
+      "instancedMeshes": 224,
+      "sceneTriangles": 37712296,
       "invalidCount": 0,
       "invalidSample": []
     },
@@ -5163,7 +5163,7 @@
       },
       "candy-castle": {
         "count": 1,
-        "triangles": 279826,
+        "triangles": 2019016,
         "boundsMin": [
           438.1,
           30.3,
@@ -5219,7 +5219,7 @@
       },
       "ice-mountain": {
         "count": 1,
-        "triangles": 228012,
+        "triangles": 1712587,
         "boundsMin": [
           -532.7,
           20.8,
@@ -15235,12 +15235,12 @@
           "min": [
             -355.635,
             20.88,
-            216.063
+            215.906
           ],
           "max": [
-            -330.462,
+            -330.416,
             56.769,
-            237.776
+            237.803
           ]
         },
         "support": {
@@ -35777,11 +35777,11 @@
     },
     "colliders": 738,
     "ringColliders": 2,
-    "sceneMeshes": 6464,
-    "sceneTriangles": 22219668
+    "sceneMeshes": 6754,
+    "sceneTriangles": 37712296
   },
   "runtime": {
-    "url": "http://127.0.0.1:52822/index.html?chars=1",
+    "url": "http://127.0.0.1:62473/index.html?chars=1",
     "viewport": "1600x900",
     "pageExceptions": [],
     "consoleErrors": [],

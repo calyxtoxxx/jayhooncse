@@ -2203,313 +2203,7 @@ function fluffGeometry(seed = 0, radial = 24, rings = 16) {
   return g;
 }
 
-function buildCandyLegacy() {
-  const c = WORLD.candy;
-  const baseY = terrainHeight(c.x, c.z);
-  const g = new THREE.Group();
-  g.position.set(c.x, baseY, c.z);
-  scene.add(g);
-  addRingCollider(c.x, c.z, 92, 3.4, baseY - 20, baseY + 45, Math.PI, 0.115, 'candy wall');
-  addCircleCollider(c.x, c.z, 31, baseY - 12, baseY + 100, 'candy castle');
 
-  const cream = toon(C.candyCream);
-  const vanilla = toon(C.candyVanilla);
-  const pink = toon(C.candyPink);
-  const rose = toon(C.candyRose);
-  const mint = toon(C.candyMint);
-  const berry = toon(C.candyBerry);
-  const icing = toon(0xfffaf2);
-  const syrup = toon(C.syrup, { transparent: true, opacity: 0.94 });
-  const winMat = glowMat(0xffe0a0, 0xffb347, 1.7);
-  const orbMat = glowMat(0xffd6ee, 0xff77bb, 1.6);
-  const fluffs = [fluffGeometry(1.2), fluffGeometry(3.8), fluffGeometry(6.1), fluffGeometry(9.4)];
-
-  const mk = (geo, mat, x, y, z, sx, sy, sz, ry = 0, rx = 0, rz = 0) => {
-    const m = new THREE.Mesh(geo, mat);
-    // seat every piece on the ground beneath it (zero on the flat shelf; the
-    // outer lollipop avenue, cotton-candy grove, hamlets and Rock Candy peaks
-    // follow the surrounding natural terrain instead of hovering at baseY)
-    const footR = Math.max(0.35, Math.min(12, 0.45 * Math.max(sx, sz)));
-    m.position.set(x, y + groundUnder(c.x + x, c.z + z, footR) - baseY, z);
-    m.scale.set(sx, sy, sz);
-    m.rotation.set(rx, ry, rz);
-    m.castShadow = true;
-    m.receiveShadow = true;
-    ink(m, 0.03);
-    g.add(m);
-    return m;
-  };
-
-  // --- city floor: plaza, moat, ring road --------------------------------
-  mk(G.cyl, toon(0xdcb98d), 0, 0.3, 0, 96, 0.6, 96);
-  mk(G.cyl, syrup, 0, 0.5, 0, 88, 0.4, 88);
-  mk(G.cyl, vanilla, 0, 0.8, 0, 78, 0.5, 78);
-
-  // --- curtain wall: 72 segments with towers every 6 ---------------------
-  const wallR = 92;
-  const segs = 72;
-  for (let i = 0; i < segs; i++) {
-    const a = (i / segs) * Math.PI * 2;
-    // gate gap facing west (toward the hill)
-    if (Math.abs(Math.atan2(Math.sin(a - Math.PI), Math.cos(a - Math.PI))) < 0.09) continue;
-    const x = Math.cos(a) * wallR;
-    const z = Math.sin(a) * wallR;
-    mk(G.box, i % 2 ? cream : vanilla, x, 8.5, z, 9.4, 17, 3.0, -a + Math.PI / 2);
-    if (i % 6 === 0) {
-      mk(G.cyl, vanilla, x, 11, z, 5.2, 22, 5.2);
-      mk(G.cone, rose, x, 25, z, 6.2, 8.0, 6.2);
-      mk(G.sphere, orbMat, x, 30.2, z, 2.2, 2.2, 2.2);
-    }
-  }
-  // icing trim along the wall tops
-  for (let i = 0; i < segs; i += 1) {
-    const a = (i / segs) * Math.PI * 2;
-    if (Math.abs(Math.atan2(Math.sin(a - Math.PI), Math.cos(a - Math.PI))) < 0.09) continue;
-    const x = Math.cos(a) * wallR;
-    const z = Math.sin(a) * wallR;
-    mk(G.sphere, i % 2 ? rose : mint, x, 18.2, z, 1.2, 1.2, 1.2);
-  }
-
-  // --- gate: candy canes, arch, portcullis, guardians -------------------
-  const gateX = -100;
-  for (const zs of [-1, 1]) {
-    const z = zs * 11.5;
-    for (let i = 0; i < 22; i++) {
-      mk(G.cyl, i % 2 ? cream : pink, gateX, 1.8 + i * 2.1, z, 2.1, 2.1, 2.1);
-    }
-    mk(G.sphere, rose, gateX, 49.0, z, 2.6, 2.6, 2.6);
-  }
-  for (let i = 0; i < 21; i++) {
-    const t = i / 20;
-    const a = Math.PI * t;
-    mk(G.cyl, i % 2 ? cream : pink, gateX, 35.0 + Math.sin(a) * 4.4, -11.5 * Math.cos(a), 1.2, 2.2, 1.2, 0, Math.PI / 2);
-  }
-  for (let i = 0; i < 9; i++) {
-    mk(G.cyl, toon(C.timber), gateX, 4.0 + i * 4.2, 0, 0.34, 22.0, 0.34, 0, Math.PI / 2);
-  }
-  for (const zs of [-1, 1]) {
-    const x = gateX - 13;
-    const z = zs * 22;
-    mk(G.cyl, vanilla, x, 1.6, z, 6.4, 3.2, 6.4);
-    mk(G.sphere, pink, x, 7.4, z, 6.0, 6.0, 6.0);
-    mk(G.sphere, cream, x, 13.6, z, 4.0, 4.0, 4.0);
-    for (const arm of [-1, 1]) {
-      mk(G.sphere, pink, x + arm * 5.6, 7.2, z, 2.4, 3.0, 2.4);
-      mk(G.cyl, cream, x + arm * 6.2, 11.6, z + 1.0, 0.4, 7.0, 0.4, 0, 0.2 * arm);
-      mk(G.sphere, cream, x + arm * 6.6, 15.4, z + 2.4, 1.3, 1.3, 1.3);
-    }
-  }
-
-  // --- castle: cake tiers, one straight tower, six bent towers ----------
-  mk(G.cyl, vanilla, 0, 9, 0, 30, 18, 30);
-  mk(G.cyl, cream, 0, 19, 0, 24, 6, 24);
-  mk(G.cyl, vanilla, 0, 23, 0, 18, 4, 18);
-  // icing drips
-  for (let i = 0; i < 60; i++) {
-    const a = (i / 60) * Math.PI * 2;
-    mk(G.sphere, icing, Math.cos(a) * 29.4, 17.4, Math.sin(a) * 29.4, 1.6, 3.2, 1.6);
-  }
-  for (let i = 0; i < 36; i++) {
-    const a = (i / 36) * Math.PI * 2;
-    mk(G.sphere, icing, Math.cos(a) * 23.4, 21.4, Math.sin(a) * 23.4, 1.2, 2.2, 1.2);
-  }
-  // central tower ~ 95 m
-  const towerH = 74;
-  // One smooth tapered, candy-striped shaft instead of 20 stacked grey drums.
-  const stripeCv = document.createElement('canvas');
-  stripeCv.width = 128;
-  stripeCv.height = 512;
-  const sctx = stripeCv.getContext('2d');
-  const bandCols = ['#e46f91', '#f8e7c8', '#d9557a', '#fff6e6', '#ef7f9e', '#f8e7c8'];
-  const nBands = 16;
-  for (let i = 0; i < nBands; i++) {
-    const y0 = Math.floor((i / nBands) * 512);
-    const y1 = Math.ceil(((i + 1) / nBands) * 512);
-    sctx.fillStyle = bandCols[i % bandCols.length];
-    sctx.fillRect(0, y0, 128, y1 - y0);
-    // thin white icing line between the candy bands
-    sctx.fillStyle = 'rgba(255,250,240,0.85)';
-    sctx.fillRect(0, y0, 128, 3);
-  }
-  for (let i = 0; i < 90; i++) {
-    sctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.35)' : 'rgba(120,45,70,0.12)';
-    sctx.fillRect((i * 47) % 128, (i * 83) % 512, 2, 5);
-  }
-  const shaftTex = new THREE.CanvasTexture(stripeCv);
-  shaftTex.colorSpace = THREE.SRGBColorSpace;
-  shaftTex.wrapS = shaftTex.wrapT = THREE.RepeatWrapping;
-  shaftTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const shaftMat = new THREE.MeshStandardMaterial({
-    map: shaftTex,
-    bumpMap: detailMaps('candy').bump,
-    bumpScale: 0.14,
-    roughness: 0.36,
-    metalness: 0.0,
-    envMapIntensity: 0.95,
-  });
-  const shaftGeo = new THREE.CylinderGeometry(7.4 / 11.0, 1, 1, 24);
-  mk(shaftGeo, shaftMat, 0, 25 + towerH * 0.5, 0, 11, towerH, 11);
-  // base collar and corbelled crown
-  mk(G.cyl, rose, 0, 25.4, 0, 11.8, 2.4, 11.8);
-  mk(G.cyl, cream, 0, 25 + towerH - 0.8, 0, 8.9, 2.4, 8.9);
-  for (let i = 0; i < 24; i++) {
-    const a = (i / 24) * Math.PI * 2;
-    mk(G.sphere, icing, Math.cos(a) * 8.7, 25 + towerH - 2.2, Math.sin(a) * 8.7, 0.85, 1.5, 0.85);
-  }
-  mk(G.cone, rose, 0, 25 + towerH + 8.5, 0, 11.8, 19, 11.8);
-  mk(G.sphere, orbMat, 0, 25 + towerH + 20.5, 0, 5.0, 5.0, 5.0);
-  // Windows follow the taper of the shaft: the old fixed radius (9.4) left
-  // the upper row floating several metres off the narrowing tower.
-  for (let i = 0; i < 16; i++) {
-    const a = i * 1.9;
-    const wy = 32 + i * 4.4;
-    const shaftT = Math.max(0, Math.min(1, (wy - 25) / towerH));
-    const shaftR = 11.0 - shaftT * (11.0 - 7.4);
-    // warm oval porthole lights seated on the tapered shaft (half-embedded so
-    // they follow the surface instead of hovering off the narrowing tower)
-    mk(G.sphere, winMat, Math.cos(a) * (shaftR - 0.55), wy, Math.sin(a) * (shaftR - 0.55), 1.45, 2.05, 1.45);
-  }
-
-  const bent = CANDY_BENT;
-  for (const [dx, dz, h, r, bendX] of bent) {
-    addCircleCollider(c.x + dx, c.z + dz, r + 1.2, baseY - 5, baseY + 24 + h, 'candy tower');
-    // The six leaning towers share the central shaft's hand-painted candy
-    // bands, but as one continuous curved surface from the plaza to the crown.
-    // This replaces the 24 stacked drums whose ring seams read as a staircase.
-    const totalH = 22 + h;
-    const leanZ = Math.sin(dx * 13.7 + dz * 7.1) * 3.2;
-    const towerMesh = mk(bentTowerGeometry(totalH, r, bendX, leanZ), shaftMat, dx, 0, dz, 1, 1, 1);
-    towerMesh.castShadow = true;
-    // Icing belts wrap the bend at three heights, with a rolled collar below.
-    const beltGeo = new THREE.TorusGeometry(1, 0.045, 10, 48);
-    for (const t of [0.30, 0.59, 0.86]) {
-      const bx = dx + bendX * t * t;
-      const bz = dz + leanZ * t * t;
-      const br = r * (1 - 0.34 * t);
-      mk(beltGeo, icing, bx, totalH * t, bz, br * 1.035, br * 1.035, br * 1.035, 0, Math.PI / 2, 0);
-    }
-    // Warm porthole windows ring each bent shaft; each is seated on the local
-    // radius at its own height, so no pane floats away from the taper.
-    for (let k = 0; k < 9; k++) {
-      const t = 0.16 + k * 0.088;
-      const a = k * 2.28 + dx * 0.17;
-      const bx = dx + bendX * t * t;
-      const bz = dz + leanZ * t * t;
-      const br = r * (1 - 0.34 * t);
-      mk(G.sphere, winMat, bx + Math.cos(a) * br * 0.965, totalH * t, bz + Math.sin(a) * br * 0.965, 1.25, 1.75, 1.25);
-    }
-    mk(G.cyl, cream, dx, 1.8, dz, r * 1.28, 3.6, r * 1.28);
-    mk(G.cyl, rose, dx, 3.8, dz, r * 1.18, 1.1, r * 1.18);
-    mk(G.sphere, icing, dx, 4.6, dz, r * 1.15, 0.55, r * 1.15);
-    mk(G.cone, rose, dx + bendX, totalH + r * 1.5, dz + leanZ, r * 1.3, r * 3.0, r * 1.3);
-    mk(G.sphere, orbMat, dx + bendX, totalH + r * 3.4, dz + leanZ, r * 0.62, r * 0.62, r * 0.62);
-  }
-
-  // --- the town: rows of candy houses between the wall and the castle ---
-  const houseKinds = ['dome', 'mint', 'wafer'];
-  for (let ring = 0; ring < 3; ring++) {
-    const radius = 44 + ring * 15;
-    const count = 10 + ring * 5;
-    for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2 + ring * 0.4;
-      const x = Math.cos(a) * radius + rr(-6, 6);
-      const z = Math.sin(a) * radius + rr(-6, 6);
-      const kind = houseKinds[Math.floor(rnd() * houseKinds.length)];
-      const ry = -a + Math.PI / 2;
-const w = rr(6.0, 9.0);
-  const houseR = kind === 'wafer' ? w * 0.56 : kind === 'dome' ? w * 0.62 : 3.8;
-  // keep houses out of the now ground-reaching leaning tower footprints
-  if (bent.some(([dx, dz, h, r]) => Math.hypot(x - dx, z - dz) < r * 1.25 + houseR + 1.2)) continue;
-  addCircleCollider(c.x + x, c.z + z, houseR + 0.3, baseY - 3, baseY + 16, 'candy house');
-      if (kind === 'mint') {
-        for (let k = 0; k < 6; k++) {
-          mk(G.cyl, k % 2 ? mint : cream, x, 1.6 + k * 2.0, z, 3.4, 2.1, 3.4);
-        }
-        mk(G.cone, rose, x, 14.4, z, 4.0, 5.4, 4.0);
-      } else if (kind === 'wafer') {
-        mk(G.box, vanilla, x, 3.4, z, w, 6.8, w * 0.85, ry);
-        const roll = new THREE.Mesh(G.cyl, rose);
-        roll.position.set(x, 8.2, z);
-        roll.scale.set(3.0, w * 0.9, 3.0);
-        roll.rotation.set(0, ry, Math.PI / 2);
-        ink(roll, 0.03);
-        g.add(roll);
-      } else {
-        mk(G.sphere, pink, x, 4.4, z, w * 0.62, w * 0.6, w * 0.62);
-        mk(G.cone, cream, x, 9.4, z, w * 0.6, 4.6, w * 0.6, ry);
-      }
-      mk(G.sphere, winMat, x, 4.4, z - w * 0.52, 1.0, 1.3, 0.7, ry);
-    }
-  }
-
-  // market square just inside the gate
-  for (let i = 0; i < 10; i++) {
-    const x = -74 + (i % 5) * 9;
-    const z = -22 + Math.floor(i / 5) * 16;
-    if (bent.some(([dx, dz, h, r]) => Math.hypot(x - dx, z - dz) < r * 1.25 + 5)) continue;
-    for (const px of [-3.0, 3.0]) {
-      mk(G.box, toon(C.timber), x, 2.6, z + px, 0.4, 5.2, 0.4);
-    }
-    mk(G.box, toon(C.timber), x, 1.2, z, 6.4, 2.4, 3.4);
-    for (let k = 0; k < 6; k++) {
-      const t = (k / 5 - 0.5) * 6.4;
-      mk(G.box, k % 2 ? rose : cream, x + t, 5.6, z, 1.2, 0.3, 4.4);
-    }
-  }
-// juice fountain
-mk(G.cyl, rose, -46, 1.4, 34, 8.0, 2.8, 8.0);
-  mk(G.cyl, icing, -46, 3.0, 34, 9.0, 0.6, 9.0);
-mk(G.sphere, orbMat, -46, 6.4, 34, 3.0, 3.0, 3.0);
-addCircleCollider(c.x - 46, c.z + 34, 9.6, baseY - 2, baseY + 10, 'candy fountain');
-
-  // --- outside the walls: lollipop avenue, groves, hamlets, ridge -------
-  for (let i = 0; i < 16; i++) {
-    const t = i / 15;
-    const x = -118 - t * 60;
-    const z = -18 + Math.sin(t * Math.PI * 2) * 10;
-    const h = rr(14, 24);
-    mk(G.cyl, icing, x, h * 0.5, z, 0.5, h, 0.5);
-    mk(G.cyl, i % 2 ? pink : mint, x, h, z, 3.4, 0.8, 3.4, 0, Math.PI / 2);
-  }
-  const cotton = (x, z, s, pinkish) => {
-    mk(G.cyl, toon(C.bark), x, s * 3.2, z, 0.7 * s, 6.4 * s, 0.7 * s, 0, 0.08);
-    const floss = pinkish ? toon(0xf7a8c4) : toon(0xa8c6f7);
-    for (let i = 0; i < 6; i++) {
-      const a = rnd() * Math.PI * 2;
-      const d = rr(0, 3.0) * s;
-      mk(fluffs[i % fluffs.length], floss, x + Math.cos(a) * d, rr(7, 12) * s, z + Math.sin(a) * d, rr(3.4, 5.0) * s, rr(2.8, 4.2) * s, rr(3.4, 5.0) * s, rr(0, 6.3));
-    }
-  };
-  for (let i = 0; i < 34; i++) {
-    const a = rnd() * Math.PI * 2;
-    const r = rr(108, 205);
-    cotton(Math.cos(a) * r, Math.sin(a) * r, rr(1.0, 1.9), rnd() > 0.5);
-  }
-  // outlying hamlets: gumdrop villages out on the plain
-  for (let hI = 0; hI < 4; hI++) {
-    const a = (hI / 4) * Math.PI * 2 + 0.5;
-    const hx = Math.cos(a) * rr(215, 285);
-    const hz = Math.sin(a) * rr(215, 285);
-    for (let i = 0; i < 7; i++) {
-      const aa = rnd() * Math.PI * 2;
-      const r = rr(6, 26);
-      const x = hx + Math.cos(aa) * r;
-      const z = hz + Math.sin(aa) * r;
-      mk(G.sphere, rnd() > 0.5 ? pink : mint, x, 5.0, z, rr(4, 6), rr(4, 6), rr(4, 6));
-      mk(G.cone, cream, x, 11.0, z, rr(4.4, 6.2), rr(4, 7), rr(4.4, 6.2));
-    }
-  }
-  // Rock Candy mountains behind the city
-  for (let i = 0; i < 12; i++) {
-    // behind the city from the south-east inspection camera, not in front of it
-    const a = rr(3.5, 5.3);
-    const r = rr(300, 400);
-    const x = Math.cos(a) * r;
-    const z = Math.sin(a) * r;
-    const h = rr(26, 62);
-    mk(G.cone, [berry, pink, mint, rose][i % 4], x, h * 0.5, z, rr(12, 24), h, rr(12, 24));
-  }
-}
 
 // ---------------------------------------------------------------------------
 // Ice Kingdom — a frozen mountain hold
@@ -2566,242 +2260,7 @@ function buttressGeometry(seed = 0, tiltK = 0) {
   return gg;
 }
 
-function buildIceLegacy() {
-  const p = WORLD.ice;
-  const baseY = terrainHeight(p.x, p.z);
-  const g = new THREE.Group();
-  g.position.set(p.x, baseY, p.z);
-  scene.add(g);
-  addRingCollider(p.x, p.z, 104, 3.8, baseY - 20, baseY + 55, 0, 0.044, 'ice wall');
-  // Only the foot of the mountain blocks the player; above the stair foot the
-  // frozen stair/landing carry the visitor up to the cave mouth.
-  addCircleCollider(p.x - 14, p.z - 6, 38, baseY - 12, baseY + 8, 'ice mountain foot');
-  iceStairInfo = { x: p.x, z: p.z, baseY };
-  addBoxCollider(p.x + 11.6, p.z - 6, 0.9, 5.2, 0, baseY + 39, baseY + 42.4, 'ice cave threshold');
 
-  const ice = toon(C.ice);
-  const deep = toon(C.iceDeep);
-  const white = toon(C.iceWhite);
-  const snow = toon(C.snow);
-  const cave = toon(C.cave);
-  const eyeMat = glowMat(C.iceGlow, 0x66e8ff, 2.3);
-  const warmMat = glowMat(C.warmGlow, 0xff9440, 2.1);
-  const crags = [cragGeometry(1.3), cragGeometry(3.7), cragGeometry(5.9), cragGeometry(8.2)];
-  const snowCrags = [cragGeometry(2.1, 24, 6, 0.24), cragGeometry(4.6, 24, 6, 0.24)];
-  const lakeMat = new THREE.MeshStandardMaterial({
-    color: 0x5f91b0,
-    map: detailMaps('ice').map,
-    bumpMap: detailMaps('ice').bump,
-    bumpScale: 0.65,
-    roughness: 0.72,
-    metalness: 0.04,
-    envMapIntensity: 0.28,
-  });
-
-  const mk = (geo, mat, x, y, z, sx, sy, sz, ry = 0, rx = 0, rz = 0) => {
-    const m = new THREE.Mesh(geo, mat);
-    // seat every piece on the ground beneath it (zero on the flat shelf; the
-    // outer snow pines and approach lanterns follow the falling terrain)
-    const footR = Math.max(0.35, Math.min(12, 0.45 * Math.max(sx, sz)));
-    m.position.set(x, y + groundUnder(p.x + x, p.z + z, footR) - baseY, z);
-    m.scale.set(sx, sy, sz);
-    m.rotation.set(rx, ry, rz);
-    m.castShadow = true;
-    m.receiveShadow = true;
-    ink(m, 0.028);
-    g.add(m);
-    return m;
-  };
-
-  // Frozen pond outside the east wall, clear of the gate and the stair. It is
-  // flush with the snow shelf (the old disc was 3 m thick and sat right across
-  // the gate, so visitors walked straight into it).
-  const lakeX = 155, lakeZ = -92;
-  mk(G.cyl, deep, lakeX, -0.9, lakeZ, 66, 2.0, 54);
-  mk(G.cyl, lakeMat, lakeX, -0.02, lakeZ, 60, 0.32, 48);
-  for (let i = 0; i < 20; i++) {
-    const a = rnd() * Math.PI * 2;
-    const r = rr(8, 50);
-    const sx = rr(2.2, 5.6), sy = rr(0.7, 2.0), sz = rr(1.8, 4.2);
-    mk(snowCrags[i % 2], white, lakeX + Math.cos(a) * r, 0.02 + sy * 0.35, lakeZ + Math.sin(a) * r * 0.75, sx, sy, sz, rr(0, 6.3));
-  }
-  // jetty
-  for (let i = 0; i < 12; i++) {
-    mk(G.box, toon(C.timber), lakeX - 60 + i * 5.4, 0.24, lakeZ + 32, 5.6, 0.55, 6.0);
-  }
-
-  // the mountain castle: a hollow peak with a face
-  const peakH = 96;
-  mk(crags[0], ice, -14, peakH * 0.5, -6, 46, peakH, 46);
-  mk(snowCrags[0], snow, -14, peakH - 23, -6, 31, 48, 31);
-  mk(crags[1], ice, -14, peakH - 52, -6, 41, 43, 41);
-  // face: eyes + mouth
-  mk(G.sphere, eyeMat, 6.4, 62, -16, 4.0, 3.2, 2.2);
-  mk(G.sphere, eyeMat, 6.4, 62, 4, 4.0, 3.2, 2.2);
-  mk(G.cyl, cave, 11.2, 40, -6, 14, 5, 18, 0, 0, Math.PI / 2);
-  for (let i = 0; i < 14; i++) {
-    const z = -18 + i * 1.7;
-    const h = rr(4, 9);
-    mk(G.cone, white, 13.4, 53 - h * 0.5, z, 1.0, h, 1.0, 0, Math.PI, 0);
-  }
-  mk(G.box, warmMat, 6.0, 22, -22, 4.0, 5.0, 1.4);
-
-  // The frozen stair: a proper long flight from the courtyard up the east
-  // face to a landing in front of the cave mouth. (The old loop marched from
-  // x=18 to x=83 while rising, floating away from the mountain into mid-air.)
-  const stairSteps = 68;
-  for (let i = 0; i < stairSteps; i++) {
-    const xc = 96 - ((i + 0.5) / stairSteps) * 68;
-    const topY = 0.15 + ((96 - xc) / 68) * 39.85;
-    // shallow treads whose tops always coincide with the walkable ramp, so the
-    // camera never ends up inside a 2 m step riser
-    mk(G.box, i % 2 ? white : toon(0xdfeef9), xc, topY - 0.25, -6, 1.02, 0.5, 8.4);
-  }
-  // solid ice ramp beneath the treads (top kept just below the walking surface)
-  mk(G.box, ice, 62, 19.28, -6, 78.4, 1.6, 8.4, 0, 0, Math.atan2(39.85, -68));
-  // landing across the cave mouth
-  mk(G.box, white, 20.1, 39.4, -6, 16.2, 1.2, 10.0);
-  mk(G.box, toon(0xdfeef9), 20.1, 40.03, -6, 15.6, 0.08, 9.4);
-  for (const [px, pz] of [[12.4, -10.6], [12.4, -1.4], [27.6, -10.6], [27.6, -1.4]]) {
-    mk(G.box, ice, px, 40.8, pz, 0.55, 1.7, 0.55);
-  }
-
-  // spire ridge
-  for (let i = 0; i < 16; i++) {
-    const a = (i / 16) * Math.PI * 2 + 0.3;
-    const r = rr(70, 130);
-    const h = rr(40, 92);
-    const x = Math.cos(a) * r;
-    const z = Math.sin(a) * r;
-    const sr = rr(12, 22);
-    // keep the east gate/courtyard and the frozen stair open; the old random
-    // spires landed on the gate corridor and buried the approach.
-    const front = Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < 0.95;
-    const stairCorridor = x > 4 && Math.abs(z + 6) < sr + 8;
-    if (front || stairCorridor) continue;
-    mk(crags[i % 3], ice, x, h * 0.5, z, sr, h, sr);
-  mk(snowCrags[i % 2], snow, x, h - h * 0.2, z, rr(9, 16), h * 0.34, rr(9, 16));
-  addCircleCollider(p.x + x, p.z + z, sr * 0.82, baseY - 5, baseY + 22 + h, 'ice spire');
-}
-
-  // ice curtain wall
-  const wallR = 104;
-  const segs = 60;
-  for (let i = 0; i < segs; i++) {
-    const a = (i / segs) * Math.PI * 2;
-    // gate gap facing east (toward the hill)
-    if (Math.abs(a) < 0.09) continue;
-    const x = Math.cos(a) * wallR;
-    const z = Math.sin(a) * wallR;
-    mk(G.box, white, x, 9.5, z, 11.0, 19, 3.4, -a + Math.PI / 2);
-    if (i % 5 === 0) {
-      mk(crags[2], ice, x, 24, z, 5.0, 14, 5.0, a);
-      mk(snowCrags[1], snow, x, 30, z, 3.6, 5.0, 3.6, a);
-    }
-  }
-
-// gatehouse
-const gateX = 112;
-for (const [dz, h, r] of [[-16, 44, 5.0], [16, 44, 5.0], [-8, 28, 3.4], [8, 28, 3.4]]) {
-  mk(crags[3], ice, gateX, h * 0.5, dz, r, h, r);
-  mk(snowCrags[1], snow, gateX, h - 6, dz, r * 0.84, 14, r * 0.84);
-  addCircleCollider(p.x + gateX, p.z + dz, r * 0.9, baseY - 2, baseY + h, 'ice gatehouse');
-}
-  mk(G.box, white, gateX, 34, 0, 6.0, 3.0, 34);
-  for (const pz of [-16, 16]) {
-    mk(G.box, white, gateX, 17, pz, 3.4, 34, 3.4);
-  }
-  for (let i = 0; i < 14; i++) {
-    mk(G.cone, white, gateX, 31, -15 + i * 2.3, 0.7, 5, 0.7, 0, Math.PI, 0);
-  }
-
-  // penguin colonies (three of them)
-  const penguin = (x, z, s, crown) => {
-    const black = toon(0x10131c);
-    const belly = toon(0xf2f4ef);
-    const beak = toon(0xf28a20);
-    mk(G.sphere, black, x, 1.0 * s, z, 1.1 * s, 1.6 * s, 1.05 * s);
-    mk(G.sphere, belly, x, 0.95 * s, z + 0.35 * s, 0.8 * s, 1.1 * s, 0.7 * s);
-    mk(G.sphere, black, x, 2.5 * s, z, 0.8 * s, 0.8 * s, 0.8 * s);
-    // Flippers, eye whites, pupils and webbed feet give each bird a readable
-    // silhouette instead of a pair of black snowballs.
-    for (const side of [-1, 1]) {
-      mk(G.sphere, black, x + side * 0.98 * s, 1.12 * s, z + 0.02 * s, 0.25 * s, 0.86 * s, 0.48 * s, 0, 0, side * -0.24);
-      mk(G.sphere, belly, x + side * 0.3 * s, 2.62 * s, z + 0.55 * s, 0.2 * s, 0.23 * s, 0.14 * s);
-      mk(G.sphere, black, x + side * 0.3 * s, 2.6 * s, z + 0.66 * s, 0.085 * s, 0.1 * s, 0.07 * s);
-      mk(G.sphere, beak, x + side * 0.38 * s, 0.14 * s, z + 0.58 * s, 0.36 * s, 0.13 * s, 0.46 * s);
-    }
-    mk(G.cone, beak, x, 2.45 * s, z + 0.75 * s, 0.26 * s, 0.6 * s, 0.26 * s, 0, Math.PI / 2);
-    if (crown) mk(G.cyl, glowMat(0xf4c649, 0xd9a12a, 1.2), x, 3.1 * s, z, 0.5 * s, 0.3 * s, 0.5 * s);
-  };
-  const colonies = [
-    { x: 46, z: -34 }, { x: -46, z: 42 }, { x: 12, z: 62 }, { x: -70, z: -30 },
-  ];
-  for (const col of colonies) {
-    for (let i = 0; i < 8; i++) {
-      penguin(col.x + rr(-14, 14), col.z + rr(-14, 14), rr(1.4, 2.6), i === 0);
-    }
-  }
-
-// snow golems
-for (let i = 0; i < 10; i++) {
-  const a = rnd() * Math.PI * 2;
-  const r = rr(40, 92);
-  const x = Math.cos(a) * r;
-  const z = Math.sin(a) * r;
-  const s = rr(2.0, 3.4);
-  // keep the stair and gate approach clear
-  if (x > 0 && Math.abs(z + 6) < 28) continue;
-  mk(G.sphere, snow, x, 2.0 * s * 0.5, z, 2.6 * s * 0.5, 2.4 * s * 0.5, 2.4 * s * 0.5);
-  mk(G.sphere, snow, x, 2.0 * s, z, 1.9 * s * 0.5, 1.7 * s * 0.5, 1.7 * s * 0.5);
-  mk(G.sphere, snow, x, 2.9 * s, z, 1.3 * s * 0.5, 1.2 * s * 0.5, 1.3 * s * 0.5);
-  mk(G.sphere, eyeMat, x - 0.5, 2.95 * s, z - 1.1, 0.26, 0.26, 0.26);
-  mk(G.sphere, eyeMat, x + 0.5, 2.95 * s, z - 1.1, 0.26, 0.26, 0.26);
-  addCircleCollider(p.x + x, p.z + z, 1.15 * s, baseY - 2, baseY + 3.2 * s, 'snow golem');
-}
-
-  // igloo camps
-  for (let c = 0; c < 5; c++) {
-    const a = (c / 5) * Math.PI * 2 + 0.7;
-    const r = rr(50, 92);
-    const cx = Math.cos(a) * r;
-    const cz = Math.sin(a) * r;
-    for (let i = 0; i < 3; i++) {
-    const x = cx + rr(-12, 12);
-    const z = cz + rr(-12, 12);
-    const s = rr(2.0, 3.2);
-    if (x > 4 && Math.abs(z + 6) < 1.5 * s + 12) continue;
-    mk(G.sphere, snow, x, 2.4 * s * 0.5, z, 3.0 * s * 0.5, 2.5 * s * 0.5, 2.8 * s * 0.5);
-    mk(G.cyl, cave, x, 2.0 * s * 0.5, z - 2.6 * s * 0.5, 0.9 * s * 0.5, 1.1 * s * 0.5, 0.9 * s * 0.5, 0, Math.PI / 2);
-    addCircleCollider(p.x + x, p.z + z, 1.45 * s, baseY - 2, baseY + 2.6 * s, 'igloo');
-  }
-}
-
-  // snow pine forest
-const pine = (x, z, s) => {
-  if (insideIceLake(x, z)) return;
-  const wy = terrainHeight(p.x + x, p.z + z);
-  addCircleCollider(p.x + x, p.z + z, Math.max(0.5, 0.6 * s), wy - 2, wy + 11.5 * s, 'snow pine');
-  mk(G.cyl, toon(0x584438), x, 1.8 * s, z, 0.5 * s, 3.6 * s, 0.5 * s);
-    for (const [h, r] of [[5.4, 4.0], [8.0, 3.1], [10.4, 2.2]]) {
-      mk(G.cone, toon(0x2f4f42), x, h * s, z, r * s, 4.6 * s, r * s);
-      mk(G.cone, snow, x, (h + 1.2) * s, z, r * 0.86 * s, 2.4 * s, r * 0.86 * s);
-    }
-  };
-  for (let i = 0; i < 150; i++) {
-    const a = rnd() * Math.PI * 2;
-    const r = rr(120, 300);
-    pine(Math.cos(a) * r, Math.sin(a) * r, rr(0.9, 2.0));
-  }
-
-  // cyan lanterns along the approach
-  for (let i = 0; i < 14; i++) {
-    const x = 118 + i * 9;
-    const z = -12 + Math.sin(i * 0.4) * 24;
-    mk(G.cyl, ice, x, 5.0, z, 0.6, 10, 0.6);
-    mk(G.sphere, eyeMat, x, 10.6, z, 1.5, 2.0, 1.5);
-  }
-}
 
 // ---------------------------------------------------------------------------
 // Distant horizon: mountain rings + cloud banks so the map has an edge
@@ -5302,130 +4761,7 @@ function plantFirs(items, snowy) {
   }
 }
 
-// Dressing the world with the CC0 kits
-function dressWorldLegacy() {
-  const hillFirs = [];
-  const snowFirs = [];
-  // woodlands on the hill
-  for (let i = 0; i < 190; i++) {
-    const a = rnd() * Math.PI * 2;
-    const r = rr(115, 330);
-    const x = Math.cos(a) * r;
-    const z = Math.sin(a) * r;
-    if (Math.hypot(x - WORLD.candy.x, z - WORLD.candy.z) < 240) continue;
-    if (Math.hypot(x - WORLD.ice.x, z - WORLD.ice.z) < 240) continue;
-    // keep the hero view from the south-east clear: no giant trunks between
-    // the default camera and the treehouse
-    if (r < 185 && x > 12 && z > 8) continue;
-    const scale = rr(0.95, 2.2);
-    const rot = rnd() * Math.PI * 2;
-    hillFirs.push({ x, z, s: scale, rot });
-    addCircleCollider(x, z, Math.max(0.55, scale * 0.62), terrainHeight(x, z) - 2, terrainHeight(x, z) + 11 * scale, 'fir');
-  }
-  // hero trees at the hill
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2 + 0.3;
-    place('gnarled', Math.cos(a) * rr(95, 170), Math.sin(a) * rr(95, 170), rr(1.6, 3.0), rnd() * Math.PI * 2);
-  }
-  // meadow dressing
-  for (let i = 0; i < 42; i++) {
-    const a = rnd() * Math.PI * 2;
-    const r = rr(40, 240);
-    const x = Math.cos(a) * r;
-    const z = Math.sin(a) * r;
-    place(rnd() > 0.5 ? 'flowerRed' : 'flowerYel', x, z, rr(0.14, 0.26), rnd() * 6.3);
-  }
-  for (let i = 0; i < 40; i++) {
-    const a = rnd() * Math.PI * 2;
-    const r = rr(40, 200);
-    place('mushRed', Math.cos(a) * r, Math.sin(a) * r, rr(1.1, 1.9), rnd() * 6.3);
-  }
-  for (let i = 0; i < 26; i++) {
-    const a = rnd() * Math.PI * 2;
-    const r = rr(60, 260);
-    place('rocksBig', Math.cos(a) * r, Math.sin(a) * r, rr(1.4, 3.0), rnd() * 6.3);
-  }
 
-  const c = WORLD.candy;
-  // candy canes and gingerbread lining the approach
-  for (let i = 0; i < 26; i++) {
-    const side = i % 2 === 0 ? -1 : 1;
-    const x = c.x - 118 - i * 6.5;
-    const z = c.z + side * (12 + (i % 4) * 3);
-    place(i % 3 === 0 ? 'caneGreen' : 'caneRed', x, z, rr(4.5, 6.5), rnd() * 0.8);
-  }
-  for (let i = 0; i < 18; i++) {
-    const a = rnd() * Math.PI * 2;
-    const r = rr(104, 150);
-    place(i % 2 ? 'gingerMan' : 'gingerWoman', c.x + Math.cos(a) * r, c.z + Math.sin(a) * r, rr(1.4, 2.2), -a);
-  }
-  // market square: real stalls, carts, food and barrels
-  for (let i = 0; i < 12; i++) {
-    const x = c.x - 76 + (i % 6) * 11;
-    const z = c.z - 30 + Math.floor(i / 6) * 22;
-    if (CANDY_BENT.some(([dx, dz, h, r]) => Math.hypot(x - c.x - dx, z - c.z - dz) < r * 1.25 + 5)) continue;
-    place(i % 3 === 0 ? 'stallRed' : i % 3 === 1 ? 'stallGreen' : 'stall', x, z, rr(6, 8), rnd() * 6.3);
-    const foods = ['cake', 'cupcake', 'candyBar', 'iceCream', 'cookie', 'pie', 'apple'];
-    for (let k = 0; k < 3; k++) {
-      place(foods[Math.floor(rnd() * foods.length)], x + rr(-3, 3), z + rr(-3, 3), rr(2.2, 3.4), rnd() * 6.3);
-    }
-  }
-  for (let i = 0; i < 10; i++) {
-    const a = rnd() * Math.PI * 2;
-    const r = rr(30, 80);
-    const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
-    if (CANDY_BENT.some(([dx, dz, h, tr]) => Math.hypot(lx - dx, lz - dz) < tr * 1.25 + 6)) continue;
-    place(rnd() > 0.5 ? 'cart' : 'cartHigh', c.x + lx, c.z + lz, rr(6, 9), -a);
-  }
-  for (let i = 0; i < 26; i++) {
-    const a = rnd() * Math.PI * 2;
-    const r = rr(100, 190);
-    place('barrel', c.x + Math.cos(a) * r, c.z + Math.sin(a) * r, rr(5, 8), rnd() * 6.3);
-  }
-  for (let i = 0; i < 20; i++) {
-    const a = (i / 20) * Math.PI * 2;
-    place('lantern', c.x + Math.cos(a) * 96, c.z + Math.sin(a) * 96, rr(7, 9), -a);
-  }
-  for (let i = 0; i < 14; i++) {
-    const a = (i / 14) * Math.PI * 2;
-    place('hollyBench', c.x + Math.cos(a) * 74, c.z + Math.sin(a) * 74, rr(7, 9), -a + Math.PI / 2);
-  }
-
-  const p = WORLD.ice;
-  for (let i = 0; i < 120; i++) {
-    const a = rnd() * Math.PI * 2;
-    const r = rr(110, 300);
-    const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
-    if (insideIceLake(lx, lz)) continue;
-    const scale = rr(0.82, 1.65);
-    const rot = rnd() * 6.3;
-    snowFirs.push({ x: p.x + lx, z: p.z + lz, s: scale, rot });
-    addCircleCollider(p.x + lx, p.z + lz, Math.max(0.55, scale * 0.75), terrainHeight(p.x + lx, p.z + lz) - 2, terrainHeight(p.x + lx, p.z + lz) + 11 * scale, 'snow fir');
-  }
-  for (let i = 0; i < 26; i++) {
-    const a = rnd() * Math.PI * 2;
-    const r = rr(96, 190);
-    const lx = Math.cos(a) * r, lz = Math.sin(a) * r;
-    if (insideIceLake(lx, lz)) continue;
-    place('snowPile', p.x + lx, p.z + lz, rr(6, 10), rnd() * 6.3);
-  }
-  for (let i = 0; i < 10; i++) {
-    const a = rnd() * Math.PI * 2;
-    const r = rr(40, 90);
-    place('snowman', p.x + Math.cos(a) * r, p.z + Math.sin(a) * r, rr(7, 10), -a);
-  }
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2;
-    place('lanternHang', p.x + Math.cos(a) * 104, p.z + Math.sin(a) * 104, rr(8, 11), -a);
-  }
-  for (let i = 0; i < 16; i++) {
-    const a = (i / 16) * Math.PI * 2;
-    place('flag', p.x + Math.cos(a) * 108, p.z + Math.sin(a) * 108, rr(9, 13), -a);
-  }
-  place('canoe', p.x + 118, p.z - 60, 9, 1.2, 0.16);
-  plantFirs(hillFirs, false);
-  plantFirs(snowFirs, true);
-}
 
 // ===========================================================================
 // SPATIALLY-AWARE CANDY KINGDOM
@@ -7586,7 +6922,7 @@ function buildAmbientDressing() {
 
   // --- 5. Fireflies around the fireside terrace and lower meadow -----------
   {
-    const n = 110, pos = new Float32Array(n * 3), data = [];
+    const n = 60, pos = new Float32Array(n * 3), data = []; // reduced from 110: fewer floating particles
     for (let i = 0, tries = 0; i < n && tries < 4000; tries++) {
       let bx, bz;
       if (i < 55) { const a = R(0, TAU), r = R(6, 28); bx = FIRE_SITE.x + Math.cos(a) * r; bz = FIRE_SITE.z + Math.sin(a) * r; }
@@ -7745,7 +7081,7 @@ function buildAmbientDressing() {
     const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xc9f2ff, map: coolDot, size: 0.5, sizeAttenuation: true, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending, fog: true }));
     pts.frustumCulled = false; scene.add(pts); amb.iceGlints = pts; amb.iceGlintData = data;
 
-    const sn = 900, sp = new Float32Array(sn * 3), sd = [];
+    const sn = 450, sp = new Float32Array(sn * 3), sd = []; // reduced from 900: fewer floating particles
     for (let i = 0; i < sn; i++) {
       const a = R(0, TAU), r = Math.sqrt(rng()) * 248;
       const bx = p.x + Math.cos(a) * r, bz = p.z + Math.sin(a) * r;
@@ -8466,7 +7802,11 @@ function updateResidents(dt, t) {
   updateResidentParticles(dt);
 }
 
-await buildResidents();
+let residentsPromise = null;
+function ensureResidents() {
+  if (!residentsPromise) residentsPromise = buildResidents().catch(() => {});
+  return residentsPromise;
+}
 
 // Clicking a resident is a wordless, in-world interaction: a riff or a little
 // flourish. No overlays, no cursor hijacking while orbiting or walking away.
@@ -8593,7 +7933,6 @@ function setupWalk() {
   };
   const enterWalk = (quiet = false) => {
     if (walk.on) return;
-    if (tour.active) stopTour(true);
     if (photoMode) setPhoto(false);
     flying = null;
     walk.on = true;
@@ -8615,7 +7954,7 @@ function setupWalk() {
     updateHud();
     const meta = PLACE_META[currentPlace];
     if (meta) setLocation(meta.label, true); else setLocation('Exploring', true);
-    if (meta) setHeading(meta.heading, meta.hud); else setHeading('The Hill Above', 'A small walkable world at golden hour');
+    if (meta) setHeading(meta.heading, meta.hud); else setHeading('The Hill Above', 'World overview');
     if (!quiet) showToast('Orbit view · drag to look around');
   };
   walk.enter = enterWalk;
@@ -8785,7 +8124,7 @@ function updateWalk(dt) {
 }
 
 // ---------------------------------------------------------------------------
-// UI, destinations, guided tour, photo mode and help
+// UI, destinations, photo mode and help
 // ---------------------------------------------------------------------------
 const ui = {
   location: document.getElementById('location-name'),
@@ -8794,16 +8133,8 @@ const ui = {
   hudName: document.querySelector('#hud .name'),
   toolbar: document.getElementById('toolbar'),
   btnWalk: document.querySelector('#toolbar [data-action="walk"]'),
-  btnTour: document.querySelector('#toolbar [data-action="tour"]'),
   btnPhoto: document.querySelector('#toolbar [data-action="photo"]'),
   btnHelp: document.querySelector('#toolbar [data-action="help"]'),
-  tourbar: document.getElementById('tourbar'),
-  tourCount: document.getElementById('tourCount'),
-  tourTitle: document.getElementById('tourTitle'),
-  tourBlurb: document.getElementById('tourBlurb'),
-  tourProgress: document.getElementById('tourProgress'),
-  tourDots: document.getElementById('tourDots'),
-  tourPlay: document.getElementById('tourPlay'),
   toast: document.getElementById('toast'),
   help: document.getElementById('help'),
   photoExit: document.getElementById('photoExit'),
@@ -8823,7 +8154,7 @@ let photoMode = false;
 let helpOpen = false;
 
 const PLACE_META = {
-  world: { label: 'World overview', title: 'The whole world', heading: 'The Whole World', hud: 'Three kingdoms, one golden hour', blurb: 'Three kingdoms and a treehouse hill, held together by one long golden hour.' },
+  world: { label: 'World overview', title: 'The whole world', heading: 'The Whole World', hud: 'World overview', blurb: 'Three kingdoms and a treehouse hill, held together by one long golden hour.' },
   hill: { label: 'The Hill', title: 'The Hill & treehouse', heading: 'The Hill Above', hud: 'The treehouse, the hamlet and the open meadow', blurb: 'Home: a crooked treehouse above the meadow, ringed by a cottage hamlet and conifer woods.' },
   candy: { label: 'Candy Kingdom', title: 'Candy Kingdom', heading: 'Candy Kingdom', hud: 'Sugarspire, the frosted town and the busy market', blurb: 'Sugarspire palace, striped towers and the frosted town at the heart of the east.' },
   ice: { label: 'Ice Kingdom', title: 'Ice Kingdom', heading: 'Ice Kingdom', hud: 'Rimecourt Palace above the frozen marsh', blurb: 'Rimecourt Palace rises from the snowfield, guarded by crystal spires and a frozen stair.' },
@@ -8842,13 +8173,11 @@ function setHeading(title, hud) {
 }
 function syncModeUI() {
   document.body.classList.toggle('walking', walk.on);
-  document.body.classList.toggle('touring', tour.active);
   document.body.classList.toggle('photo-mode', photoMode);
   ui.btnWalk?.setAttribute('aria-pressed', String(walk.on));
-  ui.btnTour?.setAttribute('aria-pressed', String(tour.active));
   ui.btnPhoto?.setAttribute('aria-pressed', String(photoMode));
   ui.btnHelp?.setAttribute('aria-pressed', String(helpOpen));
-  if (ui.mode) ui.mode.textContent = photoMode ? 'Photo' : walk.on ? 'Walk' : tour.active ? 'Tour' : 'Orbit';
+  if (ui.mode) ui.mode.textContent = photoMode ? 'Photo' : walk.on ? 'Walk' :  'Orbit';
 }
 function setPhoto(on) {
   photoMode = !!on;
@@ -8872,7 +8201,7 @@ function updateHud() {
   if (!el) return;
   el.innerHTML = walk.on
     ? '<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump · click to capture mouse · <kbd>E</kbd> light / smother fire · <kbd>R</kbd> hill · <kbd>V</kbd> orbit'
-    : 'drag to orbit · scroll to zoom · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> glide · <kbd>V</kbd> walk · <kbd>E</kbd> light / smother fire · <kbd>T</kbd> tour · <kbd>P</kbd> photo · <kbd>H</kbd> help';
+    : 'drag to orbit · scroll to zoom · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> glide · <kbd>V</kbd> walk · <kbd>E</kbd> light / smother fire · <kbd>P</kbd> photo · <kbd>H</kbd> help';
 }
 
 // ---------------------------------------------------------------------------
@@ -8918,7 +8247,7 @@ let flying = null;
 function setActivePlace(name) {
   document.querySelectorAll('#places button').forEach((b) => b.classList.toggle('active', b.dataset.place === name));
 }
-function goTo(name, instant = false, fromTour = false) {
+function goTo(name, instant = false) {
   let v = VIEWS[name];
   if (!v) return;
   if (name === 'fireside' && innerWidth / innerHeight < .8) {
@@ -8953,82 +8282,17 @@ function goTo(name, instant = false, fromTour = false) {
     };
   }
   currentPlace = name;
+  if (name === 'hill' || name === 'fireside') ensureResidents();
   setActivePlace(name);
   if (meta) { setLocation(meta.label, true); setHeading(meta.heading, meta.hud); }
-  if (!instant && !fromTour) showToast(meta ? `Flying to ${meta.label}` : name);
+  if (!instant) showToast(meta ? `Flying to ${meta.label}` : name);
 }
 // ---------------------------------------------------------------------------
-// Guided cinematic tour
-// ---------------------------------------------------------------------------
-const TOUR = ['world', 'hill', 'fireside', 'market', 'ice', 'lake'];
-const tour = { active: false, playing: true, index: 0, timer: 0, hold: 9.5 };
-function buildTourDots() {
-  if (!ui.tourDots) return;
-  ui.tourDots.innerHTML = TOUR.map((name, i) =>
-    `<button type="button" data-tour="${i}" title="${PLACE_META[name].title}" aria-label="Stop ${i + 1}: ${PLACE_META[name].title}"></button>`
-  ).join('');
-  ui.tourDots.querySelectorAll('button').forEach((b) =>
-    b.addEventListener('click', () => { if (tour.active) { tour.playing = true; goTourStop(Number(b.dataset.tour)); } })
-  );
-}
-function updateTourUI() {
-  if (!ui.tourbar) return;
-  const name = TOUR[tour.index], meta = PLACE_META[name];
-  ui.tourCount.textContent = `Tour · ${tour.index + 1} / ${TOUR.length}`;
-  ui.tourTitle.textContent = meta.title;
-  ui.tourBlurb.textContent = meta.blurb;
-  ui.tourPlay.textContent = tour.playing ? '❚❚' : '▶';
-  ui.tourPlay.setAttribute('aria-label', tour.playing ? 'Pause tour' : 'Resume tour');
-  ui.tourPlay.title = tour.playing ? 'Pause tour' : 'Resume tour';
-  ui.tourDots.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === tour.index));
-}
-function goTourStop(i, instant = false) {
-  tour.index = (i + TOUR.length) % TOUR.length;
-  tour.timer = 0;
-  goTo(TOUR[tour.index], instant, true);
-  updateTourUI();
-}
-function startTour() {
-  if (tour.active) return;
-  if (walk.on) walk.exit(true);
-  if (photoMode) setPhoto(false);
-  tour.active = true; tour.playing = true; tour.index = 0; tour.timer = 0;
-  ui.tourbar?.classList.remove('hidden');
-  goTourStop(0);
-  syncModeUI();
-  showToast('Guided tour · T to stop, drag to pause');
-}
-function stopTour(quiet = false) {
-  if (!tour.active) return;
-  tour.active = false; tour.playing = false;
-  ui.tourbar?.classList.add('hidden');
-  syncModeUI();
-  if (!quiet) showToast('Tour ended · explore freely');
-}
-function toggleTour() { if (tour.active) stopTour(); else startTour(); }
 
-ui.btnWalk?.addEventListener('click', () => walk.toggle());
-ui.btnTour?.addEventListener('click', toggleTour);
-ui.btnPhoto?.addEventListener('click', () => setPhoto(!photoMode));
-ui.btnHelp?.addEventListener('click', () => setHelp(!helpOpen));
-ui.photoExit?.addEventListener('click', () => setPhoto(false));
-document.getElementById('helpClose')?.addEventListener('click', () => setHelp(false));
-ui.help?.addEventListener('click', (e) => { if (e.target === ui.help) setHelp(false); });
-document.getElementById('tourPlay')?.addEventListener('click', () => {
-  if (!tour.active) return;
-  tour.playing = !tour.playing;
-  if (tour.playing && tour.timer >= tour.hold) tour.timer = 0;
-  updateTourUI();
-});
-document.getElementById('tourNext')?.addEventListener('click', () => { if (tour.active) goTourStop(tour.index + 1); });
-document.getElementById('tourPrev')?.addEventListener('click', () => { if (tour.active) goTourStop(tour.index - 1); });
-document.getElementById('tourClose')?.addEventListener('click', () => stopTour());
-buildTourDots();
 
 document.querySelectorAll('#places button').forEach((b) =>
   b.addEventListener('click', () => {
     if (walk.on) walk.exit(true);
-    if (tour.active) stopTour(true);
     goTo(b.dataset.place);
   })
 );
@@ -9036,7 +8300,6 @@ document.querySelectorAll('#places button').forEach((b) =>
 // Cancel scripted camera motion the moment the visitor takes the controls.
 const cancelScriptedCamera = () => {
   if (flying) flying = null;
-  if (tour.active && tour.playing) { tour.playing = false; updateTourUI(); }
 };
 renderer.domElement.addEventListener('pointerdown', cancelScriptedCamera);
 renderer.domElement.addEventListener('wheel', cancelScriptedCamera, { passive: true });
@@ -9052,19 +8315,16 @@ addEventListener('keydown', (e) => {
     showToast(life.fireOn ? 'Campfire lit' : 'Campfire out', 1500);
     updateHud();
   }
-  const placeKeys = { '1': 'world', '2': 'hill', '3': 'candy', '4': 'ice', '5': 'fireside', '6': 'lake' };
+  const placeKeys = { '1': 'world', '2': 'hill', '3': 'candy', '4': 'ice' };
   if (placeKeys[k] && !e.repeat) {
     if (walk.on) walk.exit(true);
-    if (tour.active) stopTour(true);
     goTo(placeKeys[k]);
   }
-  if (k === 't' && !e.repeat) toggleTour();
   if (k === 'p' && !e.repeat) setPhoto(!photoMode);
   if ((k === 'h' || k === '?') && !e.repeat) setHelp(!helpOpen);
   if (k === 'escape' && !e.repeat) {
     if (helpOpen) { setHelp(false); return; }
     if (photoMode) { setPhoto(false); return; }
-    if (tour.active) stopTour();
   }
 });
 addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
@@ -9083,14 +8343,7 @@ function animate() {
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.elapsedTime;
 
-  // Guided tour timing / caption progress.
-  if (tour.active) {
-    if (tour.playing && !flying) {
-      tour.timer += dt;
-      if (tour.timer >= tour.hold) goTourStop(tour.index + 1);
-    }
-    if (ui.tourProgress) ui.tourProgress.style.width = `${Math.min(100, (tour.timer / tour.hold) * 100)}%`;
-  }
+  
 
   if (flying) {
     flying.t = Math.min(1, flying.t + dt / flying.dur);
@@ -9253,7 +8506,7 @@ goTo('hill', true);
 // Small handle for local inspection / regression checks in the console.
 window.__atlasDebug = {
   THREE, scene, camera, renderer, controls, walk, VIEWS, MODELS, terrainHeight, goTo,
-  composer, gradePass, bloomPass, tour, TOUR, startTour, stopTour, setPhoto, setHelp,
+  composer, gradePass, bloomPass, setPhoto, setHelp,
   get photoMode() { return photoMode; }, get helpOpen() { return helpOpen; },
   waterMats: WATER_MATS, ambient: life.ambient,
   life,

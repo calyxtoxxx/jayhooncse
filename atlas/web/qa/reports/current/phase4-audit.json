@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-24T13:18:01.767Z",
-  "url": "http://127.0.0.1:51847/index.html?chars=0",
+  "generatedAt": "2027-01-02T04:34:43.993Z",
+  "url": "http://127.0.0.1:55969/index.html?chars=0",
   "passed": 11,
   "total": 11,
-  "bootMs": 12069,
+  "bootMs": 17266,
   "frames": {
-    "avgMs": 16.67,
-    "p50Ms": 16.7,
-    "p95Ms": 16.7,
-    "minMs": 16.5,
-    "maxMs": 16.8,
-    "fps": 60
+    "avgMs": 58.48,
+    "p50Ms": 50.1,
+    "p95Ms": 83.3,
+    "minMs": 16.7,
+    "maxMs": 116.8,
+    "fps": 17.1
   },
   "groups": {
     "reqCount": 15,
     "missingAssets": [],
-    "manifest": 149,
+    "manifest": 147,
     "missing": [],
     "assetFailures": [],
     "horizon": {
@@ -62,14 +62,14 @@
       "phase4": true
     },
     "scene": {
-      "triangles": 22213778,
-      "drawCalls": 6498,
-      "meshes": 6498,
-      "instancedMeshes": 116,
+      "triangles": 34369111,
+      "drawCalls": 5100,
+      "meshes": 5100,
+      "instancedMeshes": 145,
       "records": 916,
-      "manifest": 149,
-      "geometries": 619,
-      "textures": 261
+      "manifest": 147,
+      "geometries": 549,
+      "textures": 309
     }
   },
   "results": [
@@ -81,7 +81,7 @@
     {
       "name": "manifest has no missing/failed assets",
       "ok": true,
-      "detail": "manifest=149; missing=0; failed=0"
+      "detail": "manifest=147; missing=0; failed=0"
     },
     {
       "name": "horizon uses 32 authored grounded mountain-range instances (18 near +14 far), old cones not referenced",
@@ -116,7 +116,7 @@
     {
       "name": "world remains interactive under real frame pacing",
       "ok": true,
-      "detail": "avg=16.67ms (60 fps), p50=16.7, p95=16.7, boot-to-ready≈12069ms"
+      "detail": "avg=58.48ms (17.1 fps), p50=50.1, p95=83.3, boot-to-ready≈17266ms"
     },
     {
       "name": "no page exceptions",

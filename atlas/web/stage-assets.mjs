@@ -5,8 +5,9 @@
 //   node atlas/web/stage-assets.mjs
 //   node atlas/web/stage-assets.mjs --check   # report only, change nothing
 //
-// The four hero models in atlas/assets/models/ are NOT in this clone. They are
-// reported as missing and must be restored separately.
+// Hero models and benchmark GLBs are tracked in atlas/assets/. The HDR sky is
+// preserved in place in atlas/web/assets/textures/hdri/ (gitignored) and the
+// app falls back to a painted sky if it is absent.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -48,18 +49,18 @@ function removeEntry(p) {
 }
 
 function verify() {
-  const appSrc = fs.readFileSync(path.join(webDir, 'app.js'), 'utf8');
-  const wanted = [...new Set([...appSrc.matchAll(/'(assets\/(?:models|kenney)\/[^']+)'/g)].map((m) => m[1]))];
+  const srcs = ['app.js', 'scanned-upgrade.js'].map(f => fs.readFileSync(path.join(webDir, f), 'utf8')).join('\n');
+  const wanted = [...new Set([...srcs.matchAll(/'(assets\/(?:models|kenney|characters|textures)\/[^']+)'/g)].map((m) => m[1]))];
+  const hdr = wanted.filter((rel) => rel.includes('/hdri/'));
   const missing = wanted.filter((rel) => !fs.existsSync(path.join(webDir, rel)));
-  const hero = missing.filter((rel) => rel.startsWith('assets/models/'));
-  const other = missing.filter((rel) => !rel.startsWith('assets/models/'));
+  const requiredMissing = missing.filter((rel) => !hdr.includes(rel));
   const texturesMissing = textures.filter((rel) => !fs.existsSync(path.join(destDir, 'textures', rel)));
   console.log(`MANIFEST: ${wanted.length - missing.length}/${wanted.length} files present`);
-  if (other.length) console.log('MISSING (recoverable):\n  ' + other.join('\n  '));
+  if (requiredMissing.length) console.log('MISSING REQUIRED:\n  ' + requiredMissing.join('\n  '));
   if (texturesMissing.length) console.log('MISSING TEXTURES:\n  ' + texturesMissing.join('\n  '));
-  if (hero.length) console.log('MISSING HERO MODELS (not in this clone):\n  ' + hero.join('\n  '));
-  if (!other.length && !texturesMissing.length) console.log('All recoverable web assets are staged.');
-  return other.length + texturesMissing.length;
+  if (hdr.some((rel) => !fs.existsSync(path.join(webDir, rel)))) console.log('HDR sky absent (painted fallback will be used):\n  ' + hdr.join('\n  '));
+  if (!requiredMissing.length && !texturesMissing.length) console.log('All required web assets are staged.');
+  return requiredMissing.length + texturesMissing.length;
 }
 
 if (!checkOnly) {
